@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { pageMetadata } from "@/lib/site";
 import { PageShell } from "@/components/page/PageShell";
 import { PageHero } from "@/components/page/PageHero";
 import { StorySection } from "@/components/page/StorySection";
@@ -13,7 +14,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/about">): 
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
   const { meta } = (await getDictionary(lang)).pages.about;
-  return { title: meta.title, description: meta.description };
+  return pageMetadata({ lang, page: "about", title: meta.title, description: meta.description });
 }
 
 /** About: story → values → services → people & partners. */

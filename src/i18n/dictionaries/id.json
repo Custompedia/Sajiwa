@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "SAJIWA — Curated for Perfection",
+    "title": "SAJIWA - Curated for Perfection",
     "description": "SAJIWA mengkurasi material bangunan premium untuk arsitek, desainer, dan pemilik rumah. Kunjungi showroom kami di Semarang."
   },
   "nav": {
@@ -10,13 +10,11 @@
     "projects": "Proyek",
     "showroom": "Showroom",
     "events": "Talks & Events",
-    "bookVisit": "Jadwalkan Kunjungan",
     "menu": "Menu",
     "close": "Tutup"
   },
   "hero": {
-    "title": "Sajiwa",
-    "scroll": "Gulir untuk menjelajah"
+    "title": "Sajiwa"
   },
   "intro": {
     "kicker": "Satu Jiwa",
@@ -26,16 +24,9 @@
     "paragraph": "Dari ubin artisan hingga aluminium presisi, setiap koleksi dipilih dengan teliti, lalu kami dampingi dari diskusi dan shop drawing hingga instalasi dan layanan purna jual.",
     "cta": "Kenali Sajiwa"
   },
-  "brandsTeaser": {
-    "kicker": "Brand & Material",
-    "heading": "Setiap tekstur berbicara dalam hening",
-    "description": "Batu, kayu, aluminium, dan ubin dari brand yang kami percaya, masing-masing dipilih karena tampilannya, rasanya, dan caranya menua.",
-    "cta": "Jelajahi koleksi"
-  },
   "brandList": {
     "kicker": "Brand Kami",
     "heading": "Rumah kurasi para pembuat",
-    "cta": "Lihat brand",
     "items": [
       {
         "name": "Astral",
@@ -91,7 +82,6 @@
     "kicker": "Material",
     "heading": "Dipilih dari rasanya",
     "description": "Jelajahi per material, lalu per ruang, warna, dan tekstur. Semuanya bisa dilihat dan disentuh langsung di showroom kami.",
-    "cta": "Lihat material",
     "items": [
       {
         "name": "Batu & Granit",
@@ -119,7 +109,6 @@
     "kicker": "Proyek",
     "heading": "Rumah dan ruang yang diselesaikan bersama Sajiwa",
     "description": "Hunian, kantor, dan ruang hospitality yang telah selesai di berbagai kota di Jawa, didokumentasikan per ruang.",
-    "cta": "Lihat semua proyek",
     "filters": [
       "Semua",
       "Hunian",
@@ -193,12 +182,6 @@
       }
     ]
   },
-  "showroom": {
-    "kicker": "Showroom",
-    "heading": "Showroom",
-    "description": "Galeri material di Semarang. Telusuri atrium, sentuh batunya, dan duduk bersama tim kami untuk merancang proyek Anda.",
-    "cta": "Kunjungi showroom"
-  },
   "walkthrough": {
     "heading": "Menyusuri Sajiwa",
     "markers": [
@@ -213,7 +196,6 @@
     "kicker": "Talks & Events",
     "heading": "Percakapan tentang karya",
     "description": "Founder talk, peluncuran material, dan malam desain yang digelar di showroom.",
-    "cta": "Semua acara",
     "register": "Daftar",
     "labels": {
       "date": "Tanggal",
@@ -221,9 +203,9 @@
       "venue": "Lokasi"
     },
     "featured": {
-      "title": "Founder Talk — Grand Opening",
+      "title": "Founder Talk - Grand Opening",
       "date": "23 Oktober 2026",
-      "time": "16.00 – 18.00 WIB",
+      "time": "16.00 - 18.00 WIB",
       "venue": "SAJIWA, BSB Drive Semarang"
     }
   },
@@ -249,7 +231,7 @@
     "kicker": "Sekitar Sajiwa",
     "siteLabel": "Sajiwa Gallery",
     "heading": "Di jantung BSB City",
-    "description": "Sajiwa Gallery berada di Jalan Puri Arga Golf, BSB City, Semarang — tepat di seberang SPBU Pertamina BSB Barat, dengan Wisma BCA BSB di seberang jalan utama. Mudah ditemukan, mudah disinggahi di sela agenda Anda.",
+    "description": "Sajiwa Gallery berada di Jalan Puri Arga Golf, BSB City, Semarang - tepat di seberang SPBU Pertamina BSB Barat, dengan Wisma BCA BSB di seberang jalan utama. Mudah ditemukan, mudah disinggahi di sela agenda Anda.",
     "directions": "Petunjuk arah"
   },
   "materialsFeature": {
@@ -356,7 +338,7 @@
   "pages": {
     "about": {
       "meta": {
-        "title": "Tentang — SAJIWA",
+        "title": "Tentang - SAJIWA",
         "description": "Kisah di balik SAJIWA, showroom material bangunan terkurasi di BSB City, Semarang."
       },
       "hero": {
@@ -415,7 +397,7 @@
     },
     "brands": {
       "meta": {
-        "title": "Brand & Material — SAJIWA",
+        "title": "Brand & Material - SAJIWA",
         "description": "Tiga belas brand terkurasi untuk batu, kayu, aluminium, ubin, dan perlengkapan air, hadir di Semarang."
       },
       "hero": {
@@ -450,7 +432,7 @@
     },
     "projects": {
       "meta": {
-        "title": "Proyek — SAJIWA",
+        "title": "Proyek - SAJIWA",
         "description": "Hunian, kantor, dan ruang hospitality yang diselesaikan dengan material kurasi SAJIWA."
       },
       "hero": {
@@ -469,7 +451,7 @@
     },
     "showroom": {
       "meta": {
-        "title": "Showroom — SAJIWA",
+        "title": "Showroom - SAJIWA",
         "description": "Kunjungi showroom SAJIWA di BSB City, Semarang, dengan janji temu."
       },
       "hero": {
@@ -496,7 +478,7 @@
     },
     "events": {
       "meta": {
-        "title": "Talks & Events — SAJIWA",
+        "title": "Talks & Events - SAJIWA",
         "description": "Founder talk, peluncuran material, dan malam desain di showroom SAJIWA, Semarang."
       },
       "hero": {

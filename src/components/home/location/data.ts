@@ -1,7 +1,7 @@
 /*
  * Data for the "Sekitar Sajiwa" location map.
  *
- * The texture (public/home/location/map.{webp,png}) is rendered from an
+ * The texture (public/home/location/map.webp) is rendered from an
  * OpenStreetMap Overpass dump: equirectangular metres around the Google Maps
  * "Sajiwa Gallery" pin (lat -7.0392078, lon 110.3297333), a 1 km square
  * centred 90 m E / 30 m N of that pin (the middle of the landmark cluster),
@@ -26,7 +26,7 @@ export const MAP_TEXTURE = "/home/location/map.webp";
 /** Edge length of the plane in scene units. */
 export const MAP_SIZE = 7;
 /** Metres covered by the texture edge. */
-export const MAP_SPAN_M = 1000;
+const MAP_SPAN_M = 1000;
 /** Texture centre, metres east / north of the Google pin. */
 const CENTRE_M: [number, number] = [90, 30];
 /** Metres per plane unit. */
@@ -38,7 +38,7 @@ const m = (east: number, north: number): [number, number] => [
   +((north - CENTRE_M[1]) / M_PER_UNIT).toFixed(3),
 ];
 
-export type LocationPlace = {
+type LocationPlace = {
   /** Default label, overridden by the `places[i].name` prop (index-matched). */
   name: string;
   /** Plane coordinates [x (east), y (north)]. */
@@ -60,7 +60,7 @@ export const SITE = {
    */
   rotation: (64 * Math.PI) / 180,
   /** Model exaggeration so the 31 m facade stays legible at map scale. */
-  exaggeration: 2.2,
+  exaggeration: 1.6,
   image: "/home/hero/building.webp",
 };
 

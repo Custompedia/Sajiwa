@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "SAJIWA — Curated for Perfection",
+    "title": "SAJIWA - Curated for Perfection",
     "description": "SAJIWA curates premium building materials for architects, designers and homeowners. Visit our showroom in Semarang."
   },
   "nav": {
@@ -10,13 +10,11 @@
     "projects": "Projects",
     "showroom": "Showroom",
     "events": "Talks & Events",
-    "bookVisit": "Book a Visit",
     "menu": "Menu",
     "close": "Close"
   },
   "hero": {
-    "title": "Sajiwa",
-    "scroll": "Scroll to discover"
+    "title": "Sajiwa"
   },
   "intro": {
     "kicker": "One Heart",
@@ -26,16 +24,9 @@
     "paragraph": "From artisan tiles to precision aluminium, every collection is handpicked, then carried from discussion and shop drawings to installation and after-sales care.",
     "cta": "Discover Sajiwa"
   },
-  "brandsTeaser": {
-    "kicker": "Brands & Materials",
-    "heading": "Every texture speaks in silence",
-    "description": "Stone, wood, aluminium and tile from the brands we trust, each one selected for how it looks, how it feels and how it ages.",
-    "cta": "Explore the collection"
-  },
   "brandList": {
     "kicker": "Our Brands",
     "heading": "A curated house of makers",
-    "cta": "View brand",
     "items": [
       {
         "name": "Astral",
@@ -91,7 +82,6 @@
     "kicker": "Materials",
     "heading": "Chosen for how they feel",
     "description": "Browse by material, then by room, colour and texture. Every piece can be seen and touched in our showroom.",
-    "cta": "Browse materials",
     "items": [
       {
         "name": "Stone & Granite",
@@ -119,7 +109,6 @@
     "kicker": "Projects",
     "heading": "Homes and spaces, finished in Sajiwa",
     "description": "Completed residences, offices and hospitality spaces across Java, documented room by room.",
-    "cta": "See all projects",
     "filters": [
       "All",
       "Residential",
@@ -193,12 +182,6 @@
       }
     ]
   },
-  "showroom": {
-    "kicker": "The Showroom",
-    "heading": "Showroom",
-    "description": "A gallery of materials in Semarang. Walk the atrium, touch the stone, and sit with our team to shape your project.",
-    "cta": "Visit the showroom"
-  },
   "walkthrough": {
     "heading": "Walk through Sajiwa",
     "markers": [
@@ -213,7 +196,6 @@
     "kicker": "Talks & Events",
     "heading": "Conversations on craft",
     "description": "Founder talks, material launches and design evenings, hosted in the showroom.",
-    "cta": "All events",
     "register": "Register",
     "labels": {
       "date": "Date",
@@ -221,9 +203,9 @@
       "venue": "Venue"
     },
     "featured": {
-      "title": "Founder Talk — Grand Opening",
+      "title": "Founder Talk - Grand Opening",
       "date": "23 October 2026",
-      "time": "16:00 – 18:00 WIB",
+      "time": "16:00 - 18:00 WIB",
       "venue": "SAJIWA, BSB Drive Semarang"
     }
   },
@@ -249,7 +231,7 @@
     "kicker": "Around Sajiwa",
     "siteLabel": "Sajiwa Gallery",
     "heading": "In the heart of BSB City",
-    "description": "Sajiwa Gallery sits on Jalan Puri Arga Golf, BSB City, Semarang — right across from the Pertamina BSB Barat petrol station, with Wisma BCA BSB just over the main road. Easy to find, an easy stop between meetings.",
+    "description": "Sajiwa Gallery sits on Jalan Puri Arga Golf, BSB City, Semarang - right across from the Pertamina BSB Barat petrol station, with Wisma BCA BSB just over the main road. Easy to find, an easy stop between meetings.",
     "directions": "Get directions"
   },
   "materialsFeature": {
@@ -356,7 +338,7 @@
   "pages": {
     "about": {
       "meta": {
-        "title": "About — SAJIWA",
+        "title": "About - SAJIWA",
         "description": "The story behind SAJIWA, a curated building-materials showroom in BSB City, Semarang."
       },
       "hero": {
@@ -415,7 +397,7 @@
     },
     "brands": {
       "meta": {
-        "title": "Brands & Materials — SAJIWA",
+        "title": "Brands & Materials - SAJIWA",
         "description": "Thirteen curated brands of stone, wood, aluminium, tile and water fixtures, on show in Semarang."
       },
       "hero": {
@@ -450,7 +432,7 @@
     },
     "projects": {
       "meta": {
-        "title": "Projects — SAJIWA",
+        "title": "Projects - SAJIWA",
         "description": "Homes, offices and hospitality spaces finished with materials curated by SAJIWA."
       },
       "hero": {
@@ -469,7 +451,7 @@
     },
     "showroom": {
       "meta": {
-        "title": "Showroom — SAJIWA",
+        "title": "Showroom - SAJIWA",
         "description": "Visit the SAJIWA showroom in BSB City, Semarang, by appointment."
       },
       "hero": {
@@ -496,7 +478,7 @@
     },
     "events": {
       "meta": {
-        "title": "Talks & Events — SAJIWA",
+        "title": "Talks & Events - SAJIWA",
         "description": "Founder talks, material launches and design evenings at the SAJIWA showroom in Semarang."
       },
       "hero": {

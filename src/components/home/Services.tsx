@@ -1,9 +1,7 @@
-"use client";
-
-import { useRef } from "react";
-import { gsap, useGSAP, reveal, SplitText } from "@/lib/gsap";
 import { PillButton } from "@/components/ui/PillButton";
 import { whatsappHref } from "@/lib/contact";
+import { Img } from "@/components/ui/Img";
+import { ServicesMotion } from "./Services.motion";
 
 type Props = {
   t: { kicker: string; heading: string; description: string; items: string[]; cta: string };
@@ -16,38 +14,13 @@ type Props = {
  * Content = SAJIWA's seven services (from the official content brief).
  */
 export function Services({ t, waMessage }: Props) {
-  const scope = useRef<HTMLElement>(null);
-
-  useGSAP(
-    () => {
-      const small = window.matchMedia("(max-width: 600px)").matches;
-      gsap
-        .timeline({ scrollTrigger: { trigger: ".sv-trigger", start: "top 70%" } })
-        .fromTo(".sv-image", { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", ...reveal.rise }, 0)
-        .fromTo(".sv-content", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", ...reveal.rise }, 0)
-        .fromTo(".sv-zoom", { scale: 1.1 }, { scale: 1, ...reveal.rise }, 0);
-      const h = SplitText.create(".sv-heading", { type: "words" });
-      gsap.from(h.words, {
-        opacity: 0, y: "2rem", duration: 0.8, stagger: 0.05, ease: "power2.out",
-        scrollTrigger: { trigger: ".sv-heading", start: "top 85%" },
-      });
-      gsap.from(".sv-item", {
-        opacity: 0, x: "-1rem", duration: 0.6, stagger: 0.06, ease: "power2.out",
-        scrollTrigger: { trigger: ".sv-list", start: "top 85%" },
-      });
-      gsap.fromTo(".sv-parallax", { yPercent: small ? -3 : -6 }, { yPercent: small ? 3 : 6, ease: "none", scrollTrigger: { trigger: ".sv-trigger", scrub: true } });
-    },
-    { scope },
-  );
-
   return (
-    <section ref={scope} id="Services" className="relative overflow-hidden bg-charcoal text-cream">
+    <ServicesMotion id="Services" className="relative overflow-hidden bg-charcoal text-cream">
       {/* Flush split like the reference "Installment": photo edge-to-edge on the left, panel on the right */}
       <div className="sv-trigger flex min-h-screen items-stretch max-lg:flex-col">
         <div className="sv-image relative w-[55%] overflow-hidden max-lg:aspect-[4/3] max-lg:w-full">
-          {/* eslint-disable-next-line @next/next/no-img-element -- section photo */}
-          <img
-            decoding="async"
+          <Img
+            sizes="(max-width: 1024px) 100vw, 55vw"
             src="/home/dim/consultation.webp"
             alt="Material consultation at Sajiwa"
             loading="lazy"
@@ -76,6 +49,6 @@ export function Services({ t, waMessage }: Props) {
           </div>
         </div>
       </div>
-    </section>
+    </ServicesMotion>
   );
 }

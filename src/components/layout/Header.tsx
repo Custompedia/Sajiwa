@@ -26,10 +26,13 @@ export function Header({ lang, nav }: Props) {
 
   useEffect(() => {
     let last = window.scrollY;
+    let wasHidden = false;
     const onScroll = () => {
       const y = window.scrollY;
-      setHidden(y > last && y > 200);
+      const hide = y > last && y > 200;
       last = y;
+      // this runs on every scroll frame; only touch React when the answer changes
+      if (hide !== wasHidden) setHidden((wasHidden = hide));
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);

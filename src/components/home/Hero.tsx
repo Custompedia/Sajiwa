@@ -1,15 +1,23 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, type Ref } from "react";
 import { gsap, useGSAP, SplitText, prefersReducedMotion } from "@/lib/gsap";
 import { useLenis } from "@/components/providers/SmoothScroll";
 import { LOGOGRAM } from "@/components/brand/paths";
 
+/** One encoding of the intro video; `type` includes the codec so the browser can say if it plays it. */
+type VideoSource = { src: string; type: string };
+
+/** First source this browser can decode (best-compressed first, H.264 last as the universal fallback). */
+function pickSource(video: HTMLVideoElement, sources: VideoSource[]) {
+  return (sources.find((s) => video.canPlayType(s.type) !== "") ?? sources[sources.length - 1]).src;
+}
+
 type HeroProps = {
-  /** Desktop intro video (sketch → white model → real facade), 16:9. */
-  src: string;
-  /** Portrait version for screens ≤ 600px. */
-  mobileSrc?: string;
+  /** Desktop intro video (sketch → white model → real facade), 16:9, in order of preference. */
+  src: VideoSource[];
+  /** Portrait version for screens ≤ 600px, in order of preference. */
+  mobileSrc?: VideoSource[];
   /** Final frame of the video (reduced motion / autoplay blocked). */
   poster: string;
   mobilePoster?: string;
@@ -31,7 +39,8 @@ export function Hero({ src, mobileSrc, poster, mobilePoster, title }: HeroProps)
   const titleWrap = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const [loading, setLoading] = useState(true);
-  const [progress, setProgress] = useState(0);
+  const loaderMark = useRef<SVGSVGElement>(null);
+  const loaderPercent = useRef<HTMLParagraphElement>(null);
   const lenis = useLenis();
   const revealRef = useRef<() => void>(() => {});
 
@@ -72,18 +81,26 @@ export function Hero({ src, mobileSrc, poster, mobilePoster, title }: HeroProps)
 
       lenis.current?.stop();
       if (video) {
-        video.src = mobileSrc && isMobile ? mobileSrc : src;
+        video.src = pickSource(video, mobileSrc && isMobile ? mobileSrc : src);
         video.load();
       }
+
+      // The counter writes straight to the DOM (bar clips + percentage): 120 frames
+      // of React re-renders would compete with the rest of the page hydrating.
+      const bars = Array.from(loaderMark.current?.querySelectorAll("clipPath rect") ?? []);
+      const showProgress = (progress: number) => {
+        bars.forEach((rect, i) => rect.setAttribute("width", String(MARK.w * barFill(progress, i))));
+        if (loaderPercent.current) loaderPercent.current.textContent = `${Math.round(progress)}%`;
+      };
 
       const counter = { value: 0 };
       gsap.to(counter, {
         value: 100,
         duration: 2,
         ease: "power1.inOut",
-        onUpdate: () => setProgress(counter.value),
+        onUpdate: () => showProgress(counter.value),
         onComplete: () => {
-          setProgress(100);
+          showProgress(100);
           gsap.to(q(".loader"), {
             opacity: 0,
             duration: 0.5,
@@ -121,8 +138,10 @@ export function Hero({ src, mobileSrc, poster, mobilePoster, title }: HeroProps)
 
       {loading && (
         <div className="loader fixed inset-0 z-1000 flex flex-col items-center justify-center gap-8 bg-cream text-terracotta">
-          <LoaderMark progress={progress} />
-          <p className="font-heading text-[1.75rem] leading-none tabular-nums text-taupe-dark">{Math.round(progress)}%</p>
+          <LoaderMark ref={loaderMark} />
+          <p ref={loaderPercent} className="font-heading text-[1.75rem] leading-none tabular-nums text-taupe-dark">
+            0%
+          </p>
         </div>
       )}
 
@@ -141,28 +160,34 @@ export function Hero({ src, mobileSrc, poster, mobilePoster, title }: HeroProps)
   );
 }
 
+const MARK = (() => {
+  const [x, y, w, h] = LOGOGRAM.viewBox.split(" ").map(Number);
+  return { x, y, w, h, bars: LOGOGRAM.paths.length };
+})();
+
+/** How far bar `i` is filled (0..1) at `progress` %: bars fill one after another, bottom bar first. */
+function barFill(progress: number, i: number) {
+  // paths are ordered top → bottom; fill the bottom bar first
+  const order = MARK.bars - 1 - i;
+  const t = Math.min(1, Math.max(0, (progress / 100) * MARK.bars - order));
+  return t * t * (3 - 2 * t);
+}
+
 /**
  * Loader mark: the logogram drawn as a fine outline, its four stacked bars
  * filling with colour one after another (bottom bar first), each sweeping
- * along its slant, in step with the percentage.
+ * along its slant, in step with the percentage. Rendered once at 0%; the
+ * hero's counter then sets the clip widths directly (see showProgress).
  */
-function LoaderMark({ progress }: { progress: number }) {
-  const [x, y, w, h] = LOGOGRAM.viewBox.split(" ").map(Number);
-  const n = LOGOGRAM.paths.length;
+function LoaderMark({ ref }: { ref: Ref<SVGSVGElement> }) {
   return (
-    <svg viewBox={LOGOGRAM.viewBox} className="h-24 w-auto overflow-visible" aria-label="Loading Sajiwa">
+    <svg ref={ref} viewBox={LOGOGRAM.viewBox} className="h-24 w-auto overflow-visible" aria-label="Loading Sajiwa">
       <defs>
-        {LOGOGRAM.paths.map((_, i) => {
-          // paths are ordered top → bottom; fill the bottom bar first
-          const order = n - 1 - i;
-          const t = Math.min(1, Math.max(0, (progress / 100) * n - order));
-          const eased = t * t * (3 - 2 * t);
-          return (
-            <clipPath key={i} id={`ld-${i}`}>
-              <rect x={x} y={y} width={w * eased} height={h} />
-            </clipPath>
-          );
-        })}
+        {LOGOGRAM.paths.map((_, i) => (
+          <clipPath key={i} id={`ld-${i}`}>
+            <rect x={MARK.x} y={MARK.y} width={0} height={MARK.h} />
+          </clipPath>
+        ))}
       </defs>
       {LOGOGRAM.paths.map((d, i) => (
         <path key={`o${i}`} d={d} fill="none" stroke="currentColor" strokeOpacity={0.35} strokeWidth={0.6} />

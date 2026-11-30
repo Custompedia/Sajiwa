@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { pageMetadata } from "@/lib/site";
 import { INSTAGRAM_URL, whatsappHref } from "@/lib/contact";
 import { PageShell } from "@/components/page/PageShell";
 import { PageHero } from "@/components/page/PageHero";
@@ -13,7 +14,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/events">):
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
   const { meta } = (await getDictionary(lang)).pages.events;
-  return { title: meta.title, description: meta.description };
+  return pageMetadata({ lang, page: "events", title: meta.title, description: meta.description });
 }
 
 /** Talks & Events: featured event (4:5 poster) → past event recap → follow along. */
@@ -31,7 +32,7 @@ export default async function EventsPage({ params }: PageProps<"/[lang]/events">
         title={p.hero.title}
         description={p.hero.description}
       />
-      <Events lang={lang} t={{ ...t.events, cta: p.pastCta }} ctaHref="#Recap" />
+      <Events t={{ ...t.events, cta: p.pastCta }} ctaHref="#Recap" />
       <EventRecap t={p.recap} images={["/home/dim/conversation.webp", "/home/dim/consultation.webp"]} />
       <CtaSection
         id="Follow"

@@ -1,8 +1,6 @@
-"use client";
-
-import { useRef } from "react";
 import { PillButton } from "@/components/ui/PillButton";
-import { gsap, useGSAP, reveal } from "@/lib/gsap";
+import { Img } from "@/components/ui/Img";
+import { FeatureMotion } from "./FeatureSection.motion";
 
 type Props = {
   id: string;
@@ -22,41 +20,10 @@ type Props = {
  * card on scroll parallax, a huge uppercase heading and a short paragraph.
  */
 export function FeatureSection({ id, background, card, kicker, heading, description, cta, flip }: Props) {
-  const scope = useRef<HTMLElement>(null);
-
-  useGSAP(
-    () => {
-      gsap
-        .timeline({ scrollTrigger: { trigger: ".trigger", scrub: true } })
-        .to(".background", { y: "20rem", ease: "none" })
-        .to(".portrait", { y: "10rem", ease: "none" }, "<");
-
-      gsap
-        .timeline({ scrollTrigger: { trigger: ".trigger", start: "top 70%" } })
-        .fromTo(".trigger", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", ...reveal.wipe }, 0)
-        .fromTo(".background", { scale: 1.1 }, { scale: 1, ...reveal.wipe }, 0);
-
-      gsap.fromTo(
-        ".card-wrap",
-        { clipPath: "inset(0% 100% 0% 0%)", scale: 1.1 },
-        {
-          clipPath: "inset(0% 0% 0% 0%)",
-          scale: 1,
-          duration: 1.2,
-          delay: 1.3,
-          ease: "power2.inOut",
-          scrollTrigger: { trigger: ".card-wrap" },
-        },
-      );
-    },
-    { scope },
-  );
-
   return (
-    <section ref={scope} id={id} className="relative z-1">
+    <FeatureMotion id={id} className="relative z-1">
       <div className="trigger relative flex min-h-screen w-full items-stretch overflow-clip">
-        {/* eslint-disable-next-line @next/next/no-img-element -- parallax layer sized by CSS */}
-        <img decoding="async"
+        <Img sizes="100vw"
           src={background}
           alt=""
           className="background absolute top-1/3 h-[calc(100%+20rem)] w-full -translate-y-1/2 object-cover"
@@ -69,8 +36,7 @@ export function FeatureSection({ id, background, card, kicker, heading, descript
         >
           <div className="flex w-1/3 flex-col items-start justify-between py-30 max-lg:w-2/3 max-lg:pt-28 max-lg:pb-12 max-md:w-full max-md:pt-24 max-md:pb-10">
             <div className="card-wrap relative aspect-[1.43/1] w-full overflow-hidden rounded-[1.25rem]">
-              {/* eslint-disable-next-line @next/next/no-img-element -- parallax layer sized by CSS */}
-              <img decoding="async"
+              <Img sizes="(max-width: 768px) 90vw, 32vw"
                 src={card}
                 alt=""
                 loading="lazy"
@@ -97,6 +63,6 @@ export function FeatureSection({ id, background, card, kicker, heading, descript
           </div>
         </div>
       </div>
-    </section>
+    </FeatureMotion>
   );
 }

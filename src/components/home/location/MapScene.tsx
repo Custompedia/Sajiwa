@@ -9,7 +9,7 @@ import { BUILDING_HEIGHT_M, SajiwaBuilding } from "./SajiwaBuilding";
 import { PlacePin, SitePin, type ActiveId } from "./LocationMap";
 import { preloadMapBitmap } from "./preload";
 
-export type ScenePlace = {
+type ScenePlace = {
   name: string;
   position: [number, number];
   image?: string;
@@ -47,6 +47,10 @@ export default function MapScene({ places, siteLabel, active, onActive, running,
       flat
       dpr={[1, 1.5]}
       frameloop="demand"
+      // Do not re-measure on page scroll: by default r3f re-reads the canvas
+      // rect 50 ms after every scroll stop and redraws (plus every HTML pin),
+      // even with the map far off screen. Pointer maths only needs the size.
+      resize={{ scroll: false }}
       camera={{ position: SCENE.camera.position, fov: SCENE.camera.fov, near: 0.1, far: 20 }}
       gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       onPointerMove={tilt ? () => invalidate() : undefined}

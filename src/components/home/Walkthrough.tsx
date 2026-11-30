@@ -1,8 +1,6 @@
-"use client";
-
-import { useRef } from "react";
-import { gsap, useGSAP, SplitText, ScrollTrigger } from "@/lib/gsap";
 import { LogogramOutline } from "@/components/brand/Logo";
+import { Img } from "@/components/ui/Img";
+import { WalkthroughMotion } from "./Walkthrough.motion";
 
 type Props = { t: { heading: string; markers: string[] } };
 
@@ -21,61 +19,8 @@ const STOPS = [
  * blurs away.
  */
 export function Walkthrough({ t }: Props) {
-  const scope = useRef<HTMLElement>(null);
-
-  useGSAP(
-    () => {
-      const strip = scope.current?.querySelector<HTMLElement>(".walk-strip");
-      if (!strip) return;
-      const overflow = () => Math.max(0, strip.scrollWidth - window.innerWidth);
-      // Desktop scrubs 2× the overflow like the reference; touch screens get a
-      // shorter pin so the reel doesn't outstay its welcome.
-      const pinLength = () => (window.matchMedia("(max-width: 1023px)").matches ? 1.15 : 2) * overflow();
-      const heading = SplitText.create(".walk-heading", { type: "words, chars" });
-
-      gsap.set(heading.chars, { opacity: 0, y: "15%" });
-      gsap.to(heading.chars, {
-        opacity: 1,
-        y: "0%",
-        duration: 0.6,
-        stagger: 0.04,
-        ease: "power1.out",
-        scrollTrigger: { trigger: ".trigger", start: "top 80%" },
-      });
-      gsap.to(".walk-cover", {
-        width: "0%",
-        duration: 1,
-        ease: "power1.inOut",
-        scrollTrigger: { trigger: ".trigger", start: "top 70%" },
-      });
-
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: ".trigger",
-          start: "top top",
-          end: () => `+=${pinLength()}`,
-          scrub: true,
-          pin: true,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-        },
-      });
-      tl.fromTo(".walk-strip", { x: 0 }, { x: () => -overflow(), ease: "power1.inOut", duration: 1 }, 0)
-        .to(".drift-1", { xPercent: -40, ease: "power1.inOut", duration: 1 }, 0)
-        .to(".drift-2", { xPercent: -80, ease: "power1.inOut", duration: 1 }, 0)
-        .to(".drift-3", { xPercent: -120, ease: "power1.inOut", duration: 1 }, 0)
-        .to(heading.chars, { opacity: 0, scale: 0.85, y: "-10%", stagger: 0.02, ease: "power1.inOut", duration: 0.4 }, 0.3);
-
-      // Images may load after the pin is measured.
-      strip.querySelectorAll("img").forEach((img) => {
-        if (!img.complete) img.addEventListener("load", () => ScrollTrigger.refresh(), { once: true });
-      });
-    },
-    { scope },
-  );
-
   return (
-    <section ref={scope} id="Walkthrough" className="relative bg-cream">
+    <WalkthroughMotion id="Walkthrough" className="relative bg-cream">
       <div className="trigger relative h-svh overflow-hidden">
         <LogogramOutline className="drift-1 pointer-events-none absolute top-[8%] left-[55%] w-[34rem] text-taupe opacity-25" />
         <LogogramOutline className="drift-2 pointer-events-none absolute top-[58%] left-[75%] w-[22rem] text-terracotta opacity-20" />
@@ -93,8 +38,7 @@ export function Walkthrough({ t }: Props) {
                   i % 2 ? "aspect-[4/5] max-md:w-[min(62vw,32svh)]" : "aspect-[3/2] max-md:aspect-[5/4] max-md:w-[min(84vw,48svh)]"
                 }`}
               >
-                {/* eslint-disable-next-line @next/next/no-img-element -- strip image */}
-                <img decoding="async" src={src} alt={t.markers[i]} loading="lazy" className="h-full w-full object-cover" />
+                <Img sizes="(max-width: 768px) 90vw, 50vw" src={src} alt={t.markers[i]} loading="lazy" className="h-full w-full object-cover" />
               </div>
               <figcaption className="mt-4 flex items-center gap-3 text-ink max-md:mt-3">
                 <span className="small text-terracotta">0{i + 1}</span>
@@ -105,8 +49,8 @@ export function Walkthrough({ t }: Props) {
           ))}
         </div>
 
-        <div className="walk-cover absolute inset-y-0 right-0 z-3 w-full bg-cream" />
+        <div className="walk-cover absolute inset-y-0 right-0 z-3 w-full origin-right bg-cream" />
       </div>
-    </section>
+    </WalkthroughMotion>
   );
 }

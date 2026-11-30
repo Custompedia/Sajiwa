@@ -34,13 +34,11 @@
   --color-taupe-light: #c8bcae;
   --color-taupe-dark: #6e6156;
   --color-charcoal: #2c2c2c;
-  --color-charcoal-soft: #383633;
   --color-terracotta: #9f5738;
   --color-terracotta-light: #b9785a;
   --color-ink: #000000;
   /* legacy aliases (mapped onto the brand palette, no extra hues) */
   --color-espresso: #2c2c2c;
-  --color-espresso-soft: #383633;
 
   --font-heading: var(--font-heading-face), "Times New Roman", serif;
   --font-body: var(--font-body-face), "Helvetica Neue", Arial, sans-serif;
@@ -92,19 +90,12 @@ html.lenis body {
   overflow: clip;
 }
 
-/* Typography scale, mirrors the reference (huge / hero / heading-2 / kicker …) */
+/* Typography scale, mirrors the reference (hero / heading-2 / kicker …) */
 @layer components {
   .wrapper {
     @apply mx-auto w-full px-20 max-xl:px-12 max-md:px-5;
   }
 
-  .huge {
-    font-family: var(--font-heading);
-    font-size: 20rem;
-    line-height: 1;
-    font-weight: 300;
-    letter-spacing: -0.02em;
-  }
   .hero {
     font-family: var(--font-heading);
     font-size: 10rem;
@@ -209,17 +200,14 @@ html.lenis body {
   }
 
   @media (max-width: 1280px) {
-    .huge { font-size: 13rem; }
     .hero { font-size: 7.5rem; }
     .heading-2 { font-size: 3rem; }
   }
   @media (max-width: 1024px) {
-    .huge { font-size: 9rem; }
     .hero { font-size: 5.25rem; }
     .heading-2 { font-size: 2.5rem; }
   }
   @media (max-width: 600px) {
-    .huge { font-size: 4.75rem; }
     /* 13vw keeps a 10-letter uppercase word (e.g. PERFECTION) on one line down to 320px */
     .hero { font-size: min(3.25rem, 13vw); }
     .heading-2 { font-size: min(2rem, 8.6vw); }

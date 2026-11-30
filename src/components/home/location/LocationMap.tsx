@@ -1,12 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
-import Image from "next/image";
 import { Logogram } from "@/components/brand/Logo";
 import { PillButton } from "@/components/ui/PillButton";
 import { MAP_SIZE, MAP_TEXTURE, PLACES, SITE } from "./data";
 import { preloadMapScene } from "./preload";
+import { Img } from "@/components/ui/Img";
 
 /** Which pin is highlighted: a landmark index, the showroom, or nothing. */
 export type ActiveId = number | "site" | null;
@@ -76,26 +76,19 @@ const MOBILE_MASK = "linear-gradient(to bottom, transparent, #000 14%, #000 86%,
  * "Sekitar Sajiwa" — nearby landmarks around the showroom. Desktop (≥1121px)
  * gets a tilted 3D map of the real streets (react-three-fiber, lazy-loaded
  * when the section nears the viewport); smaller screens get the flat map
- * with CSS pins. List items and pins highlight each other both ways.
+ * with CSS pins. The landmark names live on the map itself (always visible in
+ * 3D, on tap on the flat map), so the copy on the left stays a short paragraph.
  */
 export function LocationMap({ kicker, heading, description, cta, places, siteLabel }: Props) {
   const section = useRef<HTMLElement>(null);
   const isDesktop = useMedia(DESKTOP);
   const reducedMotion = useMedia(REDUCED);
-  const [active, setActiveState] = useState<ActiveId>(null);
-  /** Last list row the marker bar sat on, so it fades out in place. */
-  const [barRow, setBarRow] = useState(0);
-  const setActive = useCallback((id: ActiveId) => {
-    setActiveState(id);
-    if (typeof id === "number") setBarRow(id);
-  }, []);
-  const list = useRef<HTMLUListElement>(null);
-  const [rows, setRows] = useState<{ top: number; height: number }[]>([]);
+  const [active, setActive] = useState<ActiveId>(null);
   const [near, setNear] = useState(false);
   const [inView, setInView] = useState(false);
   const [ready, setReady] = useState(false);
 
-  const items = PLACES.map((p, i) => ({ ...p, name: places[i]?.name ?? p.name }));
+  const items = useMemo(() => PLACES.map((p, i) => ({ ...p, name: places[i]?.name ?? p.name })), [places]);
 
   /*
    * Get the 3D map ready long before it is seen, off the scroll path:
@@ -131,19 +124,7 @@ export function LocationMap({ kicker, heading, description, cta, places, siteLab
     return () => clearTimeout(id);
   }, [isDesktop]);
 
-  // Measure list rows for the marker bar (re-measured on resize / font load).
-  useEffect(() => {
-    const ul = list.current;
-    if (!ul) return;
-    const ro = new ResizeObserver(() =>
-      setRows([...ul.children].map((li) => ({ top: (li as HTMLElement).offsetTop, height: (li as HTMLElement).offsetHeight }))),
-    );
-    ro.observe(ul);
-    return () => ro.disconnect();
-  }, []);
-
   const onReady = useCallback(() => setReady(true), []);
-  const bar = rows[barRow];
 
   return (
     <section
@@ -154,19 +135,21 @@ export function LocationMap({ kicker, heading, description, cta, places, siteLab
       <div className="wrapper relative z-10 min-[1121px]:pointer-events-none">
         <div className="min-[1121px]:pointer-events-auto min-[1121px]:max-w-[34vw]">
           <p className="kicker text-taupe-dark">{kicker}</p>
-          {heading && <h2 className="heading-3 mt-5 text-charcoal">{heading}</h2>}
+          {heading && <h2 className="heading-2 mt-6 text-balance text-charcoal max-md:mt-4">{heading}</h2>}
           {description && (
-            <p className="paragraph mt-4 max-w-[30rem] text-taupe-dark max-[1120px]:max-w-none">{description}</p>
+            <p className="paragraph mt-6 max-w-[28rem] leading-[1.7] text-pretty text-taupe-dark max-[1120px]:max-w-[34rem] max-md:mt-4">
+              {description}
+            </p>
           )}
           {cta && (
-            <PillButton href={cta.href} tone="dark" external className="mt-7">
+            <PillButton href={cta.href} tone="dark" external className="mt-9 max-md:mt-7">
               {cta.label}
             </PillButton>
           )}
 
-          {/* < 1121px: flat map with numbered CSS pins, no WebGL; bleeds to the screen edges */}
+          {/* < 1121px: flat map with tappable CSS pins, no WebGL; bleeds to the screen edges */}
           <div
-            className="relative -mx-12 mt-6 aspect-[4/3] overflow-hidden [container-type:inline-size] max-md:-mx-5 max-md:aspect-[1/1.05] min-[1121px]:hidden"
+            className="relative -mx-12 mt-8 aspect-[4/3] overflow-hidden [container-type:inline-size] max-md:-mx-5 max-md:aspect-[1/1.05] min-[1121px]:hidden"
             style={{ maskImage: MOBILE_MASK, WebkitMaskImage: MOBILE_MASK }}
           >
             <div
@@ -187,7 +170,7 @@ export function LocationMap({ kicker, heading, description, cta, places, siteLab
                     labelSide={CLUSTER.view(p.position[0]) > 0.55 ? "left" : "right"}
                     active={active === i}
                     onActive={(on) => setActive(on ? i : null)}
-                    number={i + 1}
+                    tap
                   />
                 </div>
               ))}
@@ -197,63 +180,6 @@ export function LocationMap({ kicker, heading, description, cta, places, siteLab
             </div>
           </div>
 
-          <div className="relative mt-10 max-[1120px]:mt-6">
-            {/*
-              Marker bar (reference "U okolini" list): follows the active row.
-              Sajiwa take: a terracotta stroke leaning like the logogram's
-              lines, with a short tick at its head.
-            */}
-            <span
-              aria-hidden
-              className="pointer-events-none absolute top-0 -left-4 w-0.5 transition-[transform,height,opacity] duration-450 ease-(--ease-sajiwa) motion-reduce:transition-none max-md:-left-3"
-              style={{
-                height: bar?.height ?? 0,
-                transform: `translateY(${bar?.top ?? 0}px) skewX(-14deg)`,
-                opacity: typeof active === "number" && bar ? 1 : 0,
-              }}
-            >
-              <span className="absolute inset-0 bg-terracotta" />
-              <span className="absolute top-0 left-0 h-0.5 w-2 origin-left -rotate-[28deg] bg-terracotta" />
-            </span>
-
-            <ul ref={list} onMouseLeave={() => setActive(null)}>
-              {items.map((p, i) => {
-                const on = active === i;
-                const roll = `block py-1 transition-transform duration-450 ease-(--ease-sajiwa) motion-reduce:transition-none`;
-                return (
-                  <li key={i}>
-                    <button
-                      type="button"
-                      onMouseEnter={() => setActive(i)}
-                      onFocus={() => setActive(i)}
-                      onBlur={() => setActive(null)}
-                      onClick={() => setActive(on ? null : i)}
-                      aria-pressed={on}
-                      className="relative flex w-full items-baseline gap-4 text-left font-heading text-[clamp(1.5rem,1.95vw,2.4rem)] leading-[1.12] tracking-[-0.01em] whitespace-nowrap max-[1120px]:min-h-12 max-[1120px]:items-center max-[1120px]:text-[clamp(1.375rem,6.4vw,2.25rem)] max-md:gap-3"
-                    >
-                      <span
-                        aria-hidden
-                        className={`font-body text-[0.6875rem] font-semibold tracking-[0.16em] tabular-nums transition-colors duration-450 min-[1121px]:hidden ${on ? "text-terracotta" : "text-taupe"}`}
-                      >
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
-                      {/* the name rolls: the taupe copy slides up, a charcoal italic copy rises in */}
-                      <span className="relative block overflow-hidden">
-                        <span className={`${roll} text-taupe ${on ? "-translate-y-full" : ""}`}>{p.name}</span>
-                        <span
-                          aria-hidden
-                          className={`${roll} absolute inset-x-0 top-0 text-charcoal italic ${on ? "translate-y-0" : "translate-y-full"}`}
-                        >
-                          {p.name}
-                        </span>
-                      </span>
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-          <div className="mt-10 h-px w-full bg-taupe/40" />
         </div>
 
       </div>
@@ -282,8 +208,6 @@ export function LocationMap({ kicker, heading, description, cta, places, siteLab
   );
 }
 
-export default LocationMap;
-
 /** Plane coords → % inside the (square) flat map. */
 function toPercent([x, y]: [number, number]) {
   return { left: `${(0.5 + x / MAP_SIZE) * 100}%`, top: `${(0.5 - y / MAP_SIZE) * 100}%` };
@@ -304,11 +228,10 @@ export function PlacePin({
   image,
   active,
   onActive,
-  compact,
-  number,
+  tap,
   labelSide = "right",
-}: PinProps & { name: string; compact?: boolean; number?: number; labelSide?: "left" | "right" | "bottom" }) {
-  if (number !== undefined) return <NumberPin name={name} number={number} active={active} onActive={onActive} labelSide={labelSide} />;
+}: PinProps & { name: string; tap?: boolean; labelSide?: "left" | "right" | "bottom" }) {
+  if (tap) return <TapPin name={name} active={active} onActive={onActive} labelSide={labelSide} />;
   return (
     <div className="relative h-0 w-0">
       {image && (
@@ -318,7 +241,7 @@ export function PlacePin({
           }`}
         >
           <div className="relative aspect-4/3 overflow-hidden rounded-xl bg-cream-dark shadow-[0_10px_30px_-12px_rgb(44_44_44/0.45)]">
-            <Image src={image} alt={name} fill sizes="176px" className="object-cover" />
+            <Img src={image} alt={name} sizes="176px" className="absolute inset-0 h-full w-full object-cover" />
           </div>
         </div>
       )}
@@ -336,12 +259,7 @@ export function PlacePin({
             active ? "scale-130 border-charcoal bg-charcoal text-cream" : "border-taupe/50 bg-cream text-taupe-dark"
           }`}
         >
-          <svg viewBox="0 0 12 12" className="size-3" aria-hidden>
-            <path
-              d="M6 1.2a3.4 3.4 0 0 0-3.4 3.4C2.6 7.2 6 10.8 6 10.8s3.4-3.6 3.4-6.2A3.4 3.4 0 0 0 6 1.2Zm0 4.7a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6Z"
-              fill="currentColor"
-            />
-          </svg>
+          <PinGlyph className="size-3" />
         </span>
       </button>
       <span
@@ -351,9 +269,9 @@ export function PlacePin({
             : labelSide === "bottom"
               ? "top-4 left-0 -translate-x-1/2"
               : "top-0 left-4.5 -translate-y-1/2"
-        } font-body font-medium whitespace-nowrap uppercase transition-colors duration-500 [text-shadow:0_0_6px_#f4eee6,0_0_2px_#f4eee6] ${
-          compact ? "text-[0.5625rem] tracking-[0.14em]" : "text-[0.6875rem] tracking-[0.18em]"
-        } ${active ? "text-charcoal" : "text-taupe-dark"}`}
+        } font-body text-[0.6875rem] font-medium tracking-[0.18em] whitespace-nowrap uppercase transition-colors duration-500 [text-shadow:0_0_6px_#f4eee6,0_0_2px_#f4eee6] ${
+          active ? "text-charcoal" : "text-taupe-dark"
+        }`}
       >
         {name}
       </span>
@@ -380,7 +298,7 @@ export function SitePin({ label, image, active, onActive, dot }: PinProps & { la
             }`}
           >
             <div className="relative aspect-4/3 overflow-hidden rounded-xl bg-cream-dark shadow-[0_10px_30px_-12px_rgb(44_44_44/0.45)]">
-              <Image src={image} alt={label} fill sizes="192px" className="object-cover" />
+              <Img src={image} alt={label} sizes="192px" className="absolute inset-0 h-full w-full object-cover" />
             </div>
           </div>
         )}
@@ -406,18 +324,28 @@ export function SitePin({ label, image, active, onActive, dot }: PinProps & { la
   );
 }
 
+function PinGlyph({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 12 12" className={className} aria-hidden>
+      <path
+        d="M6 1.2a3.4 3.4 0 0 0-3.4 3.4C2.6 7.2 6 10.8 6 10.8s3.4-3.6 3.4-6.2A3.4 3.4 0 0 0 6 1.2Zm0 4.7a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6Z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
+
 /**
- * Touch-friendly pin for the flat map: a numbered disc (matching the list
- * numbers) inside a 44px hit area; the name appears in a cream tag only
- * while the pin or its list row is active, so labels never collide.
+ * Touch-friendly pin for the flat map: a pin disc inside a 44px hit area; the
+ * name appears in a cream tag only while the pin is active (tapped), so
+ * labels never collide on a narrow screen.
  */
-function NumberPin({
+function TapPin({
   name,
-  number,
   active,
   onActive,
   labelSide,
-}: PinProps & { name: string; number: number; labelSide: "left" | "right" | "bottom" }) {
+}: PinProps & { name: string; labelSide: "left" | "right" | "bottom" }) {
   return (
     <div className={`relative h-0 w-0 ${active ? "z-2" : "z-1"}`}>
       <button
@@ -428,11 +356,11 @@ function NumberPin({
         className="absolute top-0 left-0 grid size-11 -translate-x-1/2 -translate-y-1/2 cursor-pointer place-items-center"
       >
         <span
-          className={`grid size-7 place-items-center rounded-full border font-body text-[0.6875rem] font-semibold tabular-nums shadow-[0_2px_8px_-2px_rgb(44_44_44/0.35)] transition-[scale,background-color,border-color,color] duration-500 ease-(--ease-sajiwa) motion-reduce:transition-none ${
+          className={`grid size-7 place-items-center rounded-full border shadow-[0_2px_8px_-2px_rgb(44_44_44/0.35)] transition-[scale,background-color,border-color,color] duration-500 ease-(--ease-sajiwa) motion-reduce:transition-none ${
             active ? "scale-115 border-charcoal bg-charcoal text-cream" : "border-taupe/50 bg-cream text-taupe-dark"
           }`}
         >
-          {number}
+          <PinGlyph className="size-3.5" />
         </span>
       </button>
       <span

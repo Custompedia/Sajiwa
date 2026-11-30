@@ -10,6 +10,8 @@ const eslintConfig = defineConfig([
     // Default ignores of eslint-config-next:
     ".next/**",
     ".next-prod/**", // local production preview output
+    ".open-next/**", // OpenNext (Cloudflare) build output
+    ".wrangler/**",
     "assets-src/**",
     "out/**",
     "build/**",

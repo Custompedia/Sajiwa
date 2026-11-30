@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { pageMetadata } from "@/lib/site";
 import { whatsappHref } from "@/lib/contact";
 import { PageShell } from "@/components/page/PageShell";
 import { PageHero } from "@/components/page/PageHero";
@@ -12,7 +13,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/projects">
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
   const { meta } = (await getDictionary(lang)).pages.projects;
-  return { title: meta.title, description: meta.description };
+  return pageMetadata({ lang, page: "projects", title: meta.title, description: meta.description });
 }
 
 /** Projects: every project with a filter, then a closing call to action. */
@@ -31,7 +32,7 @@ export default async function ProjectsPage({ params }: PageProps<"/[lang]/projec
         title={p.hero.title}
         description={p.hero.description}
       />
-      <Projects lang={lang} t={t.projects} standalone />
+      <Projects t={t.projects} />
       <CtaSection
         id="Start"
         image="/home/dim/consultation.webp"

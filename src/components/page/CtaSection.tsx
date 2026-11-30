@@ -1,8 +1,6 @@
-"use client";
-
-import { useRef } from "react";
-import { gsap, useGSAP, reveal, SplitText, textHidden, textShown } from "@/lib/gsap";
 import { PillButton } from "@/components/ui/PillButton";
+import { Img } from "@/components/ui/Img";
+import { CtaMotion } from "./CtaSection.motion";
 
 type Action = { href: string; label: string; external?: boolean };
 
@@ -27,43 +25,13 @@ type Props = {
  * and the photo zooms out gently, same rhythm as Services / Events.
  */
 export function CtaSection({ id, tone = "light", image, imageAlt = "", kicker, heading, description, details, primary, secondary, flip }: Props) {
-  const scope = useRef<HTMLElement>(null);
   const dark = tone === "dark";
 
-  useGSAP(
-    () => {
-      gsap
-        .timeline({ scrollTrigger: { trigger: ".cta-trigger", start: "top 70%" } })
-        .fromTo(".cta-image", { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", ...reveal.rise }, 0)
-        .fromTo(".cta-content", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", ...reveal.rise }, 0)
-        .fromTo(".cta-zoom", { scale: 1.12 }, { scale: 1, duration: 1.8, ease: "power2.out" }, 0);
-      const h = SplitText.create(".cta-heading", { type: "words" });
-      gsap.set(h.words, textHidden);
-      gsap.to(h.words, {
-        ...textShown,
-        duration: 0.8,
-        stagger: 0.05,
-        ease: "power2.out",
-        scrollTrigger: { trigger: ".cta-heading", start: "top 85%" },
-      });
-      gsap.from(".cta-row", {
-        opacity: 0,
-        x: "-1rem",
-        duration: 0.6,
-        stagger: 0.08,
-        ease: "power2.out",
-        scrollTrigger: { trigger: ".cta-details", start: "top 90%" },
-      });
-    },
-    { scope },
-  );
-
   return (
-    <section ref={scope} id={id} className={`relative py-40 max-md:py-24 ${dark ? "bg-charcoal text-cream" : "bg-cream text-charcoal"}`}>
+    <CtaMotion id={id} className={`relative py-40 max-md:py-24 ${dark ? "bg-charcoal text-cream" : "bg-cream text-charcoal"}`}>
       <div className={`cta-trigger wrapper flex items-stretch gap-20 max-lg:flex-col max-lg:gap-12 ${flip ? "flex-row-reverse" : ""}`}>
         <div className="cta-image relative aspect-[4/5] w-5/12 overflow-hidden rounded-[1.25rem] max-lg:aspect-[4/3] max-lg:w-full">
-          {/* eslint-disable-next-line @next/next/no-img-element -- section photo */}
-          <img decoding="async" src={image} alt={imageAlt} loading="lazy" className="cta-zoom h-full w-full object-cover" />
+          <Img sizes="(max-width: 1024px) 100vw, 42vw" src={image} alt={imageAlt} loading="lazy" className="cta-zoom h-full w-full object-cover" />
         </div>
 
         <div className="cta-content flex w-7/12 flex-col justify-between max-lg:w-full">
@@ -97,6 +65,6 @@ export function CtaSection({ id, tone = "light", image, imageAlt = "", kicker, h
           </div>
         </div>
       </div>
-    </section>
+    </CtaMotion>
   );
 }

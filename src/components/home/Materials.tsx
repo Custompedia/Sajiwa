@@ -3,9 +3,10 @@
 import { useRef, useState } from "react";
 import Link from "next/link";
 import { gsap, useGSAP, SplitText, textHidden, textShown } from "@/lib/gsap";
+import { Img } from "@/components/ui/Img";
+import { inOrder } from "@/components/motion/queue";
 
 type Props = {
-  lang: string;
   t: {
     kicker: string;
     heading: string;
@@ -13,8 +14,8 @@ type Props = {
     cta: string;
     items: { name: string; note: string }[];
   };
-  /** Where the text link goes (default: the Brands page). */
-  ctaHref?: string;
+  /** Where the text link goes. */
+  ctaHref: string;
 };
 
 const IMAGES = [
@@ -26,33 +27,37 @@ const IMAGES = [
 ];
 
 /** Material categories as an expanding gallery; panels rise in on scroll. */
-export function Materials({ lang, t, ctaHref }: Props) {
+export function Materials({ t, ctaHref }: Props) {
   const scope = useRef<HTMLElement>(null);
   const [open, setOpen] = useState(0);
 
   useGSAP(
-    () => {
-      const h = SplitText.create(".mat-heading", { type: "words" });
-      gsap.set(h.words, textHidden);
-      gsap.to(h.words, {
-        ...textShown,
-        stagger: 0.05,
-        duration: 0.8,
-        ease: "power2.out",
-        scrollTrigger: { trigger: ".mat-heading", start: "top 80%" },
-      });
-      gsap.fromTo(
-        ".mat-panel",
-        { clipPath: "inset(100% 0% 0% 0%)" },
-        {
-          clipPath: "inset(0% 0% 0% 0%)",
-          duration: 1.2,
-          stagger: 0.12,
-          ease: "power2.inOut",
-          scrollTrigger: { trigger: ".mat-row", start: "top 75%" },
-        },
-      );
-    },
+    (context) =>
+      // queued with the other sections (page order, one per task): see motion/queue.ts
+      inOrder(() =>
+        context.add(() => {
+          const h = SplitText.create(".mat-heading", { type: "words" });
+          gsap.set(h.words, textHidden);
+          gsap.to(h.words, {
+            ...textShown,
+            stagger: 0.05,
+            duration: 0.8,
+            ease: "power2.out",
+            scrollTrigger: { trigger: ".mat-heading", start: "top 80%" },
+          });
+          gsap.fromTo(
+            ".mat-panel",
+            { clipPath: "inset(100% 0% 0% 0%)" },
+            {
+              clipPath: "inset(0% 0% 0% 0%)",
+              duration: 1.2,
+              stagger: 0.12,
+              ease: "power2.inOut",
+              scrollTrigger: { trigger: ".mat-row", start: "top 75%" },
+            },
+          );
+        }),
+      ),
     { scope },
   );
 
@@ -66,7 +71,7 @@ export function Materials({ lang, t, ctaHref }: Props) {
           </div>
           <div className="w-4/12 max-lg:w-full">
             <p className="paragraph text-ink/75">{t.description}</p>
-            <Link href={ctaHref ?? `/${lang}/brands`} className="link mt-8 inline-block text-terracotta">
+            <Link href={ctaHref} className="link mt-8 inline-block text-terracotta">
               {t.cta}
             </Link>
           </div>
@@ -86,8 +91,7 @@ export function Materials({ lang, t, ctaHref }: Props) {
               }`}
               style={{ flexGrow: open === i ? 4 : 1, flexBasis: 0 }}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element -- decorative panel image */}
-              <img decoding="async"
+              <Img sizes="(max-width: 1024px) 100vw, 50vw"
                 src={IMAGES[i]}
                 alt=""
                 loading="lazy"

@@ -1,56 +1,57 @@
 "use client";
 
 import { useRef, useState } from "react";
-import Link from "next/link";
 import { gsap, useGSAP, SplitText, textHidden, textShown } from "@/lib/gsap";
+import { Img } from "@/components/ui/Img";
+import { inOrder } from "@/components/motion/queue";
 
 type Item = { name: string; type: string; brand: string; image: string };
 type Props = {
-  lang: string;
   t: {
     kicker: string;
     heading: string;
     description: string;
-    cta: string;
     filters: string[];
     items: Item[];
   };
-  /** Rendered on /projects itself: cards are not links and the trailing link is hidden. */
-  standalone?: boolean;
 };
 
 /**
- * Completed projects teaser on a warm dark section. All projects show at once
+ * Completed projects on a warm dark section. All projects show at once
  * with a filter, matching the final sitemap decision.
  */
-export function Projects({ lang, t, standalone }: Props) {
+export function Projects({ t }: Props) {
   const scope = useRef<HTMLElement>(null);
   const [filter, setFilter] = useState(t.filters[0]);
   const visible = filter === t.filters[0] ? t.items : t.items.filter((p) => p.type === filter);
 
   const { contextSafe } = useGSAP(
-    () => {
-      const h = SplitText.create(".proj-heading", { type: "words" });
-      gsap.set(h.words, textHidden);
-      gsap.to(h.words, {
-        ...textShown,
-        stagger: 0.05,
-        duration: 0.8,
-        ease: "power2.out",
-        scrollTrigger: { trigger: ".proj-heading", start: "top 80%" },
-      });
-      gsap.fromTo(
-        ".proj-card",
-        { clipPath: "inset(100% 0% 0% 0%)" },
-        {
-          clipPath: "inset(0% 0% 0% 0%)",
-          duration: 1.2,
-          stagger: 0.1,
-          ease: "power2.inOut",
-          scrollTrigger: { trigger: ".proj-grid", start: "top 75%" },
-        },
-      );
-    },
+    (context) =>
+      // queued with the other sections (page order, one per task): see motion/queue.ts
+      inOrder(() =>
+        context.add(() => {
+          const h = SplitText.create(".proj-heading", { type: "words" });
+          gsap.set(h.words, textHidden);
+          gsap.to(h.words, {
+            ...textShown,
+            stagger: 0.05,
+            duration: 0.8,
+            ease: "power2.out",
+            scrollTrigger: { trigger: ".proj-heading", start: "top 80%" },
+          });
+          gsap.fromTo(
+            ".proj-card",
+            { clipPath: "inset(100% 0% 0% 0%)" },
+            {
+              clipPath: "inset(0% 0% 0% 0%)",
+              duration: 1.2,
+              stagger: 0.1,
+              ease: "power2.inOut",
+              scrollTrigger: { trigger: ".proj-grid", start: "top 75%" },
+            },
+          );
+        }),
+      ),
     { scope },
   );
 
@@ -102,42 +103,25 @@ export function Projects({ lang, t, standalone }: Props) {
         </div>
 
         <div className="proj-grid grid grid-cols-3 gap-6 max-lg:grid-cols-2 max-md:grid-cols-1">
-          {visible.map((p) => {
-            const body = (
-              <>
-                <div className="relative aspect-[4/5] overflow-hidden rounded-[1.25rem]">
-                  {/* eslint-disable-next-line @next/next/no-img-element -- card image */}
-                  <img decoding="async"
-                    src={`/home/projects/${p.image}.webp`}
-                    alt={p.name}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-1000 ease-(--ease-sajiwa) group-hover:scale-105"
-                  />
-                </div>
-                <div className="mt-5 flex items-baseline justify-between gap-4">
-                  <h3 className="heading-3">{p.name}</h3>
-                  <span className="small whitespace-nowrap text-cream/60 uppercase">{p.type}</span>
-                </div>
-                <p className="small mt-1 text-terracotta-light">{p.brand}</p>
-              </>
-            );
-            return standalone ? (
-              <div key={p.name} className="proj-card group block">
-                {body}
+          {visible.map((p) => (
+            <div key={p.name} className="proj-card group block">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[1.25rem]">
+                <Img
+                  sizes="(max-width: 768px) 100vw, 34vw"
+                  src={`/home/projects/${p.image}.webp`}
+                  alt={p.name}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-1000 ease-(--ease-sajiwa) group-hover:scale-105"
+                />
               </div>
-            ) : (
-              <Link key={p.name} href={`/${lang}/projects`} className="proj-card group block">
-                {body}
-              </Link>
-            );
-          })}
+              <div className="mt-5 flex items-baseline justify-between gap-4">
+                <h3 className="heading-3">{p.name}</h3>
+                <span className="small whitespace-nowrap text-cream/60 uppercase">{p.type}</span>
+              </div>
+              <p className="small mt-1 text-terracotta-light">{p.brand}</p>
+            </div>
+          ))}
         </div>
-
-        {!standalone && (
-          <Link href={`/${lang}/projects`} className="link mt-16 inline-block text-cream">
-            {t.cta}
-          </Link>
-        )}
       </div>
     </section>
   );

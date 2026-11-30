@@ -3,18 +3,19 @@
 import { useCallback, useRef, useState } from "react";
 import Link from "next/link";
 import { gsap, useGSAP, reveal } from "@/lib/gsap";
+import { Img } from "@/components/ui/Img";
+import { inOrder } from "@/components/motion/queue";
 
 type Props = {
   lang: string;
   t: {
     kicker: string;
     heading: string;
-    cta: string;
     items: { name: string; category: string }[];
   };
 };
 
-// Placeholder imagery per brand until each brand's own photos are supplied.
+// Placeholder imagery per brand (index-matched to brandList.items) until each brand's own photos are supplied.
 const IMAGES = [
   "/home/materials/panels.webp",
   "/home/materials/terrazzo-wall.webp",
@@ -28,7 +29,6 @@ const IMAGES = [
   "/home/materials/faucet.webp",
   "/home/brands/bg.webp",
   "/home/intro/lobby.webp",
-  "/home/materials/samples.webp",
 ];
 
 /**
@@ -56,12 +56,16 @@ export function BrandList({ lang, t }: Props) {
   }, []);
 
   useGSAP(
-    () => {
-      gsap
-        .timeline({ scrollTrigger: { trigger: ".trigger", start: "top 70%" } })
-        .fromTo(".reveal-image", { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", ...reveal.rise }, 0)
-        .fromTo(".reveal-content", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", ...reveal.rise }, 0);
-    },
+    (context) =>
+      // queued with the other sections (page order, one per task): see motion/queue.ts
+      inOrder(() =>
+        context.add(() => {
+          gsap
+            .timeline({ scrollTrigger: { trigger: ".trigger", start: "top 70%" } })
+            .fromTo(".reveal-image", { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", ...reveal.rise }, 0)
+            .fromTo(".reveal-content", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", ...reveal.rise }, 0);
+        }),
+      ),
     { scope },
   );
 
@@ -70,8 +74,7 @@ export function BrandList({ lang, t }: Props) {
       <div className="trigger wrapper flex items-start gap-20 max-lg:flex-col max-lg:gap-12">
         <div className="reveal-image sticky top-28 aspect-[4/5] w-5/12 overflow-hidden rounded-[1.25rem] max-lg:static max-lg:w-full max-lg:aspect-[4/3]">
           {IMAGES.map((src, i) => (
-            // eslint-disable-next-line @next/next/no-img-element -- crossfading stack
-            <img decoding="async"
+            <Img sizes="(max-width: 1024px) 100vw, 42vw"
               key={i}
               src={src}
               alt=""

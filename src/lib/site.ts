@@ -1,0 +1,55 @@
+import type { Metadata } from "next";
+import { defaultLocale, locales, type Locale } from "@/i18n/config";
+
+/**
+ * Public address of the site, without a trailing slash. Used for canonical
+ * URLs, hreflang, Open Graph, the sitemap and robots.txt. Inlined at build
+ * time: set NEXT_PUBLIC_SITE_URL where the build runs to preview on another
+ * domain.
+ */
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://sajiwa.co.id").replace(/\/+$/, "");
+export const SITE_NAME = "SAJIWA";
+
+/** Share image (1200×630), cropped from the hero's final frame. */
+export const OG_IMAGE = { url: "/og.jpg", width: 1200, height: 630, alt: "SAJIWA showroom, BSB City Semarang" };
+
+/** Inner pages, as path segments after the locale ("" is the home page). */
+export const PAGES = ["", "about", "brands", "projects", "showroom", "events"] as const;
+
+const OG_LOCALE: Record<Locale, string> = { en: "en_US", id: "id_ID" };
+
+/** "/en/about" for ("en", "about"), "/en" for ("en", ""). */
+export const pagePath = (lang: Locale, page: string) => `/${lang}${page ? `/${page}` : ""}`;
+
+/** hreflang map for one page: every locale plus x-default. */
+export function languageAlternates(page: string) {
+  return {
+    ...Object.fromEntries(locales.map((l) => [l, pagePath(l, page)])),
+    "x-default": pagePath(defaultLocale, page),
+  };
+}
+
+/**
+ * Head tags every page needs beyond title + description: canonical URL,
+ * hreflang alternates, Open Graph and Twitter card. Paths are resolved
+ * against `metadataBase` (set in app/[lang]/layout.tsx).
+ */
+export function pageMetadata({ lang, page, title, description }: { lang: Locale; page: (typeof PAGES)[number]; title: string; description: string }): Metadata {
+  const url = pagePath(lang, page);
+  return {
+    title,
+    description,
+    alternates: { canonical: url, languages: languageAlternates(page) },
+    openGraph: {
+      type: "website",
+      siteName: SITE_NAME,
+      title,
+      description,
+      url,
+      locale: OG_LOCALE[lang],
+      alternateLocale: locales.filter((l) => l !== lang).map((l) => OG_LOCALE[l]),
+      images: [OG_IMAGE],
+    },
+    twitter: { card: "summary_large_image", title, description, images: [OG_IMAGE.url] },
+  };
+}

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { pageMetadata } from "@/lib/site";
 import { whatsappHref } from "@/lib/contact";
 import { PageShell } from "@/components/page/PageShell";
 import { PageHero } from "@/components/page/PageHero";
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/showroom">
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
   const { meta } = (await getDictionary(lang)).pages.showroom;
-  return { title: meta.title, description: meta.description };
+  return pageMetadata({ lang, page: "showroom", title: meta.title, description: meta.description });
 }
 
 /** Showroom: feature → five spaces → walkthrough → visit info. */

@@ -1,12 +1,9 @@
-"use client";
-
-import { useRef } from "react";
 import Link from "next/link";
-import { gsap, useGSAP, reveal } from "@/lib/gsap";
 import { whatsappHref } from "@/lib/contact";
+import { Img } from "@/components/ui/Img";
+import { EventsMotion } from "./Events.motion";
 
 type Props = {
-  lang: string;
   t: {
     kicker: string;
     heading: string;
@@ -16,8 +13,8 @@ type Props = {
     labels: { date: string; time: string; venue: string };
     featured: { title: string; date: string; time: string; venue: string };
   };
-  /** Where the text link goes (default: the Events page). */
-  ctaHref?: string;
+  /** Where the text link goes. */
+  ctaHref: string;
 };
 
 /**
@@ -25,28 +22,12 @@ type Props = {
  * its content rises from the top, a gentle zoom-out, and a parallax layer.
  * Here it features the next event from the Events CMS (poster in 4:5).
  */
-export function Events({ lang, t, ctaHref }: Props) {
-  const scope = useRef<HTMLElement>(null);
-
-  useGSAP(
-    () => {
-      const small = window.matchMedia("(max-width: 600px)").matches;
-      gsap
-        .timeline({ scrollTrigger: { trigger: ".ev-trigger", start: "top 70%" } })
-        .fromTo(".ev-image", { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", ...reveal.rise }, 0)
-        .fromTo(".ev-content", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", ...reveal.rise }, 0)
-        .fromTo(".ev-zoom", { scale: 1.1 }, { scale: 1, ...reveal.rise }, 0);
-      gsap.set(".ev-parallax", { y: small ? "-5rem" : "-10rem" });
-      gsap.to(".ev-parallax", { y: small ? "5rem" : "10rem", scrollTrigger: { trigger: ".ev-trigger", scrub: true } });
-    },
-    { scope },
-  );
-
+export function Events({ t, ctaHref }: Props) {
   const f = t.featured;
   return (
-    <section ref={scope} id="Events" className="relative overflow-hidden bg-cream-dark py-40 max-md:py-24">
-      {/* eslint-disable-next-line @next/next/no-img-element -- decorative parallax layer */}
-      <img decoding="async"
+    <EventsMotion id="Events" className="relative overflow-hidden bg-cream-dark py-40 max-md:py-24">
+      <Img
+        sizes="100vw"
         src="/home/showroom/gallery.webp"
         alt=""
         loading="lazy"
@@ -54,8 +35,7 @@ export function Events({ lang, t, ctaHref }: Props) {
       />
       <div className="ev-trigger wrapper relative flex items-stretch gap-16 max-lg:flex-col">
         <div className="ev-image relative aspect-[4/5] w-5/12 overflow-hidden rounded-[1.25rem] max-lg:w-full max-lg:max-w-[34rem]">
-          {/* eslint-disable-next-line @next/next/no-img-element -- event poster */}
-          <img decoding="async" src="/home/events/grand-opening.webp" alt={f.title} loading="lazy" className="ev-zoom h-full w-full object-cover" />
+          <Img sizes="(max-width: 1024px) 34rem, 42vw" src="/home/events/grand-opening.webp" alt={f.title} loading="lazy" className="ev-zoom h-full w-full object-cover" />
         </div>
 
         <div className="ev-content flex w-7/12 flex-col justify-between max-lg:w-full">
@@ -87,20 +67,20 @@ export function Events({ lang, t, ctaHref }: Props) {
             </ul>
             <div className="mt-10 flex flex-wrap items-center gap-8">
               <a
-                href={whatsappHref(`${f.title} — ${f.date}`)}
+                href={whatsappHref(`${f.title} - ${f.date}`)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="kicker rounded-full bg-terracotta px-8 py-4 text-cream transition-colors hover:bg-espresso"
               >
                 {t.register}
               </a>
-              <Link href={ctaHref ?? `/${lang}/events`} className="link text-ink">
+              <Link href={ctaHref} className="link text-ink">
                 {t.cta}
               </Link>
             </div>
           </div>
         </div>
       </div>
-    </section>
+    </EventsMotion>
   );
 }

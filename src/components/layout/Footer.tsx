@@ -1,10 +1,8 @@
-"use client";
-
-import { useRef } from "react";
 import Link from "next/link";
-import { gsap, useGSAP, SplitText } from "@/lib/gsap";
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL, whatsappHref } from "@/lib/contact";
 import { PillButton } from "@/components/ui/PillButton";
+import { Img } from "@/components/ui/Img";
+import { FooterMotion } from "./Footer.motion";
 
 type Props = {
   lang: string;
@@ -27,29 +25,6 @@ type Props = {
  * set large in the corner, letter by letter.
  */
 export function Footer({ lang, nav, t, waMessage, bookLabel }: Props) {
-  const scope = useRef<HTMLElement>(null);
-
-  useGSAP(
-    () => {
-      const h = SplitText.create(".foot-heading", { type: "words" });
-      gsap.from(h.words, {
-        opacity: 0, y: "2rem", duration: 0.8, stagger: 0.04, ease: "power2.out",
-        scrollTrigger: { trigger: ".foot-heading", start: "top 85%" },
-      });
-      gsap.fromTo(
-        ".foot-photo",
-        { yPercent: -12, scale: 1.08 },
-        { yPercent: 0, scale: 1, ease: "none", scrollTrigger: { trigger: ".foot-stage", start: "top bottom", end: "bottom bottom", scrub: true } },
-      );
-      const name = SplitText.create(".foot-name", { type: "chars" });
-      gsap.from(name.chars, {
-        opacity: 0, y: "2rem", duration: 0.9, stagger: 0.08, ease: "power2.out",
-        scrollTrigger: { trigger: ".foot-stage", start: "top 40%" },
-      });
-    },
-    { scope },
-  );
-
   const links = [
     ["about", `/${lang}/about`],
     ["brands", `/${lang}/brands`],
@@ -59,7 +34,7 @@ export function Footer({ lang, nav, t, waMessage, bookLabel }: Props) {
   ] as const;
 
   return (
-    <footer ref={scope} className="relative bg-charcoal text-cream">
+    <FooterMotion as="footer" className="relative bg-charcoal text-cream">
       <div className="wrapper pt-32 pb-16 max-md:pt-20">
         <div className="flex items-end justify-between gap-10 max-lg:flex-col max-lg:items-start">
           <h2 className="foot-heading heading-2 w-7/12 max-lg:w-full">{t.heading}</h2>
@@ -101,8 +76,8 @@ export function Footer({ lang, nav, t, waMessage, bookLabel }: Props) {
       {/* The building stays in view at the very end of the page */}
       <div className="foot-stage relative h-[92vh] overflow-hidden max-lg:h-[72svh] max-md:h-[62svh]">
         <div className="pointer-events-none absolute inset-x-0 top-0 z-1 h-40 bg-linear-to-b from-charcoal to-transparent" />
-        {/* eslint-disable-next-line @next/next/no-img-element -- full-bleed photo, sized by CSS */}
-        <img decoding="async"
+        <Img
+          sizes="100vw"
           src="/home/footer-dusk.webp"
           alt="SAJIWA showroom at dusk, BSB City Semarang"
           loading="lazy"
@@ -116,6 +91,6 @@ export function Footer({ lang, nav, t, waMessage, bookLabel }: Props) {
           </h2>
         </div>
       </div>
-    </footer>
+    </FooterMotion>
   );
 }

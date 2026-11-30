@@ -3,8 +3,10 @@
 import { useRef, useState } from "react";
 import { gsap, useGSAP, SplitText } from "@/lib/gsap";
 import { PillButton } from "@/components/ui/PillButton";
+import { Img } from "@/components/ui/Img";
+import { inOrder } from "@/components/motion/queue";
 
-export type OptionItem = { name: string; text: string; image: string };
+type OptionItem = { name: string; text: string; image: string };
 
 type Props = {
   id: string;
@@ -28,15 +30,19 @@ export function OptionsSection({ id, items, bigTitle, stat, cta, tone = "light" 
   const dark = tone === "dark";
 
   const { contextSafe } = useGSAP(
-    () => {
-      const title = SplitText.create(".opt-big", { type: "chars" });
-      const tl = gsap.timeline({ scrollTrigger: { trigger: scope.current, start: "top 65%" } });
-      tl.fromTo(".opt-panel", { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.2, ease: "power2.inOut" }, 0)
-        .fromTo(".opt-media", { clipPath: "inset(0% 0% 0% 100%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.4, ease: "power2.inOut" }, 0.1)
-        .from(".opt-item", { opacity: 0, y: "1.5rem", duration: 0.8, stagger: 0.07, ease: "power2.out" }, 0.6)
-        .from(".opt-foot", { opacity: 0, y: "1rem", duration: 0.8, ease: "power2.out" }, 0.9)
-        .from(title.chars, { opacity: 0, y: "30%", duration: 0.9, stagger: 0.05, ease: "power2.out" }, 0.9);
-    },
+    (context) =>
+      // queued with the other sections (page order, one per task): see motion/queue.ts
+      inOrder(() =>
+        context.add(() => {
+          const title = SplitText.create(".opt-big", { type: "chars" });
+          const tl = gsap.timeline({ scrollTrigger: { trigger: scope.current, start: "top 65%" } });
+          tl.fromTo(".opt-panel", { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.2, ease: "power2.inOut" }, 0)
+            .fromTo(".opt-media", { clipPath: "inset(0% 0% 0% 100%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.4, ease: "power2.inOut" }, 0.1)
+            .from(".opt-item", { opacity: 0, y: "1.5rem", duration: 0.8, stagger: 0.07, ease: "power2.out" }, 0.6)
+            .from(".opt-foot", { opacity: 0, y: "1rem", duration: 0.8, ease: "power2.out" }, 0.9)
+            .from(title.chars, { opacity: 0, y: "30%", duration: 0.9, stagger: 0.05, ease: "power2.out" }, 0.9);
+        }),
+      ),
     { scope },
   );
 
@@ -110,8 +116,7 @@ export function OptionsSection({ id, items, bigTitle, stat, cta, tone = "light" 
               className="absolute inset-0"
               style={{ zIndex: i === shown ? 1 : 0, visibility: i === shown || i === active ? "visible" : "hidden" }}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element -- layered option photo */}
-              <img decoding="async" src={it.image} alt={it.name} loading="lazy" className="h-full w-full object-cover" />
+              <Img sizes="(max-width: 1024px) 100vw, 62vw" src={it.image} alt={it.name} loading="lazy" className="h-full w-full object-cover" />
             </div>
           ))}
           <div className="pointer-events-none absolute inset-0 z-3 bg-linear-to-t from-charcoal/45 via-transparent to-transparent" />

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { pageMetadata } from "@/lib/site";
 import { whatsappHref } from "@/lib/contact";
 import { PageShell } from "@/components/page/PageShell";
 import { PageHero } from "@/components/page/PageHero";
@@ -13,7 +14,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/brands">):
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
   const { meta } = (await getDictionary(lang)).pages.brands;
-  return { title: meta.title, description: meta.description };
+  return pageMetadata({ lang, page: "brands", title: meta.title, description: meta.description });
 }
 
 /** Brands & Materials: the 12 brands → material accordion → e-catalogue request. */
@@ -33,7 +34,7 @@ export default async function BrandsPage({ params }: PageProps<"/[lang]/brands">
         cta={{ href: "#catalogue", label: p.hero.cta }}
       />
       <BrandList lang={lang} t={t.brandList} />
-      <Materials lang={lang} t={{ ...t.materials, cta: p.materialsCta }} ctaHref="#catalogue" />
+      <Materials t={{ ...t.materials, cta: p.materialsCta }} ctaHref="#catalogue" />
       <CtaSection
         id="catalogue"
         tone="dark"

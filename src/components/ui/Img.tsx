@@ -1,0 +1,33 @@
+import type { ImgHTMLAttributes } from "react";
+import manifest from "@/lib/image-manifest.json";
+
+type Entry = { w: number; h: number; v: number[] };
+const MANIFEST: Record<string, Entry> = manifest;
+
+const variant = (src: string, w: number) => src.replace(/\.(webp|jpe?g|png)$/i, `-${w}w.webp`);
+
+/** `srcset` for a photo that has variants from `npm run images`, else undefined. */
+function srcSetFor(src: string) {
+  const m = MANIFEST[src];
+  return m ? [...m.v.map((w) => `${variant(src, w)} ${w}w`), `${src} ${m.w}w`].join(", ") : undefined;
+}
+
+type Props = Omit<ImgHTMLAttributes<HTMLImageElement>, "src"> & {
+  src: string;
+  /** How wide the image renders, e.g. "(max-width: 1024px) 100vw, 50vw". Defaults to full width. */
+  sizes?: string;
+};
+
+/**
+ * Plain <img> with responsive `srcset` from pre-built static variants, so a
+ * phone downloads a 640–1080px file instead of the 2000px original. Static
+ * files only: no image-optimisation service, works on any host (Cloudflare).
+ * Lazy + async decoding by default; pass loading="eager" for above-the-fold.
+ */
+export function Img({ src, sizes = "100vw", alt = "", loading = "lazy", decoding = "async", ...rest }: Props) {
+  const srcSet = srcSetFor(src);
+  return (
+    // eslint-disable-next-line @next/next/no-img-element -- static responsive variants, see scripts/image-variants.mjs
+    <img src={src} srcSet={srcSet} sizes={srcSet ? sizes : undefined} alt={alt} loading={loading} decoding={decoding} {...rest} />
+  );
+}

@@ -3,11 +3,14 @@
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
-import { MorphSVGPlugin } from "gsap/MorphSVGPlugin";
-import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
 import { useGSAP } from "@gsap/react";
 
-gsap.registerPlugin(ScrollTrigger, SplitText, MorphSVGPlugin, DrawSVGPlugin, useGSAP);
+/*
+ * Only the plugins every route needs are registered here (this module is in
+ * the shared bundle). Route-specific plugins are imported where they are
+ * used, e.g. MorphSVGPlugin in home/IntroductionMotion.tsx.
+ */
+gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
 
 /** Shared motion presets, copied from the reference site's timings. */
 export const reveal = {
@@ -25,4 +28,4 @@ export const prefersReducedMotion = () =>
   typeof window !== "undefined" &&
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-export { gsap, ScrollTrigger, SplitText, MorphSVGPlugin, DrawSVGPlugin, useGSAP };
+export { gsap, ScrollTrigger, SplitText, useGSAP };

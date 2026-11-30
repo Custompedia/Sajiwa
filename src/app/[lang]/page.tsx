@@ -12,13 +12,21 @@ import { Values } from "@/components/home/Values";
 import { Walkthrough } from "@/components/home/Walkthrough";
 import { Services } from "@/components/home/Services";
 import { LocationMap } from "@/components/home/location/LocationMap";
+import { INSTAGRAM_URL, PHONE_E164 } from "@/lib/contact";
+import { OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site";
 
 /*
  * Hero intro video (sketch → white model → real facade), 15.6 s, built from the
  * Codex keyframes + render script in assets-src/hero/. Mobile is a portrait crop.
  */
-const HERO_VIDEO = "/home/hero.mp4";
-const HERO_VIDEO_MOBILE = "/home/hero-m.webm";
+const HERO_VIDEO = [
+  { src: "/home/hero-av1.mp4", type: 'video/mp4; codecs="av01.0.08M.08"' }, // 2.5 MB
+  { src: "/home/hero.mp4", type: 'video/mp4; codecs="avc1.640029"' }, // 4.0 MB, plays everywhere
+];
+const HERO_VIDEO_MOBILE = [
+  { src: "/home/hero-m-av1.mp4", type: 'video/mp4; codecs="av01.0.05M.08"' }, // 0.9 MB
+  { src: "/home/hero-m.mp4", type: 'video/mp4; codecs="avc1.640028"' }, // 1.1 MB
+];
 
 const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=Sajiwa+Gallery+BSB+City+Semarang";
 
@@ -47,8 +55,33 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
     "/home/dim/meeting-room.webp",
   ];
 
+  // Structured data for search engines and maps: who and where the showroom is.
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "HomeAndConstructionBusiness",
+    "@id": `${SITE_URL}/#showroom`,
+    name: SITE_NAME,
+    description: t.meta.description,
+    url: `${SITE_URL}/${lang}`,
+    image: SITE_URL + OG_IMAGE.url,
+    logo: `${SITE_URL}/icon-512.png`,
+    telephone: PHONE_E164,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Jalan Puri Arga Golf, BSB City",
+      addressLocality: "Semarang",
+      addressRegion: "Jawa Tengah",
+      addressCountry: "ID",
+    },
+    // the Google Maps "Sajiwa Gallery" pin (same point the location map is built around)
+    geo: { "@type": "GeoCoordinates", latitude: -7.0392078, longitude: 110.3297333 },
+    hasMap: MAPS_URL,
+    sameAs: [INSTAGRAM_URL],
+  };
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <Header lang={lang} nav={t.nav} />
       <main className="w-full overflow-x-clip">
         <Hero

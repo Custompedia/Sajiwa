@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 /** Reference-style pill button: thin outline, label, arrow. */
-export function Arrow() {
+function Arrow() {
   return (
     <svg viewBox="0 0 25 10" fill="none" aria-hidden>
       <path d="M0.5 5H24.5" stroke="currentColor" strokeLinecap="round" />

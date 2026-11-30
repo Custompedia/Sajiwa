@@ -1,0 +1,337 @@
+{
+  "/home/brands/bg.webp": {
+    "w": 1600,
+    "h": 2400,
+    "v": [
+      640,
+      1080
+    ]
+  },
+  "/home/brands/wall.webp": {
+    "w": 933,
+    "h": 1400,
+    "v": [
+      640
+    ]
+  },
+  "/home/dim/atrium-stairs.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/home/dim/consultation.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/home/dim/conversation.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/home/dim/entrance.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/home/dim/experience-corridor.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/home/dim/material-library.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/home/dim/meeting-room.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/home/dim/stone-gallery.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/home/footer-dusk.webp": {
+    "w": 1920,
+    "h": 1080,
+    "v": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/home/hero-poster.jpg": {
+    "w": 1920,
+    "h": 1080,
+    "v": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/home/hero/building.webp": {
+    "w": 2560,
+    "h": 1707,
+    "v": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/home/intro/atrium.webp": {
+    "w": 1600,
+    "h": 1036,
+    "v": [
+      640,
+      1080
+    ]
+  },
+  "/home/intro/curtain-baked.webp": {
+    "w": 1920,
+    "h": 1080,
+    "v": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/home/intro/facade-sign.webp": {
+    "w": 1600,
+    "h": 1067,
+    "v": [
+      640,
+      1080
+    ]
+  },
+  "/home/intro/lobby.webp": {
+    "w": 1600,
+    "h": 1067,
+    "v": [
+      640,
+      1080
+    ]
+  },
+  "/home/intro/louver-stair.webp": {
+    "w": 1067,
+    "h": 1600,
+    "v": [
+      640
+    ]
+  },
+  "/home/intro/sign.webp": {
+    "w": 981,
+    "h": 1400,
+    "v": [
+      640
+    ]
+  },
+  "/home/intro/stairs.webp": {
+    "w": 1600,
+    "h": 1067,
+    "v": [
+      640,
+      1080
+    ]
+  },
+  "/home/intro/stone-door.webp": {
+    "w": 1067,
+    "h": 1600,
+    "v": [
+      640
+    ]
+  },
+  "/home/intro/terrazzo-floor.webp": {
+    "w": 1367,
+    "h": 1600,
+    "v": [
+      640,
+      1080
+    ]
+  },
+  "/home/materials/faucet.webp": {
+    "w": 953,
+    "h": 1400,
+    "v": [
+      640
+    ]
+  },
+  "/home/materials/panels.webp": {
+    "w": 942,
+    "h": 1400,
+    "v": [
+      640
+    ]
+  },
+  "/home/materials/samples.webp": {
+    "w": 933,
+    "h": 1400,
+    "v": [
+      640
+    ]
+  },
+  "/home/materials/shelf.webp": {
+    "w": 1010,
+    "h": 1400,
+    "v": [
+      640
+    ]
+  },
+  "/home/materials/terrazzo-wall.webp": {
+    "w": 1600,
+    "h": 1053,
+    "v": [
+      640,
+      1080
+    ]
+  },
+  "/home/materials/terrazzo.webp": {
+    "w": 1600,
+    "h": 1061,
+    "v": [
+      640,
+      1080
+    ]
+  },
+  "/home/projects/astral.webp": {
+    "w": 1400,
+    "h": 933,
+    "v": [
+      640,
+      1080
+    ]
+  },
+  "/home/projects/concierge.webp": {
+    "w": 1050,
+    "h": 1400,
+    "v": [
+      640
+    ]
+  },
+  "/home/projects/padma.webp": {
+    "w": 1050,
+    "h": 1400,
+    "v": [
+      640
+    ]
+  },
+  "/home/projects/rocher.webp": {
+    "w": 1400,
+    "h": 933,
+    "v": [
+      640,
+      1080
+    ]
+  },
+  "/home/projects/sunseeker.webp": {
+    "w": 1400,
+    "h": 933,
+    "v": [
+      640,
+      1080
+    ]
+  },
+  "/home/showroom/corridor.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/home/showroom/entry.webp": {
+    "w": 1600,
+    "h": 1038,
+    "v": [
+      640,
+      1080
+    ]
+  },
+  "/home/showroom/gallery.webp": {
+    "w": 2000,
+    "h": 1251,
+    "v": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/home/values/exterior-side.webp": {
+    "w": 1800,
+    "h": 1200,
+    "v": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/home/values/exterior.webp": {
+    "w": 1800,
+    "h": 1200,
+    "v": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/home/values/material-profiles.webp": {
+    "w": 1600,
+    "h": 2400,
+    "v": [
+      640,
+      1080
+    ]
+  },
+  "/home/values/meeting.webp": {
+    "w": 1800,
+    "h": 1200,
+    "v": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/home/values/sign-wall.webp": {
+    "w": 1600,
+    "h": 2283,
+    "v": [
+      640,
+      1080
+    ]
+  }
+}
