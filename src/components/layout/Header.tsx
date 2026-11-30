@@ -1,0 +1,154 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { gsap, useGSAP } from "@/lib/gsap";
+import { useLenis } from "@/components/providers/SmoothScroll";
+import { Logogram, Logotype } from "@/components/brand/Logo";
+import { locales } from "@/i18n/config";
+
+type Props = { lang: string; nav: Record<string, string> };
+
+const BAR_H = 56; // px, closed pill height
+
+/**
+ * Fixed header like the reference: a centred glass pill (menu · logogram ·
+ * language). Opening the menu grows the pill itself downward into a glass card
+ * with the links centred inside. Hides on scroll down, returns on scroll up.
+ */
+export function Header({ lang, nav }: Props) {
+  const scope = useRef<HTMLElement>(null);
+  const [open, setOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const pathname = usePathname();
+  const lenis = useLenis();
+
+  useEffect(() => {
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setHidden(y > last && y > 200);
+      last = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const { contextSafe } = useGSAP({ scope });
+
+  const toggle = contextSafe(() => {
+    const el = ".menu-card";
+    const next = !open;
+    setOpen(next);
+    gsap.killTweensOf([el, ".menu-item", ".menu-foot"]);
+    if (next) {
+      lenis.current?.stop();
+      const target = Math.min(window.innerHeight - 48, 760);
+      gsap.fromTo(el, { height: BAR_H, borderRadius: 28 }, { height: target, borderRadius: 32, duration: 0.85, ease: "power3.inOut" });
+      gsap.fromTo(".menu-item", { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, stagger: 0.05, duration: 0.7, delay: 0.35, ease: "power3.out" });
+      gsap.fromTo(".menu-foot", { opacity: 0 }, { opacity: 1, duration: 0.6, delay: 0.6 });
+    } else {
+      lenis.current?.start();
+      gsap.to(".menu-item, .menu-foot", { opacity: 0, duration: 0.25 });
+      gsap.to(el, { height: BAR_H, borderRadius: 28, duration: 0.7, delay: 0.1, ease: "power3.inOut" });
+    }
+  });
+
+  // close on Escape
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && toggle();
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open, toggle]);
+
+  const switchTo = (l: string) => pathname.replace(/^\/(en|id)(?=\/|$)/, `/${l}`) || `/${l}`;
+  const links = [
+    ["home", `/${lang}`],
+    ["about", `/${lang}/about`],
+    ["brands", `/${lang}/brands`],
+    ["projects", `/${lang}/projects`],
+    ["showroom", `/${lang}/showroom`],
+    ["events", `/${lang}/events`],
+  ] as const;
+
+  return (
+    <header ref={scope}>
+      {/* click-away layer */}
+      <div
+        aria-hidden
+        onClick={() => open && toggle()}
+        className={`fixed inset-0 z-890 bg-charcoal/25 transition-opacity duration-500 ${open ? "opacity-100" : "pointer-events-none opacity-0"}`}
+      />
+      <div
+        className={`fixed inset-x-0 top-6 z-900 flex justify-center px-4 transition-transform duration-700 ease-(--ease-sajiwa) max-md:top-3 max-md:px-3 ${
+          hidden && !open ? "-translate-y-[150%]" : "translate-y-0"
+        }`}
+      >
+        <div
+          style={{ height: BAR_H, borderRadius: 28 }}
+          className="menu-card relative w-[40rem] max-w-full overflow-hidden border border-cream/12 bg-[#2f2a25]/80 text-cream shadow-[0_10px_40px_-14px_rgba(0,0,0,0.5)] backdrop-blur-md [transform:translateZ(0)]"
+        >
+          {/* bar */}
+          <div className="grid h-14 grid-cols-[1fr_auto_1fr] items-center pr-2 pl-6 max-md:pl-4">
+            <button
+              type="button"
+              onClick={toggle}
+              aria-expanded={open}
+              aria-controls="site-menu"
+              className="kicker flex h-11 items-center gap-4 justify-self-start text-[0.7rem] max-md:-ml-1 max-md:pl-1"
+            >
+              <span className="flex w-8 flex-col gap-1.5">
+                <span className={`h-px bg-current transition-transform duration-500 ${open ? "translate-y-[3.5px] rotate-45" : ""}`} />
+                <span className={`h-px bg-current transition-transform duration-500 ${open ? "-translate-y-[3.5px] -rotate-45" : ""}`} />
+              </span>
+              <span className="max-[380px]:hidden">{open ? nav.close : nav.menu}</span>
+            </button>
+            <Link href={`/${lang}`} aria-label="Sajiwa home" className="flex h-11 items-center px-2 text-taupe-light transition-colors hover:text-cream">
+              <Logogram className="h-8 w-auto max-md:h-7" />
+            </Link>
+            <div className="flex h-10 items-center gap-1 justify-self-end rounded-full border border-cream/30 px-1.5 max-md:h-9">
+              {locales.map((l) => (
+                <Link
+                  key={l}
+                  href={switchTo(l)}
+                  className={`small relative flex h-7 min-w-9 items-center justify-center rounded-full px-2 uppercase transition-colors before:absolute before:-inset-y-2 before:inset-x-0 ${
+                    l === lang ? "bg-cream text-charcoal" : "text-cream/70 hover:text-cream"
+                  }`}
+                >
+                  {l}
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          {/* dropdown card content */}
+          <nav id="site-menu" aria-hidden={!open} className="flex h-[calc(100%-3.5rem)] flex-col items-center justify-between px-6 pt-6 pb-8">
+            <Logotype className="menu-foot h-6 w-auto text-taupe-light opacity-0" />
+            <ul className="flex flex-col items-center gap-1">
+              {links.map(([key, href]) => {
+                const current = pathname === href || (key !== "home" && pathname.startsWith(href));
+                return (
+                  <li key={key} className="overflow-hidden">
+                    <Link
+                      href={href}
+                      onClick={() => open && toggle()}
+                      tabIndex={open ? 0 : -1}
+                      className={`menu-item block py-1 text-center font-heading text-[2.4rem] leading-[1.15] opacity-0 transition-colors duration-300 max-md:text-[2rem] ${
+                        current ? "text-cream italic" : "text-cream/70 hover:text-cream"
+                      }`}
+                    >
+                      {nav[key]}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+            <p className="menu-foot small text-center text-cream/50 opacity-0">BSB City · Semarang</p>
+          </nav>
+        </div>
+      </div>
+    </header>
+  );
+}

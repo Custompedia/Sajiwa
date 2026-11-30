@@ -1,26 +1,237 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Layout variants for the pinned/collage sections:
+ * stack  = phones, small tablets and portrait tablets up to 1279px
+ *          (iPad Pro portrait gets the stacked layout, not the sparse desktop one)
+ * phone  = < 768px, declared after `stack` so it wins where both apply.
+ * Keep in sync with STACK_QUERY in src/components/home/Introduction.tsx.
+ */
+@custom-variant stack {
+  @media (max-width: 1023.98px), (max-width: 1279.98px) and (orientation: portrait) {
+    @slot;
+  }
 }
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@custom-variant phone {
+  @media (max-width: 767.98px) {
+    @slot;
   }
 }
 
+/*
+ * SAJIWA design tokens.
+ * Colours come from the brand manual (Brainchild Communication 2024).
+ * espresso is a warm dark derived from the palette for dark sections.
+ * Fonts: --font-heading / --font-body are lookalikes until the licensed
+ * Bentinck + Avenir files arrive; swap them in [lang]/layout.tsx only.
+ */
+@theme {
+  /* SAJIWA brand palette (brand manual + Custompedia brief: warm cream, charcoal, warm taupe) */
+  --color-cream: #f4eee6;
+  --color-cream-light: #faf7f2;
+  --color-cream-dark: #e8dfd3;
+  --color-taupe: #9e8f7f;
+  --color-taupe-light: #c8bcae;
+  --color-taupe-dark: #6e6156;
+  --color-charcoal: #2c2c2c;
+  --color-charcoal-soft: #383633;
+  --color-terracotta: #9f5738;
+  --color-terracotta-light: #b9785a;
+  --color-ink: #000000;
+  /* legacy aliases (mapped onto the brand palette, no extra hues) */
+  --color-espresso: #2c2c2c;
+  --color-espresso-soft: #383633;
+
+  --font-heading: var(--font-heading-face), "Times New Roman", serif;
+  --font-body: var(--font-body-face), "Helvetica Neue", Arial, sans-serif;
+
+  --ease-sajiwa: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-cream);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--color-cream);
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--color-terracotta);
+    color: var(--color-cream);
+  }
+}
+
+/* Hide the browser scrollbar (page still scrolls with wheel, trackpad, touch, keys) */
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* Typography scale, mirrors the reference (huge / hero / heading-2 / kicker …) */
+@layer components {
+  .wrapper {
+    @apply mx-auto w-full px-20 max-xl:px-12 max-md:px-5;
+  }
+
+  .huge {
+    font-family: var(--font-heading);
+    font-size: 20rem;
+    line-height: 1;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+  }
+  .hero {
+    font-family: var(--font-heading);
+    font-size: 10rem;
+    line-height: 0.95;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+  .heading-2 {
+    font-family: var(--font-heading);
+    font-size: 3.75rem;
+    line-height: 1.05;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+  .heading-3 {
+    font-family: var(--font-heading);
+    font-size: 2.25rem;
+    line-height: 1.1;
+    font-weight: 400;
+  }
+  .kicker {
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+  .paragraph {
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    font-weight: 400;
+  }
+  .detail {
+    font-family: var(--font-body);
+    font-size: 1.125rem;
+    line-height: 1.35;
+    font-weight: 500;
+  }
+  .small {
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    letter-spacing: 0.08em;
+  }
+  /* Pill button like the reference: thin outline, label + arrow, fills on hover */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.25rem;
+    height: 3rem;
+    padding: 0 1.25rem 0 1.5rem;
+    border-radius: 9999px;
+    border: 1px solid currentColor;
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: background-color 0.5s var(--ease-sajiwa), color 0.5s var(--ease-sajiwa), border-color 0.5s var(--ease-sajiwa);
+  }
+  .btn svg {
+    width: 1.5rem;
+    transition: transform 0.5s var(--ease-sajiwa);
+  }
+  .btn:hover svg {
+    transform: translateX(0.25rem);
+  }
+  .btn-light { color: var(--color-cream); border-color: rgb(244 238 230 / 0.45); }
+  .btn-light:hover { background: var(--color-cream); color: var(--color-charcoal); border-color: var(--color-cream); }
+  .btn-dark { color: var(--color-charcoal); border-color: rgb(44 44 44 / 0.35); }
+  .btn-dark:hover { background: var(--color-charcoal); color: var(--color-cream); border-color: var(--color-charcoal); }
+
+  .link {
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    position: relative;
+    padding-bottom: 0.4em;
+  }
+  .link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 1px;
+    width: 100%;
+    background: currentColor;
+    transform-origin: right;
+    transition: transform 0.6s var(--ease-sajiwa);
+  }
+  .link:hover::after {
+    transform: scaleX(0);
+  }
+  /* invisible hit area so the thin text link is a comfortable tap target */
+  .link::before {
+    content: "";
+    position: absolute;
+    inset: -0.75rem -0.25rem;
+  }
+
+  @media (max-width: 1280px) {
+    .huge { font-size: 13rem; }
+    .hero { font-size: 7.5rem; }
+    .heading-2 { font-size: 3rem; }
+  }
+  @media (max-width: 1024px) {
+    .huge { font-size: 9rem; }
+    .hero { font-size: 5.25rem; }
+    .heading-2 { font-size: 2.5rem; }
+  }
+  @media (max-width: 600px) {
+    .huge { font-size: 4.75rem; }
+    /* 13vw keeps a 10-letter uppercase word (e.g. PERFECTION) on one line down to 320px */
+    .hero { font-size: min(3.25rem, 13vw); }
+    .heading-2 { font-size: min(2rem, 8.6vw); }
+    .heading-3 { font-size: 1.75rem; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

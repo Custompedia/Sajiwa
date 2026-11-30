@@ -32,6 +32,7 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
 
 # vercel
 .vercel
@@ -39,3 +40,15 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# reference material (brand guides, proposals, notes) — kept locally, not in the repo
+/*.pdf
+/image.png
+/image copy.png
+
+# hero source assets (large originals, AI keyframes)
+/assets-src/
+/.next-prod/
+
+# personal working notes (contain private Drive links)
+/must_read.txt

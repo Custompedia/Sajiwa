@@ -1,0 +1,529 @@
+{
+  "meta": {
+    "title": "SAJIWA — Curated for Perfection",
+    "description": "SAJIWA curates premium building materials for architects, designers and homeowners. Visit our showroom in Semarang."
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "brands": "Brands & Materials",
+    "projects": "Projects",
+    "showroom": "Showroom",
+    "events": "Talks & Events",
+    "bookVisit": "Book a Visit",
+    "menu": "Menu",
+    "close": "Close"
+  },
+  "hero": {
+    "title": "Sajiwa",
+    "scroll": "Scroll to discover"
+  },
+  "intro": {
+    "kicker": "One Heart",
+    "heading1": "Sajiwa means one heart. Three founders, one belief: that every space deserves materials chosen with intention.",
+    "heading2": "Our logomark is drawn from the lines of our building, an architectural icon rising in Semarang.",
+    "heading3": "Curated for Perfection",
+    "paragraph": "From artisan tiles to precision aluminium, every collection is handpicked, then carried from discussion and shop drawings to installation and after-sales care.",
+    "cta": "Discover Sajiwa"
+  },
+  "brandsTeaser": {
+    "kicker": "Brands & Materials",
+    "heading": "Every texture speaks in silence",
+    "description": "Stone, wood, aluminium and tile from the brands we trust, each one selected for how it looks, how it feels and how it ages.",
+    "cta": "Explore the collection"
+  },
+  "brandList": {
+    "kicker": "Our Brands",
+    "heading": "A curated house of makers",
+    "cta": "View brand",
+    "items": [
+      {
+        "name": "Astral",
+        "category": "Aluminium systems"
+      },
+      {
+        "name": "Primestone",
+        "category": "Natural & translucent stone"
+      },
+      {
+        "name": "Titanium Rejuvenate",
+        "category": "Sintered stone"
+      },
+      {
+        "name": "Madana",
+        "category": "Cement tiles & terrazzo"
+      },
+      {
+        "name": "Smartwood",
+        "category": "Wood"
+      },
+      {
+        "name": "SKAYU",
+        "category": "Wood-composite products"
+      },
+      {
+        "name": "Wepece",
+        "category": "Wood-plastic composite"
+      },
+      {
+        "name": "Panelku",
+        "category": "Wall, ceiling & acoustic panels"
+      },
+      {
+        "name": "Timberlab",
+        "category": "Glulam timber structures"
+      },
+      {
+        "name": "Daalderop",
+        "category": "Water heaters"
+      },
+      {
+        "name": "Puffin",
+        "category": "Decorative paint"
+      },
+      {
+        "name": "Forise Living",
+        "category": "Aluminium kitchens & partitions"
+      }
+    ]
+  },
+  "materials": {
+    "kicker": "Materials",
+    "heading": "Chosen for how they feel",
+    "description": "Browse by material, then by room, colour and texture. Every piece can be seen and touched in our showroom.",
+    "cta": "Browse materials",
+    "items": [
+      {
+        "name": "Stone & Granite",
+        "note": "Large-format slabs with quiet veining"
+      },
+      {
+        "name": "Wood",
+        "note": "Warm grain, engineered to endure"
+      },
+      {
+        "name": "Aluminium",
+        "note": "Precision frames and openings"
+      },
+      {
+        "name": "Tiles & Terrazzo",
+        "note": "Artisan surfaces, made to be lived on"
+      },
+      {
+        "name": "Bath & Water",
+        "note": "Fixtures shaped with restraint"
+      }
+    ]
+  },
+  "projects": {
+    "kicker": "Projects",
+    "heading": "Homes and spaces, finished in Sajiwa",
+    "description": "Completed residences, offices and hospitality spaces across Java, documented room by room.",
+    "cta": "See all projects",
+    "filters": [
+      "All",
+      "Residential",
+      "Commercial",
+      "Hospitality"
+    ],
+    "items": [
+      {
+        "name": "Sun Seeker House",
+        "type": "Residential",
+        "brand": "Smartwood · Astral",
+        "image": "sunseeker"
+      },
+      {
+        "name": "Padma Piazza",
+        "type": "Commercial",
+        "brand": "Prime Stone",
+        "image": "padma"
+      },
+      {
+        "name": "The Concierge Bar",
+        "type": "Hospitality",
+        "brand": "Prime Stone",
+        "image": "concierge"
+      },
+      {
+        "name": "Rocher House",
+        "type": "Residential",
+        "brand": "SKAYU",
+        "image": "rocher"
+      },
+      {
+        "name": "Henis PIK",
+        "type": "Commercial",
+        "brand": "Smartwood",
+        "image": "henis"
+      },
+      {
+        "name": "Astral Project",
+        "type": "Commercial",
+        "brand": "Astral",
+        "image": "astral"
+      }
+    ]
+  },
+  "values": {
+    "tag": "Brand Values",
+    "huge": "Curated",
+    "description": "Handpicked quality, honest guidance and one shared vision with every architect, designer and homeowner we work with.",
+    "cta": "Our story",
+    "items": [
+      {
+        "title": "Curated Perfection",
+        "text": "Handpicked quality for flawless execution."
+      },
+      {
+        "title": "Innovation",
+        "text": "Leading with cutting-edge materials and design."
+      },
+      {
+        "title": "Trust",
+        "text": "Reliable expertise and transparent communication."
+      },
+      {
+        "title": "Collaboration",
+        "text": "A unified vision with clients and designers."
+      },
+      {
+        "title": "Iconic Presence",
+        "text": "A landmark in architecture and design."
+      }
+    ]
+  },
+  "showroom": {
+    "kicker": "The Showroom",
+    "heading": "Showroom",
+    "description": "A gallery of materials in Semarang. Walk the atrium, touch the stone, and sit with our team to shape your project.",
+    "cta": "Visit the showroom"
+  },
+  "walkthrough": {
+    "heading": "Walk through Sajiwa",
+    "markers": [
+      "Arrival",
+      "Atrium",
+      "Stone Gallery",
+      "Material Library",
+      "Meeting Lounge"
+    ]
+  },
+  "events": {
+    "kicker": "Talks & Events",
+    "heading": "Conversations on craft",
+    "description": "Founder talks, material launches and design evenings, hosted in the showroom.",
+    "cta": "All events",
+    "register": "Register",
+    "labels": {
+      "date": "Date",
+      "time": "Time",
+      "venue": "Venue"
+    },
+    "featured": {
+      "title": "Founder Talk — Grand Opening",
+      "date": "23 October 2026",
+      "time": "16:00 – 18:00 WIB",
+      "venue": "SAJIWA, BSB Drive Semarang"
+    }
+  },
+  "footer": {
+    "heading": "Let us explore how our curated materials can bring your vision to life.",
+    "visit": "Visit",
+    "address": "SAJIWA Showroom, BSB Drive, Semarang",
+    "follow": "Follow",
+    "contact": "Contact",
+    "rights": "All rights reserved."
+  },
+  "whatsapp": {
+    "label": "Book a Visit",
+    "message": "Hello Sajiwa, I would like to book a showroom visit."
+  },
+  "location": {
+    "kicker": "Location",
+    "heading": "BSB City",
+    "description": "In the heart of BSB City, Semarang, Sajiwa stands as a destination for curated building materials: a gallery where architects, designers and homeowners explore materials in their real context.",
+    "cta": "Get directions"
+  },
+  "around": {
+    "kicker": "Around Sajiwa",
+    "siteLabel": "Sajiwa Gallery",
+    "heading": "In the heart of BSB City",
+    "description": "Sajiwa Gallery sits on Jalan Puri Arga Golf, BSB City, Semarang — right across from the Pertamina BSB Barat petrol station, with Wisma BCA BSB just over the main road. Easy to find, an easy stop between meetings.",
+    "directions": "Get directions"
+  },
+  "materialsFeature": {
+    "kicker": "Curated Materials",
+    "heading": "Materials",
+    "description": "Stone, wood, aluminium and tile, each one selected for how it looks, how it feels and how it ages. See them at full scale, in real light.",
+    "cta": "Explore materials"
+  },
+  "materialOptions": {
+    "bigTitle": "Materials",
+    "stat": {
+      "value": "12",
+      "label": "curated brands"
+    },
+    "cta": "View catalogue",
+    "items": [
+      {
+        "name": "Stone & Granite",
+        "text": "Large-format slabs with quiet veining, shown at full scale in the stone gallery."
+      },
+      {
+        "name": "Wood",
+        "text": "Warm grain in engineered and fibre-cement wood, for façades, ceilings and decking."
+      },
+      {
+        "name": "Aluminium",
+        "text": "Precision sliding, folding and swing systems you can open and close yourself."
+      },
+      {
+        "name": "Tiles & Terrazzo",
+        "text": "Artisan surfaces with depth and texture, made to be lived on."
+      },
+      {
+        "name": "Material Library",
+        "text": "Samples, finishes and boards to compare side by side with our team."
+      }
+    ]
+  },
+  "projectsFeature": {
+    "kicker": "Projects",
+    "heading": "Projects",
+    "description": "Homes, offices and hospitality spaces across Java, finished with materials curated by Sajiwa.",
+    "cta": "See projects"
+  },
+  "projectOptions": {
+    "bigTitle": "Projects",
+    "stat": {
+      "value": "6+",
+      "label": "completed projects"
+    },
+    "cta": "All projects"
+  },
+  "showroomFeature": {
+    "kicker": "The Showroom",
+    "heading": "Showroom",
+    "description": "More than a showroom: a space to explore materials, test how they work and sit with our team to shape your project.",
+    "cta": "Visit the showroom"
+  },
+  "showroomOptions": {
+    "bigTitle": "Showroom",
+    "stat": {
+      "value": "5",
+      "label": "spaces to explore"
+    },
+    "cta": "Book a visit",
+    "items": [
+      {
+        "name": "The Entrance",
+        "text": "A calm welcome in stone and glass, framed by tropical planting."
+      },
+      {
+        "name": "The Atrium",
+        "text": "The heart of Sajiwa: a sculpted stair rising around a living tree."
+      },
+      {
+        "name": "Stone Gallery",
+        "text": "Book-matched slabs lit like artworks, to read every vein."
+      },
+      {
+        "name": "Material Library",
+        "text": "Panels, samples and finishes ready to pair and compare."
+      },
+      {
+        "name": "Meeting Room",
+        "text": "A quiet room to review drawings and finalise your material board."
+      }
+    ]
+  },
+  "services": {
+    "kicker": "From exploration to realisation",
+    "heading": "Where materials meet purpose",
+    "description": "Sajiwa supports every step of choosing and applying materials.",
+    "items": [
+      "Curated Material Consultation",
+      "Material Exploration",
+      "Material Curation & Pairing",
+      "Material Board Development",
+      "Technical Material Advisory",
+      "Material Supply & Project Support",
+      "Installation, Application & After-Sales Service"
+    ],
+    "cta": "Book a visit"
+  },
+  "pages": {
+    "about": {
+      "meta": {
+        "title": "About — SAJIWA",
+        "description": "The story behind SAJIWA, a curated building-materials showroom in BSB City, Semarang."
+      },
+      "hero": {
+        "kicker": "About Sajiwa",
+        "title": "About",
+        "description": "A curated building-materials showroom in BSB City, Semarang, founded by three people from the building-materials industry.",
+        "cta": "Visit the showroom"
+      },
+      "story": {
+        "kicker": "Our story",
+        "heading": "Three founders from the building-materials industry, one shared belief: every space deserves materials chosen with intention.",
+        "paragraphs": [
+          "Sajiwa was founded by three people who have spent their working lives around building materials. Rooted in Semarang, they wanted a place where architects, designers and homeowners can see, touch and compare materials before they commit to them.",
+          "Every collection is handpicked, then carried from discussion and shop drawings to installation and after-sales care. That is what we mean by curated for perfection: materials that meet their purpose."
+        ],
+        "facts": [
+          {
+            "title": "The name",
+            "text": "Sajiwa means one heart, one soul: founders, team and clients working towards the same vision."
+          },
+          {
+            "title": "The mark",
+            "text": "Our logomark is drawn from the architecture of the Sajiwa building itself."
+          },
+          {
+            "title": "The vision",
+            "text": "A showroom that stands as an architectural icon of Semarang, a building worth visiting in its own right."
+          }
+        ]
+      },
+      "valuesCta": "Visit the showroom",
+      "people": {
+        "kicker": "People & Partners",
+        "heading": "Made by people who know materials",
+        "description": "Sajiwa is a house of specialists. We work closely with the brands we carry and with the professionals who specify them.",
+        "groups": [
+          {
+            "title": "Founders",
+            "text": "Three founders from the building-materials industry, rooted in Semarang."
+          },
+          {
+            "title": "Our team",
+            "text": "Material consultants who guide each project from first discussion and shop drawings to installation and after-sales care."
+          },
+          {
+            "title": "Brand partners",
+            "text": "Thirteen curated brands, from natural stone and lamina granite to aluminium systems and engineered wood."
+          },
+          {
+            "title": "Who we work with",
+            "text": "Architects, interior designers and homeowners, each sharing one vision with us."
+          }
+        ],
+        "partnersLabel": "Our brand partners"
+      }
+    },
+    "brands": {
+      "meta": {
+        "title": "Brands & Materials — SAJIWA",
+        "description": "Thirteen curated brands of stone, wood, aluminium, tile and water fixtures, on show in Semarang."
+      },
+      "hero": {
+        "kicker": "12 curated brands",
+        "title": "Brands & Materials",
+        "description": "Stone, wood, aluminium, tile and water fixtures from brands we trust, each one selected for how it looks, how it feels and how it ages.",
+        "cta": "Request the e-catalogue"
+      },
+      "materialsCta": "Request the e-catalogue",
+      "catalogue": {
+        "kicker": "E-catalogue",
+        "heading": "Request the catalogue",
+        "description": "Our e-catalogues are shared on request. Tell us which brands, materials or rooms you are working on and our team will send the right ones over WhatsApp.",
+        "details": [
+          {
+            "label": "Brands",
+            "value": "12 curated brands"
+          },
+          {
+            "label": "Format",
+            "value": "E-catalogue"
+          },
+          {
+            "label": "Sent via",
+            "value": "WhatsApp"
+          }
+        ],
+        "cta": "Request via WhatsApp",
+        "message": "Hello Sajiwa, I would like to request the e-catalogue.",
+        "secondary": "Book a visit"
+      }
+    },
+    "projects": {
+      "meta": {
+        "title": "Projects — SAJIWA",
+        "description": "Homes, offices and hospitality spaces finished with materials curated by SAJIWA."
+      },
+      "hero": {
+        "kicker": "Selected work",
+        "title": "Projects",
+        "description": "Homes, offices and hospitality spaces across Java, finished with materials curated by Sajiwa."
+      },
+      "closing": {
+        "kicker": "Your project",
+        "heading": "Start with the right material",
+        "description": "Bring your drawings, or simply an idea. We will help you explore, pair and source the materials, then support the project through installation and after-sales.",
+        "cta": "Discuss your project",
+        "message": "Hello Sajiwa, I would like to discuss a project.",
+        "secondary": "Explore brands"
+      }
+    },
+    "showroom": {
+      "meta": {
+        "title": "Showroom — SAJIWA",
+        "description": "Visit the SAJIWA showroom in BSB City, Semarang, by appointment."
+      },
+      "hero": {
+        "kicker": "BSB City, Semarang",
+        "title": "Showroom",
+        "description": "A gallery of materials in Semarang. Walk the atrium, touch the stone and sit with our team to shape your project."
+      },
+      "featureCta": "Plan your visit",
+      "visit": {
+        "kicker": "Visit",
+        "heading": "Visit by appointment",
+        "description": "We welcome visitors by appointment, so a consultant can be with you throughout. Send us a message on WhatsApp and we will arrange a time.",
+        "labels": {
+          "address": "Address",
+          "hours": "Opening",
+          "contact": "Contact"
+        },
+        "address": "SAJIWA Showroom, BSB Drive, Semarang",
+        "hours": "By appointment",
+        "directions": "Get directions"
+      },
+      "featureHeading": "Explore",
+      "spacesTitle": "Spaces"
+    },
+    "events": {
+      "meta": {
+        "title": "Talks & Events — SAJIWA",
+        "description": "Founder talks, material launches and design evenings at the SAJIWA showroom in Semarang."
+      },
+      "hero": {
+        "kicker": "Agenda",
+        "title": "Talks & Events",
+        "description": "Talks, tours and evenings at Sajiwa, where architects, designers and homeowners meet around materials."
+      },
+      "pastCta": "Past events",
+      "recap": {
+        "kicker": "Past event · Recap",
+        "title": "Arsitektour SAJIWA",
+        "description": "A walk through the architecture of the Sajiwa building, guided by Ady Putra, with conversations about space and material along the way.",
+        "labels": {
+          "date": "Date",
+          "host": "Guided by"
+        },
+        "date": "21 November 2026",
+        "host": "Ady Putra"
+      },
+      "follow": {
+        "kicker": "Stay informed",
+        "heading": "New talks are announced on Instagram",
+        "description": "Follow @bysajiwa for upcoming dates, or send us a message and we will let you know about the next event.",
+        "cta": "Follow @bysajiwa",
+        "secondary": "Message us",
+        "message": "Hello Sajiwa, please let me know about upcoming talks and events."
+      }
+    }
+  }
+}
