@@ -1,13 +1,27 @@
 "use client";
 
-import { Suspense, use, useEffect, useMemo, useRef } from "react";
+import { Suspense, use, useEffect, useMemo, useRef, type RefObject } from "react";
 import { Canvas, invalidate, useFrame, useThree } from "@react-three/fiber";
 import { Html } from "@react-three/drei";
 import * as THREE from "three";
+import { setConsoleFunction } from "three";
 import { MAP_SIZE, M_PER_UNIT, SCENE, SITE } from "./data";
 import { BUILDING_HEIGHT_M, SajiwaBuilding } from "./SajiwaBuilding";
 import { PlacePin, SitePin, type ActiveId } from "./LocationMap";
 import { preloadMapBitmap } from "./preload";
+
+/*
+ * r3f 9.8 (latest) still creates a THREE.Clock for its store, which three
+ * r183+ reports as deprecated on every canvas mount. Nothing in this app can
+ * act on it, so only that notice is dropped; every other three.js message is
+ * printed as three would. Remove once r3f moves to THREE.Timer.
+ */
+setConsoleFunction((type, message, ...params) => {
+  if (message.startsWith("THREE.Clock:")) return;
+  const trace = params[0] as { isStackTrace?: boolean; getError?: (m: string) => Error } | undefined;
+  if (trace?.isStackTrace && trace.getError) console[type](trace.getError(message));
+  else console[type](message, ...params);
+});
 
 type ScenePlace = {
   name: string;
@@ -26,6 +40,14 @@ type Props = {
   reducedMotion: boolean;
   /** Called after the first frame has been drawn (fade the canvas in then). */
   onReady?: () => void;
+  /**
+   * Element the HTML pins are appended to: the map box around the canvas.
+   * Without it each pin first attaches next to the canvas, then moves to r3f's
+   * event target once that connects, inside the same commit; moving remounts
+   * the pin's React root mid-render ("synchronously unmount a root" and, on a
+   * fresh mount, a removeChild crash).
+   */
+  pinLayer: RefObject<HTMLElement | null>;
 };
 
 /** Metres → plane units for the showroom model (with exaggeration). */
@@ -40,7 +62,8 @@ const MODEL_SCALE = SITE.exaggeration / M_PER_UNIT;
  * Texture is decoded off-thread (preload.ts) and uploaded + shaders compiled
  * up front (<Warmup>) while the canvas is still invisible.
  */
-export default function MapScene({ places, siteLabel, active, onActive, running, reducedMotion, onReady }: Props) {
+export default function MapScene({ places, siteLabel, active, onActive, running, reducedMotion, onReady, pinLayer }: Props) {
+  const portal = pinLayer as RefObject<HTMLElement>;
   const tilt = running && !reducedMotion;
   return (
     <Canvas
@@ -65,6 +88,7 @@ export default function MapScene({ places, siteLabel, active, onActive, running,
           <Html
             position={[SITE.position[0], SITE.position[1], (BUILDING_HEIGHT_M + 3) * MODEL_SCALE]}
             center
+            portal={portal}
             zIndexRange={[30, 20]}
             wrapperClass="pointer-events-none"
           >
@@ -80,6 +104,7 @@ export default function MapScene({ places, siteLabel, active, onActive, running,
               key={i}
               position={[p.position[0], p.position[1], 0.005]}
               center
+              portal={portal}
               zIndexRange={[19, 0]}
               wrapperClass="pointer-events-none"
             >

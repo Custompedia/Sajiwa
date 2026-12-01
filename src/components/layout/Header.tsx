@@ -48,8 +48,12 @@ export function Header({ lang, nav }: Props) {
     if (next) {
       lenis.current?.stop();
       const target = Math.min(window.innerHeight - 48, 760);
-      gsap.fromTo(el, { height: BAR_H, borderRadius: 28 }, { height: target, borderRadius: 32, duration: 0.85, ease: "power3.inOut" });
-      gsap.fromTo(".menu-item", { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, stagger: 0.05, duration: 0.7, delay: 0.35, ease: "power3.out" });
+      // The links are laid out at the open size up front, so the growing card only
+      // uncovers them: tied to the animated height they slid down ~100px while fading in.
+      gsap.set("#site-menu", { height: target - BAR_H });
+      // From the current height, so reopening mid-close carries on instead of snapping shut.
+      gsap.to(el, { height: target, borderRadius: 32, duration: 0.85, ease: "power3.inOut" });
+      gsap.fromTo(".menu-item", { yPercent: 110 }, { yPercent: 0, opacity: 1, stagger: 0.05, duration: 0.7, delay: 0.35, ease: "power3.out" });
       gsap.fromTo(".menu-foot", { opacity: 0 }, { opacity: 1, duration: 0.6, delay: 0.6 });
     } else {
       lenis.current?.start();
@@ -127,7 +131,7 @@ export function Header({ lang, nav }: Props) {
           </div>
 
           {/* dropdown card content */}
-          <nav id="site-menu" aria-hidden={!open} className="flex h-[calc(100%-3.5rem)] flex-col items-center justify-between px-6 pt-6 pb-8">
+          <nav id="site-menu" aria-hidden={!open} className="flex flex-col items-center justify-between px-6 pt-6 pb-8">
             <Logotype className="menu-foot h-6 w-auto text-taupe-light opacity-0" />
             <ul className="flex flex-col items-center gap-1">
               {links.map(([key, href]) => {

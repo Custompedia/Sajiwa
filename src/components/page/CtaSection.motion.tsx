@@ -3,7 +3,7 @@
 import { gsap, reveal, SplitText, textHidden, textShown } from "@/lib/gsap";
 import { scoped } from "@/components/motion/scoped";
 
-export const CtaMotion = scoped(() => {
+export const CtaMotion = scoped((root) => {
   gsap
     .timeline({ scrollTrigger: { trigger: ".cta-trigger", start: "top 70%" } })
     .fromTo(".cta-image", { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", ...reveal.rise }, 0)
@@ -18,6 +18,8 @@ export const CtaMotion = scoped(() => {
     ease: "power2.out",
     scrollTrigger: { trigger: ".cta-heading", start: "top 85%" },
   });
+  // the details list is optional (events/projects pages have none)
+  if (!root.querySelector(".cta-row")) return;
   gsap.from(".cta-row", {
     opacity: 0,
     x: "-1rem",

@@ -81,6 +81,7 @@ const MOBILE_MASK = "linear-gradient(to bottom, transparent, #000 14%, #000 86%,
  */
 export function LocationMap({ kicker, heading, description, cta, places, siteLabel }: Props) {
   const section = useRef<HTMLElement>(null);
+  const mapBox = useRef<HTMLDivElement>(null);
   const isDesktop = useMedia(DESKTOP);
   const reducedMotion = useMedia(REDUCED);
   const [active, setActive] = useState<ActiveId>(null);
@@ -186,6 +187,7 @@ export function LocationMap({ kicker, heading, description, cta, places, siteLab
 
       {/* ≥ 1121px: 3D map, mounted only on desktop once the section is near */}
       <div
+        ref={mapBox}
         aria-hidden
         className={`absolute top-1/2 right-[-3vw] z-0 aspect-video w-[70vw] -translate-y-1/2 overflow-hidden rounded-[1.25rem] transition-opacity duration-1000 ease-(--ease-sajiwa) max-[1120px]:hidden ${
           ready ? "opacity-100" : "opacity-0"
@@ -201,6 +203,7 @@ export function LocationMap({ kicker, heading, description, cta, places, siteLab
             running={inView}
             reducedMotion={reducedMotion}
             onReady={onReady}
+            pinLayer={mapBox}
           />
         )}
       </div>

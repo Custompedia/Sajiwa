@@ -55,7 +55,7 @@ function planarUV(g: THREE.BufferGeometry, metresPerTile: number) {
 
 /** Flattened low-poly blob for planting. */
 function blob(at: V3, r: number, squash = 0.75) {
-  const g = new THREE.IcosahedronGeometry(r, 0).toNonIndexed();
+  const g = new THREE.IcosahedronGeometry(r, 0); // already non-indexed, like the slabs
   g.scale(1, 1, squash);
   g.rotateZ(at[0] * 1.7 + at[1]);
   g.translate(...at);
