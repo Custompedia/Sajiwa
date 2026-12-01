@@ -6,19 +6,35 @@ import { pageMetadata } from "@/lib/site";
 import { whatsappHref } from "@/lib/contact";
 import { PageShell } from "@/components/page/PageShell";
 import { PageHero } from "@/components/page/PageHero";
-import { CtaSection } from "@/components/page/CtaSection";
-import { FeatureSection } from "@/components/home/FeatureSection";
-import { OptionsSection } from "@/components/home/OptionsSection";
-import { Walkthrough } from "@/components/home/Walkthrough";
+import { BigStatement } from "@/components/page/BigStatement";
+import { ShowroomProducts } from "@/components/page/ShowroomProducts";
 
-const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=SAJIWA+BSB+City+Semarang";
+/** Filter ids, index-matched to materials.items (stone, wood, aluminium, tiles & terrazzo, bath & water). */
+const FAMILIES = ["stone", "wood", "aluminium", "terrazzo", "water"];
 
-const SPACES = [
-  "/home/dim/entrance.webp",
-  "/home/dim/atrium-stairs.webp",
-  "/home/dim/stone-gallery.webp",
-  "/home/dim/material-library.webp",
-  "/home/dim/meeting-room.webp",
+/*
+ * Index-matched to pages.showroom.products.items. Photos of the pieces in the
+ * showroom (Drive "Showroom Sajiwa"). `brand` is an index into brandList.items,
+ * set only where the photo shows the brand's label (Astral, Forise, Daalderop)
+ * or the brand is the only one listed for that material (Madana: terrazzo).
+ */
+const PRODUCTS: { image: string; family: number; brand?: number; position?: string }[] = [
+  { image: "/home/showroom/products/slate-slab.webp", family: 0 },
+  { image: "/home/showroom/products/wave-slab.webp", family: 0 },
+  { image: "/home/showroom/products/marble-table.webp", family: 0 },
+  { image: "/home/showroom/products/veneer-rack.webp", family: 0 },
+  { image: "/home/showroom/products/black-gold-wall.webp", family: 0, position: "50% 30%" },
+  { image: "/home/showroom/products/marble-shelf.webp", family: 0, position: "50% 35%" },
+  { image: "/home/showroom/products/perforated-panel.webp", family: 1 },
+  { image: "/home/showroom/products/media-wall.webp", family: 1, position: "50% 35%" },
+  { image: "/home/showroom/products/oak-doors.webp", family: 1 },
+  { image: "/home/showroom/products/astral-window.webp", family: 2, brand: 0 },
+  { image: "/home/showroom/products/forise-doors.webp", family: 2, brand: 11, position: "50% 60%" },
+  { image: "/home/showroom/products/glass-partition.webp", family: 2 },
+  { image: "/home/showroom/products/terrazzo-floor.webp", family: 3, brand: 3 },
+  { image: "/home/showroom/products/inlaid-terrazzo.webp", family: 3, brand: 3, position: "50% 70%" },
+  { image: "/home/showroom/products/water-heaters.webp", family: 4, brand: 9, position: "50% 30%" },
+  { image: "/home/showroom/products/floor-taps.webp", family: 4, position: "50% 60%" },
 ];
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/showroom">): Promise<Metadata> {
@@ -28,13 +44,13 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/showroom">
   return pageMetadata({ lang, page: "showroom", title: meta.title, description: meta.description });
 }
 
-/** Showroom: feature → five spaces → walkthrough → visit info. */
+/** Showroom: hero → what is on display (statement + filterable product grid) → book a visit. */
 export default async function ShowroomPage({ params }: PageProps<"/[lang]/showroom">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const t = await getDictionary(lang);
   const p = t.pages.showroom;
-  const book = whatsappHref(t.whatsapp.message);
+  const families = t.materials.items;
 
   return (
     <PageShell lang={lang} t={t}>
@@ -43,41 +59,38 @@ export default async function ShowroomPage({ params }: PageProps<"/[lang]/showro
         kicker={p.hero.kicker}
         title={p.hero.title}
         description={p.hero.description}
-        cta={{ href: book, label: t.whatsapp.label, external: true }}
+        cta={{ href: whatsappHref(t.whatsapp.message), label: t.whatsapp.label, external: true }}
       />
-      <FeatureSection
-        id="Showroom"
-        background="/home/showroom/gallery.webp"
-        card="/home/intro/lobby.webp"
-        kicker={t.showroomFeature.kicker}
-        heading={p.featureHeading}
-        description={t.showroomFeature.description}
-        cta={{ href: "#Visit", label: p.featureCta }}
-        flip
+      <BigStatement
+        id="OnDisplay"
+        kicker={p.intro.kicker}
+        title={p.intro.title}
+        text={p.intro.text}
+        link={{ href: whatsappHref(p.intro.message), label: p.intro.cta, external: true }}
       />
-      <OptionsSection
-        id="ShowroomOptions"
-        items={t.showroomOptions.items.map((it, i) => ({ ...it, image: SPACES[i] }))}
-        bigTitle={p.spacesTitle}
-        stat={t.showroomOptions.stat}
-        cta={{ href: book, label: t.showroomOptions.cta, external: true }}
+      <ShowroomProducts
+        id="Products"
+        filters={[{ id: "all", label: p.products.all }, ...families.map((f, i) => ({ id: FAMILIES[i], label: f.name }))]}
+        products={p.products.items.map((item, i) => {
+          const { image, family, brand, position } = PRODUCTS[i];
+          const material = families[family].name;
+          return {
+            ...item,
+            image,
+            position,
+            category: FAMILIES[family],
+            meta: brand === undefined ? material : `${material} · ${t.brandList.items[brand].name}`,
+          };
+        })}
+        t={p.products}
       />
-      <Walkthrough t={t.walkthrough} />
-      <CtaSection
+      <BigStatement
         id="Visit"
-        tone="dark"
-        image="/home/values/exterior-side.webp"
-        imageAlt="SAJIWA showroom, BSB City Semarang"
-        kicker={p.visit.kicker}
-        heading={p.visit.heading}
-        description={p.visit.description}
-        details={[
-          { label: p.visit.labels.address, value: p.visit.address },
-          { label: p.visit.labels.hours, value: p.visit.hours },
-          { label: p.visit.labels.contact, value: "WhatsApp +62 822-6039-3160" },
-        ]}
-        primary={{ href: book, label: t.whatsapp.label, external: true }}
-        secondary={{ href: MAPS_URL, label: p.visit.directions, external: true }}
+        tone="taupe"
+        kicker={p.closing.kicker}
+        title={p.closing.title}
+        text={p.closing.text}
+        link={{ href: whatsappHref(t.whatsapp.message), label: t.whatsapp.label, external: true }}
       />
     </PageShell>
   );

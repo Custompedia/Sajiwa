@@ -1,17 +1,113 @@
 {
-  "/home/brands/bg.webp": {
-    "w": 1600,
-    "h": 2400,
+  "/home/about/arrival.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/home/about/bench.webp": {
+    "w": 1200,
+    "h": 1200,
+    "v": [
+      640
+    ]
+  },
+  "/home/about/consultation.webp": {
+    "w": 1200,
+    "h": 1600,
+    "v": [
+      640
+    ]
+  },
+  "/home/about/entrance.webp": {
+    "w": 1200,
+    "h": 1600,
+    "v": [
+      640
+    ]
+  },
+  "/home/about/facade.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/home/about/inside.webp": {
+    "w": 2000,
+    "h": 1295,
+    "v": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/home/about/mark.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/home/about/meeting.webp": {
+    "w": 1200,
+    "h": 1200,
+    "v": [
+      640
+    ]
+  },
+  "/home/about/samples.webp": {
+    "w": 1200,
+    "h": 1600,
+    "v": [
+      640
+    ]
+  },
+  "/home/about/terrazzo.webp": {
+    "w": 1200,
+    "h": 1200,
+    "v": [
+      640
+    ]
+  },
+  "/home/brands/aluminium.webp": {
+    "w": 1800,
+    "h": 1200,
+    "v": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/home/brands/astral.webp": {
+    "w": 1080,
+    "h": 1350,
+    "v": [
+      640
+    ]
+  },
+  "/home/brands/smartwood.webp": {
+    "w": 1400,
+    "h": 1750,
     "v": [
       640,
       1080
     ]
   },
-  "/home/brands/wall.webp": {
-    "w": 933,
-    "h": 1400,
+  "/home/brands/wood.webp": {
+    "w": 1800,
+    "h": 1890,
     "v": [
-      640
+      640,
+      1080,
+      1600
     ]
   },
   "/home/dim/atrium-stairs.webp": {
@@ -265,6 +361,15 @@
       1080
     ]
   },
+  "/home/services/consultation-gallery.webp": {
+    "w": 1800,
+    "h": 1798,
+    "v": [
+      640,
+      1080,
+      1600
+    ]
+  },
   "/home/showroom/corridor.webp": {
     "w": 2000,
     "h": 1333,
@@ -291,6 +396,118 @@
       1600
     ]
   },
+  "/home/showroom/products/astral-window.webp": {
+    "w": 1162,
+    "h": 1453,
+    "v": [
+      640
+    ]
+  },
+  "/home/showroom/products/black-gold-wall.webp": {
+    "w": 1200,
+    "h": 1500,
+    "v": [
+      640
+    ]
+  },
+  "/home/showroom/products/floor-taps.webp": {
+    "w": 1200,
+    "h": 1500,
+    "v": [
+      640
+    ]
+  },
+  "/home/showroom/products/forise-doors.webp": {
+    "w": 1200,
+    "h": 1500,
+    "v": [
+      640
+    ]
+  },
+  "/home/showroom/products/glass-partition.webp": {
+    "w": 1200,
+    "h": 1500,
+    "v": [
+      640
+    ]
+  },
+  "/home/showroom/products/inlaid-terrazzo.webp": {
+    "w": 1179,
+    "h": 1474,
+    "v": [
+      640
+    ]
+  },
+  "/home/showroom/products/marble-shelf.webp": {
+    "w": 1200,
+    "h": 1500,
+    "v": [
+      640
+    ]
+  },
+  "/home/showroom/products/marble-table.webp": {
+    "w": 1200,
+    "h": 1500,
+    "v": [
+      640
+    ]
+  },
+  "/home/showroom/products/media-wall.webp": {
+    "w": 1200,
+    "h": 1500,
+    "v": [
+      640
+    ]
+  },
+  "/home/showroom/products/oak-doors.webp": {
+    "w": 1200,
+    "h": 1500,
+    "v": [
+      640
+    ]
+  },
+  "/home/showroom/products/perforated-panel.webp": {
+    "w": 1200,
+    "h": 1500,
+    "v": [
+      640
+    ]
+  },
+  "/home/showroom/products/slate-slab.webp": {
+    "w": 1200,
+    "h": 1500,
+    "v": [
+      640
+    ]
+  },
+  "/home/showroom/products/terrazzo-floor.webp": {
+    "w": 1200,
+    "h": 1500,
+    "v": [
+      640
+    ]
+  },
+  "/home/showroom/products/veneer-rack.webp": {
+    "w": 1200,
+    "h": 1500,
+    "v": [
+      640
+    ]
+  },
+  "/home/showroom/products/water-heaters.webp": {
+    "w": 1200,
+    "h": 1500,
+    "v": [
+      640
+    ]
+  },
+  "/home/showroom/products/wave-slab.webp": {
+    "w": 1200,
+    "h": 1500,
+    "v": [
+      640
+    ]
+  },
   "/home/values/exterior-side.webp": {
     "w": 1800,
     "h": 1200,
@@ -309,14 +526,6 @@
       1600
     ]
   },
-  "/home/values/material-profiles.webp": {
-    "w": 1600,
-    "h": 2400,
-    "v": [
-      640,
-      1080
-    ]
-  },
   "/home/values/meeting.webp": {
     "w": 1800,
     "h": 1200,
@@ -332,6 +541,24 @@
     "v": [
       640,
       1080
+    ]
+  },
+  "/home/values/terrace.webp": {
+    "w": 1800,
+    "h": 1350,
+    "v": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/home/walkthrough/stone-gallery.webp": {
+    "w": 1800,
+    "h": 1200,
+    "v": [
+      640,
+      1080,
+      1600
     ]
   }
 }

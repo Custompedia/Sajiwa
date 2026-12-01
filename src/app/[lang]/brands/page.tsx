@@ -6,9 +6,10 @@ import { pageMetadata } from "@/lib/site";
 import { whatsappHref } from "@/lib/contact";
 import { PageShell } from "@/components/page/PageShell";
 import { PageHero } from "@/components/page/PageHero";
-import { CtaSection } from "@/components/page/CtaSection";
-import { BrandList } from "@/components/home/BrandList";
-import { Materials } from "@/components/home/Materials";
+import { BigStatement } from "@/components/page/BigStatement";
+import { ChapterStack } from "@/components/page/ChapterStack";
+import { BrandsIndex } from "@/components/page/BrandsIndex";
+import { BrandsClosing } from "@/components/page/BrandsClosing";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/brands">): Promise<Metadata> {
   const { lang } = await params;
@@ -17,12 +18,44 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/brands">):
   return pageMetadata({ lang, page: "brands", title: meta.title, description: meta.description });
 }
 
-/** Brands & Materials: the 12 brands → material accordion → e-catalogue request. */
+/*
+ * Index-matched to brandList.items. `family` is the brand's index in
+ * materials.items (stone, wood, aluminium, tiles, water); Puffin (paint) has none.
+ * Photos from the brand's own finished projects where the client supplied them
+ * (Astral, Primestone, Smartwood, SKAYU); the others show their material category.
+ */
+const BRANDS: { image: string; family: number | null }[] = [
+  { image: "/home/brands/astral.webp", family: 2 },
+  { image: "/home/projects/concierge.webp", family: 0 },
+  { image: "/home/intro/sign.webp", family: 0 },
+  { image: "/home/materials/terrazzo.webp", family: 3 },
+  { image: "/home/brands/smartwood.webp", family: 1 },
+  { image: "/home/projects/rocher.webp", family: 1 },
+  { image: "/home/showroom/corridor.webp", family: 1 },
+  { image: "/home/values/meeting.webp", family: 1 },
+  { image: "/home/intro/louver-stair.webp", family: 1 },
+  { image: "/home/materials/faucet.webp", family: 4 },
+  { image: "/home/intro/lobby.webp", family: null },
+  { image: "/home/dim/meeting-room.webp", family: 2 },
+];
+
+/** Index-matched to materials.items. */
+const MATERIAL_IMAGES = [
+  "/home/dim/stone-gallery.webp",
+  "/home/brands/wood.webp",
+  "/home/brands/aluminium.webp",
+  "/home/materials/terrazzo-wall.webp",
+  "/home/projects/padma.webp",
+];
+
+/** Brands & Materials: statement → brand index → one chapter per material → visit / e-catalogue. */
 export default async function BrandsPage({ params }: PageProps<"/[lang]/brands">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const t = await getDictionary(lang);
   const p = t.pages.brands;
+  const b = t.brandList;
+  const m = t.materials;
 
   return (
     <PageShell lang={lang} t={t}>
@@ -33,18 +66,38 @@ export default async function BrandsPage({ params }: PageProps<"/[lang]/brands">
         description={p.hero.description}
         cta={{ href: "#catalogue", label: p.hero.cta }}
       />
-      <BrandList lang={lang} t={t.brandList} />
-      <Materials t={{ ...t.materials, cta: p.materialsCta }} ctaHref="#catalogue" />
-      <CtaSection
+      <BigStatement
+        id="Curation"
+        kicker={b.kicker}
+        title={b.heading}
+        text={b.description}
+        link={{ href: whatsappHref(b.message), label: b.cta, external: true }}
+      />
+      <BrandsIndex
+        id="Brands"
+        brands={b.items.map((item, i) => ({ ...item, image: BRANDS[i].image }))}
+        t={{ itemCta: b.itemCta, itemMessage: b.itemMessage }}
+      />
+      <ChapterStack
+        id="Materials"
+        kicker={m.kicker}
+        tone="charcoal"
+        chapters={m.items.map((item, i) => ({
+          title: item.name,
+          tag: b.items.filter((_, k) => BRANDS[k].family === i).map((brand) => brand.name).join(" · "),
+          text: item.text,
+          image: MATERIAL_IMAGES[i],
+          link: { href: whatsappHref(m.message.replace("{material}", item.name)), label: m.cta, external: true },
+        }))}
+      />
+      <BrandsClosing
         id="catalogue"
-        tone="dark"
-        image="/home/materials/samples.webp"
-        kicker={p.catalogue.kicker}
-        heading={p.catalogue.heading}
-        description={p.catalogue.description}
-        details={p.catalogue.details}
-        primary={{ href: whatsappHref(p.catalogue.message), label: p.catalogue.cta, external: true }}
-        secondary={{ href: whatsappHref(t.whatsapp.message), label: p.catalogue.secondary, external: true }}
+        image="/home/dim/entrance.webp"
+        kicker={p.closing.kicker}
+        title={p.closing.title}
+        text={p.closing.text}
+        primary={{ href: whatsappHref(b.message), label: p.closing.cta }}
+        secondary={{ href: whatsappHref(t.whatsapp.message), label: p.closing.secondary }}
       />
     </PageShell>
   );
