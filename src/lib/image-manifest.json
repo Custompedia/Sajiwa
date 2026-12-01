@@ -279,11 +279,67 @@
       1080
     ]
   },
+  "/home/materials/catalogue-hero.webp": {
+    "w": 2000,
+    "h": 1125,
+    "v": [
+      640,
+      1080,
+      1600
+    ]
+  },
   "/home/materials/faucet.webp": {
     "w": 953,
     "h": 1400,
     "v": [
       640
+    ]
+  },
+  "/home/materials/gallery/black-and-gold-stone-wall.webp": {
+    "w": 1400,
+    "h": 1400,
+    "v": [
+      640,
+      1080
+    ]
+  },
+  "/home/materials/gallery/interior-door-range.webp": {
+    "w": 1400,
+    "h": 1400,
+    "v": [
+      640,
+      1080
+    ]
+  },
+  "/home/materials/gallery/perforated-timber-wall-panel.webp": {
+    "w": 1040,
+    "h": 1040,
+    "v": [
+      640
+    ]
+  },
+  "/home/materials/gallery/pictorial-terrazzo-floor.webp": {
+    "w": 1400,
+    "h": 1400,
+    "v": [
+      640,
+      1080
+    ]
+  },
+  "/home/materials/gallery/stone-veneer-rack.webp": {
+    "w": 1400,
+    "h": 1400,
+    "v": [
+      640,
+      1080
+    ]
+  },
+  "/home/materials/gallery/timber-media-wall.webp": {
+    "w": 1400,
+    "h": 1400,
+    "v": [
+      640,
+      1080
     ]
   },
   "/home/materials/panels.webp": {
@@ -370,6 +426,86 @@
       1600
     ]
   },
+  "/home/showroom/arrival-facade.webp": {
+    "w": 1800,
+    "h": 1063,
+    "v": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/home/showroom/arrival-sign.webp": {
+    "w": 1800,
+    "h": 1012,
+    "v": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/home/showroom/arrival-stair.webp": {
+    "w": 1800,
+    "h": 1350,
+    "v": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/home/showroom/atrium-descent.webp": {
+    "w": 1800,
+    "h": 1012,
+    "v": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/home/showroom/atrium-doors.webp": {
+    "w": 1800,
+    "h": 1235,
+    "v": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/home/showroom/atrium-garden.webp": {
+    "w": 1800,
+    "h": 1012,
+    "v": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/home/showroom/atrium-hall.webp": {
+    "w": 1800,
+    "h": 1013,
+    "v": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/home/showroom/atrium-profiles.webp": {
+    "w": 1800,
+    "h": 1012,
+    "v": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/home/showroom/atrium-tree.webp": {
+    "w": 1300,
+    "h": 732,
+    "v": [
+      640,
+      1080
+    ]
+  },
   "/home/showroom/corridor.webp": {
     "w": 2000,
     "h": 1333,
@@ -390,6 +526,33 @@
   "/home/showroom/gallery.webp": {
     "w": 2000,
     "h": 1251,
+    "v": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/home/showroom/lounge-counter.webp": {
+    "w": 1800,
+    "h": 1012,
+    "v": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/home/showroom/lounge-fern.webp": {
+    "w": 1800,
+    "h": 1012,
+    "v": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/home/showroom/lounge-table.webp": {
+    "w": 1800,
+    "h": 1012,
     "v": [
       640,
       1080,
@@ -506,6 +669,60 @@
     "h": 1500,
     "v": [
       640
+    ]
+  },
+  "/home/showroom/stone-bench.webp": {
+    "w": 1800,
+    "h": 1012,
+    "v": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/home/showroom/stone-rack.webp": {
+    "w": 1800,
+    "h": 1012,
+    "v": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/home/showroom/stone-slabs.webp": {
+    "w": 1800,
+    "h": 1012,
+    "v": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/home/showroom/wood-media-wall.webp": {
+    "w": 1800,
+    "h": 1012,
+    "v": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/home/showroom/wood-meeting.webp": {
+    "w": 1800,
+    "h": 1012,
+    "v": [
+      640,
+      1080,
+      1600
+    ]
+  },
+  "/home/showroom/wood-shelf.webp": {
+    "w": 1800,
+    "h": 1012,
+    "v": [
+      640,
+      1080,
+      1600
     ]
   },
   "/home/values/exterior-side.webp": {

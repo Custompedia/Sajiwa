@@ -6,7 +6,8 @@
   "nav": {
     "home": "Beranda",
     "about": "Tentang",
-    "brands": "Brand & Material",
+    "brands": "Brand",
+    "materials": "Material",
     "projects": "Proyek",
     "showroom": "Showroom",
     "events": "Talks & Events",
@@ -86,7 +87,6 @@
   "materials": {
     "kicker": "Material",
     "cta": "Minta e-katalog",
-    "message": "Halo Sajiwa, saya ingin meminta e-katalog untuk {material}.",
     "items": [
       {
         "name": "Batu & Granit",
@@ -122,6 +122,121 @@
           "Pemanas air dan fixture yang dipilih agar tenang di ruang yang sudah jadi.",
           "Tanyakan kepada tim kami model yang sesuai dengan kebutuhan air di rumah Anda."
         ]
+      }
+    ]
+  },
+  "products": {
+    "title": "Dipamerkan",
+    "filterLabel": "Saring menurut material",
+    "all": "Semua",
+    "count": "{n} produk",
+    "countOne": "1 produk",
+    "cta": "Tanyakan produk ini",
+    "message": "Halo Sajiwa, saya ingin tahu lebih lanjut tentang {product} di showroom Anda.",
+    "ask": "Tanya via WhatsApp",
+    "sample": "Minta sampel",
+    "sampleMessage": "Halo Sajiwa, saya ingin meminta sampel {product}.",
+    "visit": "Jadwalkan kunjungan",
+    "visitMessage": "Halo Sajiwa, saya ingin menjadwalkan kunjungan untuk melihat {product}.",
+    "breadcrumb": "Navigasi halaman",
+    "specs": "Spesifikasi",
+    "specLabels": {
+      "finish": "Finishing",
+      "size": "Ukuran",
+      "variants": "Varian",
+      "technical": "Teknis"
+    },
+    "listen": "Dengarkan kisahnya",
+    "pause": "Jeda kisahnya",
+    "gallery": "Foto {n} dari {total}",
+    "related": "Lainnya di {family}",
+    "back": "Kembali ke katalog",
+    "items": [
+      {
+        "name": "Lembaran batu berurat karat",
+        "text": "Lembaran setinggi ruang dengan urat karat, emas, dan abu-abu, berdiri tegak agar polanya terbaca seperti kelak di dinding.",
+        "alt": "Lembaran batu setinggi ruang dengan urat karat, emas, dan abu-abu"
+      },
+      {
+        "name": "Lembaran batu bermotif gelombang",
+        "text": "Batu abu-abu kecokelatan dengan guratan gelap yang mengalir, tampil setinggi aslinya di ujung galeri batu tempat cahaya alami jatuh.",
+        "alt": "Lembaran batu abu-abu kecokelatan setinggi ruang dengan guratan gelap mengalir"
+      },
+      {
+        "name": "Meja berlapis batu merah",
+        "text": "Meja rapat panjang berlapis batu merah tua berurat putih, di bawah dinding dan plafon kayu. Duduk di sana dan lihat batunya dari dekat.",
+        "alt": "Meja rapat panjang berlapis batu merah berurat putih"
+      },
+      {
+        "name": "Rak veneer batu",
+        "text": "Lembaran batu tipis bernuansa tembaga dan batu sabak, dipasang miring di rak bercahaya agar teksturnya bisa dibandingkan berdampingan.",
+        "alt": "Lembaran batu tipis dipasang miring di rak bercahaya",
+        "galleryAlt": ["Lembaran batu tipis abu-abu, tembaga, dan slate yang disusun miring di rak berlampu"]
+      },
+      {
+        "name": "Dinding batu hitam keemasan",
+        "text": "Batu gelap berurat emas melapisi dinding masuk di belakang tulisan SAJIWA, tampil setinggi aslinya di bawah cahaya alami.",
+        "alt": "Dinding batu hitam berurat emas di belakang huruf SAJIWA",
+        "galleryAlt": ["Huruf SAJIWA di dinding batu hitam berurat emas, di samping kaca pintu masuk"]
+      },
+      {
+        "name": "Rak batu merah",
+        "text": "Rak kayu di antara kolom batu merah berurat yang menyala dari dalam, dengan baki dan kotak batu kecil di meja bawahnya.",
+        "alt": "Rak kayu di antara kolom batu merah berurat yang menyala"
+      },
+      {
+        "name": "Panel dinding kayu berlubang",
+        "text": "Panel kayu dengan kisi lubang halus melapisi ruang kayu dan membingkai rak terbuka dari kayu yang sama.",
+        "alt": "Panel dinding kayu berlubang di samping rak kayu",
+        "galleryAlt": ["Detail panel kayu dengan kisi lubang halus"]
+      },
+      {
+        "name": "Dinding media kayu",
+        "text": "Rak, kabinet rendah, dan panel berlubang dari satu jenis kayu, dengan lampu hangat di bawah setiap rak: satu dinding furnitur utuh untuk dinilai sekaligus.",
+        "alt": "Dinding media kayu dengan rak bercahaya dan panel berlubang",
+        "galleryAlt": ["Dinding media kayu dilihat dari depan: rak berlampu dengan piringan hitam di atas televisi"]
+      },
+      {
+        "name": "Pintu kayu setinggi plafon",
+        "text": "Deretan pintu kayu dari lantai hingga plafon dengan gagang perunggu, disorot dari atas agar seratnya terlihat sepanjang daun pintu.",
+        "alt": "Deretan pintu kayu setinggi plafon dengan gagang perunggu"
+      },
+      {
+        "name": "Sistem jendela aluminium",
+        "text": "Jendela aluminium berbingkai hitam di pintu masuk, dengan label Astral di dinding sampingnya. Buka dan tutup sendiri jendelanya.",
+        "alt": "Bingkai jendela aluminium hitam dengan label Astral di sampingnya"
+      },
+      {
+        "name": "Koleksi pintu interior",
+        "text": "Daun pintu berjajar dalam bingkai ramping, dari kaca bening dan kaca bergaris hingga panel bertekstur dan pintu hitam polos, masing-masing dengan label modelnya.",
+        "alt": "Deretan pintu interior berbingkai ramping, kaca dan polos",
+        "galleryAlt": ["Pintu interior berbingkai ramping di antara dinding gelap bertekstur, masing-masing dengan label modelnya"]
+      },
+      {
+        "name": "Partisi kaca berbingkai hitam",
+        "text": "Ruang kaca berbingkai hitam ramping dengan pintu kaca, agar Anda melihat seberapa banyak cahaya yang diteruskan sebuah partisi.",
+        "alt": "Partisi kaca berbingkai hitam ramping di sekeliling ruang rapat"
+      },
+      {
+        "name": "Lantai terrazzo bergambar",
+        "text": "Lantai atrium adalah satu gambar terrazzo besar berwarna kuning, abu-abu, hitam, dan putih, dipoles hingga berkilau lembut.",
+        "alt": "Lantai terrazzo dengan gambar besar berwarna kuning, abu-abu, hitam, dan putih",
+        "galleryAlt": ["Lantai terrazzo bergambar di atrium, kuning, abu-abu, hitam, dan putih, dilihat dari seberang ruang"]
+      },
+      {
+        "name": "Lantai terrazzo bertatah",
+        "text": "Terrazzo gelap bertatah persegi panjang terang, dipoles hingga tanaman di luar terpantul di permukaannya.",
+        "alt": "Lantai terrazzo gelap mengilap bertatah persegi panjang terang"
+      },
+      {
+        "name": "Pemanas air",
+        "text": "Pemanas air Daalderop dalam beberapa ukuran di satu rak, dengan tangki tembaga di sampingnya, agar Anda bisa membandingkan sebelum memilih.",
+        "alt": "Pemanas air Daalderop putih dalam beberapa ukuran dan tangki tembaga di rak"
+      },
+      {
+        "name": "Keran berdiri",
+        "text": "Dua keran berdiri berlapis tembaga dan baja sikat, di atas kerikil dengan latar dinding abu-abu bergurat.",
+        "alt": "Dua keran berdiri berlapis tembaga dan baja sikat"
       }
     ]
   },
@@ -456,6 +571,31 @@
         "secondary": "Jadwalkan kunjungan"
       }
     },
+    "materials": {
+      "meta": {
+        "title": "Material - SAJIWA",
+        "description": "Batu, kayu, aluminium, terrazzo, serta perlengkapan kamar mandi dan air yang dipajang di showroom SAJIWA, Semarang. Setiap material punya halamannya sendiri."
+      },
+      "hero": {
+        "kicker": "Katalog",
+        "title": "Material",
+        "description": "Semua yang dipajang di showroom kami, dikelompokkan menurut materialnya. Buka satu untuk melihatnya lebih dekat, lalu tanyakan atau minta sampelnya.",
+        "cta": "Lihat katalog"
+      },
+      "intro": {
+        "kicker": "Di showroom",
+        "title": "Dilihat, disentuh, lalu dipilih",
+        "text": "Setiap material di bawah ini berdiri di showroom kami dalam ukuran sebenarnya. Buka satu untuk detailnya, tanyakan kepada kami, atau minta sampelnya.",
+        "link": "Lihat brand kami"
+      },
+      "closing": {
+        "kicker": "Kunjungi kami",
+        "title": "Lihat langsung",
+        "text": "Kunjungan dengan janji temu. Sebutkan material yang ingin Anda lihat, dan kami siapkan sebelum Anda datang.",
+        "cta": "Jadwalkan kunjungan"
+      },
+      "familyLink": "Lihat yang dipajang"
+    },
     "projects": {
       "meta": {
         "title": "Proyek - SAJIWA",
@@ -478,115 +618,88 @@
     "showroom": {
       "meta": {
         "title": "Showroom - SAJIWA",
-        "description": "Batu, kayu, sistem aluminium, terrazzo, dan perlengkapan air yang dipamerkan di showroom SAJIWA, BSB City, Semarang. Kunjungan dengan janji temu."
+        "description": "Tur showroom SAJIWA di BSB City, Semarang, ruang demi ruang: kedatangan, atrium, galeri batu, ruang kayu, dan lounge. Kunjungan dengan janji temu."
       },
       "hero": {
         "kicker": "BSB City, Semarang",
         "title": "Showroom",
         "description": "Galeri material di Semarang. Telusuri atrium, sentuh batunya, dan duduk bersama tim kami untuk membentuk proyek Anda."
       },
-      "intro": {
-        "kicker": "Di lantai galeri",
-        "title": "Semua dalam ukuran asli",
-        "text": "Batu, kayu, sistem aluminium, terrazzo, dan perlengkapan air dipajang di showroom seperti kelak di rumah yang sudah jadi. Saring menurut material di bawah, lalu tanyakan produk mana pun melalui WhatsApp.",
-        "cta": "Minta sampel",
-        "message": "Halo Sajiwa, saya ingin meminta sampel material."
+      "opening": {
+        "kicker": "Tempatnya",
+        "title": "Galeri yang Anda telusuri",
+        "text": "SAJIWA bukan lantai toko. Batu, kayu, terrazzo, dan perlengkapan ditata di dalam ruang seperti kelak di rumah, sehingga Anda melihatnya dalam ukuran asli dan di bawah cahaya alami. Kunjungan dengan janji temu, dan seorang konsultan menemani Anda menyusuri setiap ruang."
       },
-      "products": {
-        "title": "Dipamerkan",
-        "filterLabel": "Saring menurut material",
-        "all": "Semua",
-        "count": "{n} produk",
-        "countOne": "1 produk",
-        "cta": "Tanyakan produk ini",
-        "message": "Halo Sajiwa, saya melihat {product} di halaman showroom dan ingin tahu lebih lanjut.",
+      "rooms": {
+        "kicker": "Ruang demi ruang",
+        "inRoom": "Di ruang ini",
         "items": [
           {
-            "name": "Lembaran batu berurat karat",
-            "text": "Lembaran setinggi ruang dengan urat karat, emas, dan abu-abu, berdiri tegak agar polanya terbaca seperti kelak di dinding.",
-            "alt": "Lembaran batu setinggi ruang dengan urat karat, emas, dan abu-abu"
+            "name": "Kedatangan",
+            "text": "Dari jalan, tangga lebar naik di bawah pergola kayu menuju pintu masuk. Di balik kaca, nama SAJIWA berdiri di dinding batu hitam berurat emas.",
+            "alts": [
+              "Gedung SAJIWA dilihat dari jalan: massa batu abu-abu di atas taman",
+              "Tangga lebar di bawah pergola kayu, naik menuju pintu masuk",
+              "Nama SAJIWA di batu hitam berurat emas, di samping jendela berbingkai hitam dan taman"
+            ]
           },
           {
-            "name": "Lembaran batu bermotif gelombang",
-            "text": "Batu abu-abu kecokelatan dengan guratan gelap yang mengalir, tampil setinggi aslinya di ujung galeri batu tempat cahaya alami jatuh.",
-            "alt": "Lembaran batu abu-abu kecokelatan setinggi ruang dengan guratan gelap mengalir"
+            "name": "Atrium",
+            "text": "Satu gambar terrazzo menutupi seluruh lantai, dan tangga lebar naik menuju pohon di dalam taman kaca bundar. Di sepanjang dinding berdiri pintu, kayu, dan finishing yang bisa Anda buka, sentuh, dan bandingkan.",
+            "alts": [
+              "Atrium: lantai terrazzo bergambar, tangga lebar, dan rak finishing di sepanjang dinding",
+              "Memandang ke bawah atrium dari puncak tangga, melewati vas-vas tinggi",
+              "Pohon di dalam taman kaca bundar di samping deretan pintu kayu setinggi plafon",
+              "Lantai atrium yang berlanjut ke taman melalui kaca tinggi",
+              "Deretan pintu interior, dari kaca bergaris hingga hitam polos, di tepi lantai terrazzo",
+              "Rak sampel finishing di samping pintu kaca berbingkai hitam menuju taman"
+            ]
           },
           {
-            "name": "Meja berlapis batu merah",
-            "text": "Meja rapat panjang berlapis batu merah tua berurat putih, di bawah dinding dan plafon kayu. Duduk di sana dan lihat batunya dari dekat.",
-            "alt": "Meja rapat panjang berlapis batu merah berurat putih"
+            "name": "Galeri Batu",
+            "text": "Batu alam berdiri tegak dalam lembaran utuh, berdampingan, sehingga setiap motif terbaca seperti kelak di dinding. Lembaran veneer batu tipis tersusun di rak berlampu di sampingnya, siap dibandingkan.",
+            "alts": [
+              "Lembaran batu setinggi ruang dalam warna karat, emas, dan abu-abu, berdiri berdampingan",
+              "Galeri batu dengan bangku kayu dan dinding hidup di ujungnya",
+              "Lembaran batu tipis di rak berlampu, di samping slab bergaris gelap seperti gelombang"
+            ]
           },
           {
-            "name": "Rak veneer batu",
-            "text": "Lembaran batu tipis bernuansa tembaga dan batu sabak, dipasang miring di rak bercahaya agar teksturnya bisa dibandingkan berdampingan.",
-            "alt": "Lembaran batu tipis dipasang miring di rak bercahaya"
+            "name": "Ruang Kayu",
+            "text": "Kayu melapisi dinding dan plafon di sekeliling meja panjang berlapis batu merah. Dinding media berisi rak dan panel berlubang menunjukkan satu jenis kayu yang diolah dengan beberapa cara.",
+            "alts": [
+              "Meja panjang berlapis batu merah di bawah dinding dan plafon kayu",
+              "Dinding media kayu dengan rak berlampu di antara panel berlubang",
+              "Rak kayu terbuka yang dibingkai panel kayu berlubang"
+            ]
           },
           {
-            "name": "Dinding batu hitam keemasan",
-            "text": "Batu gelap berurat emas melapisi dinding masuk di belakang tulisan SAJIWA, tampil setinggi aslinya di bawah cahaya alami.",
-            "alt": "Dinding batu hitam berurat emas di belakang huruf SAJIWA"
-          },
-          {
-            "name": "Rak batu merah",
-            "text": "Rak kayu di antara kolom batu merah berurat yang menyala dari dalam, dengan baki dan kotak batu kecil di meja bawahnya.",
-            "alt": "Rak kayu di antara kolom batu merah berurat yang menyala"
-          },
-          {
-            "name": "Panel dinding kayu berlubang",
-            "text": "Panel kayu dengan kisi lubang halus melapisi ruang kayu dan membingkai rak terbuka dari kayu yang sama.",
-            "alt": "Panel dinding kayu berlubang di samping rak kayu"
-          },
-          {
-            "name": "Dinding media kayu",
-            "text": "Rak, kabinet rendah, dan panel berlubang dari satu jenis kayu, dengan lampu hangat di bawah setiap rak: satu dinding furnitur utuh untuk dinilai sekaligus.",
-            "alt": "Dinding media kayu dengan rak bercahaya dan panel berlubang"
-          },
-          {
-            "name": "Pintu kayu setinggi plafon",
-            "text": "Deretan pintu kayu dari lantai hingga plafon dengan gagang perunggu, disorot dari atas agar seratnya terlihat sepanjang daun pintu.",
-            "alt": "Deretan pintu kayu setinggi plafon dengan gagang perunggu"
-          },
-          {
-            "name": "Sistem jendela aluminium",
-            "text": "Jendela aluminium berbingkai hitam di pintu masuk, dengan label Astral di dinding sampingnya. Buka dan tutup sendiri jendelanya.",
-            "alt": "Bingkai jendela aluminium hitam dengan label Astral di sampingnya"
-          },
-          {
-            "name": "Koleksi pintu interior",
-            "text": "Daun pintu berjajar dalam bingkai ramping, dari kaca bening dan kaca bergaris hingga panel bertekstur dan pintu hitam polos, masing-masing dengan label modelnya.",
-            "alt": "Deretan pintu interior berbingkai ramping, kaca dan polos"
-          },
-          {
-            "name": "Partisi kaca berbingkai hitam",
-            "text": "Ruang kaca berbingkai hitam ramping dengan pintu kaca, agar Anda melihat seberapa banyak cahaya yang diteruskan sebuah partisi.",
-            "alt": "Partisi kaca berbingkai hitam ramping di sekeliling ruang rapat"
-          },
-          {
-            "name": "Lantai terrazzo bergambar",
-            "text": "Lantai atrium adalah satu gambar terrazzo besar berwarna kuning, abu-abu, hitam, dan putih, dipoles hingga berkilau lembut.",
-            "alt": "Lantai terrazzo dengan gambar besar berwarna kuning, abu-abu, hitam, dan putih"
-          },
-          {
-            "name": "Lantai terrazzo bertatah",
-            "text": "Terrazzo gelap bertatah persegi panjang terang, dipoles hingga tanaman di luar terpantul di permukaannya.",
-            "alt": "Lantai terrazzo gelap mengilap bertatah persegi panjang terang"
-          },
-          {
-            "name": "Pemanas air",
-            "text": "Pemanas air Daalderop dalam beberapa ukuran di satu rak, dengan tangki tembaga di sampingnya, agar Anda bisa membandingkan sebelum memilih.",
-            "alt": "Pemanas air Daalderop putih dalam beberapa ukuran dan tangki tembaga di rak"
-          },
-          {
-            "name": "Keran berdiri",
-            "text": "Dua keran berdiri berlapis tembaga dan baja sikat, di atas kerikil dengan latar dinding abu-abu bergurat.",
-            "alt": "Dua keran berdiri berlapis tembaga dan baja sikat"
+            "name": "Lounge",
+            "text": "Di sini kunjungan melambat: meja konter kayu, meja di samping ruang berdinding kaca, dan dinding hidup dari pakis dan lumut. Duduk bersama konsultan, jajarkan sampel, lalu putuskan.",
+            "alts": [
+              "Meja konter kayu dengan vas tanah liat dan ranting berbunga",
+              "Meja kayu di samping partisi kaca berbingkai hitam",
+              "Dinding hidup dari pakis dan lumut di atas tangga kayu"
+            ]
           }
         ]
       },
-      "closing": {
-        "kicker": "Dengan janji temu",
-        "title": "Kunjungi galeri",
-        "text": "Semua yang ada di atas dipamerkan di Jalan Puri Arga Golf, BSB City, Semarang. Sebutkan produk yang ingin Anda lihat dan seorang konsultan akan menemani Anda melihatnya."
+      "visit": {
+        "kicker": "Kunjungi showroom",
+        "address": {
+          "label": "Alamat",
+          "value": "Jalan Puri Arga Golf, BSB City, Semarang",
+          "note": "Di seberang SPBU Pertamina BSB Barat"
+        },
+        "opening": {
+          "label": "Jam kunjungan",
+          "value": "Dengan janji temu",
+          "note": "Seorang konsultan menemani Anda sepanjang kunjungan."
+        },
+        "whatsapp": {
+          "label": "WhatsApp",
+          "note": "Kirim pesan dan kami atur waktunya."
+        }
       }
     },
     "events": {

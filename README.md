@@ -25,8 +25,18 @@ NEXT_DIST_DIR=.next-prod npx next build && NEXT_DIST_DIR=.next-prod npx next sta
 
 ## Struktur
 
-- `src/app/[lang]/` : halaman (home, about, brands, projects, showroom, events).
+- `src/app/[lang]/` : halaman (home, about, brands, materials, projects, showroom, events).
 - `src/i18n/dictionaries/{en,id}.json` : semua teks. Kedua file harus punya kunci yang sama.
+
+## Halaman material (NFC / QR)
+
+Setiap produk yang dipajang punya halaman sendiri di `/<lang>/materials/<slug>`; URL inilah yang dicetak di stiker NFC dan QR, jadi `slug` di `src/lib/products.ts` tidak boleh diubah setelah dicetak. Katalog `/<lang>/materials` bisa dibuka langsung pada satu kategori: `#stone`, `#wood`, `#aluminium`, `#terrazzo`, `#water`.
+
+Untuk menambah produk: tambahkan entri di `PRODUCTS` (`src/lib/products.ts`) dan teksnya di urutan yang sama di `products.items` kedua kamus. Kolom opsional per produk di kamus, blok di halaman hanya tampil kalau diisi:
+
+- `specs`: `finish`, `size`, `variants`, `technical` (teks bebas, isi hanya dengan data dari SAJIWA).
+- `audio`: path narasi "Dengarkan kisahnya" untuk bahasa itu, misalnya `/audio/id/water-heaters.mp3` (file di `public/`).
+- `galleryAlt`: teks alt foto tambahan; fotonya didaftarkan di `GALLERY` dalam `src/app/[lang]/materials/[slug]/page.tsx`.
 - `src/components/home`, `page`, `layout` : section. Markup ada di Server Component (`Nama.tsx`), animasinya di file klien kecil di sebelahnya (`Nama.motion.tsx`).
 - `src/components/motion/` : `scoped()` (pembungkus klien untuk satu section) dan `queue.ts` (setup animasi dijalankan berurutan, satu section per task, supaya tidak ada tugas panjang saat halaman dimuat).
 - `src/lib/gsap.ts` : GSAP + plugin yang dipakai semua halaman. Plugin khusus satu halaman diimpor di tempat pakainya (contoh: MorphSVG di `home/Introduction.motion.tsx`).

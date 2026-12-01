@@ -75,6 +75,7 @@ export function Header({ lang, nav }: Props) {
     ["home", `/${lang}`],
     ["about", `/${lang}/about`],
     ["brands", `/${lang}/brands`],
+    ["materials", `/${lang}/materials`],
     ["projects", `/${lang}/projects`],
     ["showroom", `/${lang}/showroom`],
     ["events", `/${lang}/events`],

@@ -14,7 +14,7 @@ export const SITE_NAME = "SAJIWA";
 export const OG_IMAGE = { url: "/og.jpg", width: 1200, height: 630, alt: "SAJIWA showroom, BSB City Semarang" };
 
 /** Inner pages, as path segments after the locale ("" is the home page). */
-export const PAGES = ["", "about", "brands", "projects", "showroom", "events"] as const;
+export const PAGES = ["", "about", "brands", "materials", "projects", "showroom", "events"] as const;
 
 const OG_LOCALE: Record<Locale, string> = { en: "en_US", id: "id_ID" };
 
@@ -34,7 +34,7 @@ export function languageAlternates(page: string) {
  * hreflang alternates, Open Graph and Twitter card. Paths are resolved
  * against `metadataBase` (set in app/[lang]/layout.tsx).
  */
-export function pageMetadata({ lang, page, title, description }: { lang: Locale; page: (typeof PAGES)[number]; title: string; description: string }): Metadata {
+export function pageMetadata({ lang, page, title, description }: { lang: Locale; page: (typeof PAGES)[number] | `materials/${string}`; title: string; description: string }): Metadata {
   const url = pagePath(lang, page);
   return {
     title,

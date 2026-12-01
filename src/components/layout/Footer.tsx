@@ -28,6 +28,7 @@ export function Footer({ lang, nav, t, waMessage, bookLabel }: Props) {
   const links = [
     ["about", `/${lang}/about`],
     ["brands", `/${lang}/brands`],
+    ["materials", `/${lang}/materials`],
     ["projects", `/${lang}/projects`],
     ["showroom", `/${lang}/showroom`],
     ["events", `/${lang}/events`],

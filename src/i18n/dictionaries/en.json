@@ -6,7 +6,8 @@
   "nav": {
     "home": "Home",
     "about": "About",
-    "brands": "Brands & Materials",
+    "brands": "Brands",
+    "materials": "Materials",
     "projects": "Projects",
     "showroom": "Showroom",
     "events": "Talks & Events",
@@ -86,7 +87,6 @@
   "materials": {
     "kicker": "Materials",
     "cta": "Request the e-catalogue",
-    "message": "Hello Sajiwa, I would like to request the e-catalogue for {material}.",
     "items": [
       {
         "name": "Stone & Granite",
@@ -122,6 +122,121 @@
           "Water heaters and fixtures chosen to sit quietly in a finished room.",
           "Ask our team which model suits the way your home uses water."
         ]
+      }
+    ]
+  },
+  "products": {
+    "title": "On display",
+    "filterLabel": "Filter by material",
+    "all": "All",
+    "count": "{n} pieces",
+    "countOne": "1 piece",
+    "cta": "Ask about this piece",
+    "message": "Hello Sajiwa, I would like to know more about the {product} in your showroom.",
+    "ask": "Ask on WhatsApp",
+    "sample": "Request a sample",
+    "sampleMessage": "Hello Sajiwa, I would like to request a sample of the {product}.",
+    "visit": "Book a visit",
+    "visitMessage": "Hello Sajiwa, I would like to book a visit to see the {product}.",
+    "breadcrumb": "Breadcrumb",
+    "specs": "Specifications",
+    "specLabels": {
+      "finish": "Finish",
+      "size": "Size",
+      "variants": "Variants",
+      "technical": "Technical"
+    },
+    "listen": "Listen to its story",
+    "pause": "Pause the story",
+    "gallery": "Photo {n} of {total}",
+    "related": "More in {family}",
+    "back": "Back to the catalogue",
+    "items": [
+      {
+        "name": "Rust-veined stone slab",
+        "text": "A full-height slab with rust, gold and grey running through it, stood upright so the pattern reads as it would on a wall.",
+        "alt": "A full-height stone slab veined in rust, gold and grey"
+      },
+      {
+        "name": "Wave-patterned stone slab",
+        "text": "Grey-brown stone crossed by dark, flowing bands, shown at full height at the end of the stone gallery where daylight falls on it.",
+        "alt": "A full-height grey-brown stone slab with dark flowing bands"
+      },
+      {
+        "name": "Red stone table top",
+        "text": "A long meeting table topped in deep red stone with white veins, under timber walls and a timber ceiling. Sit at it and see the stone up close.",
+        "alt": "A long meeting table topped in red stone with white veins"
+      },
+      {
+        "name": "Stone veneer rack",
+        "text": "Thin stone sheets in copper and slate tones, set at an angle on lit shelves so their textures can be compared side by side.",
+        "alt": "Thin stone sheets set at an angle on lit shelves",
+        "galleryAlt": ["Stone veneer sheets in grey, copper and slate, set at an angle on lit shelves"]
+      },
+      {
+        "name": "Black and gold stone wall",
+        "text": "Dark stone with gold veins clads the entrance wall behind the SAJIWA name, shown at full height in daylight.",
+        "alt": "A black stone wall with gold veins behind the SAJIWA letters",
+        "galleryAlt": ["The SAJIWA letters on the black stone wall with gold veins, beside the entrance glass"]
+      },
+      {
+        "name": "Red stone shelving",
+        "text": "Timber shelves set between columns of red veined stone and lit from within, with small stone trays and boxes on the counter below.",
+        "alt": "Timber shelves between lit columns of red veined stone"
+      },
+      {
+        "name": "Perforated timber wall panel",
+        "text": "Timber panels with a fine grid of holes line the wood room and frame open shelves made from the same wood.",
+        "alt": "Perforated timber wall panels beside timber shelves",
+        "galleryAlt": ["Close-up of a timber panel with a fine grid of holes"]
+      },
+      {
+        "name": "Timber media wall",
+        "text": "Shelves, a low cabinet and perforated panels built in one timber, with warm light under each shelf: a whole wall of joinery to judge at once.",
+        "alt": "A timber media wall with lit shelves and perforated panels",
+        "galleryAlt": ["The timber media wall seen straight on: lit shelves with records above a television"]
+      },
+      {
+        "name": "Full-height timber doors",
+        "text": "A run of floor-to-ceiling timber doors with bronze handles, lit from above so the grain shows along their full height.",
+        "alt": "A row of floor-to-ceiling timber doors with bronze handles"
+      },
+      {
+        "name": "Aluminium window system",
+        "text": "Black-framed aluminium windows at the entrance, with the Astral label on the wall beside them. Open and close them yourself.",
+        "alt": "Black aluminium window frames with an Astral label beside them"
+      },
+      {
+        "name": "Interior door range",
+        "text": "Door leaves stand side by side in slim frames, from clear and fluted glass to a textured panel and a solid black door, each with its model label.",
+        "alt": "A row of interior doors in slim frames, glass and solid",
+        "galleryAlt": ["Interior doors in slim frames between textured dark walls, each with its model label"]
+      },
+      {
+        "name": "Black-framed glass partition",
+        "text": "A glass room in slim black frames with a glass door, so you can see how much light a partition lets through.",
+        "alt": "A glass partition in slim black frames around a meeting room"
+      },
+      {
+        "name": "Pictorial terrazzo floor",
+        "text": "The atrium floor is one large terrazzo picture in yellow, grey, black and white, polished to a soft shine.",
+        "alt": "A terrazzo floor with a large picture in yellow, grey, black and white",
+        "galleryAlt": ["The atrium's terrazzo floor picture in yellow, grey, black and white, seen across the room"]
+      },
+      {
+        "name": "Inlaid terrazzo floor",
+        "text": "Dark terrazzo set with pale rectangular inlays, polished so the planting outside reflects in it.",
+        "alt": "A dark polished terrazzo floor with pale rectangular inlays"
+      },
+      {
+        "name": "Water heaters",
+        "text": "Daalderop water heaters in several sizes on one shelf, with a copper tank beside them, so you can compare them before choosing.",
+        "alt": "White Daalderop water heaters in several sizes and a copper tank on a shelf"
+      },
+      {
+        "name": "Freestanding taps",
+        "text": "Two floor-mounted taps in brushed copper and brushed steel, set in gravel against a grooved grey wall.",
+        "alt": "Two floor-mounted taps in brushed copper and brushed steel"
       }
     ]
   },
@@ -456,6 +571,31 @@
         "secondary": "Book a visit"
       }
     },
+    "materials": {
+      "meta": {
+        "title": "Materials - SAJIWA",
+        "description": "Stone, wood, aluminium, terrazzo and bath and water fixtures on display in the SAJIWA showroom in Semarang, each piece with its own page."
+      },
+      "hero": {
+        "kicker": "The catalogue",
+        "title": "Materials",
+        "description": "Everything on display in our showroom, grouped by material. Open a piece to see it up close, then ask about it or request a sample.",
+        "cta": "Browse the catalogue"
+      },
+      "intro": {
+        "kicker": "In the showroom",
+        "title": "Seen, touched, then chosen",
+        "text": "Every piece below stands in our showroom at full size. Open one for its details, ask us about it, or request a sample.",
+        "link": "See our brands"
+      },
+      "closing": {
+        "kicker": "Visit us",
+        "title": "See it in person",
+        "text": "Visits are by appointment. Tell us which pieces you would like to see and we will have them ready before you arrive.",
+        "cta": "Book a visit"
+      },
+      "familyLink": "See the pieces on display"
+    },
     "projects": {
       "meta": {
         "title": "Projects - SAJIWA",
@@ -478,115 +618,88 @@
     "showroom": {
       "meta": {
         "title": "Showroom - SAJIWA",
-        "description": "Stone, timber, aluminium systems, terrazzo and water fittings on display at the SAJIWA showroom in BSB City, Semarang. Visits by appointment."
+        "description": "A tour of the SAJIWA showroom in BSB City, Semarang, room by room: arrival, the atrium, the stone gallery, the wood room and the lounge. Visits by appointment."
       },
       "hero": {
         "kicker": "BSB City, Semarang",
         "title": "Showroom",
         "description": "A gallery of materials in Semarang. Walk the atrium, touch the stone and sit with our team to shape your project."
       },
-      "intro": {
-        "kicker": "On the gallery floor",
-        "title": "Every piece at full scale",
-        "text": "Stone, timber, aluminium systems, terrazzo and water fittings stand in the showroom as they would in a finished home. Filter by material below, then ask about any piece on WhatsApp.",
-        "cta": "Request samples",
-        "message": "Hello Sajiwa, I would like to request material samples."
+      "opening": {
+        "kicker": "The place",
+        "title": "A gallery you walk through",
+        "text": "SAJIWA is not a shop floor. Stone, timber, terrazzo and fittings are set into rooms the way they would sit in a home, so you see them at full size and in daylight. Visits are by appointment, and a consultant walks the rooms with you."
       },
-      "products": {
-        "title": "On display",
-        "filterLabel": "Filter by material",
-        "all": "All",
-        "count": "{n} pieces",
-        "countOne": "1 piece",
-        "cta": "Ask about this piece",
-        "message": "Hello Sajiwa, I saw the {product} on your showroom page and would like to know more.",
+      "rooms": {
+        "kicker": "Room by room",
+        "inRoom": "In this room",
         "items": [
           {
-            "name": "Rust-veined stone slab",
-            "text": "A full-height slab with rust, gold and grey running through it, stood upright so the pattern reads as it would on a wall.",
-            "alt": "A full-height stone slab veined in rust, gold and grey"
+            "name": "Arrival",
+            "text": "From the street, a broad stair climbs under a timber pergola to the entrance. Inside the glass, the SAJIWA name stands on a wall of black and gold stone.",
+            "alts": [
+              "The SAJIWA building from the street: grey stone volumes over a planted base",
+              "A broad stair under a timber pergola, leading up to the entrance",
+              "The SAJIWA name on black stone with gold veins, beside black-framed windows and the garden"
+            ]
           },
           {
-            "name": "Wave-patterned stone slab",
-            "text": "Grey-brown stone crossed by dark, flowing bands, shown at full height at the end of the stone gallery where daylight falls on it.",
-            "alt": "A full-height grey-brown stone slab with dark flowing bands"
+            "name": "The Atrium",
+            "text": "One terrazzo picture covers the whole floor, and a wide stair rises to a tree in a round glass court. Along the walls stand the doors, timber and finishes you can open, touch and compare.",
+            "alts": [
+              "The atrium: a pictorial terrazzo floor, a wide stair and shelves of finishes along the wall",
+              "Looking down the atrium from the top of the stair, past tall vases",
+              "A tree in a round glass court beside a row of full-height timber doors",
+              "The atrium floor running out to the garden through tall glass",
+              "A row of interior doors, from fluted glass to solid black, at the edge of the terrazzo",
+              "Shelves of finish samples beside a black-framed glass door to the garden"
+            ]
           },
           {
-            "name": "Red stone table top",
-            "text": "A long meeting table topped in deep red stone with white veins, under timber walls and a timber ceiling. Sit at it and see the stone up close.",
-            "alt": "A long meeting table topped in red stone with white veins"
+            "name": "Stone Gallery",
+            "text": "Natural stone stands upright in full slabs, side by side, so each pattern reads as it would on a wall. Thin stone veneers sit on lit shelves alongside, ready to compare.",
+            "alts": [
+              "Full-height stone slabs in rust, gold and grey standing side by side",
+              "The stone gallery with a timber bench and a living wall beyond",
+              "Thin stone sheets on lit shelves beside a slab crossed by dark, wave-like bands"
+            ]
           },
           {
-            "name": "Stone veneer rack",
-            "text": "Thin stone sheets in copper and slate tones, set at an angle on lit shelves so their textures can be compared side by side.",
-            "alt": "Thin stone sheets set at an angle on lit shelves"
+            "name": "Wood Room",
+            "text": "Timber lines the walls and ceiling around a long table topped in red stone. A media wall of shelves and perforated panels shows one wood worked several ways.",
+            "alts": [
+              "A long red stone table under timber walls and a timber ceiling",
+              "A timber media wall with lit shelves between perforated panels",
+              "Open timber shelves framed by perforated timber panels"
+            ]
           },
           {
-            "name": "Black and gold stone wall",
-            "text": "Dark stone with gold veins clads the entrance wall behind the SAJIWA name, shown at full height in daylight.",
-            "alt": "A black stone wall with gold veins behind the SAJIWA letters"
-          },
-          {
-            "name": "Red stone shelving",
-            "text": "Timber shelves set between columns of red veined stone and lit from within, with small stone trays and boxes on the counter below.",
-            "alt": "Timber shelves between lit columns of red veined stone"
-          },
-          {
-            "name": "Perforated timber wall panel",
-            "text": "Timber panels with a fine grid of holes line the wood room and frame open shelves made from the same wood.",
-            "alt": "Perforated timber wall panels beside timber shelves"
-          },
-          {
-            "name": "Timber media wall",
-            "text": "Shelves, a low cabinet and perforated panels built in one timber, with warm light under each shelf: a whole wall of joinery to judge at once.",
-            "alt": "A timber media wall with lit shelves and perforated panels"
-          },
-          {
-            "name": "Full-height timber doors",
-            "text": "A run of floor-to-ceiling timber doors with bronze handles, lit from above so the grain shows along their full height.",
-            "alt": "A row of floor-to-ceiling timber doors with bronze handles"
-          },
-          {
-            "name": "Aluminium window system",
-            "text": "Black-framed aluminium windows at the entrance, with the Astral label on the wall beside them. Open and close them yourself.",
-            "alt": "Black aluminium window frames with an Astral label beside them"
-          },
-          {
-            "name": "Interior door range",
-            "text": "Door leaves stand side by side in slim frames, from clear and fluted glass to a textured panel and a solid black door, each with its model label.",
-            "alt": "A row of interior doors in slim frames, glass and solid"
-          },
-          {
-            "name": "Black-framed glass partition",
-            "text": "A glass room in slim black frames with a glass door, so you can see how much light a partition lets through.",
-            "alt": "A glass partition in slim black frames around a meeting room"
-          },
-          {
-            "name": "Pictorial terrazzo floor",
-            "text": "The atrium floor is one large terrazzo picture in yellow, grey, black and white, polished to a soft shine.",
-            "alt": "A terrazzo floor with a large picture in yellow, grey, black and white"
-          },
-          {
-            "name": "Inlaid terrazzo floor",
-            "text": "Dark terrazzo set with pale rectangular inlays, polished so the planting outside reflects in it.",
-            "alt": "A dark polished terrazzo floor with pale rectangular inlays"
-          },
-          {
-            "name": "Water heaters",
-            "text": "Daalderop water heaters in several sizes on one shelf, with a copper tank beside them, so you can compare them before choosing.",
-            "alt": "White Daalderop water heaters in several sizes and a copper tank on a shelf"
-          },
-          {
-            "name": "Freestanding taps",
-            "text": "Two floor-mounted taps in brushed copper and brushed steel, set in gravel against a grooved grey wall.",
-            "alt": "Two floor-mounted taps in brushed copper and brushed steel"
+            "name": "Lounge",
+            "text": "Where the visit slows down: a timber counter, a table beside glass-walled rooms and a living wall of fern and moss. Sit with a consultant, lay the samples side by side and decide.",
+            "alts": [
+              "A timber counter with a clay vase and flowering branches",
+              "A timber table beside black-framed glass partitions",
+              "A living wall of fern and moss above a timber stair"
+            ]
           }
         ]
       },
-      "closing": {
-        "kicker": "By appointment",
-        "title": "Visit the gallery",
-        "text": "Everything above is on display at Jalan Puri Arga Golf, BSB City, Semarang. Tell us which pieces you want to see and a consultant will walk you through them."
+      "visit": {
+        "kicker": "Visit the showroom",
+        "address": {
+          "label": "Address",
+          "value": "Jalan Puri Arga Golf, BSB City, Semarang",
+          "note": "Across from SPBU Pertamina BSB Barat"
+        },
+        "opening": {
+          "label": "Opening",
+          "value": "By appointment",
+          "note": "A consultant is with you throughout."
+        },
+        "whatsapp": {
+          "label": "WhatsApp",
+          "note": "Message us and we will arrange a time."
+        }
       }
     },
     "events": {

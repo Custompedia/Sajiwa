@@ -4,6 +4,7 @@ import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { pageMetadata } from "@/lib/site";
 import { whatsappHref } from "@/lib/contact";
+import { FAMILY_IDS } from "@/lib/products";
 import { PageShell } from "@/components/page/PageShell";
 import { PageHero } from "@/components/page/PageHero";
 import { BigStatement } from "@/components/page/BigStatement";
@@ -87,7 +88,7 @@ export default async function BrandsPage({ params }: PageProps<"/[lang]/brands">
           tag: b.items.filter((_, k) => BRANDS[k].family === i).map((brand) => brand.name).join(" · "),
           text: item.text,
           image: MATERIAL_IMAGES[i],
-          link: { href: whatsappHref(m.message.replace("{material}", item.name)), label: m.cta, external: true },
+          link: { href: `/${lang}/materials#${FAMILY_IDS[i]}`, label: t.pages.materials.familyLink },
         }))}
       />
       <BrandsClosing

@@ -12,7 +12,7 @@ import { Values } from "@/components/home/Values";
 import { Walkthrough } from "@/components/home/Walkthrough";
 import { Services } from "@/components/home/Services";
 import { LocationMap } from "@/components/home/location/LocationMap";
-import { INSTAGRAM_URL, PHONE_E164 } from "@/lib/contact";
+import { INSTAGRAM_URL, MAPS_URL, PHONE_E164 } from "@/lib/contact";
 import { OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site";
 
 /*
@@ -27,8 +27,6 @@ const HERO_VIDEO_MOBILE = [
   { src: "/home/hero-m-av1.mp4", type: 'video/mp4; codecs="av01.0.05M.08"' }, // 0.9 MB
   { src: "/home/hero-m.mp4", type: 'video/mp4; codecs="avc1.640028"' }, // 1.1 MB
 ];
-
-const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=Sajiwa+Gallery+BSB+City+Semarang";
 
 /*
  * Section order follows the reference homepage:
