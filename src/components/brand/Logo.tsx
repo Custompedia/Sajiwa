@@ -33,11 +33,16 @@ export function LogogramOutline({ title, ...props }: Props) {
   );
 }
 
-/** SAJIWA logotype, drawn from public/brand/logotype.svg (only shown inside the open menu). */
+/**
+ * SAJIWA logotype (the official wordmark), drawn from public/brand/logotype.svg.
+ * Each letter is its own <use data-letter>, so it can be staggered like SplitText chars.
+ */
 export function Logotype({ title = "Sajiwa", ...props }: Props) {
   return (
     <svg viewBox={LOGOTYPE.viewBox} fill="currentColor" role="img" aria-label={title} {...props}>
-      <use href={LOGOTYPE.href} />
+      {Array.from({ length: LOGOTYPE.letters }, (_, i) => (
+        <use key={i} href={`${LOGOTYPE.src}#l${i}`} data-letter={i} />
+      ))}
     </svg>
   );
 }

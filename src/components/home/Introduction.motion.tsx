@@ -68,6 +68,7 @@ export const IntroductionMotion = scoped(() => {
       .set(".intro-screen-2", { pointerEvents: "none" }, 5.8)
       .to("#frame1Clip path", { morphSVG: FRAME1.c, duration: 1.5 }, 6)
       .to("#frame2Clip path", { morphSVG: FRAME2.c, duration: 1.5 }, 6)
+      .to(".frame1-c", { opacity: 1, duration: 1.2 }, 6.2)
       .to(".frame1", stack ? { xPercent: 8, yPercent: 40, scale: 0.64, duration: 1.6 } : { xPercent: 18, yPercent: 22, scale: 0.72, duration: 1.6 }, 6)
       .to(".frame2", stack ? { yPercent: 60, opacity: 0, duration: 1.2 } : { yPercent: 40, opacity: 0, duration: 1.4 }, 6)
       .to(".progress-num-2", { y: "-1rem", opacity: 0, duration: 0.4 }, 6.2)

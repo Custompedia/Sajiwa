@@ -1,9 +1,10 @@
 "use client";
 
 import { useRef, useState, type Ref } from "react";
-import { gsap, useGSAP, SplitText, prefersReducedMotion } from "@/lib/gsap";
+import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { useLenis } from "@/components/providers/SmoothScroll";
 import { LOGOGRAM } from "@/components/brand/paths";
+import { Logotype } from "@/components/brand/Logo";
 
 /** One encoding of the intro video; `type` includes the codec so the browser can say if it plays it. */
 type VideoSource = { src: string; type: string };
@@ -21,7 +22,7 @@ type HeroProps = {
   /** Final frame of the video (reduced motion / autoplay blocked). */
   poster: string;
   mobilePoster?: string;
-  /** Big title revealed when the video ends. */
+  /** Accessible text of the big title (drawn as the SAJIWA logotype), revealed when the video ends. */
   title: string;
 };
 
@@ -29,9 +30,11 @@ type HeroProps = {
  * Port of the reference hero, 1:1 in rhythm:
  * 1. Full-screen loader, fake 0→100% counter (2 s, power1.inOut), scrolling locked.
  * 2. Loader fades out (0.5 s, power2.out), the video plays once, scrolling resumes.
- * 3. When the video ends, the big serif title fades up letter by letter
- *    (chars y 2rem→0, 0.9 s, stagger 0.05, power2.out; wrapper 0.8 s).
- * A refresh always replays the intro from the top of the page.
+ * 3. When the video ends, a dark shade settles over the frame and the
+ *    SAJIWA logotype, spanning the content width like the reference's title,
+ *    fades up letter by letter (1.4 s each, stagger 0.22, power2.out: ~2.5 s in all).
+ * A refresh always replays the intro from the top of the page; coming back
+ * through a client-side navigation shows the hero as it was left.
  */
 export function Hero({ src, mobileSrc, poster, mobilePoster, title }: HeroProps) {
   const scope = useRef<HTMLDivElement>(null);
@@ -43,23 +46,59 @@ export function Hero({ src, mobileSrc, poster, mobilePoster, title }: HeroProps)
   const loaderPercent = useRef<HTMLParagraphElement>(null);
   const lenis = useLenis();
   const revealRef = useRef<() => void>(() => {});
+  /*
+   * Where the intro is. Kept in a ref because Next.js hides the page with
+   * <Activity> on navigation instead of unmounting it: the GSAP context below
+   * is reverted on hide and set up again on show, while this ref, the
+   * `loading` state and the <video> (still playing, unseen) all survive.
+   */
+  const intro = useRef<"loading" | "playing" | "done">("loading");
+
+  const isMobile = () => window.matchMedia("(max-width: 600px)").matches;
+  const finalFrame = () => (isMobile() && mobilePoster ? mobilePoster : poster);
 
   useGSAP(
     (_, contextSafe) => {
       const q = gsap.utils.selector(scope);
-      const split = SplitText.create(titleRef.current, { type: "chars" });
-      gsap.set(split.chars, { opacity: 0, y: "2rem" });
+      const letters = gsap.utils.toArray<SVGUseElement>("[data-letter]", titleRef.current);
+      // Revert (hide) keeps ending the intro without touching detached refs; the next setup shows the result.
+      const finishHidden = () => {
+        intro.current = "done";
+      };
 
+      // Shown again after a navigation, intro already over: final state, no replay, scroll left alone.
+      if (intro.current === "done" || prefersReducedMotion()) {
+        intro.current = "done";
+        setLoading(false);
+        const video = videoRef.current;
+        if (video && !video.src) video.poster = finalFrame();
+        gsap.set([titleWrap.current, letters, q(".hero-shade")], { opacity: 1, y: 0 });
+        return () => {
+          revealRef.current = finishHidden;
+        };
+      }
+
+      // y is in the logotype's viewBox units: 30 ≈ a third of a capital, the same
+      // rise relative to the letters as the reference's 2rem on its title.
+      gsap.set(letters, { opacity: 0, y: 30 });
       const revealTitle = contextSafe!(() => {
-        // Letter by letter. "SAJIWA" has 6 letters vs the reference's 14, so the
-        // stagger is longer (0.12 s) to give the same overall reveal length.
+        intro.current = "done";
+        // Letter by letter, slower than the reference's: the logotype letters are
+        // much larger, so a quick rise reads as a jump rather than a reveal.
         gsap
           .timeline()
           .set(titleWrap.current, { opacity: 1 }, 0)
-          .to(split.chars, { opacity: 1, y: 0, duration: 0.9, stagger: 0.12, ease: "power2.out" }, 0)
-          .to(q(".hero-shade"), { opacity: 1, duration: 1.2 }, 0);
+          .to(letters, { opacity: 1, y: 0, duration: 1.4, stagger: 0.22, ease: "power2.out" }, 0)
+          .to(q(".hero-shade"), { opacity: 1, duration: 1.8 }, 0);
       });
       revealRef.current = revealTitle;
+
+      // Shown again while the film is still running: its `ended` event reveals the title.
+      if (intro.current === "playing") {
+        return () => {
+          revealRef.current = finishHidden;
+        };
+      }
 
       // A refresh replays the intro from the top (unless the URL targets a #section).
       if (!window.location.hash) {
@@ -68,20 +107,10 @@ export function Hero({ src, mobileSrc, poster, mobilePoster, title }: HeroProps)
         lenis.current?.scrollTo(0, { immediate: true });
       }
 
-      const isMobile = window.matchMedia("(max-width: 600px)").matches;
       const video = videoRef.current;
-      const finalFrame = isMobile && mobilePoster ? mobilePoster : poster;
-
-      if (prefersReducedMotion()) {
-        if (video) video.poster = finalFrame;
-        setLoading(false);
-        gsap.set([titleWrap.current, split.chars, q(".hero-shade")], { opacity: 1, y: 0 });
-        return;
-      }
-
       lenis.current?.stop();
       if (video) {
-        video.src = pickSource(video, mobileSrc && isMobile ? mobileSrc : src);
+        video.src = pickSource(video, mobileSrc && isMobile() ? mobileSrc : src);
         video.load();
       }
 
@@ -106,17 +135,24 @@ export function Hero({ src, mobileSrc, poster, mobilePoster, title }: HeroProps)
             duration: 0.5,
             ease: "power2.out",
             onComplete: () => {
+              intro.current = "playing";
               setLoading(false);
               lenis.current?.start();
               video?.play().catch(() => {
                 // Autoplay blocked: show the final frame and finish the intro.
-                video.poster = finalFrame;
-                revealTitle();
+                video.poster = finalFrame();
+                revealRef.current();
               });
             },
           });
         },
       });
+
+      return () => {
+        revealRef.current = finishHidden;
+        // Left during the loader (e.g. browser back): never leave the next page with scrolling locked.
+        if (intro.current === "loading") lenis.current?.start();
+      };
     },
     { scope },
   );
@@ -134,7 +170,8 @@ export function Hero({ src, mobileSrc, poster, mobilePoster, title }: HeroProps)
         className="block h-full w-full object-cover object-[50%_58%]"
       />
 
-      <div className="hero-shade pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-linear-to-t from-charcoal/45 to-transparent opacity-0" />
+      {/* Fades in with the title: dims the final frame a little and darkens the bottom so the cream logotype reads clearly. */}
+      <div className="hero-shade pointer-events-none absolute inset-0 bg-linear-to-t from-charcoal/70 via-charcoal/30 via-45% to-charcoal/15 opacity-0" />
 
       {loading && (
         <div className="loader fixed inset-0 z-1000 flex flex-col items-center justify-center gap-8 bg-cream text-terracotta">
@@ -145,15 +182,11 @@ export function Hero({ src, mobileSrc, poster, mobilePoster, title }: HeroProps)
         </div>
       )}
 
-      <div
-        ref={titleWrap}
-        className="absolute inset-0 flex items-end justify-center py-20 opacity-0 max-md:pt-10 max-md:pb-20"
-      >
-        <h1
-          ref={titleRef}
-          className="text-center font-heading leading-none font-light tracking-[0.02em] text-cream uppercase text-[10.5vw] max-md:text-[17vw]"
-        >
-          {title}
+      <div ref={titleWrap} className="absolute inset-0 flex items-end justify-center py-20 opacity-0 max-md:pt-10 max-md:pb-20">
+        <h1 ref={titleRef} className="wrapper text-cream">
+          <span className="sr-only">{title}</span>
+          {/* Content width, capped so short landscape screens keep most of the building in view. */}
+          <Logotype aria-hidden title="" className="mx-auto block h-auto max-h-[42svh] w-full overflow-visible" />
         </h1>
       </div>
     </div>

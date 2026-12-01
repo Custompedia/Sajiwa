@@ -21,10 +21,10 @@ export function Services({ t, waMessage }: Props) {
         <div className="sv-image relative w-[55%] overflow-hidden max-lg:aspect-[4/3] max-lg:w-full">
           <Img
             sizes="(max-width: 1024px) 100vw, 55vw"
-            src="/home/dim/consultation.webp"
-            alt="Material consultation at Sajiwa"
+            src="/home/services/consultation-gallery.webp"
+            alt="A Sajiwa consultant with guests in the stone gallery"
             loading="lazy"
-            className="sv-zoom sv-parallax absolute inset-x-0 -top-[10%] h-[120%] w-full object-cover object-[18%_62%]"
+            className="sv-zoom sv-parallax absolute inset-x-0 -top-[10%] h-[120%] w-full object-cover object-[30%_45%]"
           />
         </div>
 

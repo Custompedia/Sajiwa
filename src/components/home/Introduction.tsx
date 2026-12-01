@@ -47,6 +47,8 @@ export function Introduction({ lang, t }: Props) {
                 </defs>
                 <image href="/home/intro/louver-stair.webp" width="600" height="800" preserveAspectRatio="xMidYMid slice" clipPath="url(#frame1Clip)" />
                 <image className="frame1-b" href="/home/intro/stone-door.webp" width="600" height="800" preserveAspectRatio="xMidYMid slice" clipPath="url(#frame1Clip)" opacity="0" />
+                {/* screen 3 ("artisan tiles to precision aluminium"): the wall of aluminium and wood profile samples, cropped tight so it reads at frame size */}
+                <image className="frame1-c" href="/home/intro/material-profiles.webp" width="600" height="800" preserveAspectRatio="xMidYMid slice" clipPath="url(#frame1Clip)" opacity="0" />
               </svg>
             </div>
             <div className="frame2 absolute will-change-transform right-[31%] bottom-[10%] h-[21rem] w-[21rem] max-xl:h-[16rem] max-xl:w-[16rem] stack:right-auto stack:bottom-[calc(12svh+min(46vw,34svh)*0.62)] stack:left-[9vw] stack:aspect-square stack:h-auto stack:w-[min(30vw,22svh)] phone:bottom-[calc(11svh+min(60vw,36svh)*0.7)] phone:left-[5vw] phone:w-[min(36vw,22svh)]">

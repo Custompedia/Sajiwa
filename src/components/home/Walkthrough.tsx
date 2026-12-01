@@ -4,12 +4,15 @@ import { WalkthroughMotion } from "./Walkthrough.motion";
 
 type Props = { t: { heading: string; markers: string[] } };
 
+// The showroom journey from the brief: arrival from the garden, the round atrium,
+// then the gallery rooms (Stone Gallery, Wood Room) and the consultation lounge.
+// Index-matched to walkthrough.markers in the dictionaries.
 const STOPS = [
-  "/home/hero/building.webp",
+  "/home/values/exterior.webp",
   "/home/intro/atrium.webp",
-  "/home/materials/terrazzo.webp",
-  "/home/materials/panels.webp",
-  "/home/values/meeting.webp",
+  "/home/walkthrough/stone-gallery.webp",
+  "/home/materials/shelf.webp",
+  "/home/dim/conversation.webp",
 ];
 
 /**

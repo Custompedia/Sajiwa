@@ -14,10 +14,11 @@ export const ValuesMotion = scoped((root) => {
     { "--mask": "0%" },
     {
       "--mask": (_: number, el: HTMLElement) => el.dataset.size ?? "100%",
-      stagger: 0.3, duration: 1.5, delay: 1.2, ease: "power2.inOut", scrollTrigger: trig,
+      // one photo after another, each well under way before the next starts
+      stagger: 0.45, duration: 1.5, delay: 1.2, ease: "power2.inOut", scrollTrigger: trig,
     },
   );
-  gsap.from(".roots-mask img", { scale: 1.25, stagger: 0.3, duration: 2, delay: 1.2, ease: "power2.out", scrollTrigger: trig });
+  gsap.from(".roots-mask img", { scale: 1.25, stagger: 0.45, duration: 2, delay: 1.2, ease: "power2.out", scrollTrigger: trig });
   gsap.from(statement.words, {
     opacity: 0, y: "1.5rem", stagger: 0.035, duration: 0.8, ease: "power2.out",
     scrollTrigger: { trigger: ".roots-statement", start: "top 90%" },
