@@ -36,7 +36,7 @@ export function AboutMark({ t, image }: Props) {
         </h2>
 
         <div className="mt-24 flex items-center justify-between gap-16 max-lg:mt-14 max-lg:flex-col max-lg:items-stretch max-lg:gap-14">
-          <div className="mk-frame aspect-[600/460] w-[54%] max-lg:w-full" style={{ clipPath: FRAME_WIDE.a }}>
+          <div className="mk-frame aspect-[600/460] w-[54%] max-lg:w-full" data-lean="wide" style={{ clipPath: FRAME_WIDE.a }}>
             <Img sizes="(max-width: 1024px) 100vw, 54vw" src={image} alt={t.imageAlt} className="mk-img h-full w-full object-cover" />
           </div>
           <div className="w-[34%] max-lg:w-full max-lg:max-w-[30rem]">

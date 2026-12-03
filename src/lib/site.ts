@@ -29,15 +29,19 @@ export function languageAlternates(page: string) {
   };
 }
 
-/**
- * Head tags every page needs beyond title + description: canonical URL,
- * hreflang alternates, Open Graph and Twitter card. Paths are resolved
- * against `metadataBase` (set in app/[lang]/layout.tsx).
- */
 /** Pages outside the sitemap: private to the visitor (the moodboard lives in their browser). */
 type UnlistedPage = "moodboard";
 
-export function pageMetadata({ lang, page, title, description }: { lang: Locale; page: (typeof PAGES)[number] | `materials/${string}` | UnlistedPage; title: string; description: string }): Metadata {
+type Page = (typeof PAGES)[number] | `materials/${string}` | `events/${string}` | UnlistedPage;
+type ShareImage = { url: string; width?: number; height?: number; alt: string };
+
+/**
+ * Head tags every page needs beyond title + description: canonical URL,
+ * hreflang alternates, Open Graph and Twitter card. Paths are resolved
+ * against `metadataBase` (set in app/[lang]/layout.tsx). `image` replaces
+ * the site's share image, e.g. with an event's poster.
+ */
+export function pageMetadata({ lang, page, title, description, image = OG_IMAGE }: { lang: Locale; page: Page; title: string; description: string; image?: ShareImage }): Metadata {
   const url = pagePath(lang, page);
   return {
     title,
@@ -51,8 +55,8 @@ export function pageMetadata({ lang, page, title, description }: { lang: Locale;
       url,
       locale: OG_LOCALE[lang],
       alternateLocale: locales.filter((l) => l !== lang).map((l) => OG_LOCALE[l]),
-      images: [OG_IMAGE],
+      images: [image],
     },
-    twitter: { card: "summary_large_image", title, description, images: [OG_IMAGE.url] },
+    twitter: { card: "summary_large_image", title, description, images: [image.url] },
   };
 }

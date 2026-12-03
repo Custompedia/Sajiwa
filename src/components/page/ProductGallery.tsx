@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Img } from "@/components/ui/Img";
 import { useLenis } from "@/components/providers/SmoothScroll";
 import { prefersReducedMotion } from "@/lib/gsap";
@@ -61,15 +61,33 @@ export function ProductGallery({ photos, labels, className = "" }: Props) {
     lenis.current?.stop();
   };
 
+  // the photo on show in the dialog, so closing it leaves the frame on that photo
+  const shown = useRef(0);
   useEffect(() => {
+    if (large !== null) shown.current = large;
+  }, [large]);
+
+  // a layout effect: its cleanup runs as Next.js hides this page (Back with the dialog open), before the next page paints
+  useLayoutEffect(() => {
     const d = dialog.current!;
+    const el = track.current!;
+    const scroll = lenis; // Lenis can be recreated; the cleanup must reach the current instance
     // fires for the close button, Escape and the backdrop alike
     const onClose = () => {
+      el.scrollLeft = shown.current * el.clientWidth;
       setLarge(null);
       lenis.current?.start();
     };
     d.addEventListener("close", onClose);
-    return () => d.removeEventListener("close", onClose);
+    return () => {
+      d.removeEventListener("close", onClose);
+      // a modal left open in a hidden page would keep scrolling stopped on the page shown next
+      if (d.open) {
+        d.close();
+        setLarge(null);
+        scroll.current?.start();
+      }
+    };
   }, [lenis]);
 
   const step = (dir: -1 | 1) => setLarge((i) => (i === null ? i : (i + dir + total) % total));

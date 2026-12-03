@@ -1,22 +1,17 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { defaultLocale, locales } from "@/i18n/config";
 import { productIndex } from "@/lib/products";
+import { findEvent } from "@/lib/events";
 
 const BRANDS = new RegExp(`^(?:/(${locales.join("|")}))?/brands/?$`);
 
-function preferredLocale(request: NextRequest) {
-  const header = request.headers.get("accept-language") ?? "";
-  // "id" for Indonesian browsers, English for everyone else.
-  return /(^|,)\s*(id|in)\b/i.test(header) ? "id" : defaultLocale;
-}
-
-export function proxy(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // The Brands page was merged into Materials; old links and search results land on its brand index.
   const brands = pathname.match(BRANDS);
   if (brands) {
-    request.nextUrl.pathname = `/${brands[1] ?? preferredLocale(request)}/materials`;
+    request.nextUrl.pathname = `/${brands[1] ?? defaultLocale}/materials`;
     request.nextUrl.hash = "brands";
     return NextResponse.redirect(request.nextUrl, 308);
   }
@@ -33,10 +28,17 @@ export function proxy(request: NextRequest) {
       request.nextUrl.pathname = `/${product[1]}/materials/${product[2]}/not-found`;
       return NextResponse.rewrite(request.nextUrl);
     }
+    // Event pages work the same way.
+    const event = pathname.match(/^\/([a-z]{2})\/events\/([^/]+)\/?$/);
+    if (event && !(await findEvent(event[2]))) {
+      request.nextUrl.pathname = `/${event[1]}/events/${event[2]}/not-found`;
+      return NextResponse.rewrite(request.nextUrl);
+    }
     return;
   }
 
-  request.nextUrl.pathname = `/${preferredLocale(request)}${pathname}`;
+  // Every visitor starts in English, whatever the browser language; the header's EN/ID switch changes it.
+  request.nextUrl.pathname = `/${defaultLocale}${pathname}`;
   return NextResponse.redirect(request.nextUrl);
 }
 

@@ -16,9 +16,9 @@ type Props = {
 
 /**
  * Full-bleed photo chapter before the footer (the reference's last chapter):
- * the BigStatement grid laid over a darkened photo, title hanging from the
- * left edge, paragraph and two WhatsApp links in the right column, bottoms
- * level. Reuses BigStatement's letter-by-letter rise.
+ * the reference's editorial statement grid laid over a darkened photo, title
+ * hanging from the left edge, paragraph and two WhatsApp links in the right
+ * column, bottoms level. Letters rise in one by one (BigStatement.motion).
  */
 export function BrandsClosing({ id, image, kicker, title, text, primary, secondary }: Props) {
   return (

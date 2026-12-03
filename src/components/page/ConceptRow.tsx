@@ -20,11 +20,11 @@ export function ConceptRow({ index, title, points, more, less }: Props) {
   const num = String(index + 1).padStart(2, "0");
 
   return (
-    <li className="cr-row relative">
+    <li className="cr-row group relative">
       <span aria-hidden className="cr-rule absolute top-0 left-0 h-px w-full origin-left bg-cream/25" />
       <div className="grid grid-cols-[4rem_1fr_auto] items-baseline gap-x-6 py-8 max-md:grid-cols-[2.5rem_1fr] max-md:gap-x-3 max-md:py-6">
         <span className="cr-fade small tabular-nums">{num}</span>
-        <h3 className="cr-title heading-2 font-light">{title}</h3>
+        <h3 className="cr-title heading-2 font-light transition-transform duration-700 ease-sajiwa group-hover:translate-x-3">{title}</h3>
         <button
           type="button"
           aria-expanded={open}

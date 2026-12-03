@@ -4,46 +4,99 @@ import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { pageMetadata } from "@/lib/site";
 import { MAPS_URL, whatsappHref } from "@/lib/contact";
-import { productIndex } from "@/lib/products";
+import { PRODUCTS, productIndex } from "@/lib/products";
+import { productMeta } from "@/components/page/MaterialsCard";
 import { PageShell } from "@/components/page/PageShell";
 import { PageHero } from "@/components/page/PageHero";
-import { BigStatement } from "@/components/page/BigStatement";
-import { ShowroomRooms } from "@/components/page/ShowroomRooms";
+import { ShowroomOpening } from "@/components/page/ShowroomOpening";
+import { ShowroomRooms, type RoomLayout } from "@/components/page/ShowroomRooms";
 import { ShowroomVisit } from "@/components/page/ShowroomVisit";
 
 /*
- * The rooms, index-matched to pages.showroom.rooms.items (photo i ↔ alts[i]).
- * Photos: Drive "Showroom Sajiwa" and "FOTO"; each room lists only the products that can
- * be seen in its own photos. Slugs are product page URLs: /<lang>/materials/<slug>.
+ * The rooms in walking order, index-matched to pages.showroom.rooms.items
+ * (photo i ↔ alts[i]). The first photo opens the room full-bleed; the rest
+ * fill its layout. No people in any of them, reflections included.
+ * `products` lists only pieces a photo proves are in that room: the room's
+ * own photos (here or the product's gallery) show the piece, or the
+ * product's cover was taken in the room. Slugs are product pages,
+ * /<lang>/materials/<slug>.
  */
-const ROOMS: { photos: [string, string?][]; products: string[] }[] = [
+const ROOMS: { id: string; layout: RoomLayout; photos: [string, string?][]; products: string[] }[] = [
   {
-    // PNJ_0008, IMG_6707, IMG_6596
-    photos: [["arrival-facade"], ["arrival-stair", "50% 60%"], ["arrival-sign", "0% 50%"]],
-    products: ["black-and-gold-stone-wall", "aluminium-window-system"],
+    id: "arrival",
+    layout: "frames",
+    photos: [
+      ["/home/materials/gallery/grey-stone-facade-cladding-2.webp", "72% 60%"],
+      ["/home/about/arrival-empty.webp", "55% 50%"],
+      ["/home/dim/entrance.webp", "60% 50%"],
+    ],
+    products: ["black-and-gold-stone-wall", "grey-stone-facade-cladding", "grey-decking-and-stair-treads", "aluminium-window-system"],
   },
   {
-    // IMG_6697, IMG_6693, IMG_6721 | IMG_6621, IMG_6590, IMG_6593
-    photos: [["atrium-hall"], ["atrium-descent"], ["atrium-tree"], ["atrium-profiles"], ["atrium-garden"], ["atrium-doors", "50% 100%"]],
-    products: ["pictorial-terrazzo-floor", "full-height-timber-doors", "interior-door-range"],
+    id: "atrium",
+    layout: "mosaic",
+    photos: [
+      ["/home/dim/material-library.webp"],
+      ["/home/showroom/atrium-tree.webp", "60% 50%"],
+      ["/home/showroom/atrium-descent.webp", "50% 25%"],
+      ["/home/intro/terrazzo-floor.webp"],
+      ["/home/showroom/atrium-profiles.webp", "30% 50%"],
+      ["/home/showroom/atrium-doors.webp", "70% 50%"],
+    ],
+    products: [
+      "pictorial-terrazzo-floor",
+      "colour-profile-wall",
+      "blue-grey-slate-cladding",
+      "rust-toned-ceiling-beams",
+      "interior-door-range",
+      "full-height-timber-doors",
+    ],
   },
   {
-    // IMG_6630, IMG_6641, IMG_6677
-    photos: [["stone-slabs", "60% 50%"], ["stone-bench"], ["stone-rack"]],
-    products: ["rust-veined-stone-slab", "wave-patterned-stone-slab", "stone-veneer-rack"],
+    id: "stone",
+    layout: "slabs",
+    photos: [
+      ["/home/dim/stone-gallery.webp", "65% 50%"],
+      ["/home/showroom/products/wave-slab.webp"],
+      ["/home/showroom/stone-slabs.webp", "72% 50%"],
+      ["/home/showroom/products/veneer-rack.webp", "40% 50%"],
+      ["/home/showroom/stone-bench.webp"],
+    ],
+    products: [
+      "rust-veined-stone-slab",
+      "wave-patterned-stone-slab",
+      "copper-toned-stone-slab",
+      "sintered-stone-panel-display",
+      "stone-veneer-rack",
+      "solid-timber-bench",
+    ],
   },
   {
-    // DIM07121, DIM07083, IMG_6691. The red stone table (IMG_6634) is in the
-    // meeting room, which has no entry in this list.
-    photos: [["wood-doors"], ["wood-court"], ["products/oak-doors"]],
+    id: "wood",
+    layout: "panorama",
+    photos: [["/home/walkthrough/wood-room.webp"], ["/home/showroom/wood-doors.webp", "50% 60%"], ["/home/showroom/products/oak-doors.webp"]],
     products: ["full-height-timber-doors"],
   },
   {
-    // IMG_6704, IMG_6703, IMG_6587, IMG_6624, IMG_6625 (the media wall is in the glass-walled sofa room)
-    photos: [["lounge-counter", "50% 70%"], ["lounge-table"], ["lounge-fern", "30% 50%"], ["wood-media-wall"], ["wood-shelf"]],
+    id: "lounge",
+    layout: "lounge",
+    photos: [
+      ["/home/materials/gallery/black-framed-glass-partition-2.webp", "40% 50%"],
+      ["/home/showroom/wood-shelf.webp", "50% 40%"],
+      ["/home/showroom/lounge-counter.webp", "60% 60%"],
+      ["/home/showroom/lounge-fern.webp", "30% 50%"],
+      ["/home/showroom/lounge-table.webp"],
+    ],
     products: ["black-framed-glass-partition", "timber-media-wall", "perforated-timber-wall-panel"],
   },
 ];
+
+const indexOf = (slug: string) => {
+  const index = productIndex(slug);
+  // a renamed slug would otherwise render a link to a missing product page
+  if (index < 0) throw new Error(`Showroom: unknown product slug "${slug}"`);
+  return index;
+};
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/showroom">): Promise<Metadata> {
   const { lang } = await params;
@@ -52,23 +105,38 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/showroom">
   return pageMetadata({ lang, page: "showroom", title: meta.title, description: meta.description });
 }
 
-/** Showroom, the place itself: hero → what the gallery is → the rooms one by one → how to visit. */
+/**
+ * The visit before you come: hero → what the gallery is and the route
+ * (cream) → the five rooms in walking order, each opening full-bleed and
+ * alternating black and cream → how a visit works, told on a phone
+ * (terracotta) → plan your visit (cream).
+ */
 export default async function ShowroomPage({ params }: PageProps<"/[lang]/showroom">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const t = await getDictionary(lang);
   const p = t.pages.showroom;
+  const pr = t.products;
   const book = { href: whatsappHref(t.whatsapp.message), label: t.whatsapp.label };
 
   const rooms = p.rooms.items.map((room, i) => ({
+    id: ROOMS[i].id,
+    layout: ROOMS[i].layout,
     name: room.name,
     text: room.text,
-    photos: ROOMS[i].photos.map(([name, position], k) => ({ src: `/home/showroom/${name}.webp`, alt: room.alts[k], position })),
+    photos: ROOMS[i].photos.map(([src, position], k) => ({ src, alt: room.alts[k], position })),
     products: ROOMS[i].products.map((slug) => {
-      const index = productIndex(slug);
-      // a renamed slug would otherwise render a link to a missing product page
-      if (index < 0) throw new Error(`Showroom: unknown product slug "${slug}"`);
-      return { name: t.products.items[index].name, href: `/${lang}/materials/${slug}` };
+      const index = indexOf(slug);
+      const name = pr.items[index].name;
+      return {
+        slug,
+        name,
+        meta: productMeta(t, index),
+        href: `/${lang}/materials/${slug}`,
+        image: PRODUCTS[index].image,
+        position: PRODUCTS[index].position,
+        save: { save: pr.saveCard.replace("{product}", name), remove: pr.unsaveCard.replace("{product}", name) },
+      };
     }),
   }));
 
@@ -81,10 +149,10 @@ export default async function ShowroomPage({ params }: PageProps<"/[lang]/showro
         description={p.hero.description}
         cta={{ ...book, external: true }}
       />
-      <BigStatement id="Place" kicker={p.opening.kicker} title={p.opening.title} text={p.opening.text} />
-      <ShowroomRooms id="Rooms" kicker={p.rooms.kicker} inRoom={p.rooms.inRoom} rooms={rooms} />
+      <ShowroomOpening t={p.opening} rooms={rooms.map(({ id, name, photos }) => ({ id, name, photo: photos[0] }))} />
+      <ShowroomRooms route={p.rooms.route} inRoom={p.rooms.inRoom} rooms={rooms} />
       <ShowroomVisit
-        id="Visit"
+        id="visit"
         t={p.visit}
         siteLabel={t.around.siteLabel}
         book={book}

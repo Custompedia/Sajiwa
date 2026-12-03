@@ -6,7 +6,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#4f4c50"
   },
   "/home/about/atrium-empty.webp": {
     "w": 2000,
@@ -15,14 +16,16 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#5c5852"
   },
   "/home/about/entrance.webp": {
     "w": 1200,
     "h": 1600,
     "v": [
       640
-    ]
+    ],
+    "c": "#5d6567"
   },
   "/home/about/exterior-bloom.webp": {
     "w": 1536,
@@ -30,7 +33,8 @@
     "v": [
       640,
       1080
-    ]
+    ],
+    "c": "#768381"
   },
   "/home/about/facade-grown.webp": {
     "w": 1536,
@@ -38,7 +42,8 @@
     "v": [
       640,
       1080
-    ]
+    ],
+    "c": "#787f8e"
   },
   "/home/about/mark.webp": {
     "w": 2000,
@@ -47,28 +52,32 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#8c91a2"
   },
   "/home/about/samples.webp": {
     "w": 1200,
     "h": 1600,
     "v": [
       640
-    ]
+    ],
+    "c": "#857d6d"
   },
   "/home/about/terrazzo.webp": {
     "w": 1200,
     "h": 1200,
     "v": [
       640
-    ]
+    ],
+    "c": "#c39564"
   },
   "/home/brands/astral.webp": {
     "w": 1080,
     "h": 1350,
     "v": [
       640
-    ]
+    ],
+    "c": "#889797"
   },
   "/home/brands/smartwood.webp": {
     "w": 1400,
@@ -76,7 +85,8 @@
     "v": [
       640,
       1080
-    ]
+    ],
+    "c": "#7c563a"
   },
   "/home/dim/atrium-stairs.webp": {
     "w": 2000,
@@ -85,7 +95,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#85705a"
   },
   "/home/dim/consultation.webp": {
     "w": 2000,
@@ -94,16 +105,8 @@
       640,
       1080,
       1600
-    ]
-  },
-  "/home/dim/conversation.webp": {
-    "w": 2000,
-    "h": 1333,
-    "v": [
-      640,
-      1080,
-      1600
-    ]
+    ],
+    "c": "#9a7f68"
   },
   "/home/dim/entrance.webp": {
     "w": 2000,
@@ -112,7 +115,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#88806f"
   },
   "/home/dim/experience-corridor.webp": {
     "w": 2000,
@@ -121,7 +125,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#6e482c"
   },
   "/home/dim/material-library.webp": {
     "w": 2000,
@@ -130,7 +135,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#87674c"
   },
   "/home/dim/meeting-room.webp": {
     "w": 2000,
@@ -139,7 +145,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#765c49"
   },
   "/home/dim/stone-gallery.webp": {
     "w": 2000,
@@ -148,7 +155,134 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#7b6b5b"
+  },
+  "/home/events/arsitektour-sajiwa-1.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#62544b"
+  },
+  "/home/events/arsitektour-sajiwa-10.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#74544b"
+  },
+  "/home/events/arsitektour-sajiwa-11.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#747a7d"
+  },
+  "/home/events/arsitektour-sajiwa-12.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#393e43"
+  },
+  "/home/events/arsitektour-sajiwa-2.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#8b7669"
+  },
+  "/home/events/arsitektour-sajiwa-3.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#7f695b"
+  },
+  "/home/events/arsitektour-sajiwa-4.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#4f4645"
+  },
+  "/home/events/arsitektour-sajiwa-5.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#7c797b"
+  },
+  "/home/events/arsitektour-sajiwa-6.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#775c4a"
+  },
+  "/home/events/arsitektour-sajiwa-7.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#533b2d"
+  },
+  "/home/events/arsitektour-sajiwa-8.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#91806b"
+  },
+  "/home/events/arsitektour-sajiwa-9.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#77533e"
+  },
+  "/home/events/grand-opening.webp": {
+    "w": 474,
+    "h": 593,
+    "v": [],
+    "c": "#af633c"
   },
   "/home/footer-dusk.webp": {
     "w": 1920,
@@ -157,7 +291,14 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#4c484b"
+  },
+  "/home/hero-poster-m.jpg": {
+    "w": 720,
+    "h": 1024,
+    "v": [],
+    "c": "#8ba2b2"
   },
   "/home/hero-poster.jpg": {
     "w": 1920,
@@ -166,7 +307,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#8b9fad"
   },
   "/home/hero/building.webp": {
     "w": 2560,
@@ -175,7 +317,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#838793"
   },
   "/home/intro/curtain-baked.webp": {
     "w": 1920,
@@ -184,7 +327,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#464646"
   },
   "/home/intro/facade-sign.webp": {
     "w": 1600,
@@ -192,7 +336,8 @@
     "v": [
       640,
       1080
-    ]
+    ],
+    "c": "#8c92a2"
   },
   "/home/intro/lobby.webp": {
     "w": 1600,
@@ -200,21 +345,24 @@
     "v": [
       640,
       1080
-    ]
+    ],
+    "c": "#736a61"
   },
   "/home/intro/louver-stair.webp": {
     "w": 1067,
     "h": 1600,
     "v": [
       640
-    ]
+    ],
+    "c": "#807d6b"
   },
   "/home/intro/sign.webp": {
     "w": 981,
     "h": 1400,
     "v": [
       640
-    ]
+    ],
+    "c": "#706049"
   },
   "/home/intro/stairs.webp": {
     "w": 1600,
@@ -222,14 +370,16 @@
     "v": [
       640,
       1080
-    ]
+    ],
+    "c": "#5f544c"
   },
   "/home/intro/stone-door.webp": {
     "w": 1067,
     "h": 1600,
     "v": [
       640
-    ]
+    ],
+    "c": "#464936"
   },
   "/home/intro/terrazzo-floor.webp": {
     "w": 1367,
@@ -237,7 +387,8 @@
     "v": [
       640,
       1080
-    ]
+    ],
+    "c": "#b0905e"
   },
   "/home/materials/catalogue-hero.webp": {
     "w": 2000,
@@ -246,14 +397,16 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#816548"
   },
   "/home/materials/faucet.webp": {
     "w": 953,
     "h": 1400,
     "v": [
       640
-    ]
+    ],
+    "c": "#a4aca0"
   },
   "/home/materials/gallery/aluminium-window-system-2.webp": {
     "w": 2000,
@@ -262,7 +415,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#7e8e98"
   },
   "/home/materials/gallery/black-and-gold-stone-wall-3.webp": {
     "w": 2000,
@@ -271,7 +425,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#8d8374"
   },
   "/home/materials/gallery/black-and-gold-stone-wall-4.webp": {
     "w": 2000,
@@ -280,7 +435,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#707961"
   },
   "/home/materials/gallery/black-and-gold-stone-wall.webp": {
     "w": 1400,
@@ -288,7 +444,8 @@
     "v": [
       640,
       1080
-    ]
+    ],
+    "c": "#7f6648"
   },
   "/home/materials/gallery/black-framed-glass-partition-2.webp": {
     "w": 2000,
@@ -297,7 +454,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#5d5550"
   },
   "/home/materials/gallery/black-glazed-double-doors-2.webp": {
     "w": 1333,
@@ -305,7 +463,8 @@
     "v": [
       640,
       1080
-    ]
+    ],
+    "c": "#5f686b"
   },
   "/home/materials/gallery/blue-grey-slate-cladding-2.webp": {
     "w": 2000,
@@ -314,7 +473,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#696556"
   },
   "/home/materials/gallery/carved-timber-door-2.webp": {
     "w": 2000,
@@ -323,7 +483,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#867866"
   },
   "/home/materials/gallery/carved-timber-door-3.webp": {
     "w": 2000,
@@ -332,7 +493,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#634a3b"
   },
   "/home/materials/gallery/colour-profile-wall-2.webp": {
     "w": 1346,
@@ -340,7 +502,8 @@
     "v": [
       640,
       1080
-    ]
+    ],
+    "c": "#777366"
   },
   "/home/materials/gallery/colour-profile-wall-3.webp": {
     "w": 2000,
@@ -349,7 +512,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#797464"
   },
   "/home/materials/gallery/colour-profile-wall-4.webp": {
     "w": 2000,
@@ -358,7 +522,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#87674d"
   },
   "/home/materials/gallery/finish-sample-plates-2.webp": {
     "w": 1333,
@@ -366,7 +531,8 @@
     "v": [
       640,
       1080
-    ]
+    ],
+    "c": "#6d472a"
   },
   "/home/materials/gallery/fluted-glass-sliding-partition-2.webp": {
     "w": 2000,
@@ -375,7 +541,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#694837"
   },
   "/home/materials/gallery/fluted-glass-sliding-partition-3.webp": {
     "w": 2000,
@@ -384,7 +551,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#6f4f3c"
   },
   "/home/materials/gallery/fluted-glass-sliding-partition-4.webp": {
     "w": 2000,
@@ -393,7 +561,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#5d392f"
   },
   "/home/materials/gallery/full-height-timber-doors-2.webp": {
     "w": 2000,
@@ -402,7 +571,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#95734d"
   },
   "/home/materials/gallery/full-height-timber-doors-3.webp": {
     "w": 2000,
@@ -411,7 +581,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#625e57"
   },
   "/home/materials/gallery/full-height-timber-doors-4.webp": {
     "w": 2000,
@@ -420,7 +591,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#5a4e44"
   },
   "/home/materials/gallery/grey-decking-and-stair-treads-2.webp": {
     "w": 1333,
@@ -428,7 +600,8 @@
     "v": [
       640,
       1080
-    ]
+    ],
+    "c": "#807d6b"
   },
   "/home/materials/gallery/grey-decking-and-stair-treads-3.webp": {
     "w": 2000,
@@ -437,7 +610,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#807c76"
   },
   "/home/materials/gallery/grey-stone-facade-cladding-2.webp": {
     "w": 2000,
@@ -446,7 +620,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#838793"
   },
   "/home/materials/gallery/grey-stone-facade-cladding-3.webp": {
     "w": 1333,
@@ -454,7 +629,8 @@
     "v": [
       640,
       1080
-    ]
+    ],
+    "c": "#838e93"
   },
   "/home/materials/gallery/interior-door-range-3.webp": {
     "w": 2000,
@@ -463,7 +639,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#727271"
   },
   "/home/materials/gallery/interior-door-range.webp": {
     "w": 1400,
@@ -471,7 +648,8 @@
     "v": [
       640,
       1080
-    ]
+    ],
+    "c": "#6d5944"
   },
   "/home/materials/gallery/perforated-timber-wall-panel-3.webp": {
     "w": 2000,
@@ -480,7 +658,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#7c7977"
   },
   "/home/materials/gallery/perforated-timber-wall-panel-4.webp": {
     "w": 2000,
@@ -489,14 +668,16 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#805037"
   },
   "/home/materials/gallery/perforated-timber-wall-panel.webp": {
     "w": 1040,
     "h": 1040,
     "v": [
       640
-    ]
+    ],
+    "c": "#c08c6a"
   },
   "/home/materials/gallery/pictorial-terrazzo-floor-3.webp": {
     "w": 2000,
@@ -505,7 +686,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#878174"
   },
   "/home/materials/gallery/pictorial-terrazzo-floor.webp": {
     "w": 1400,
@@ -513,7 +695,8 @@
     "v": [
       640,
       1080
-    ]
+    ],
+    "c": "#b4987f"
   },
   "/home/materials/gallery/red-stone-shelving-2.webp": {
     "w": 2000,
@@ -522,7 +705,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#74604e"
   },
   "/home/materials/gallery/red-stone-table-top-2.webp": {
     "w": 2000,
@@ -531,7 +715,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#6a4f37"
   },
   "/home/materials/gallery/red-stone-table-top-3.webp": {
     "w": 2000,
@@ -540,7 +725,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#7c6b61"
   },
   "/home/materials/gallery/rust-toned-ceiling-beams-2.webp": {
     "w": 2000,
@@ -549,7 +735,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#817560"
   },
   "/home/materials/gallery/sintered-stone-panel-display-2.webp": {
     "w": 2000,
@@ -558,7 +745,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#837762"
   },
   "/home/materials/gallery/solid-timber-bench-2.webp": {
     "w": 2000,
@@ -567,7 +755,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#6c5443"
   },
   "/home/materials/gallery/standing-stone-monolith-2.webp": {
     "w": 2000,
@@ -576,7 +765,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#8f6d41"
   },
   "/home/materials/gallery/stone-veneer-rack.webp": {
     "w": 1400,
@@ -584,7 +774,8 @@
     "v": [
       640,
       1080
-    ]
+    ],
+    "c": "#67767a"
   },
   "/home/materials/gallery/textured-wall-finish-2.webp": {
     "w": 2000,
@@ -593,7 +784,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#382613"
   },
   "/home/materials/gallery/textured-wall-finish-3.webp": {
     "w": 2000,
@@ -602,7 +794,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#555651"
   },
   "/home/materials/gallery/timber-door-with-stone-handle-2.webp": {
     "w": 1333,
@@ -610,7 +803,8 @@
     "v": [
       640,
       1080
-    ]
+    ],
+    "c": "#764a32"
   },
   "/home/materials/gallery/timber-door-with-stone-handle-3.webp": {
     "w": 1333,
@@ -618,7 +812,8 @@
     "v": [
       640,
       1080
-    ]
+    ],
+    "c": "#7a5946"
   },
   "/home/materials/gallery/timber-media-wall.webp": {
     "w": 1400,
@@ -626,7 +821,8 @@
     "v": [
       640,
       1080
-    ]
+    ],
+    "c": "#5c625b"
   },
   "/home/materials/gallery/timber-wall-and-ceiling-panelling-2.webp": {
     "w": 2000,
@@ -635,7 +831,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#7c6b61"
   },
   "/home/materials/gallery/vertical-slat-screen-2.webp": {
     "w": 2000,
@@ -644,7 +841,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#5a615e"
   },
   "/home/materials/gallery/vertical-slat-screen-3.webp": {
     "w": 2000,
@@ -653,7 +851,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#848179"
   },
   "/home/materials/gallery/water-heaters-2.webp": {
     "w": 2000,
@@ -662,21 +861,24 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#8f6d41"
   },
   "/home/materials/panels.webp": {
     "w": 942,
     "h": 1400,
     "v": [
       640
-    ]
+    ],
+    "c": "#777366"
   },
   "/home/materials/samples.webp": {
     "w": 933,
     "h": 1400,
     "v": [
       640
-    ]
+    ],
+    "c": "#6d472a"
   },
   "/home/materials/terrazzo-wall.webp": {
     "w": 1600,
@@ -684,7 +886,8 @@
     "v": [
       640,
       1080
-    ]
+    ],
+    "c": "#896c52"
   },
   "/home/materials/terrazzo.webp": {
     "w": 1600,
@@ -692,7 +895,8 @@
     "v": [
       640,
       1080
-    ]
+    ],
+    "c": "#a57e57"
   },
   "/home/projects/astral.webp": {
     "w": 1400,
@@ -700,21 +904,30 @@
     "v": [
       640,
       1080
-    ]
+    ],
+    "c": "#6b6d66"
   },
   "/home/projects/concierge.webp": {
     "w": 1050,
     "h": 1400,
     "v": [
       640
-    ]
+    ],
+    "c": "#815522"
+  },
+  "/home/projects/henis.webp": {
+    "w": 788,
+    "h": 1400,
+    "v": [],
+    "c": "#a3856f"
   },
   "/home/projects/padma.webp": {
     "w": 1050,
     "h": 1400,
     "v": [
       640
-    ]
+    ],
+    "c": "#9d632e"
   },
   "/home/projects/rocher.webp": {
     "w": 1400,
@@ -722,7 +935,8 @@
     "v": [
       640,
       1080
-    ]
+    ],
+    "c": "#8d957e"
   },
   "/home/projects/sunseeker.webp": {
     "w": 1400,
@@ -730,7 +944,8 @@
     "v": [
       640,
       1080
-    ]
+    ],
+    "c": "#936f59"
   },
   "/home/services/consultation.webp": {
     "w": 1650,
@@ -738,7 +953,8 @@
     "v": [
       640,
       1080
-    ]
+    ],
+    "c": "#574d49"
   },
   "/home/showroom/arrival-facade.webp": {
     "w": 1800,
@@ -747,25 +963,8 @@
       640,
       1080,
       1600
-    ]
-  },
-  "/home/showroom/arrival-sign.webp": {
-    "w": 1800,
-    "h": 1012,
-    "v": [
-      640,
-      1080,
-      1600
-    ]
-  },
-  "/home/showroom/arrival-stair.webp": {
-    "w": 1800,
-    "h": 1350,
-    "v": [
-      640,
-      1080,
-      1600
-    ]
+    ],
+    "c": "#77839a"
   },
   "/home/showroom/atrium-court.webp": {
     "w": 2000,
@@ -774,7 +973,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#6c6355"
   },
   "/home/showroom/atrium-descent.webp": {
     "w": 1800,
@@ -783,7 +983,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#725e4b"
   },
   "/home/showroom/atrium-doors.webp": {
     "w": 1800,
@@ -792,25 +993,8 @@
       640,
       1080,
       1600
-    ]
-  },
-  "/home/showroom/atrium-garden.webp": {
-    "w": 1800,
-    "h": 1012,
-    "v": [
-      640,
-      1080,
-      1600
-    ]
-  },
-  "/home/showroom/atrium-hall.webp": {
-    "w": 1800,
-    "h": 1013,
-    "v": [
-      640,
-      1080,
-      1600
-    ]
+    ],
+    "c": "#5a5f5d"
   },
   "/home/showroom/atrium-profiles.webp": {
     "w": 1800,
@@ -819,7 +1003,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#7a7461"
   },
   "/home/showroom/atrium-tree.webp": {
     "w": 1300,
@@ -827,7 +1012,8 @@
     "v": [
       640,
       1080
-    ]
+    ],
+    "c": "#80674b"
   },
   "/home/showroom/consult-corner.webp": {
     "w": 2000,
@@ -836,15 +1022,8 @@
       640,
       1080,
       1600
-    ]
-  },
-  "/home/showroom/entry.webp": {
-    "w": 1600,
-    "h": 1038,
-    "v": [
-      640,
-      1080
-    ]
+    ],
+    "c": "#74604e"
   },
   "/home/showroom/gallery.webp": {
     "w": 2000,
@@ -853,7 +1032,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#5e5858"
   },
   "/home/showroom/lounge-counter.webp": {
     "w": 1800,
@@ -862,7 +1042,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#897463"
   },
   "/home/showroom/lounge-fern.webp": {
     "w": 1800,
@@ -871,7 +1052,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#83765a"
   },
   "/home/showroom/lounge-table.webp": {
     "w": 1800,
@@ -880,7 +1062,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#786250"
   },
   "/home/showroom/meeting-table.webp": {
     "w": 2000,
@@ -889,14 +1072,16 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#746864"
   },
   "/home/showroom/products/astral-window.webp": {
     "w": 1162,
     "h": 1453,
     "v": [
       640
-    ]
+    ],
+    "c": "#767447"
   },
   "/home/showroom/products/black-framed-glass-partition.webp": {
     "w": 2000,
@@ -905,7 +1090,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#534c48"
   },
   "/home/showroom/products/black-glazed-double-doors.webp": {
     "w": 1333,
@@ -913,14 +1099,16 @@
     "v": [
       640,
       1080
-    ]
+    ],
+    "c": "#59656b"
   },
   "/home/showroom/products/black-gold-wall.webp": {
     "w": 1200,
     "h": 1500,
     "v": [
       640
-    ]
+    ],
+    "c": "#645744"
   },
   "/home/showroom/products/blue-aluminium-window-sample.webp": {
     "w": 2000,
@@ -929,7 +1117,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#44454c"
   },
   "/home/showroom/products/blue-grey-slate-cladding.webp": {
     "w": 2000,
@@ -938,7 +1127,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#808e5f"
   },
   "/home/showroom/products/carved-timber-door.webp": {
     "w": 2000,
@@ -947,7 +1137,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#816444"
   },
   "/home/showroom/products/colour-profile-wall.webp": {
     "w": 1333,
@@ -955,7 +1146,8 @@
     "v": [
       640,
       1080
-    ]
+    ],
+    "c": "#5d452d"
   },
   "/home/showroom/products/copper-toned-stone-slab.webp": {
     "w": 2000,
@@ -964,7 +1156,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#746b5f"
   },
   "/home/showroom/products/finish-sample-plates.webp": {
     "w": 1333,
@@ -972,14 +1165,16 @@
     "v": [
       640,
       1080
-    ]
+    ],
+    "c": "#3d352d"
   },
   "/home/showroom/products/floor-taps.webp": {
     "w": 1200,
     "h": 1500,
     "v": [
       640
-    ]
+    ],
+    "c": "#a0a89b"
   },
   "/home/showroom/products/fluted-glass-sliding-partition.webp": {
     "w": 2000,
@@ -988,7 +1183,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#684532"
   },
   "/home/showroom/products/full-height-timber-doors.webp": {
     "w": 2000,
@@ -997,7 +1193,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#6b5a4c"
   },
   "/home/showroom/products/grey-decking-and-stair-treads.webp": {
     "w": 2000,
@@ -1006,7 +1203,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#7f766e"
   },
   "/home/showroom/products/grey-stone-facade-cladding.webp": {
     "w": 1333,
@@ -1014,14 +1212,16 @@
     "v": [
       640,
       1080
-    ]
+    ],
+    "c": "#8e9ea7"
   },
   "/home/showroom/products/inlaid-terrazzo.webp": {
     "w": 1179,
     "h": 1474,
     "v": [
       640
-    ]
+    ],
+    "c": "#8d8169"
   },
   "/home/showroom/products/interior-door-range.webp": {
     "w": 2000,
@@ -1030,35 +1230,40 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#555651"
   },
   "/home/showroom/products/marble-shelf.webp": {
     "w": 1200,
     "h": 1500,
     "v": [
       640
-    ]
+    ],
+    "c": "#7d6548"
   },
   "/home/showroom/products/marble-table.webp": {
     "w": 1200,
     "h": 1500,
     "v": [
       640
-    ]
+    ],
+    "c": "#8d6453"
   },
   "/home/showroom/products/media-wall.webp": {
     "w": 1200,
     "h": 1500,
     "v": [
       640
-    ]
+    ],
+    "c": "#725f4d"
   },
   "/home/showroom/products/oak-doors.webp": {
     "w": 1200,
     "h": 1500,
     "v": [
       640
-    ]
+    ],
+    "c": "#a56d32"
   },
   "/home/showroom/products/perforated-timber-wall-panel.webp": {
     "w": 1333,
@@ -1066,7 +1271,8 @@
     "v": [
       640,
       1080
-    ]
+    ],
+    "c": "#5f3e3a"
   },
   "/home/showroom/products/rust-toned-ceiling-beams.webp": {
     "w": 2000,
@@ -1075,7 +1281,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#735643"
   },
   "/home/showroom/products/rust-veined-stone-slab.webp": {
     "w": 2000,
@@ -1084,7 +1291,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#948a7d"
   },
   "/home/showroom/products/sintered-stone-panel-display.webp": {
     "w": 2000,
@@ -1093,7 +1301,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#7b6b5b"
   },
   "/home/showroom/products/solid-timber-bench.webp": {
     "w": 2000,
@@ -1102,7 +1311,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#5d574f"
   },
   "/home/showroom/products/standing-stone-monolith.webp": {
     "w": 2000,
@@ -1111,14 +1321,16 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#777e81"
   },
   "/home/showroom/products/terrazzo-floor.webp": {
     "w": 1200,
     "h": 1500,
     "v": [
       640
-    ]
+    ],
+    "c": "#b0915f"
   },
   "/home/showroom/products/textured-wall-finish.webp": {
     "w": 2000,
@@ -1127,7 +1339,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#a29681"
   },
   "/home/showroom/products/timber-door-with-stone-handle.webp": {
     "w": 2000,
@@ -1136,7 +1349,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#64412f"
   },
   "/home/showroom/products/timber-wall-and-ceiling-panelling.webp": {
     "w": 2000,
@@ -1145,14 +1359,16 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#57392c"
   },
   "/home/showroom/products/veneer-rack.webp": {
     "w": 1200,
     "h": 1500,
     "v": [
       640
-    ]
+    ],
+    "c": "#8d643a"
   },
   "/home/showroom/products/vertical-slat-screen.webp": {
     "w": 2000,
@@ -1161,7 +1377,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#7d8381"
   },
   "/home/showroom/products/water-heaters.webp": {
     "w": 2000,
@@ -1170,14 +1387,16 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#898661"
   },
   "/home/showroom/products/wave-slab.webp": {
     "w": 1200,
     "h": 1500,
     "v": [
       640
-    ]
+    ],
+    "c": "#99806b"
   },
   "/home/showroom/stone-bench.webp": {
     "w": 1800,
@@ -1186,16 +1405,8 @@
       640,
       1080,
       1600
-    ]
-  },
-  "/home/showroom/stone-rack.webp": {
-    "w": 1800,
-    "h": 1012,
-    "v": [
-      640,
-      1080,
-      1600
-    ]
+    ],
+    "c": "#938673"
   },
   "/home/showroom/stone-slabs.webp": {
     "w": 1800,
@@ -1204,7 +1415,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#968a7a"
   },
   "/home/showroom/wood-court.webp": {
     "w": 2000,
@@ -1213,7 +1425,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#625e57"
   },
   "/home/showroom/wood-doors.webp": {
     "w": 2000,
@@ -1222,16 +1435,8 @@
       640,
       1080,
       1600
-    ]
-  },
-  "/home/showroom/wood-media-wall.webp": {
-    "w": 1800,
-    "h": 1012,
-    "v": [
-      640,
-      1080,
-      1600
-    ]
+    ],
+    "c": "#5a4e44"
   },
   "/home/showroom/wood-shelf.webp": {
     "w": 1800,
@@ -1240,7 +1445,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#777a78"
   },
   "/home/values/exterior-side.webp": {
     "w": 1800,
@@ -1249,7 +1455,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#7d8287"
   },
   "/home/values/meeting.webp": {
     "w": 1800,
@@ -1258,7 +1465,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#6a4f37"
   },
   "/home/values/sign-wall.webp": {
     "w": 1600,
@@ -1266,7 +1474,8 @@
     "v": [
       640,
       1080
-    ]
+    ],
+    "c": "#706049"
   },
   "/home/walkthrough/arrival.webp": {
     "w": 2000,
@@ -1275,7 +1484,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#b39c7f"
   },
   "/home/walkthrough/atrium.webp": {
     "w": 2000,
@@ -1284,7 +1494,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#6b6258"
   },
   "/home/walkthrough/lounge.webp": {
     "w": 2000,
@@ -1293,7 +1504,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#524c48"
   },
   "/home/walkthrough/stone-gallery.webp": {
     "w": 2000,
@@ -1302,7 +1514,8 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#736b5f"
   },
   "/home/walkthrough/wood-room.webp": {
     "w": 2000,
@@ -1311,6 +1524,7 @@
       640,
       1080,
       1600
-    ]
+    ],
+    "c": "#6b5a4c"
   }
 }

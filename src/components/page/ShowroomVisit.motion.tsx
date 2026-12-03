@@ -2,14 +2,17 @@
 
 import { gsap, prefersReducedMotion } from "@/lib/gsap";
 import { scoped } from "@/components/motion/scoped";
+import { kickerIn, linesIn } from "./About.kit";
 
-/** The list rises in line by line while the map fades up beside it. */
+/** Kicker, heading by lines; each detail's value rises out of its mask with its label and note; the map fades in on its own once its scene is ready. */
 export const ShowroomVisitMotion = scoped((root) => {
   if (prefersReducedMotion()) return;
-  gsap.set(".sv-fade", { opacity: 0, y: "1rem" });
-  gsap.set(".sv-map", { opacity: 0 });
-  gsap
-    .timeline({ scrollTrigger: { trigger: root, start: "top 65%" } })
-    .to(".sv-fade", { opacity: 1, y: 0, stagger: 0.12, duration: 0.8, ease: "power2.out" }, 0)
-    .to(".sv-map", { opacity: 1, duration: 1.4, ease: "power2.out" }, 0.2);
+  kickerIn(root);
+  linesIn(root.querySelector(".sv-title"), { delay: 0.3 });
+  gsap.utils.toArray<HTMLElement>(".sv-fade", root).forEach((el) => {
+    const scrollTrigger = { trigger: el, start: "top 90%" };
+    const value = el.querySelector(".sv-value");
+    if (value) linesIn(value, scrollTrigger);
+    gsap.from(el.querySelectorAll(":scope > :not(.sv-value)"), { opacity: 0, y: "0.75rem", duration: 0.8, delay: 0.2, ease: "power2.out", scrollTrigger });
+  });
 });

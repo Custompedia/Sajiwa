@@ -83,15 +83,14 @@ export function Projects({ t }: Props) {
           <p className="paragraph w-4/12 text-cream/75 max-lg:w-full">{t.description}</p>
         </div>
 
-        <div className="mb-12 flex flex-wrap gap-3" role="tablist">
+        <div className="mb-12 flex flex-wrap gap-3">
           {t.filters.map((f) => (
             <button
               key={f}
               type="button"
-              role="tab"
-              aria-selected={filter === f}
+              aria-pressed={filter === f}
               onClick={() => filter !== f && choose(f)}
-              className={`small rounded-full border px-5 py-2.5 uppercase transition-colors duration-300 ${
+              className={`small rounded-full border px-5 py-2.5 uppercase max-md:py-3 transition-colors duration-300 ${
                 filter === f
                   ? "border-terracotta bg-terracotta text-cream"
                   : "border-cream/30 text-cream/80 hover:border-cream/70 hover:text-cream"

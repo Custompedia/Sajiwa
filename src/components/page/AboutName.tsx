@@ -45,7 +45,7 @@ export function AboutName({ t, image }: Props) {
       </div>
 
       <div className="wrapper flex items-center justify-between gap-16 pt-16 pb-40 max-lg:flex-col-reverse max-lg:items-stretch max-lg:gap-14 max-lg:pb-28 max-md:pt-4 max-md:pb-20">
-        <div className="nm-frame aspect-[600/460] w-[48%] max-lg:w-full" style={{ clipPath: FRAME_WIDE.a }}>
+        <div className="nm-frame aspect-[600/460] w-[48%] max-lg:w-full" data-lean="wide" style={{ clipPath: FRAME_WIDE.a }}>
           <Img sizes="(max-width: 1024px) 100vw, 48vw" src={image} alt={t.imageAlt} className="nm-img h-full w-full object-cover" />
         </div>
         <div className="w-[40%] max-lg:w-full max-lg:max-w-[36rem]">

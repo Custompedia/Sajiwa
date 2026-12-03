@@ -7,10 +7,13 @@ import { READ } from "./About.kit";
 
 const DESKTOP = "(min-width: 1024px)";
 const PANEL_ID = "catalogue-filter-panel";
-/** The chips' scroll area: normally it all fits; on short screens it scrolls with the bar hidden. */
-const SCROLL = "min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pt-4 pb-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
-/** Sticks to the bottom edge while there is more below; at the end it only covers the bottom padding. */
-const FADE = "pointer-events-none sticky bottom-0 -mb-5 h-6 bg-linear-to-t from-cream to-transparent";
+/**
+ * The chips' scroll area: normally it all fits; on short screens it scrolls with the bar hidden.
+ * Its bottom edge fades through a mask (not a cream overlay, which showed as a pale box on the
+ * translucent card); at the end of the list only the bottom padding sits in the fade.
+ */
+const SCROLL =
+  "min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pt-4 pb-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [mask-image:linear-gradient(to_bottom,#000_calc(100%-1.25rem),transparent)]";
 const subscribe = (cb: () => void) => {
   const mq = window.matchMedia(DESKTOP);
   mq.addEventListener("change", cb);
@@ -245,7 +248,6 @@ export function MaterialsFilterPanel({ open, setOpen, onOpen, visible, active, s
               </div>
               <div data-lenis-prevent className={SCROLL}>
                 {children}
-                <div aria-hidden className={FADE} />
               </div>
               <div className="border-t border-ink/10 px-5 py-3">{summary}</div>
             </div>
@@ -274,7 +276,6 @@ export function MaterialsFilterPanel({ open, setOpen, onOpen, visible, active, s
             </div>
             <div data-lenis-prevent className={SCROLL}>
               {children}
-              <div aria-hidden className={FADE} />
             </div>
             <div className="border-t border-taupe/30 px-5 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
               {summary}

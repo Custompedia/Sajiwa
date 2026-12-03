@@ -66,7 +66,7 @@ export function MaterialsCard({ href, slug, number, name, meta, image, alt, posi
       data-odd={filter && filter.slot % 2 ? "" : undefined}
       className={`mc-card group relative flex flex-col ${className}`}
     >
-      <div className="relative aspect-[4/5] overflow-hidden bg-cream-dark lg:group-data-[slot=0]:aspect-square lg:group-data-[slot=6]:aspect-square transition-[clip-path] duration-700 ease-(--ease-sajiwa) [clip-path:inset(0_0_0_0_round_1.25rem)] group-hover:[clip-path:inset(0_0_0.75rem_0_round_1.25rem)] max-md:[clip-path:inset(0_0_0_0_round_1rem)]">
+      <div className="relative z-1 aspect-[4/5] overflow-hidden bg-cream-dark lg:group-data-[slot=0]:aspect-square lg:group-data-[slot=6]:aspect-square transition-[clip-path] duration-700 ease-(--ease-sajiwa) [clip-path:inset(0_0_0_0_round_1.25rem)] group-hover:[clip-path:inset(0_0_0.75rem_0_round_1.25rem)] max-md:[clip-path:inset(0_0_0_0_round_1rem)]">
         {/* same target as the name, so it stays out of the tab order and the accessibility tree */}
         <Link href={href} tabIndex={-1} aria-hidden className="block h-full overflow-hidden">
           <span className="block h-full scale-[1.06] transition-transform duration-700 ease-(--ease-sajiwa) group-hover:-translate-y-2">
@@ -91,7 +91,8 @@ export function MaterialsCard({ href, slug, number, name, meta, image, alt, posi
           <span className="tabular-nums max-md:hidden">{pad(number)}</span>
         </p>
         <h3 className="mt-2 font-heading text-[clamp(1.5rem,2vw,2rem)] leading-[1.1] font-light transition-colors duration-500 group-hover:text-terracotta max-md:mt-1.5 max-md:text-[1.25rem] lg:group-data-[slot=0]:text-[clamp(2rem,3vw,3rem)] lg:group-data-[slot=6]:text-[clamp(2rem,3vw,3rem)]">
-          <Link href={href} className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracotta">
+          {/* stretched over the card, so the caption is a link too (the photo above has its own) */}
+          <Link href={href} className="after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracotta">
             {name}
           </Link>
         </h3>

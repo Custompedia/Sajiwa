@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { Logogram } from "@/components/brand/Logo";
 import { PillButton } from "@/components/ui/PillButton";
@@ -12,14 +12,18 @@ import { Img } from "@/components/ui/Img";
 export type ActiveId = number | "site" | null;
 
 type Props = {
-  kicker: string;
+  /** Section id (default "Location"). */
+  id?: string;
+  /** Left-column copy to show instead of kicker/heading/description/cta (the showroom page's visit details). */
+  children?: ReactNode;
+  kicker?: string;
   heading?: string;
   /** Short paragraph under the heading: where Sajiwa is. */
   description?: string;
   /** Outline pill under the description, e.g. a Google Maps directions link (opens in a new tab). */
   cta?: { href: string; label: string };
-  /** Landmark labels, index-matched to PLACES in ./data. */
-  places: { name: string }[];
+  /** Landmark labels, index-matched to PLACES in ./data (defaults to the names there). */
+  places?: { name: string }[];
   siteLabel: string;
 };
 
@@ -79,7 +83,7 @@ const MOBILE_MASK = "linear-gradient(to bottom, transparent, #000 14%, #000 86%,
  * with CSS pins. The landmark names live on the map itself (always visible in
  * 3D, on tap on the flat map), so the copy on the left stays a short paragraph.
  */
-export function LocationMap({ kicker, heading, description, cta, places, siteLabel }: Props) {
+export function LocationMap({ id = "Location", children, kicker, heading, description, cta, places, siteLabel }: Props) {
   const section = useRef<HTMLElement>(null);
   const mapBox = useRef<HTMLDivElement>(null);
   const isDesktop = useMedia(DESKTOP);
@@ -89,7 +93,7 @@ export function LocationMap({ kicker, heading, description, cta, places, siteLab
   const [inView, setInView] = useState(false);
   const [ready, setReady] = useState(false);
 
-  const items = useMemo(() => PLACES.map((p, i) => ({ ...p, name: places[i]?.name ?? p.name })), [places]);
+  const items = useMemo(() => PLACES.map((p, i) => ({ ...p, name: places?.[i]?.name ?? p.name })), [places]);
 
   /*
    * Get the 3D map ready long before it is seen, off the scroll path:
@@ -130,12 +134,13 @@ export function LocationMap({ kicker, heading, description, cta, places, siteLab
   return (
     <section
       ref={section}
-      id="Location"
+      id={id}
       className="relative isolate flex min-h-screen w-full items-center overflow-hidden bg-cream py-28 max-[1120px]:py-20"
     >
       <div className="wrapper relative z-10 min-[1121px]:pointer-events-none">
         <div className="min-[1121px]:pointer-events-auto min-[1121px]:max-w-[34vw]">
-          <p className="kicker text-terracotta">{kicker}</p>
+          {children}
+          {kicker && <p className="kicker text-terracotta">{kicker}</p>}
           {heading && <h2 className="heading-2 mt-6 text-balance text-charcoal max-md:mt-4">{heading}</h2>}
           {description && (
             <p className="paragraph mt-6 max-w-[28rem] leading-[1.7] text-pretty text-ink/65 max-[1120px]:max-w-[34rem] max-md:mt-4">

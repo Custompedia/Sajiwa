@@ -17,6 +17,12 @@
     @slot;
   }
 }
+/*
+ * listening = a product page's narration bar is on screen. Next.js keeps the
+ * last visited pages in the DOM, hidden with an inline display: none, so a
+ * bare body:has(.listen-bar) stayed true on every page after a product page.
+ */
+@custom-variant listening (body:has(.listen-bar:not([style*="display: none"] *)) &);
 
 /*
  * SAJIWA design tokens.

@@ -2,7 +2,7 @@
 
 import { gsap, SplitText, prefersReducedMotion } from "@/lib/gsap";
 import { scoped } from "@/components/motion/scoped";
-import { kickerIn, linesIn, READ, settleIn } from "./About.kit";
+import { kickerIn, lean, linesIn, READ, settleIn } from "./About.kit";
 
 /**
  * Scrubbed while the stage is held: SA's letters fly in one by one from the
@@ -52,4 +52,5 @@ export const AboutNameMotion = scoped((root) => {
   linesIn(root.querySelector(".nm-title"));
   linesIn(root.querySelector(".nm-text"), { delay: 0.2 });
   settleIn(gsap.utils.toArray<HTMLElement>(".nm-img", root), { start: "top 85%" });
+  lean(root);
 });

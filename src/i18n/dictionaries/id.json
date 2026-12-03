@@ -697,18 +697,63 @@
   "events": {
     "kicker": "Talks & Events",
     "heading": "Percakapan tentang karya",
-    "description": "Founder talk, peluncuran material, dan malam desain yang digelar di showroom.",
-    "register": "Daftar",
+    "description": "Talk, tur, dan pertemuan di showroom SAJIWA, BSB City, Semarang.",
+    "view": "Lihat acara",
+    "all": "Semua acara",
     "labels": {
       "date": "Tanggal",
       "time": "Waktu",
       "venue": "Lokasi"
     },
-    "featured": {
-      "title": "Founder Talk - Grand Opening",
-      "date": "23 Oktober 2026",
-      "time": "16.00 - 18.00 WIB",
-      "venue": "SAJIWA, BSB City, Semarang"
+    "items": {
+      "grand-opening-sajiwa": {
+        "title": "Grand Opening SAJIWA",
+        "summary": "Pembukaan SAJIWA di BSB City, Semarang: tur khusus keliling bangunan, lalu talkshow.",
+        "about": [
+          "SAJIWA membuka pintunya pada Jumat, 23 Oktober 2026, dengan satu sore dalam dua bagian bersama THINK.LAB Collective: pertama tur khusus keliling bangunan, hanya di lokasi, lalu talkshow secara hybrid, di showroom dan online."
+        ],
+        "posterAlt": "Poster Grand Opening SAJIWA: Special Tour 13.30–15.00 dan Talkshow 16.00–18.00, Jumat 23 Oktober 2026",
+        "sections": [
+          {
+            "title": "Info praktis",
+            "list": [
+              "Lokasi: SAJIWA, BSB City, Semarang.",
+              "Pendaftaran: lewat THINK.LAB Collective di thinklabcollective.id.",
+              "Kabar terbaru: @think.lab_collective dan @bysajiwa di Instagram."
+            ]
+          }
+        ]
+      },
+      "arsitektour-sajiwa": {
+        "title": "Arsitektour SAJIWA",
+        "summary": "Menyusuri arsitektur bangunan SAJIWA bersama Ady Putra.",
+        "about": [
+          "Menyusuri arsitektur bangunan Sajiwa bersama Ady Putra, diselingi percakapan tentang ruang dan material di sepanjang jalan."
+        ],
+        "posterAlt": "Monolit batu di galeri batu saat tur",
+        "galleryAlt": [
+          "Empat tamu tersenyum bersama di aula utama",
+          "Tamu tertawa bersama di samping vas-vas tinggi di atrium",
+          "Seorang tamu mengisi buku tamu di meja rapat",
+          "Dua tamu masuk bersama sambil tersenyum",
+          "Berjabat tangan di dekat jendela lengkung",
+          "Para tamu di ruang rapat kaca",
+          "Para tamu menyimak di sepanjang dinding kayu",
+          "Rombongan berkumpul di lantai terrazzo atrium",
+          "Dua tamu tertawa di ruang kayu",
+          "Tiga tamu di sofa kulit di lounge",
+          "Di samping monolit batu di galeri batu",
+          "Para tamu saling menyapa di aula utama"
+        ],
+        "sections": [
+          {
+            "title": "Info praktis",
+            "list": [
+              "Lokasi: bangunan SAJIWA, BSB City, Semarang."
+            ]
+          }
+        ]
+      }
     }
   },
   "footer": {
@@ -873,7 +918,7 @@
         "meaning": "Sajiwa berarti satu hati.",
         "title": "Awal *Mula*",
         "text": "Sajiwa lahir dari kolaborasi tiga orang dengan keahlian berbeda di bidang material bangunan. Dipertemukan oleh kecintaan pada rumah yang indah dan dibangun dengan baik, serta pada desain yang inovatif, mereka ingin menghadirkan lebih dari sekadar toko: sebuah merek yang mengangkat seni membangun dan mendesain di Indonesia, dan menjadi ikon tepercaya di Semarang yang mewujudkan setiap gagasan menjadi proyek yang sempurna.",
-        "imageAlt": "Tim Sajiwa berbincang dengan pengunjung di showroom"
+        "imageAlt": "Sudut konsultasi yang tenang di showroom: meja kayu, bangku, dan rak batu merah"
       },
       "concept": {
         "kicker": "Konsep kami",
@@ -953,6 +998,65 @@
           "Atrium kaca bundar dengan pohon di tengahnya",
           "Tangga dari lantai terrazzo menuju atrium",
           "Dinding pintu dan panel kayu setinggi plafon, masing-masing disorot dari atas"
+        ]
+      },
+      "purpose": {
+        "kicker": "Yang kami lakukan",
+        "title": "Untuk *Anda*",
+        "items": [
+          {
+            "word": "Mengajak",
+            "text": "Kami mendekatkan keindahan material dan arsitektur, lewat apa yang kami bagikan dan lewat showroom itu sendiri."
+          },
+          {
+            "word": "Menginspirasi",
+            "text": "Referensi material, sekaligus ide untuk menerapkannya di rumah Anda sendiri."
+          },
+          {
+            "word": "Menghubungkan",
+            "text": "Tempat bertemu bagi siapa saja yang mencintai material bangunan yang berkelas."
+          },
+          {
+            "word": "Menyempurnakan",
+            "text": "Pengalaman yang elegan dan informatif, tetapi tetap hangat dan mudah didekati."
+          }
+        ]
+      },
+      "audience": {
+        "kicker": "Dengan siapa kami bekerja",
+        "title": "Rekan *Kerja* Kami",
+        "intro": "Dari sketsa pertama sampai ruang yang selesai: orang-orang yang membangun bersama kami, dan apa yang kami berikan untuk masing-masing.",
+        "items": [
+          {
+            "name": "Arsitek",
+            "text": "Material yang bisa dispesifikasikan dengan yakin, dengan pendampingan teknis dan gambar kerja bila desain membutuhkannya.",
+            "imageAlt": "Anak tangga abu-abu di antara tiang kayu gelap di pintu masuk showroom"
+          },
+          {
+            "name": "Desainer interior",
+            "text": "Perpustakaan finishing, tekstur, dan warna yang terkurasi untuk dibandingkan berdampingan, di bawah cahaya nyata.",
+            "imageAlt": "Dinding profil ramping dengan finishing serat kayu, metalik, dan warna"
+          },
+          {
+            "name": "Pemilik proyek",
+            "text": "Satu mitra dari diskusi pertama sampai pemasangan dan layanan purnajual.",
+            "imageAlt": "Ruang rapat dengan meja batu panjang dan dinding kayu"
+          },
+          {
+            "name": "Developer",
+            "text": "Material terkurasi untuk proyek hunian dan komersial, dengan konsultasi di setiap tahap.",
+            "imageAlt": "Gedung Sajiwa di BSB City, Semarang"
+          },
+          {
+            "name": "Pemilik rumah",
+            "text": "Bantuan memilih material untuk rumah Anda, dan kesempatan melihatnya terpasang sebelum memutuskan.",
+            "imageAlt": "Rak kayu di bawah lampu di ruang kayu"
+          },
+          {
+            "name": "Kontraktor",
+            "text": "Pendampingan yang jelas dari gambar kerja sampai pemasangan, agar setiap material terpasang sesuai rencana.",
+            "imageAlt": "Panel besar bermotif batu tergantung berjajar di rak tinggi"
+          }
         ]
       },
       "closing": {
@@ -1059,49 +1163,52 @@
       },
       "opening": {
         "kicker": "Tempatnya",
-        "title": "Galeri yang Anda telusuri",
-        "text": "SAJIWA bukan lantai toko. Batu, kayu, terrazzo, dan perlengkapan ditata di dalam ruang seperti kelak di rumah, sehingga Anda melihatnya dalam ukuran asli dan di bawah cahaya alami. Kunjungan dengan janji temu, dan seorang konsultan menemani Anda menyusuri setiap ruang."
+        "title": "Galeri yang Anda *telusuri*",
+        "text": "SAJIWA bukan lantai toko. Batu, kayu, terrazzo, dan perlengkapan ditata di dalam ruang seperti kelak di rumah, sehingga Anda melihatnya dalam ukuran asli dan di bawah cahaya alami. Kunjungan dengan janji temu, dan seorang konsultan menemani Anda menyusuri setiap ruang.",
+        "route": "Rutenya, ruang demi ruang"
       },
       "rooms": {
-        "kicker": "Ruang demi ruang",
+        "route": "Rute kunjungan",
         "inRoom": "Di ruang ini",
         "items": [
           {
             "name": "Kedatangan",
             "text": "Dari jalan, tangga lebar naik di bawah pergola kayu menuju pintu masuk. Di balik kaca, nama SAJIWA berdiri di dinding batu hitam berurat emas.",
             "alts": [
-              "Gedung SAJIWA dilihat dari jalan: massa batu abu-abu di atas taman",
-              "Tangga lebar di bawah pergola kayu, naik menuju pintu masuk",
-              "Nama SAJIWA di batu hitam berurat emas, di samping jendela berbingkai hitam dan taman"
+              "Gedung SAJIWA dilihat dari jalan: massa berlipat berlapis batu abu-abu di atas taman",
+              "Tangga masuk di bawah pergola kayu, anak tangga abu-abu di antara tiang gelap",
+              "Nama SAJIWA di dinding batu hitam berurat emas, di samping kaca tinggi dan taman"
             ]
           },
           {
             "name": "Atrium",
             "text": "Satu gambar terrazzo menutupi seluruh lantai, dan tangga lebar naik menuju pohon di dalam taman kaca bundar. Di sepanjang dinding berdiri pintu, kayu, dan finishing yang bisa Anda buka, sentuh, dan bandingkan.",
             "alts": [
-              "Atrium: lantai terrazzo bergambar, tangga lebar, dan rak finishing di sepanjang dinding",
-              "Memandang ke bawah atrium dari puncak tangga, melewati vas-vas tinggi",
+              "Atrium: lantai terrazzo bergambar di depan dinding panel kayu dan profil berwarna",
               "Pohon di dalam taman kaca bundar di samping deretan pintu kayu setinggi plafon",
-              "Lantai atrium yang berlanjut ke taman melalui kaca tinggi",
-              "Deretan pintu interior, dari kaca bergaris hingga hitam polos, di tepi lantai terrazzo",
-              "Rak sampel finishing di samping pintu kaca berbingkai hitam menuju taman"
+              "Memandang ke bawah atrium dari puncak tangga, di bawah balok plafon bernuansa karat",
+              "Gambar terrazzo dari dekat, kuning, abu-abu, hitam, dan putih, dipoles mengilap",
+              "Profil berwarna di rak terbuka, di samping dinding batu slate dan kaca tinggi menuju taman",
+              "Deretan pintu interior, dari kaca bergaris hingga hitam polos, di tepi lantai terrazzo"
             ]
           },
           {
             "name": "Galeri Batu",
             "text": "Batu alam berdiri tegak dalam lembaran utuh, berdampingan, sehingga setiap motif terbaca seperti kelak di dinding. Lembaran veneer batu tipis tersusun di rak berlampu di sampingnya, siap dibandingkan.",
             "alts": [
+              "Panel batu besar berdiri di rak tinggi, yang terdepan berwarna krem dengan urat karat dan cokelat",
+              "Slab batu abu-abu kecokelatan setinggi ruang dengan pita gelap seperti gelombang",
               "Lembaran batu setinggi ruang dalam warna karat, emas, dan abu-abu, berdiri berdampingan",
-              "Galeri batu dengan bangku kayu dan dinding hidup di ujungnya",
-              "Lembaran batu tipis di rak berlampu, di samping slab bergaris gelap seperti gelombang"
+              "Lembaran batu tipis yang dipasang miring di rak berlampu",
+              "Galeri batu: bangku kayu utuh, slab yang berdiri tegak, dan dinding hidup di ujungnya"
             ]
           },
           {
             "name": "Ruang Kayu",
             "text": "Dinding panjang berisi pintu dan panel kayu setinggi plafon, masing-masing disorot dari atas agar seratnya terlihat sepanjang permukaan. Dinding ini berada di samping ruang kaca pohon atrium, sehingga kayunya terlihat di bawah cahaya alami maupun lampu hangat.",
             "alts": [
-              "Pintu kayu setinggi plafon di bawah lampu sorot, salah satunya berpanel kaca sempit, di samping taman",
               "Dinding panel kayu setinggi plafon di samping ruang kaca bundar pohon atrium",
+              "Pintu kayu setinggi plafon di bawah lampu sorot, salah satunya berpanel kaca sempit, di samping taman",
               "Deretan pintu kayu setinggi plafon dengan gagang perunggu"
             ]
           },
@@ -1109,17 +1216,18 @@
             "name": "Lounge",
             "text": "Di sini kunjungan melambat: meja konter kayu, meja di samping ruang berdinding kaca, dan dinding hidup dari pakis dan lumut. Di dalam ruang berdinding kaca, sofa kulit menghadap dinding media kayu yang dibingkai panel kayu berlubang. Duduk bersama konsultan, jajarkan sampel, lalu putuskan.",
             "alts": [
+              "Lounge berdinding kaca dengan bingkai hitam ramping: sofa kulit, kursi hijau, dan pouf biru",
+              "Rak kayu terbuka yang dibingkai panel kayu berlubang",
               "Meja konter kayu dengan vas tanah liat dan ranting berbunga",
-              "Meja kayu di samping partisi kaca berbingkai hitam",
               "Dinding hidup dari pakis dan lumut di atas tangga kayu",
-              "Dinding media kayu dengan rak berlampu di antara panel berlubang",
-              "Rak kayu terbuka yang dibingkai panel kayu berlubang"
+              "Meja kayu di samping partisi kaca berbingkai hitam"
             ]
           }
         ]
       },
       "visit": {
         "kicker": "Kunjungi showroom",
+        "title": "Rencanakan *kunjungan* Anda",
         "address": {
           "label": "Alamat",
           "value": "Jalan Puri Arga Golf, BSB City, Semarang",
@@ -1139,32 +1247,93 @@
     "events": {
       "meta": {
         "title": "Talks & Events - SAJIWA",
-        "description": "Founder talk, peluncuran material, dan malam desain di showroom SAJIWA, Semarang."
+        "description": "Talk, tur, dan pertemuan di showroom SAJIWA, BSB City, Semarang: jadwal mendatang dan foto dari acara sebelumnya."
       },
       "hero": {
         "kicker": "Agenda",
         "title": "Talks & Events",
-        "description": "Talk, tur, dan malam desain di Sajiwa, tempat arsitek, desainer, dan pemilik rumah bertemu lewat material."
+        "description": "Talk, tur, dan pertemuan di Sajiwa, tempat arsitek, desainer, dan pemilik rumah bertemu lewat material."
       },
-      "pastCta": "Acara sebelumnya",
-      "recap": {
-        "kicker": "Acara sebelumnya · Rekap",
-        "title": "Arsitektour SAJIWA",
-        "description": "Menyusuri arsitektur bangunan Sajiwa bersama Ady Putra, diselingi percakapan tentang ruang dan material di sepanjang jalan.",
-        "labels": {
-          "date": "Tanggal",
-          "host": "Dipandu oleh"
+      "board": {
+        "kicker": "Pengumuman",
+        "title": "Agenda *kami*",
+        "views": "Tampilkan acara",
+        "upcoming": "Mendatang",
+        "past": "Lampau",
+        "filter": "Jenis acara",
+        "all": "Semua",
+        "types": {
+          "talk": "Talk",
+          "workshop": "Workshop",
+          "exhibition": "Pameran",
+          "tour": "Tur"
         },
-        "date": "21 November 2026",
-        "host": "Ady Putra"
+        "type": {
+          "talk": "Talk",
+          "workshop": "Workshop",
+          "exhibition": "Pameran",
+          "tour": "Tur"
+        },
+        "live": "Sedang berlangsung",
+        "ended": "Selesai",
+        "sample": "Contoh",
+        "empty": "Belum ada acara *mendatang*",
+        "emptyNote": "Jadwal baru diumumkan lebih dulu di Instagram.",
+        "follow": "Ikuti @bysajiwa"
+      },
+      "docs": {
+        "kicker": "Dokumentasi",
+        "title": "Pertemuan *sebelumnya*",
+        "from": "Dari {event}"
       },
       "follow": {
         "kicker": "Tetap terhubung",
-        "heading": "Talk berikutnya diumumkan di Instagram",
-        "description": "Ikuti @bysajiwa untuk jadwal terbaru, atau kirimkan pesan dan kami akan mengabari Anda tentang acara berikutnya.",
+        "heading": "Jadwal baru diumumkan di *Instagram*",
         "cta": "Ikuti @bysajiwa",
         "secondary": "Kirim pesan",
         "message": "Halo Sajiwa, mohon kabari saya tentang talk dan acara berikutnya."
+      },
+      "detail": {
+        "back": "Semua acara",
+        "hostedBy": "Diselenggarakan oleh",
+        "registration": "Pendaftaran",
+        "state": {
+          "open": "Pendaftaran dibuka",
+          "full": "Acara ini sudah penuh",
+          "closed": "Pendaftaran ditutup",
+          "live": "Sedang berlangsung",
+          "past": "Acara ini sudah selesai"
+        },
+        "note": {
+          "full": "Semua tempat sudah terisi. Kirim pesan untuk dikabari jadwal berikutnya.",
+          "closed": "Pendaftaran sudah ditutup. Kirim pesan untuk dikabari jadwal berikutnya.",
+          "pastPhotos": "Foto-foto hari itu ada di bawah.",
+          "past": "Ikuti @bysajiwa untuk acara berikutnya."
+        },
+        "register": "Daftar",
+        "ask": "Kirim pesan",
+        "message": "Halo SAJIWA, saya ingin mendaftar untuk {event} pada {date}.",
+        "askMessage": "Halo SAJIWA, saya ingin bertanya tentang {event} pada {date}.",
+        "maps": "Buka di Google Maps",
+        "about": "Tentang acara",
+        "with": "Bersama",
+        "formats": {
+          "offline": "Offline",
+          "online": "Online",
+          "hybrid": "Hybrid"
+        },
+        "google": "Tambah ke Google Calendar",
+        "gallery": "Dokumentasi",
+        "photos": {
+          "list": "Foto dari {event}",
+          "count": "Foto {n} dari {total}",
+          "enlarge": "Lihat foto {n} lebih besar",
+          "close": "Tutup",
+          "prev": "Foto sebelumnya",
+          "next": "Foto berikutnya"
+        },
+        "location": "Lokasi",
+        "agenda": "Agenda"
       }
     }
   }

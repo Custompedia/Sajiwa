@@ -151,22 +151,31 @@ export function MoodboardBoard({ t, products, suggested, labels, catalogue }: Pr
                       key={p.slug}
                       {...p}
                       sizes={SIZES}
+                      heading="h2"
                       className={card}
                       action={<SaveToggle slug={p.slug} labels={{ save: fill(labels.save, p.name), remove: fill(labels.unsave, p.name) }} />}
                     />
                   ))
-                : pieces.map((p) => (
+                : pieces.map((p, i) => (
                     <ProductCard
                       key={p.slug}
                       {...p}
                       sizes={SIZES}
+                      heading="h2"
                       className={card}
                       action={
                         <button
                           type="button"
+                          data-remove
                           onClick={() => {
                             remove(p.slug);
                             setRemoved(p);
+                            // the button is gone with its card: keep keyboard focus on the board (next card, or Undo)
+                            requestAnimationFrame(() => {
+                              const root = scope.current;
+                              const left = root?.querySelectorAll<HTMLElement>(".mb-list [data-remove]") ?? [];
+                              (left[i] ?? left[i - 1] ?? root?.querySelector<HTMLElement>("[data-undo]"))?.focus({ preventScroll: true });
+                            });
                           }}
                           aria-label={fill(t.remove, p.name)}
                           className="grid size-11 cursor-pointer place-items-center rounded-full border border-cream/30 bg-charcoal/45 text-cream backdrop-blur-md transition-colors duration-500 hover:bg-terracotta focus-visible:outline-cream"
@@ -205,11 +214,12 @@ export function MoodboardBoard({ t, products, suggested, labels, catalogue }: Pr
             <span className="small truncate">{fill(t.removed, removed.name)}</span>
             <button
               type="button"
+              data-undo
               onClick={() => {
                 toggle(removed.slug);
                 setRemoved(null);
               }}
-              className="kicker shrink-0 cursor-pointer rounded-full border border-cream/40 px-4 py-2 text-[0.6875rem] transition-colors hover:bg-cream hover:text-ink focus-visible:outline-cream"
+              className="kicker relative shrink-0 cursor-pointer rounded-full border border-cream/40 px-4 py-2 before:absolute before:inset-x-0 before:-inset-y-1.5 before:content-[''] text-[0.6875rem] transition-colors hover:bg-cream hover:text-ink focus-visible:outline-cream"
             >
               {t.undo}
             </button>

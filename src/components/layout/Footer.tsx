@@ -51,16 +51,16 @@ export function Footer({ lang, nav, t, waMessage, bookLabel }: Props) {
           </div>
           <div>
             <p className="kicker mb-4 text-taupe">{t.contact}</p>
-            <a href={whatsappHref(waMessage)} target="_blank" rel="noopener noreferrer" className="paragraph block py-1 text-cream/75 hover:text-cream max-md:py-2">
+            <a href={whatsappHref(waMessage)} target="_blank" rel="noopener noreferrer" className="paragraph block py-1 text-cream/75 hover:text-cream max-md:py-2.5">
               WhatsApp <span className="whitespace-nowrap">+62 822-6039-3160</span>
             </a>
-            <a href="https://sajiwa.co.id" className="paragraph block py-1 text-cream/75 hover:text-cream max-md:py-2">
+            <a href="https://sajiwa.co.id" className="paragraph block py-1 text-cream/75 hover:text-cream max-md:py-2.5">
               sajiwa.co.id
             </a>
           </div>
           <div>
             <p className="kicker mb-4 text-taupe">{t.follow}</p>
-            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="paragraph block py-1 text-cream/75 hover:text-cream max-md:py-2">
+            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="paragraph block py-1 text-cream/75 hover:text-cream max-md:py-2.5">
               Instagram <span className="whitespace-nowrap">{INSTAGRAM_HANDLE}</span>
             </a>
           </div>
@@ -85,7 +85,7 @@ export function Footer({ lang, nav, t, waMessage, bookLabel }: Props) {
           className="foot-photo absolute inset-0 h-full w-full object-cover object-[50%_55%]"
         />
         <div className="absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-charcoal/55 to-transparent" />
-        <div className="wrapper absolute inset-x-0 bottom-0 flex items-end justify-between pb-8 max-md:flex-col-reverse max-md:items-start max-md:gap-2 max-md:pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+        <div data-listen-avoid className="wrapper absolute inset-x-0 bottom-0 flex items-end justify-between pb-8 max-md:flex-col-reverse max-md:items-start max-md:gap-2 max-md:pb-[max(1.5rem,env(safe-area-inset-bottom))]">
           <p className="small text-cream/70 max-md:pr-40">© 2026 SAJIWA. {t.rights}</p>
           <h2 className="foot-name font-heading text-[length:min(9rem,9vw)] leading-none font-light text-cream uppercase max-md:-ml-1 max-md:text-[19vw]">
             Sajiwa

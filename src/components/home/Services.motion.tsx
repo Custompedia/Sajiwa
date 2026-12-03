@@ -1,9 +1,11 @@
 "use client";
 
-import { gsap, reveal, SplitText } from "@/lib/gsap";
+import { gsap, reveal, SplitText, prefersReducedMotion } from "@/lib/gsap";
 import { scoped } from "@/components/motion/scoped";
 
 export const ServicesMotion = scoped(() => {
+  // reduced motion: photo, heading and list simply stand (the list's entrance left it invisible there)
+  if (prefersReducedMotion()) return;
   const small = window.matchMedia("(max-width: 600px)").matches;
   gsap
     .timeline({ scrollTrigger: { trigger: ".sv-trigger", start: "top 70%" } })

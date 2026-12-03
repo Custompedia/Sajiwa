@@ -5,6 +5,8 @@ import { scoped } from "@/components/motion/scoped";
 import { FRAME_BIG, FRAME_WIDE } from "@/components/page/About.frames";
 
 export const ValuesMotion = scoped((root) => {
+  // reduced motion: the word, statement, list and frames simply stand (the list's entrance left it invisible there)
+  if (prefersReducedMotion()) return;
   const huge = SplitText.create(".roots-huge", { type: "chars" });
   const statement = SplitText.create(".roots-statement", { type: "words" });
   const trig = { trigger: ".roots-stage", start: "top 65%" };
@@ -22,7 +24,6 @@ export const ValuesMotion = scoped((root) => {
 
   // Each frame opens upwards out of its bottom edge, then the two drift at
   // different speeds (rem per data-depth unit) while the section scrolls past.
-  if (prefersReducedMotion()) return;
   const shapes = [FRAME_WIDE, FRAME_BIG];
   gsap.utils.toArray<HTMLElement>(".roots-frame", root).forEach((f, i) => {
     const reveal = { trigger: f, start: "top 85%" };

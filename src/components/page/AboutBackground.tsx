@@ -41,10 +41,10 @@ export function AboutBackground({ t, images }: Props) {
           </div>
 
           <div className="bg-frames relative mt-6 w-[38%] max-lg:mt-0 max-lg:w-full max-lg:max-w-[34rem] max-lg:self-end">
-            <div className="bg-frame ml-auto aspect-[3/4] w-[78%]" data-depth="-2" style={{ clipPath: FRAME_BIG.a }}>
+            <div className="bg-frame ml-auto aspect-[3/4] w-[78%]" data-depth="-2" data-lean="big" style={{ clipPath: FRAME_BIG.a }}>
               <Img sizes="(max-width: 1024px) 70vw, 28vw" src={images[0]} alt={t.imageAlts[0]} className="bg-img h-full w-full object-cover" />
             </div>
-            <div className="bg-frame relative -mt-[34%] aspect-square w-[52%]" data-depth="2" style={{ clipPath: FRAME_SMALL.a }}>
+            <div className="bg-frame relative -mt-[34%] aspect-square w-[52%]" data-depth="2" data-lean="small" style={{ clipPath: FRAME_SMALL.a }}>
               <Img sizes="(max-width: 1024px) 48vw, 19vw" src={images[1]} alt={t.imageAlts[1]} className="bg-img h-full w-full object-cover" />
             </div>
           </div>

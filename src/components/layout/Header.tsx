@@ -59,9 +59,9 @@ export function Header({ lang, nav }: Props) {
     } else {
       lenis.current?.start();
       // the links are leaving the tab order: a focused one would strand focus in the hidden menu
-      if (document.getElementById("site-menu")?.contains(document.activeElement)) {
-        document.querySelector<HTMLButtonElement>('[aria-controls="site-menu"]')?.focus();
-      }
+      // from the focused link's own header: Next.js keeps visited pages (each with a header) hidden in the document
+      const menu = document.activeElement?.closest("#site-menu");
+      menu?.closest("header")?.querySelector<HTMLButtonElement>('[aria-controls="site-menu"]')?.focus();
       gsap.to(".menu-item, .menu-foot", { opacity: 0, duration: 0.25 });
       gsap.to(el, { height: BAR_H, borderRadius: 28, duration: 0.7, delay: 0.1, ease: "power3.inOut" });
     }

@@ -53,23 +53,23 @@ export function MoodboardButton({ lang, label, countLabel }: Props) {
       href={`/${lang}/moodboard`}
       aria-label={countLabel.replace("{n}", String(count))}
       inert={!shown}
-      className={`group fixed z-700 flex items-center rounded-full border border-cream/30 bg-charcoal/50 text-cream shadow-[0_14px_34px_-14px_rgb(0_0_0/0.6)] backdrop-blur-xl backdrop-brightness-75 transition-[opacity,scale,translate,visibility,background-color] duration-700 ease-[cubic-bezier(0.34,1.45,0.64,1)] hover:bg-charcoal/75 focus-visible:outline-charcoal focus-visible:ring-6 focus-visible:ring-cream max-lg:right-[max(1rem,env(safe-area-inset-right))] max-lg:bottom-[calc(max(1rem,env(safe-area-inset-bottom))+3.75rem)] max-md:bottom-[calc(max(1rem,env(safe-area-inset-bottom))+3.5rem)] max-lg:[body:has(.listen-bar)_&]:bottom-[calc(max(1rem,env(safe-area-inset-bottom))+4.25rem)] lg:right-6 lg:bottom-6 ${
+      className={`group fixed z-700 flex items-center rounded-full border border-cream/30 bg-charcoal/50 text-cream shadow-[0_14px_34px_-14px_rgb(0_0_0/0.6)] backdrop-blur-xl backdrop-brightness-75 transition-[opacity,scale,translate,visibility,background-color] duration-700 ease-[cubic-bezier(0.34,1.45,0.64,1)] hover:bg-charcoal/75 focus-visible:outline-charcoal focus-visible:ring-6 focus-visible:ring-cream max-lg:right-[max(1rem,env(safe-area-inset-right))] max-lg:bottom-[calc(max(1rem,env(safe-area-inset-bottom))+3.75rem)] max-md:bottom-[calc(max(1rem,env(safe-area-inset-bottom))+3.5rem)] max-lg:listening:bottom-[calc(max(1rem,env(safe-area-inset-bottom))+4.25rem)] lg:right-6 lg:bottom-6 ${
         shown && !aside ? "" : "pointer-events-none invisible translate-y-4 scale-75 opacity-0"
       }`}
     >
       <span aria-hidden className="mf-ring pointer-events-none absolute inset-0 rounded-full border border-cream/70 opacity-0" />
-      <span aria-hidden className="grid size-14 shrink-0 place-items-center max-md:size-13 max-md:[body:has(.listen-bar)_&]:size-14">
-        <SaveIcon filled className="h-5 w-4" />
+      <span aria-hidden className="grid size-11 shrink-0 place-items-center max-md:listening:size-14">
+        <SaveIcon filled className="h-4 w-3.5" />
       </span>
       <span
         aria-hidden
-        className="kicker max-w-0 overflow-hidden text-[0.6875rem] whitespace-nowrap transition-[max-width,padding] duration-500 ease-(--ease-sajiwa) group-hover:max-w-48 group-hover:pr-6 group-focus-visible:max-w-48 group-focus-visible:pr-6 max-lg:hidden"
+        className="kicker max-w-0 overflow-hidden text-[0.6875rem] whitespace-nowrap transition-[max-width,padding] duration-500 ease-(--ease-sajiwa) group-hover:max-w-48 group-hover:pr-5 group-focus-visible:max-w-48 group-focus-visible:pr-5 max-lg:hidden"
       >
         {label}
       </span>
       <span
         aria-hidden
-        className="mf-badge absolute -top-1 -right-1 grid h-5 min-w-5 place-items-center rounded-full bg-terracotta px-1.5 text-[0.6875rem] leading-none font-semibold text-cream tabular-nums"
+        className="mf-badge absolute -top-1 -right-1 grid h-4.5 min-w-4.5 place-items-center rounded-full bg-terracotta px-1 text-[0.625rem] leading-none font-semibold text-cream tabular-nums"
       >
         {count || ""}
       </span>

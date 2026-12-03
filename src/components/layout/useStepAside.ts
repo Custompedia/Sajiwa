@@ -11,14 +11,15 @@ const BAND = "-82% 0px 0px 0px";
  * moodboard's send button) passes through the bottom band of the screen, below
  * 1024px or, with `everywhere`, at every width. The floating controls (Book a
  * Visit, the moodboard, the narration) step aside then: those blocks carry
- * their own buttons, which the floating ones would cover.
+ * their own buttons, which the floating ones would cover. `blocks` widens the
+ * set for one control (the narration also clears the footer's last line).
  */
-export function useStepAside({ everywhere = false } = {}) {
+export function useStepAside({ everywhere = false, blocks: selector = "[data-book-avoid]" } = {}) {
   const pathname = usePathname();
   const [aside, setAside] = useState(false);
 
   useEffect(() => {
-    const blocks = document.querySelectorAll("[data-book-avoid]");
+    const blocks = document.querySelectorAll(selector);
     const narrow = window.matchMedia(everywhere ? "all" : "(max-width: 1023.98px)");
     if (!blocks.length) return;
     const inBand = new Set<Element>();
@@ -37,7 +38,7 @@ export function useStepAside({ everywhere = false } = {}) {
       narrow.removeEventListener("change", update);
       setAside(false);
     };
-  }, [pathname, everywhere]);
+  }, [pathname, everywhere, selector]);
 
   return aside;
 }

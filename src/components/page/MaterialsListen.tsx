@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { useStepAside } from "@/components/layout/useStepAside";
 
 type Labels = {
@@ -123,8 +123,11 @@ function VoiceIcon() {
  */
 export function MaterialsListen({ src, lang, parts, labels }: Props) {
   const audio = useRef<HTMLAudioElement>(null);
+  const voiceButton = useRef<HTMLButtonElement>(null);
+  const voiceList = useRef<HTMLUListElement>(null);
   const canSpeak = useSyncExternalStore(noop, () => "speechSynthesis" in window, () => true);
-  const aside = useStepAside({ everywhere: true });
+  // on phones the bar spans the bottom edge, so it also makes way for the footer's last line (the copyright)
+  const aside = useStepAside({ everywhere: true, blocks: "[data-book-avoid], [data-listen-avoid]" });
   const [playing, setPlaying] = useState(false);
   // the remembered speed (read after hydration, the server renders 1×), until one is picked here
   const storedRate = useSyncExternalStore(noop, () => Number(store.get(RATE_KEY)), () => 1);
@@ -198,10 +201,36 @@ export function MaterialsListen({ src, lang, parts, labels }: Props) {
     return () => el?.removeAttribute("data-reading");
   }, [mode, playing, at, chunks]);
 
-  // the voice menu closes on Escape and on any click outside it
+  // Next.js hides a page instead of unmounting it: leaving one mid-story stops the reading or the recording,
+  // so coming Back shows the player at rest, not a pause button over silence
+  useLayoutEffect(() => {
+    const a = audio.current;
+    const reading = run; // a counter, not a node: the cleanup must bump its latest value
+    return () => {
+      reading.current++;
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      a?.pause();
+      setPlaying(false);
+      setMenu(false);
+    };
+  }, []);
+
+  // the voice menu: arrow keys move between voices; Escape and any click outside close it
   useEffect(() => {
     if (!menu) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenu(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMenu(false);
+        voiceButton.current?.focus();
+        return;
+      }
+      const items = [...(voiceList.current?.querySelectorAll<HTMLElement>("[role=menuitemradio]") ?? [])];
+      const at = items.indexOf(document.activeElement as HTMLElement);
+      const to = { ArrowDown: at + 1, ArrowUp: at - 1, Home: 0, End: items.length - 1 }[e.key];
+      if (to === undefined || !items.length) return;
+      e.preventDefault();
+      items[(to + items.length) % items.length].focus();
+    };
     const onDown = (e: PointerEvent) => !(e.target as Element).closest?.(".voice-menu, .voice-toggle") && setMenu(false);
     window.addEventListener("keydown", onKey);
     window.addEventListener("pointerdown", onDown);
@@ -337,7 +366,7 @@ export function MaterialsListen({ src, lang, parts, labels }: Props) {
             type="button"
             onClick={nextRate}
             aria-label={labels.speed.replace("{rate}", rateText)}
-            className="h-8 min-w-12 shrink-0 cursor-pointer rounded-full border border-cream/30 px-2 text-[0.75rem] font-semibold tabular-nums transition-colors duration-300 hover:bg-cream hover:text-ink focus-visible:outline-cream"
+            className="relative h-8 min-w-12 shrink-0 cursor-pointer rounded-full border border-cream/30 px-2 before:absolute before:-inset-x-0.5 before:-inset-y-1.5 before:content-[''] text-[0.75rem] font-semibold tabular-nums transition-colors duration-300 hover:bg-cream hover:text-ink focus-visible:outline-cream"
           >
             {rateText}
           </button>
@@ -345,17 +374,19 @@ export function MaterialsListen({ src, lang, parts, labels }: Props) {
           {mode === "speech" && voices && voices.length > 0 && (
             <div className="relative shrink-0">
               <button
+                ref={voiceButton}
                 type="button"
                 onClick={() => setMenu((m) => !m)}
                 aria-label={labels.voice}
                 aria-haspopup="menu"
                 aria-expanded={menu}
-                className="voice-toggle grid size-8 cursor-pointer place-items-center rounded-full border border-cream/30 transition-colors duration-300 hover:bg-cream hover:text-ink focus-visible:outline-cream aria-expanded:bg-cream aria-expanded:text-ink"
+                className="voice-toggle relative grid size-8 cursor-pointer before:absolute before:-inset-1.5 before:content-[''] place-items-center rounded-full border border-cream/30 transition-colors duration-300 hover:bg-cream hover:text-ink focus-visible:outline-cream aria-expanded:bg-cream aria-expanded:text-ink"
               >
                 <VoiceIcon />
               </button>
               {menu && (
                 <ul
+                  ref={voiceList}
                   role="menu"
                   aria-label={labels.voice}
                   className="voice-menu absolute right-0 bottom-full mb-4 max-h-[50svh] w-72 max-w-[calc(100vw-2rem)] overflow-y-auto rounded-[1.25rem] border border-cream/30 bg-charcoal/80 p-2 text-cream shadow-[0_18px_40px_-18px_rgb(0_0_0/0.65)] backdrop-blur-xl max-lg:-right-16"

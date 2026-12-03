@@ -21,7 +21,7 @@ const pieceVars = (i: number) => {
 };
 
 /**
- * Chapter 5 on cream, after the reference's single-residence gallery: the
+ * The building on cream, after the reference's single-residence gallery: the
  * building's photos cut from one slanted block, the cream gaps between them
  * drawing the logogram's diagonals. While the stage is held, the outer
  * pieces leave the screen, the facade grows to fill it and its frame opens

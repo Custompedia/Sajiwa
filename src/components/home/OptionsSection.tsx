@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { gsap, useGSAP, SplitText } from "@/lib/gsap";
+import { gsap, useGSAP, SplitText, prefersReducedMotion } from "@/lib/gsap";
 import { PillButton } from "@/components/ui/PillButton";
 import { Img } from "@/components/ui/Img";
 import { inOrder } from "@/components/motion/queue";
@@ -35,6 +35,8 @@ export function OptionsSection({ id, items, bigTitle, stat, cta, tone = "light" 
       // queued with the other sections (page order, one per task): see motion/queue.ts
       inOrder(() =>
         context.add(() => {
+          // reduced motion: the panel, photo and list simply stand (the entrance left the list invisible there)
+          if (prefersReducedMotion()) return;
           const title = SplitText.create(".opt-big", { type: "chars" });
           const tl = gsap.timeline({ scrollTrigger: { trigger: scope.current, start: "top 65%" } });
           tl.fromTo(".opt-panel", { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.2, ease: "power2.inOut" }, 0)

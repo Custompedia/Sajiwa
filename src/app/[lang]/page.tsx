@@ -12,6 +12,7 @@ import { OptionsSection } from "@/components/home/OptionsSection";
 import { Values } from "@/components/home/Values";
 import { Walkthrough } from "@/components/home/Walkthrough";
 import { Services } from "@/components/home/Services";
+import { Events } from "@/components/home/Events";
 import { LocationMap } from "@/components/home/location/LocationMap";
 import { INSTAGRAM_URL, MAPS_URL, PHONE_E164 } from "@/lib/contact";
 import { OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site";
@@ -182,6 +183,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
         <Walkthrough t={t.walkthrough} />
         <Services t={t.services} waMessage={t.whatsapp.message} />
+        {/* the next event (deck: "Event terdekat"), on cream between the black Services and footer */}
+        <Events lang={lang} t={t.events} />
       </main>
       <Footer lang={lang} nav={t.nav} t={t.footer} waMessage={t.whatsapp.message} bookLabel={t.whatsapp.label} />
       <WhatsAppButton label={t.whatsapp.label} message={t.whatsapp.message} />

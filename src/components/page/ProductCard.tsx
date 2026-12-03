@@ -10,6 +10,8 @@ type Props = ProductCardData & {
   /** Control over the photo's top-right corner: the save toggle, or remove on the moodboard. */
   action?: ReactNode;
   className?: string;
+  /** Heading level of the name: h2 where the card sits right under the page's h1 (the moodboard). */
+  heading?: "h2" | "h3";
 };
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -22,10 +24,10 @@ const pad = (n: number) => String(n).padStart(2, "0");
  * element the reveal settles; the hover moves its wrapper, so the two never
  * fight over one transform.
  */
-export function ProductCard({ href, number, name, meta, image, alt, position, sizes, action, className = "" }: Props) {
+export function ProductCard({ href, number, name, meta, image, alt, position, sizes, action, className = "", heading: Heading = "h3" }: Props) {
   return (
     <li className={`pc group relative flex flex-col ${className}`}>
-      <div className="relative aspect-[4/5] overflow-hidden rounded-[1.25rem] bg-cream-dark max-md:rounded-2xl">
+      <div className="relative z-1 aspect-[4/5] overflow-hidden rounded-[1.25rem] bg-cream-dark max-md:rounded-2xl">
         {/* same target as the name, so it stays out of the tab order and the accessibility tree */}
         <Link href={href} tabIndex={-1} aria-hidden className="block h-full">
           <span className="block h-full scale-[1.08] transition-transform duration-1000 ease-(--ease-sajiwa) group-hover:-translate-y-[3%]">
@@ -44,11 +46,12 @@ export function ProductCard({ href, number, name, meta, image, alt, position, si
         {action && <div className="absolute top-3 right-3">{action}</div>}
       </div>
       <div className="mt-5 flex items-end justify-between gap-4 border-b border-taupe/30 pb-4 max-md:mt-4 max-md:pb-3">
-        <h3 className="font-heading text-[clamp(1.5rem,2vw,2rem)] leading-[1.1] font-light transition-colors duration-500 group-hover:text-terracotta group-hover:italic max-md:text-[1.375rem]">
-          <Link href={href} className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracotta">
+        <Heading className="font-heading text-[clamp(1.5rem,2vw,2rem)] leading-[1.1] font-light transition-colors duration-500 group-hover:text-terracotta group-hover:italic max-md:text-[1.375rem]">
+          {/* stretched over the card, so the caption is a link too (the photo above has its own) */}
+          <Link href={href} className="after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracotta">
             {name}
           </Link>
-        </h3>
+        </Heading>
         <svg
           viewBox="0 0 25 10"
           fill="none"

@@ -2,7 +2,7 @@
 
 import { gsap, prefersReducedMotion } from "@/lib/gsap";
 import { scoped } from "@/components/motion/scoped";
-import { kickerIn, linesIn, READ, settleIn } from "./About.kit";
+import { kickerIn, lean, linesIn, READ, settleIn } from "./About.kit";
 
 /** Outline first, one bar after another, then the fill comes in behind it. */
 function drawThenFill(paths: SVGPathElement[], tl: gsap.core.Timeline, at: number | string, stagger: number) {
@@ -24,6 +24,7 @@ export const AboutMarkMotion = scoped((root) => {
   kickerIn(root);
   linesIn(root.querySelector(".mk-title"), { delay: 0.3 });
   settleIn(gsap.utils.toArray<HTMLElement>(".mk-img", root), { start: "top 80%" });
+  lean(root);
 
   const mark = root.querySelector(".mk-logogram")!;
   const markTl = gsap.timeline({ scrollTrigger: { trigger: mark, start: "top 80%" } });

@@ -37,18 +37,23 @@ export function AboutClosing({ t, next, visitHref }: Props) {
             <p className="cl-fade kicker">{t.next}</p>
             <Link href={next.href} className="cl-next group mt-6 block heading-1 max-md:mt-4">
               <span className="cl-word inline-block">{first}</span>
-              <span
-                className="cl-thumb mx-[0.18em] inline-block h-[0.74em] w-[1.5em] overflow-hidden align-[-0.04em] transition-[width] duration-700 ease-sajiwa group-hover:w-[2.1em] group-focus-visible:w-[2.1em]"
-                style={{ clipPath: "polygon(12% 0%, 100% 13%, 88% 100%, 0% 87%)" }}
-              >
-                <Img
-                  sizes="12rem"
-                  src={next.image}
-                  alt={t.nextImageAlt}
-                  className="h-full w-full object-cover transition-transform duration-700 ease-sajiwa group-hover:scale-110"
-                />
+              {/*
+                The thumbnail's slot keeps its width, so nothing reflows on hover (a width
+                transition re-laid the words out every frame and made them shimmer): the
+                photo opens out to the right through its clip-path while the words after
+                it slide over by the same 0.6em, transforms only.
+              */}
+              <span className="cl-thumb relative mx-[0.18em] inline-block h-[0.74em] w-[1.5em] align-[-0.04em]">
+                <span className="absolute inset-y-0 left-0 w-[2.1em] overflow-hidden [clip-path:polygon(8.6%_0%,71.4%_13%,62.9%_100%,0%_87%)] transition-[clip-path] duration-700 ease-sajiwa group-hover:[clip-path:polygon(12%_0%,100%_13%,88%_100%,0%_87%)] group-focus-visible:[clip-path:polygon(12%_0%,100%_13%,88%_100%,0%_87%)]">
+                  <Img
+                    sizes="12rem"
+                    src={next.image}
+                    alt={t.nextImageAlt}
+                    className="h-full w-full object-cover transition-transform duration-700 ease-sajiwa group-hover:scale-110"
+                  />
+                </span>
               </span>
-              <span className="cl-word inline-block">{rest.join(" ")}</span>
+              <span className="cl-word inline-block transition-transform duration-700 ease-sajiwa group-hover:translate-x-[0.6em] group-focus-visible:translate-x-[0.6em]">{rest.join(" ")}</span>
             </Link>
           </div>
           <div className="cl-fade shrink-0">

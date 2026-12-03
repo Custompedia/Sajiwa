@@ -697,18 +697,63 @@
   "events": {
     "kicker": "Talks & Events",
     "heading": "Conversations on craft",
-    "description": "Founder talks, material launches and design evenings, hosted in the showroom.",
-    "register": "Register",
+    "description": "Talks, tours and gatherings at the SAJIWA showroom in BSB City, Semarang.",
+    "view": "View event",
+    "all": "All events",
     "labels": {
       "date": "Date",
       "time": "Time",
       "venue": "Venue"
     },
-    "featured": {
-      "title": "Founder Talk - Grand Opening",
-      "date": "23 October 2026",
-      "time": "16:00 - 18:00 WIB",
-      "venue": "SAJIWA, BSB City, Semarang"
+    "items": {
+      "grand-opening-sajiwa": {
+        "title": "Grand Opening SAJIWA",
+        "summary": "The opening of SAJIWA in BSB City, Semarang: a special tour of the building, then a talkshow.",
+        "about": [
+          "SAJIWA opened its doors on Friday 23 October 2026 with an afternoon in two parts, together with THINK.LAB Collective: first a special tour of the building, on site only, then a talkshow, held hybrid in the showroom and online."
+        ],
+        "posterAlt": "Grand Opening SAJIWA poster: Special Tour 13:30–15:00 and Talkshow 16:00–18:00, Friday 23 October 2026",
+        "sections": [
+          {
+            "title": "Practical info",
+            "list": [
+              "Venue: SAJIWA, BSB City, Semarang.",
+              "Registration: through THINK.LAB Collective at thinklabcollective.id.",
+              "Updates: @think.lab_collective and @bysajiwa on Instagram."
+            ]
+          }
+        ]
+      },
+      "arsitektour-sajiwa": {
+        "title": "Arsitektour SAJIWA",
+        "summary": "A walk through the architecture of the SAJIWA building, guided by Ady Putra.",
+        "about": [
+          "A walk through the architecture of the Sajiwa building, guided by Ady Putra, with conversations about space and material along the way."
+        ],
+        "posterAlt": "The stone monolith in the stone gallery during the tour",
+        "galleryAlt": [
+          "Four guests smiling together in the main hall",
+          "Guests laughing together beside the tall vases in the atrium",
+          "A guest signing the guest book at the meeting table",
+          "Two guests walking in together, smiling",
+          "A handshake by the arched window",
+          "Guests in the glass meeting room",
+          "Guests listening along the timber wall",
+          "The group gathered on the terrazzo floor of the atrium",
+          "Two guests laughing in the wood room",
+          "Three guests on the leather sofa in the lounge",
+          "Beside the stone monolith in the stone gallery",
+          "Guests greeting each other in the main hall"
+        ],
+        "sections": [
+          {
+            "title": "Practical info",
+            "list": [
+              "Where: the SAJIWA building, BSB City, Semarang."
+            ]
+          }
+        ]
+      }
     }
   },
   "footer": {
@@ -873,7 +918,7 @@
         "meaning": "Sajiwa means one heart.",
         "title": "Behind *the* Story",
         "text": "Sajiwa was born from the collaboration of three people with diverse expertise in building materials. Brought together by a passion for well-built, beautiful homes and innovative design, they set out to create more than a store: a brand that elevates the art of building and design in Indonesia, and a trusted icon in Semarang for turning ideas into perfectly realised projects.",
-        "imageAlt": "The Sajiwa team in conversation with visitors in the showroom"
+        "imageAlt": "A quiet consultation corner in the showroom: a timber desk, stools and red stone shelving"
       },
       "concept": {
         "kicker": "Our concept",
@@ -953,6 +998,65 @@
           "The round glass atrium with a tree at its heart",
           "Stairs rising from a terrazzo floor towards the atrium",
           "A wall of full-height timber doors and panels, each lit from above"
+        ]
+      },
+      "purpose": {
+        "kicker": "What we do",
+        "title": "What we do *for you*",
+        "items": [
+          {
+            "word": "Engage",
+            "text": "We bring the artistry of materials and architecture close, in what we share and in the showroom itself."
+          },
+          {
+            "word": "Inspire",
+            "text": "References for materials, and ideas for how to use them in your own home."
+          },
+          {
+            "word": "Connect",
+            "text": "A meeting place for everyone who shares a love of refined building materials."
+          },
+          {
+            "word": "Elevate",
+            "text": "A refined experience: elegant and informative, and always warm and approachable."
+          }
+        ]
+      },
+      "audience": {
+        "kicker": "Who we work with",
+        "title": "Who we *work* with",
+        "intro": "From the first sketch to the finished space: the people we build with, and what we bring to each of them.",
+        "items": [
+          {
+            "name": "Architects",
+            "text": "Materials to specify with confidence, with technical guidance and shop drawings when the design calls for them.",
+            "imageAlt": "Grey stair treads between dark timber posts at the showroom entrance"
+          },
+          {
+            "name": "Interior designers",
+            "text": "A curated library of finishes, textures and colours to compare side by side, in real light.",
+            "imageAlt": "A wall of slim profiles in wood grain, metallic and colour finishes"
+          },
+          {
+            "name": "Project owners",
+            "text": "One partner from the first discussion to installation and after-sales support.",
+            "imageAlt": "The meeting room with a long stone table and timber walls"
+          },
+          {
+            "name": "Developers",
+            "text": "Curated materials for residential and commercial projects, with consultation at every stage.",
+            "imageAlt": "The Sajiwa building in BSB City, Semarang"
+          },
+          {
+            "name": "Homeowners",
+            "text": "Help choosing materials for your home, and the chance to see them in place before you decide.",
+            "imageAlt": "Timber shelves under a band of light in the wood room"
+          },
+          {
+            "name": "Contractors",
+            "text": "Clear guidance from shop drawings to installation, so every material goes in as intended.",
+            "imageAlt": "Large stone-look panels hanging side by side in a tall rack"
+          }
         ]
       },
       "closing": {
@@ -1059,49 +1163,52 @@
       },
       "opening": {
         "kicker": "The place",
-        "title": "A gallery you walk through",
-        "text": "SAJIWA is not a shop floor. Stone, timber, terrazzo and fittings are set into rooms the way they would sit in a home, so you see them at full size and in daylight. Visits are by appointment, and a consultant walks the rooms with you."
+        "title": "A gallery you *walk through*",
+        "text": "SAJIWA is not a shop floor. Stone, timber, terrazzo and fittings are set into rooms the way they would sit in a home, so you see them at full size and in daylight. Visits are by appointment, and a consultant walks the rooms with you.",
+        "route": "The route, room by room"
       },
       "rooms": {
-        "kicker": "Room by room",
+        "route": "The route",
         "inRoom": "In this room",
         "items": [
           {
             "name": "Arrival",
             "text": "From the street, a broad stair climbs under a timber pergola to the entrance. Inside the glass, the SAJIWA name stands on a wall of black and gold stone.",
             "alts": [
-              "The SAJIWA building from the street: grey stone volumes over a planted base",
-              "A broad stair under a timber pergola, leading up to the entrance",
-              "The SAJIWA name on black stone with gold veins, beside black-framed windows and the garden"
+              "The SAJIWA building from the street: folded volumes clad in grey stone over a planted base",
+              "The entrance stair under a timber pergola, grey treads between dark posts",
+              "The SAJIWA name on a wall of black and gold stone, beside tall glass and the garden"
             ]
           },
           {
             "name": "The Atrium",
             "text": "One terrazzo picture covers the whole floor, and a wide stair rises to a tree in a round glass court. Along the walls stand the doors, timber and finishes you can open, touch and compare.",
             "alts": [
-              "The atrium: a pictorial terrazzo floor, a wide stair and shelves of finishes along the wall",
-              "Looking down the atrium from the top of the stair, past tall vases",
+              "The atrium: a pictorial terrazzo floor before a wall of timber panels and coloured profiles",
               "A tree in a round glass court beside a row of full-height timber doors",
-              "The atrium floor running out to the garden through tall glass",
-              "A row of interior doors, from fluted glass to solid black, at the edge of the terrazzo",
-              "Shelves of finish samples beside a black-framed glass door to the garden"
+              "Looking down the atrium from the top of the stair, under rust-toned ceiling beams",
+              "The terrazzo picture up close, in yellow, grey, black and white, polished to a shine",
+              "Coloured profiles on open shelves beside a slate wall and tall glass to the garden",
+              "A row of interior doors, from fluted glass to solid black, at the edge of the terrazzo"
             ]
           },
           {
             "name": "Stone Gallery",
             "text": "Natural stone stands upright in full slabs, side by side, so each pattern reads as it would on a wall. Thin stone veneers sit on lit shelves alongside, ready to compare.",
             "alts": [
+              "Large stone panels standing in a tall rack, the front one cream with rust and brown veins",
+              "A full-height grey-brown stone slab with dark, wave-like bands",
               "Full-height stone slabs in rust, gold and grey standing side by side",
-              "The stone gallery with a timber bench and a living wall beyond",
-              "Thin stone sheets on lit shelves beside a slab crossed by dark, wave-like bands"
+              "Thin stone sheets set at an angle on lit shelves",
+              "The stone gallery: a solid timber bench, upright slabs and a living wall beyond"
             ]
           },
           {
             "name": "Wood Room",
             "text": "A long wall of floor-to-ceiling timber doors and panels, each lit from above so the grain shows along its full height. It runs beside the glass court of the atrium tree, so you see the wood in daylight and under warm light.",
             "alts": [
-              "Floor-to-ceiling timber doors under spotlights, one with a narrow glass panel, beside a planted court",
               "A wall of full-height timber panels beside the round glass court of the atrium tree",
+              "Floor-to-ceiling timber doors under spotlights, one with a narrow glass panel, beside a planted court",
               "A row of floor-to-ceiling timber doors with bronze handles"
             ]
           },
@@ -1109,17 +1216,18 @@
             "name": "Lounge",
             "text": "Where the visit slows down: a timber counter, a table beside glass-walled rooms and a living wall of fern and moss. In the glass-walled room, a leather sofa faces a timber media wall framed by perforated timber panels. Sit with a consultant, lay the samples side by side and decide.",
             "alts": [
+              "The glass-walled lounge in slim black frames: a leather sofa, a green armchair and a blue pouf",
+              "Open timber shelves framed by perforated timber panels",
               "A timber counter with a clay vase and flowering branches",
-              "A timber table beside black-framed glass partitions",
               "A living wall of fern and moss above a timber stair",
-              "A timber media wall with lit shelves between perforated panels",
-              "Open timber shelves framed by perforated timber panels"
+              "A timber table beside black-framed glass partitions"
             ]
           }
         ]
       },
       "visit": {
         "kicker": "Visit the showroom",
+        "title": "Plan your *visit*",
         "address": {
           "label": "Address",
           "value": "Jalan Puri Arga Golf, BSB City, Semarang",
@@ -1139,32 +1247,93 @@
     "events": {
       "meta": {
         "title": "Talks & Events - SAJIWA",
-        "description": "Founder talks, material launches and design evenings at the SAJIWA showroom in Semarang."
+        "description": "Talks, tours and gatherings at the SAJIWA showroom in BSB City, Semarang: upcoming dates and photos from past events."
       },
       "hero": {
         "kicker": "Agenda",
         "title": "Talks & Events",
-        "description": "Talks, tours and evenings at Sajiwa, where architects, designers and homeowners meet around materials."
+        "description": "Talks, tours and gatherings at Sajiwa, where architects, designers and homeowners meet around materials."
       },
-      "pastCta": "Past events",
-      "recap": {
-        "kicker": "Past event · Recap",
-        "title": "Arsitektour SAJIWA",
-        "description": "A walk through the architecture of the Sajiwa building, guided by Ady Putra, with conversations about space and material along the way.",
-        "labels": {
-          "date": "Date",
-          "host": "Guided by"
+      "board": {
+        "kicker": "Announcements",
+        "title": "What's *on*",
+        "views": "Show events",
+        "upcoming": "Upcoming",
+        "past": "Past",
+        "filter": "Event type",
+        "all": "All",
+        "types": {
+          "talk": "Talks",
+          "workshop": "Workshops",
+          "exhibition": "Exhibitions",
+          "tour": "Tours"
         },
-        "date": "21 November 2026",
-        "host": "Ady Putra"
+        "type": {
+          "talk": "Talk",
+          "workshop": "Workshop",
+          "exhibition": "Exhibition",
+          "tour": "Tour"
+        },
+        "live": "Happening now",
+        "ended": "Ended",
+        "sample": "Sample",
+        "empty": "No upcoming events *yet*",
+        "emptyNote": "New dates are announced on Instagram first.",
+        "follow": "Follow @bysajiwa"
+      },
+      "docs": {
+        "kicker": "Documentation",
+        "title": "Past *gatherings*",
+        "from": "From {event}"
       },
       "follow": {
         "kicker": "Stay informed",
-        "heading": "New talks are announced on Instagram",
-        "description": "Follow @bysajiwa for upcoming dates, or send us a message and we will let you know about the next event.",
+        "heading": "New dates are announced on *Instagram*",
         "cta": "Follow @bysajiwa",
         "secondary": "Message us",
         "message": "Hello Sajiwa, please let me know about upcoming talks and events."
+      },
+      "detail": {
+        "back": "All events",
+        "hostedBy": "Hosted by",
+        "registration": "Registration",
+        "state": {
+          "open": "Registration is open",
+          "full": "This event is full",
+          "closed": "Registration is closed",
+          "live": "Happening now",
+          "past": "This event has ended"
+        },
+        "note": {
+          "full": "Every place is taken. Message us to hear about the next date.",
+          "closed": "Registration has closed. Message us to hear about the next date.",
+          "pastPhotos": "Photos from the day are below.",
+          "past": "Follow @bysajiwa for the next one."
+        },
+        "register": "Registration",
+        "ask": "Message us",
+        "message": "Hello SAJIWA, I would like to register for {event} on {date}.",
+        "askMessage": "Hello SAJIWA, I have a question about {event} on {date}.",
+        "maps": "Open in Google Maps",
+        "about": "About the event",
+        "with": "With",
+        "formats": {
+          "offline": "Offline",
+          "online": "Online",
+          "hybrid": "Hybrid"
+        },
+        "google": "Add to Google Calendar",
+        "gallery": "Documentation",
+        "photos": {
+          "list": "Photos from {event}",
+          "count": "Photo {n} of {total}",
+          "enlarge": "View photo {n} large",
+          "close": "Close",
+          "prev": "Previous photo",
+          "next": "Next photo"
+        },
+        "location": "Location",
+        "agenda": "Agenda"
       }
     }
   }
