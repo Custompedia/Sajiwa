@@ -71,8 +71,9 @@ function Card({ e, labels, ended, live }: { e: EventCard; labels: Labels; ended:
             className={`eb-poster h-full w-full object-cover transition-[scale,filter] duration-1000 ease-(--ease-sajiwa) group-hover:scale-[1.04] ${ended ? "saturate-[0.85]" : ""}`}
           />
           {/* the calendar tile, the same one the event page opens with */}
-          <span className="absolute top-3 left-3 flex w-12 flex-col items-center overflow-hidden rounded-lg bg-cream text-ink shadow-[0_8px_20px_-10px_rgb(0_0_0/0.5)]">
-            <span className="w-full bg-terracotta py-0.5 text-center text-[0.5625rem] font-semibold tracking-[0.16em] text-cream">{e.month}</span>
+          {/* frosted glass date tile, like the other chips on the poster */}
+          <span className="absolute top-3 left-3 flex w-12 flex-col items-center overflow-hidden rounded-lg border border-cream/30 bg-charcoal/45 text-cream shadow-[0_8px_20px_-10px_rgb(0_0_0/0.5)] backdrop-blur-md">
+            <span className="w-full border-b border-cream/20 bg-charcoal/35 py-0.5 text-center text-[0.5625rem] font-semibold tracking-[0.16em] uppercase">{e.month}</span>
             <span className="py-1 font-heading text-[1.375rem] leading-none tabular-nums">{e.day}</span>
           </span>
           {e.sample && (
