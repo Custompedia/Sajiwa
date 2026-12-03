@@ -1,5 +1,6 @@
 import type { ComponentProps } from "react";
 import Link from "next/link";
+import { BrandLogo } from "@/components/brand/BrandLogo";
 import { MaterialsListen } from "./MaterialsListen";
 import { ProductActions } from "./ProductActions";
 import { ProductGallery, type Photo } from "./ProductGallery";
@@ -22,6 +23,16 @@ type Props = {
   specs: { label: string; value: string }[];
   /** Shown while the piece has no specifications. */
   onRequest: string;
+  /** The brand behind the piece, when known: logo, its facts, its row on Brands & Materials, its e-catalogues. */
+  maker?: {
+    id: string;
+    name: string;
+    origin?: string;
+    about: string;
+    label: string;
+    more: Action;
+    catalogues: Action[];
+  };
   listen: Omit<ComponentProps<typeof MaterialsListen>, "parts" | "lang">;
   lang: "en" | "id";
   actions: ComponentProps<typeof ProductActions>;
@@ -43,11 +54,12 @@ function Name({ text }: { text: string }) {
  * breadcrumb and the centred title, the photos full width (swipe or
  * thumbnails, tap to view large), then the text in one centred reading
  * column: the short description, the full story, the specifications that
- * exist as a small list, and the actions. The narration control floats at the
+ * exist as a small list, the brand behind it (logo, facts, e-catalogue) when
+ * known, and the actions. The narration control floats at the
  * bottom centre and reads this article (title, description, story), whose
  * blocks carry `data-read` in reading order.
  */
-export function MaterialsProduct({ photos, galleryLabels, name, breadcrumb, lede, story, specs, onRequest, listen, lang, actions }: Props) {
+export function MaterialsProduct({ photos, galleryLabels, name, breadcrumb, lede, story, specs, onRequest, maker, listen, lang, actions }: Props) {
   const body = story?.length ? story : [];
   return (
     <>
@@ -114,6 +126,27 @@ export function MaterialsProduct({ photos, galleryLabels, name, breadcrumb, lede
             </dl>
           ) : (
             <p className="ps-body small mt-12 text-ink/65 max-md:mt-9">{onRequest}</p>
+          )}
+
+          {maker && (
+            <section aria-label={maker.label} className="ps-row mt-14 border-t border-taupe/30 pt-10 max-md:mt-10 max-md:pt-8">
+              <p className="small uppercase text-taupe-dark">{maker.label}</p>
+              <BrandLogo id={maker.id} name={maker.name} className="mt-5 text-ink [--logo:2.5rem]" />
+              {maker.origin && <p className="small mt-4 text-taupe-dark">{maker.origin}</p>}
+              <p className="paragraph mt-3 text-ink/80">{maker.about}</p>
+              <div className="mt-6 flex flex-wrap items-baseline gap-x-8 gap-y-3">
+                <Link href={maker.more.href} className="link text-terracotta">
+                  {maker.more.label}
+                </Link>
+                {maker.catalogues.map((c) => (
+                  <a key={c.href} href={c.href} download className="link text-ink/80">
+                    <span className="sr-only">{maker.name}: </span>
+                    {c.label}
+                    <span className="small ml-2 text-taupe-dark">PDF</span>
+                  </a>
+                ))}
+              </div>
+            </section>
           )}
 
           <div data-book-avoid className="ps-actions mt-14 border-t border-taupe/30 pt-12 max-md:mt-10 max-md:pt-9">

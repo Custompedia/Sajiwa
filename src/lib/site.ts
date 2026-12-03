@@ -32,14 +32,14 @@ export function languageAlternates(page: string) {
 /** Pages outside the sitemap: private to the visitor (the moodboard lives in their browser). */
 type UnlistedPage = "moodboard";
 
-type Page = (typeof PAGES)[number] | `materials/${string}` | `events/${string}` | UnlistedPage;
+type Page = (typeof PAGES)[number] | `materials/${string}` | `events/${string}` | `projects/${string}` | UnlistedPage;
 type ShareImage = { url: string; width?: number; height?: number; alt: string };
 
 /**
  * Head tags every page needs beyond title + description: canonical URL,
  * hreflang alternates, Open Graph and Twitter card. Paths are resolved
  * against `metadataBase` (set in app/[lang]/layout.tsx). `image` replaces
- * the site's share image, e.g. with an event's poster.
+ * the site's share image, e.g. with an event's poster or a project's cover.
  */
 export function pageMetadata({ lang, page, title, description, image = OG_IMAGE }: { lang: Locale; page: Page; title: string; description: string; image?: ShareImage }): Metadata {
   const url = pagePath(lang, page);

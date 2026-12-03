@@ -21,8 +21,12 @@
  * listening = a product page's narration bar is on screen. Next.js keeps the
  * last visited pages in the DOM, hidden with an inline display: none, so a
  * bare body:has(.listen-bar) stayed true on every page after a product page.
+ * The floating buttons are siblings after <main> in each page's own PageShell,
+ * so the variant asks that page's <main> only. It must not look at inline
+ * styles (as a :not([style*="display: none"] *) once did): every GSAP frame
+ * writes one, and each write re-ran the :has() and restyled the buttons.
  */
-@custom-variant listening (body:has(.listen-bar:not([style*="display: none"] *)) &);
+@custom-variant listening (&:is(main:has(.listen-bar) ~ *, main:has(.listen-bar) ~ * *));
 
 /*
  * SAJIWA design tokens.

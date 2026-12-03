@@ -2,12 +2,13 @@ import type { MetadataRoute } from "next";
 import { locales } from "@/i18n/config";
 import { PAGES, SITE_URL, languageAlternates, pagePath } from "@/lib/site";
 import { PRODUCTS } from "@/lib/products";
+import { PROJECTS } from "@/lib/projects";
 // the real events only: development samples never reach the sitemap
 import { EVENTS } from "@/lib/events";
 
-/** Every page, product page and event page in every language, each listing its translations (hreflang). */
+/** Every page, product, event and project page in every language, each listing its translations (hreflang). */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages: string[] = [...PAGES, ...PRODUCTS.map((p) => `materials/${p.slug}`), ...EVENTS.map((e) => `events/${e.slug}`)];
+  const pages: string[] = [...PAGES, ...PRODUCTS.map((p) => `materials/${p.slug}`), ...EVENTS.map((e) => `events/${e.slug}`), ...PROJECTS.map((p) => `projects/${p.slug}`)];
   return pages.flatMap((page) =>
     locales.map((lang) => ({
       url: SITE_URL + pagePath(lang, page),

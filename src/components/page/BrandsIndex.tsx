@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { whatsappHref } from "@/lib/contact";
 import { Img } from "@/components/ui/Img";
+import { BrandLogo } from "@/components/brand/BrandLogo";
 import { Kicker, Mixed } from "./About.parts";
 import { BrandsIndexMotion } from "./BrandsIndex.motion";
 
@@ -11,6 +12,15 @@ type Brand = {
   id: string;
   name: string;
   category: string;
+  /** Who and where, from the brand's catalogue. */
+  origin?: string;
+  about: string;
+  /** Ranges by name, for brands without swatches. */
+  collections?: string;
+  /** What else the catalogue holds beyond the swatches. */
+  more?: string;
+  swatches: { name: string; src: string }[];
+  catalogues: { href: string; label?: string }[];
   image: Photo;
   /** This brand's pieces in the catalogue; may be empty. */
   products: ({ name: string; href: string } & Photo)[];
@@ -30,9 +40,14 @@ type Props = {
     heading: string;
     description: string;
     onDisplay: string;
+    fromCatalogue: string;
+    download: string;
+    /** For brands without a PDF here: ask for it on WhatsApp. */
     itemCta: string;
-    /** WhatsApp message; `{brand}` is replaced with the brand's name. */
+    /** WhatsApp messages; `{brand}` is replaced with the brand's name. */
     itemMessage: string;
+    ask: string;
+    askMessage: string;
   };
 };
 
@@ -41,11 +56,13 @@ const pad = (n: number) => String(n).padStart(2, "0");
 /**
  * The brands on black, told material by material. On desktop a sticky frame
  * on the left holds the photo of the brand being read: as each row passes
- * the middle of the screen (or is hovered or focused) its name comes to full
- * cream and its photo slides up into the frame over the last one, so
- * twelve brands read one at a time instead of as a wall. Each row: number,
- * the name set large, its category, its pieces on display as linked
- * thumbnails, and the e-catalogue request.
+ * the middle of the screen (or is hovered or focused) its logo and name come
+ * to full cream and its photo slides up into the frame over the last one,
+ * with its logo, so twelve brands read one at a time instead of as a wall.
+ * Each row: number, logo, the name set large, its category and origin, what
+ * it makes, its materials as its e-catalogue shows them (swatches, or ranges
+ * by name), its pieces on display as linked thumbnails, then its e-catalogue
+ * to download (or to request) and a WhatsApp question.
  * Phones and tablets show each brand's photo in its row instead.
  */
 export function BrandsIndex({ id, groups, t }: Props) {
@@ -81,6 +98,17 @@ export function BrandsIndex({ id, groups, t }: Props) {
                   style={b.image.position ? { objectPosition: b.image.position } : undefined}
                   className="bi-img absolute inset-0 h-full w-full translate-y-[5%] scale-[1.08] object-cover opacity-0 transition-[opacity,scale,translate] duration-1000 ease-(--ease-sajiwa) data-[on]:z-1 data-[on]:translate-y-0 data-[on]:scale-100 data-[on]:opacity-100"
                 />
+              ))}
+              <div className="absolute inset-x-0 bottom-0 z-2 h-2/5 bg-linear-to-t from-charcoal/60 to-transparent" />
+              {all.map((b, i) => (
+                <div
+                  key={b.id}
+                  data-i={i}
+                  data-on={i === 0 ? "" : undefined}
+                  className="bi-cap absolute bottom-7 left-7 z-3 text-cream opacity-0 transition-opacity duration-700 data-[on]:opacity-100"
+                >
+                  <BrandLogo id={b.id} name={b.name} decorative className="[--logo:3.5rem]" />
+                </div>
               ))}
             </div>
             <div className="relative mt-5 h-5">
@@ -129,13 +157,42 @@ export function BrandsIndex({ id, groups, t }: Props) {
                         </div>
                         <div className="flex items-baseline gap-6 max-md:gap-4">
                           <span className="small w-7 shrink-0 text-taupe tabular-nums">{pad(i + 1)}</span>
-                          <div className="min-w-0 flex-1">
+                          <div id={`brand-${b.id}`} className="min-w-0 flex-1 scroll-mt-28">
+                            <BrandLogo
+                              id={b.id}
+                              name={b.name}
+                              decorative
+                              className="bi-fade mb-6 transition-colors duration-700 ease-(--ease-sajiwa) [--logo:3rem] lg:text-cream/45 lg:group-data-[on]:text-cream max-md:mb-5 max-md:[--logo:2.5rem]"
+                            />
                             <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3">
                               <h4 className="bi-name heading-2 font-light transition-colors duration-700 ease-(--ease-sajiwa) lg:text-cream/45 lg:group-data-[on]:text-cream">
                                 {b.name}
                               </h4>
                               <p className="bi-fade small uppercase text-taupe">{b.category}</p>
                             </div>
+                            {b.origin && <p className="bi-fade small mt-3 text-taupe">{b.origin}</p>}
+                            <p className="bi-fade paragraph mt-5 max-w-[36rem] text-cream/75">{b.about}</p>
+                            {b.swatches.length > 0 ? (
+                              <div className="bi-fade mt-7">
+                                <p className="small uppercase text-taupe">{t.fromCatalogue}</p>
+                                <ul className="mt-3 grid grid-cols-8 gap-x-3 gap-y-4 max-md:grid-cols-4">
+                                  {b.swatches.map((sw) => (
+                                    <li key={sw.name}>
+                                      <Img sizes="80px" src={sw.src} alt="" className="aspect-square w-full rounded-lg bg-cream/5 object-cover" />
+                                      <p className="mt-2 text-[0.75rem] leading-[1.3] text-cream/70">{sw.name}</p>
+                                    </li>
+                                  ))}
+                                </ul>
+                                {b.more && <p className="small mt-4 text-taupe">{b.more}</p>}
+                              </div>
+                            ) : (
+                              b.collections && (
+                                <div className="bi-fade mt-7">
+                                  <p className="small uppercase text-taupe">{t.fromCatalogue}</p>
+                                  <p className="paragraph mt-2 text-cream/75">{b.collections}</p>
+                                </div>
+                              )
+                            )}
                             {b.products.length > 0 && (
                               <div className="bi-fade mt-7">
                                 <p className="small uppercase text-taupe">{t.onDisplay}</p>
@@ -162,15 +219,24 @@ export function BrandsIndex({ id, groups, t }: Props) {
                                 </ul>
                               </div>
                             )}
-                            <a
-                              href={whatsappHref(t.itemMessage.replace("{brand}", b.name))}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="bi-fade link mt-7 inline-block text-terracotta-light"
-                            >
-                              <span className="sr-only">{b.name}: </span>
-                              {t.itemCta}
-                            </a>
+                            <div className="bi-fade mt-8 flex flex-wrap items-baseline gap-x-8 gap-y-3">
+                              {b.catalogues.map((c) => (
+                                <a key={c.href} href={c.href} download className="link text-terracotta-light">
+                                  <span className="sr-only">{b.name}: </span>
+                                  {c.label ? `${t.download} · ${c.label}` : t.download}
+                                  <span className="small ml-2 text-taupe">PDF</span>
+                                </a>
+                              ))}
+                              <a
+                                href={whatsappHref((b.catalogues.length ? t.askMessage : t.itemMessage).replace("{brand}", b.name))}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className={`link ${b.catalogues.length ? "text-cream/75" : "text-terracotta-light"}`}
+                              >
+                                <span className="sr-only">{b.name}: </span>
+                                {b.catalogues.length ? t.ask : t.itemCta}
+                              </a>
+                            </div>
                           </div>
                         </div>
                       </li>

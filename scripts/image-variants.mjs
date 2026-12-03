@@ -17,7 +17,7 @@ import sharp from "sharp";
 const ROOT = path.resolve("public");
 const DIR = path.join(ROOT, "home");
 const WIDTHS = [640, 1080, 1600];
-const SKIP = [/\/location\//, /-\d+w\.webp$/]; // map texture is used by WebGL; skip our own outputs
+const SKIP = [/\/location\//, /-\d+w\.webp$/, /\/loop-poster\.jpg$/]; // map texture is used by WebGL; skip our own outputs and video posters (set straight on <video>)
 const manifest = {};
 
 async function* walk(dir) {

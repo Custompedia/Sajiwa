@@ -4,7 +4,8 @@ import { hasLocale, type Locale } from "@/i18n/config";
 import { getDictionary, type Dictionary } from "@/i18n/dictionaries";
 import { SITE_URL, pageMetadata } from "@/lib/site";
 import { whatsappHref } from "@/lib/contact";
-import { FAMILY_IDS, PRODUCTS, productIndex } from "@/lib/products";
+import { FAMILY_IDS, PRODUCTS, brandId, productIndex } from "@/lib/products";
+import { catalogueLinks, type BrandCopy } from "@/lib/brands";
 import { PageShell } from "@/components/page/PageShell";
 import { MaterialsProduct } from "@/components/page/MaterialsProduct";
 import { MaterialsRelated } from "@/components/page/MaterialsRelated";
@@ -27,6 +28,8 @@ export const instant = false;
  * piece's copy, same order.
  */
 const GALLERY: Record<string, string[]> = {
+  "rust-veined-stone-slab": ["/home/materials/gallery/rust-veined-stone-slab-2.webp"],
+  "wave-patterned-stone-slab": ["/home/materials/gallery/wave-patterned-stone-slab-2.webp"],
   "red-stone-table-top": ["/home/materials/gallery/red-stone-table-top-2.webp", "/home/materials/gallery/red-stone-table-top-3.webp"],
   "stone-veneer-rack": ["/home/materials/gallery/stone-veneer-rack.webp"],
   "black-and-gold-stone-wall": ["/home/materials/gallery/black-and-gold-stone-wall.webp", "/home/materials/gallery/black-and-gold-stone-wall-3.webp", "/home/materials/gallery/black-and-gold-stone-wall-4.webp"],
@@ -34,17 +37,17 @@ const GALLERY: Record<string, string[]> = {
   "sintered-stone-panel-display": ["/home/materials/gallery/sintered-stone-panel-display-2.webp"],
   "standing-stone-monolith": ["/home/materials/gallery/standing-stone-monolith-2.webp"],
   "blue-grey-slate-cladding": ["/home/materials/gallery/blue-grey-slate-cladding-2.webp"],
-  "grey-stone-facade-cladding": ["/home/materials/gallery/grey-stone-facade-cladding-2.webp", "/home/materials/gallery/grey-stone-facade-cladding-3.webp"],
-  "rust-toned-ceiling-beams": ["/home/materials/gallery/rust-toned-ceiling-beams-2.webp"],
+  "grey-stone-facade-cladding": ["/home/materials/gallery/grey-stone-facade-cladding-2.webp", "/home/materials/gallery/grey-stone-facade-cladding-3.webp", "/home/materials/gallery/grey-stone-facade-cladding-4.webp"],
+  "rust-toned-ceiling-beams": ["/home/materials/gallery/rust-toned-ceiling-beams-2.webp", "/home/materials/gallery/rust-toned-ceiling-beams-3.webp"],
   "perforated-timber-wall-panel": ["/home/materials/gallery/perforated-timber-wall-panel.webp", "/home/materials/gallery/perforated-timber-wall-panel-3.webp", "/home/materials/gallery/perforated-timber-wall-panel-4.webp"],
   "timber-media-wall": ["/home/materials/gallery/timber-media-wall.webp"],
   "full-height-timber-doors": ["/home/materials/gallery/full-height-timber-doors-2.webp", "/home/materials/gallery/full-height-timber-doors-3.webp", "/home/materials/gallery/full-height-timber-doors-4.webp"],
   "carved-timber-door": ["/home/materials/gallery/carved-timber-door-2.webp", "/home/materials/gallery/carved-timber-door-3.webp"],
   "timber-door-with-stone-handle": ["/home/materials/gallery/timber-door-with-stone-handle-2.webp", "/home/materials/gallery/timber-door-with-stone-handle-3.webp"],
   "timber-wall-and-ceiling-panelling": ["/home/materials/gallery/timber-wall-and-ceiling-panelling-2.webp"],
-  "solid-timber-bench": ["/home/materials/gallery/solid-timber-bench-2.webp"],
+  "solid-timber-bench": ["/home/materials/gallery/solid-timber-bench-2.webp", "/home/materials/gallery/solid-timber-bench-3.webp"],
   "vertical-slat-screen": ["/home/materials/gallery/vertical-slat-screen-2.webp", "/home/materials/gallery/vertical-slat-screen-3.webp"],
-  "grey-decking-and-stair-treads": ["/home/materials/gallery/grey-decking-and-stair-treads-2.webp", "/home/materials/gallery/grey-decking-and-stair-treads-3.webp"],
+  "grey-decking-and-stair-treads": ["/home/materials/gallery/grey-decking-and-stair-treads-2.webp", "/home/materials/gallery/grey-decking-and-stair-treads-3.webp", "/home/materials/gallery/grey-decking-and-stair-treads-4.webp"],
   "aluminium-window-system": ["/home/materials/gallery/aluminium-window-system-2.webp"],
   "interior-door-range": ["/home/materials/gallery/interior-door-range.webp", "/home/materials/gallery/interior-door-range-3.webp"],
   "black-framed-glass-partition": ["/home/materials/gallery/black-framed-glass-partition-2.webp"],
@@ -54,7 +57,7 @@ const GALLERY: Record<string, string[]> = {
   "colour-profile-wall": ["/home/materials/gallery/colour-profile-wall-2.webp", "/home/materials/gallery/colour-profile-wall-3.webp", "/home/materials/gallery/colour-profile-wall-4.webp"],
   "pictorial-terrazzo-floor": ["/home/materials/gallery/pictorial-terrazzo-floor.webp", "/home/materials/gallery/pictorial-terrazzo-floor-3.webp"],
   "water-heaters": ["/home/materials/gallery/water-heaters-2.webp"],
-  "textured-wall-finish": ["/home/materials/gallery/textured-wall-finish-2.webp", "/home/materials/gallery/textured-wall-finish-3.webp"],
+  "textured-wall-finish": ["/home/materials/gallery/textured-wall-finish-2.webp", "/home/materials/gallery/textured-wall-finish-3.webp", "/home/materials/gallery/textured-wall-finish-4.webp"],
 };
 
 /**
@@ -123,7 +126,8 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/materia
   const pr = t.products;
   const { image, position, family, brand } = PRODUCTS[index];
   const familyName = t.materials.items[family].name;
-  const brandName = brand === undefined ? undefined : t.brandList.items[brand].name;
+  const maker = brand === undefined ? undefined : (t.brandList.items[brand] as BrandCopy);
+  const brandName = maker?.name;
   const catalogue = `/${lang}/materials`;
   const fill = (s: string) => s.replace("{product}", copy.name);
   // the link lets the team see which piece the guest means without asking (deck slide 18)
@@ -141,14 +145,27 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/materia
           items: [
             { href: catalogue, label: t.nav.materials },
             { href: `${catalogue}#${FAMILY_IDS[family]}`, label: familyName },
-            // the catalogue's brand filter: the name in lower case with hyphens
-            ...(brandName ? [{ href: `${catalogue}#${brandName.toLowerCase().replace(/\s+/g, "-")}`, label: brandName }] : []),
+            ...(brandName ? [{ href: `${catalogue}#${brandId(brandName)}`, label: brandName }] : []),
           ],
         }}
         lede={copy.text}
         story={copy.story}
         specs={SPEC_KEYS.flatMap((k) => (copy.specs?.[k] ? [{ label: pr.specLabels[k], value: copy.specs[k] }] : []))}
         onRequest={pr.onRequest}
+        maker={
+          maker && {
+            id: brandId(maker.name),
+            name: maker.name,
+            origin: maker.origin,
+            about: maker.about,
+            label: pr.brandLabel,
+            more: { href: `${catalogue}#brand-${brandId(maker.name)}`, label: pr.brandMore.replace("{brand}", maker.name) },
+            catalogues: catalogueLinks(brandId(maker.name), maker.catalogues).map((c) => ({
+              href: c.href,
+              label: c.label ? `${t.brandList.download} · ${c.label}` : t.brandList.download,
+            })),
+          }
+        }
         lang={lang}
         listen={{
           src: copy.audio,

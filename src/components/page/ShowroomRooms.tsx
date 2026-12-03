@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Img } from "@/components/ui/Img";
 import { SaveToggle } from "@/components/moodboard/SaveToggle";
 import { FRAME_BIG, FRAME_SMALL } from "./About.frames";
-import { ShowroomRail } from "./ShowroomRail";
+import { ChapterRail } from "./ChapterRail";
 import { ShowroomRoomsMotion } from "./ShowroomRooms.motion";
 
 /** How a room's photos are set out after its opening photo; each room has its own. */
@@ -54,7 +54,7 @@ export function ShowroomRooms({ route, inRoom, rooms }: Props) {
   return (
     <ShowroomRoomsMotion id="rooms" className="relative">
       <h2 className="sr-only">{route}</h2>
-      <ShowroomRail label={route} rooms={rooms.map(({ id, name }) => ({ id, name }))} />
+      <ChapterRail label={route} prefix="room" items={rooms.map(({ id, name }) => ({ id, name }))} />
       {rooms.map((room, i) => {
         // the body alternates black / cream; the doorway opens out of the surface before it (cream for the first room, after the opening)
         const tone: Tone = i % 2 ? "light" : "dark";

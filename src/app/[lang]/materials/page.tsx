@@ -4,7 +4,8 @@ import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { pageMetadata } from "@/lib/site";
 import { whatsappHref } from "@/lib/contact";
-import { FAMILY_IDS, PRODUCTS } from "@/lib/products";
+import { FAMILY_IDS, PRODUCTS, brandId } from "@/lib/products";
+import { brandSwatches, catalogueLinks, type BrandCopy } from "@/lib/brands";
 import { PageShell } from "@/components/page/PageShell";
 import { PageHero } from "@/components/page/PageHero";
 import { FeatureSection } from "@/components/home/FeatureSection";
@@ -43,17 +44,19 @@ const plural = (n: number, many: string, one: string) => (n === 1 ? one : many.r
  * BRAND_FAMILY: the material family (FAMILY_IDS index) each brand's category
  * belongs to; Panelku (panels) and Puffin (paint) sit under walls & finishes.
  * BRAND_IMAGES: the brand's own finished project where the client supplied
- * one (Astral, Primestone, Smartwood, SKAYU), its piece in the showroom
- * (Daalderop, Forise Living), otherwise a gallery view of its material.
+ * one (Astral, Smartwood, SKAYU), its material as printed in its e-catalogue
+ * (Primestone's Charcoal Gold, catalogue p. 13; the Onyx Tiger slab on
+ * Titanium's Nu Vogue cover), its piece in the showroom (Daalderop, Forise
+ * Living), otherwise a gallery view of its material.
  */
 const BRAND_FAMILY = [2, 0, 0, 3, 1, 1, 1, 5, 1, 4, 5, 2];
 const BRAND_IMAGES = [
   { src: "/home/brands/astral.webp" },
-  { src: "/home/projects/concierge.webp" },
-  { src: "/home/intro/sign.webp" },
+  { src: "/home/brands/primestone.webp" },
+  { src: "/home/brands/titanium-rejuvenate.webp" },
   { src: "/home/materials/terrazzo.webp" },
   { src: "/home/brands/smartwood.webp" },
-  { src: "/home/projects/rocher.webp" },
+  { src: "/home/projects/rocher-house/1.webp" },
   { src: "/home/about/arrival-empty.webp" },
   { src: "/home/values/meeting.webp", position: "70% 50%" },
   { src: "/home/intro/louver-stair.webp" },
@@ -61,9 +64,6 @@ const BRAND_IMAGES = [
   { src: "/home/intro/lobby.webp", position: "65% 50%" },
   { src: "/home/materials/gallery/interior-door-range.webp" },
 ];
-
-/** Brand filter id and deep link: "Forise Living" → "forise-living". */
-const brandId = (name: string) => name.toLowerCase().replace(/\s+/g, "-");
 
 /**
  * Brands & Materials, one page: hero → opening and counted ledger (cream) →
@@ -86,13 +86,15 @@ export default async function MaterialsPage({ params }: PageProps<"/[lang]/mater
     PRODUCTS.flatMap((product, i) =>
       product.brand === brand ? [{ name: pr.items[i].name, href: `/${lang}/materials/${product.slug}`, src: product.image, position: product.position }] : [],
     );
-  const brands = b.items.map((item, i) => {
+  const brands = (b.items as BrandCopy[]).map((item, i) => {
     const pieces = PRODUCTS.filter((product) => product.brand === i);
     const families = new Set(pieces.map((product) => product.family));
+    const id = brandId(item.name);
     return {
-      id: brandId(item.name),
-      name: item.name,
-      category: item.category,
+      ...item,
+      id,
+      swatches: brandSwatches(id),
+      catalogues: catalogueLinks(id, item.catalogues),
       family: BRAND_FAMILY[i],
       image: BRAND_IMAGES[i],
       products: piecesOf(i),
@@ -161,7 +163,18 @@ export default async function MaterialsPage({ params }: PageProps<"/[lang]/mater
       <BrandsIndex
         id="brands"
         groups={brandGroups.map((g) => ({ label: g.label, brands: g.brands.map((brand) => ({ ...brand, anchor: brand.products.length === 0 })) }))}
-        t={{ kicker: b.kicker, heading: b.heading, description: b.description, onDisplay: b.onDisplay, itemCta: b.itemCta, itemMessage: b.itemMessage }}
+        t={{
+          kicker: b.kicker,
+          heading: b.heading,
+          description: b.description,
+          onDisplay: b.onDisplay,
+          fromCatalogue: b.fromCatalogue,
+          download: b.download,
+          itemCta: b.itemCta,
+          itemMessage: b.itemMessage,
+          ask: b.ask,
+          askMessage: b.askMessage,
+        }}
       />
       <BrandsClosing
         id="Visit"

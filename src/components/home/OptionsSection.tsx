@@ -1,12 +1,14 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Link from "next/link";
 import { gsap, useGSAP, SplitText, prefersReducedMotion } from "@/lib/gsap";
 import { PillButton } from "@/components/ui/PillButton";
 import { Img } from "@/components/ui/Img";
 import { inOrder } from "@/components/motion/queue";
 
-type OptionItem = { name: string; text: string; image: string };
+/** `href`: the option's own page (a project), linked under its text. */
+type OptionItem = { name: string; text: string; image: string; href?: string };
 
 type Props = {
   id: string;
@@ -14,6 +16,8 @@ type Props = {
   bigTitle: string;
   stat: { value: string; label: string };
   cta: { href: string; label: string; external?: boolean };
+  /** Label of the link to the picked option's page, for items with `href`. */
+  itemCta?: string;
   /** cream panel (default) or charcoal panel */
   tone?: "light" | "dark";
 };
@@ -23,7 +27,7 @@ type Props = {
  * (the picked name rolls into italic), a large photo on the right that wipes
  * to the selected option, frosted round prev/next buttons, a giant title and a stat.
  */
-export function OptionsSection({ id, items, bigTitle, stat, cta, tone = "light" }: Props) {
+export function OptionsSection({ id, items, bigTitle, stat, cta, itemCta, tone = "light" }: Props) {
   const scope = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
   /** Hover marker (the reference's thin line left of the hovered row): sits on a row, fades out in place on leave. */
@@ -143,7 +147,15 @@ export function OptionsSection({ id, items, bigTitle, stat, cta, tone = "light" 
             ))}
           </ul>
 
-          <p className={`opt-text paragraph mt-10 max-w-sm ${dark ? "text-cream/70" : "text-ink/65"}`}>{items[active].text}</p>
+          <div className="opt-text mt-10">
+            <p className={`paragraph max-w-sm ${dark ? "text-cream/70" : "text-ink/65"}`}>{items[active].text}</p>
+            {items[active].href && itemCta && (
+              <Link href={items[active].href} className={`link mt-6 inline-block ${dark ? "text-terracotta-light" : "text-terracotta"}`}>
+                <span className="sr-only">{items[active].name}: </span>
+                {itemCta}
+              </Link>
+            )}
+          </div>
 
           <div className={`opt-foot mt-12 flex flex-wrap items-center justify-between gap-6 border-t pt-8 max-md:mt-10 max-md:gap-y-5 ${dark ? "border-cream/15" : "border-taupe/30"}`}>
             <div className="flex items-center gap-3">

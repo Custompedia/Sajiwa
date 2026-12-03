@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { defaultLocale, locales } from "@/i18n/config";
 import { productIndex } from "@/lib/products";
 import { findEvent } from "@/lib/events";
+import { findProject } from "@/lib/projects";
 
 const BRANDS = new RegExp(`^(?:/(${locales.join("|")}))?/brands/?$`);
 
@@ -28,10 +29,15 @@ export async function proxy(request: NextRequest) {
       request.nextUrl.pathname = `/${product[1]}/materials/${product[2]}/not-found`;
       return NextResponse.rewrite(request.nextUrl);
     }
-    // Event pages work the same way.
+    // Event and project pages work the same way.
     const event = pathname.match(/^\/([a-z]{2})\/events\/([^/]+)\/?$/);
     if (event && !(await findEvent(event[2]))) {
       request.nextUrl.pathname = `/${event[1]}/events/${event[2]}/not-found`;
+      return NextResponse.rewrite(request.nextUrl);
+    }
+    const project = pathname.match(/^\/([a-z]{2})\/projects\/([^/]+)\/?$/);
+    if (project && !findProject(project[2])) {
+      request.nextUrl.pathname = `/${project[1]}/projects/${project[2]}/not-found`;
       return NextResponse.rewrite(request.nextUrl);
     }
     return;

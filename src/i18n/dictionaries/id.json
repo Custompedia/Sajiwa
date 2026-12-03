@@ -35,54 +35,106 @@
     "onDisplay": "Dipajang di SAJIWA",
     "itemCta": "Minta e-katalog",
     "itemMessage": "Halo Sajiwa, saya ingin meminta e-katalog {brand}.",
+    "download": "Unduh e-katalog",
+    "ask": "Tanya via WhatsApp",
+    "askMessage": "Halo Sajiwa, saya ingin tahu lebih lanjut tentang {brand}.",
+    "fromCatalogue": "Dari e-katalog",
     "items": [
       {
         "name": "Astral",
-        "category": "Sistem aluminium"
+        "category": "Sistem aluminium",
+        "origin": "Brand dari Allure Industries",
+        "about": "Sistem jendela, pintu, dan fasad aluminium, dari seri Pacifica yang terinspirasi jendela Eropa hingga seri Sierra yang terinspirasi desain Jepang. Setiap sistem diuji dengan standar ASTM untuk kedap air dan kedap udara.",
+        "collections": "Luce, Lumine, Pacifica, Sierra, Ashta, Magnifica, Upfold, Upslide, Venti"
       },
       {
         "name": "Primestone",
-        "category": "Batu alam & translusen"
+        "category": "Batu alam & translusen",
+        "about": "Lembaran batu alam asli setipis 1 sampai 3 mm, ringan dan lentur untuk dinding dalam maupun luar ruangan, dengan ukuran hingga 150 × 300 cm. Batu translusennya menyala saat diberi cahaya dari belakang.",
+        "more": "16 batu alam dan 4 batu translusen di e-katalog"
       },
       {
         "name": "Titanium Rejuvenate",
-        "category": "Sintered stone"
+        "category": "Sintered stone",
+        "origin": "Dibuat di Sidoarjo, Jawa Timur",
+        "about": "Seri Nu Vogue dari Titanium Lamina Granite: sintered stone setebal 8 mm, dalam slab hingga 120 × 300 cm, glossy atau matt, dengan urat yang menyambung dari satu slab ke slab berikutnya.",
+        "more": "Motif lainnya di e-katalog"
       },
       {
         "name": "Madana",
-        "category": "Tegel semen & terrazzo"
+        "category": "Tegel semen & terrazzo",
+        "origin": "Surabaya",
+        "about": "Tegel semen yang sepenuhnya dibuat dengan tangan, diwarnai pigmen dari Jerman dengan lapisan warna minimal 2 mm, di atas ukuran dasar 20 × 20 cm. Namanya dari bahasa Sanskerta yang berarti 'hasil dari tanah'. Madana juga membuat terrazzo.",
+        "more": "Semua motif dan warna di e-katalog",
+        "catalogues": [
+          "Tegel semen",
+          "Terrazzo"
+        ]
       },
       {
         "name": "Smartwood",
-        "category": "Kayu"
+        "category": "Kayu",
+        "origin": "Semarang",
+        "about": "Panel pintu berlapis veneer oak dan jati atau kayu solid, dengan finishing natural berbasis air dan handle pesanan, untuk rumah dan usaha dari Semarang hingga Bali. Pintu ukir di pintu masuk SAJIWA adalah buatan mereka.",
+        "collections": "Panel pintu, pintu pivot, roster kayu",
+        "catalogues": [
+          "Portofolio"
+        ]
       },
       {
         "name": "SKAYU",
-        "category": "Produk komposit kayu"
+        "category": "Produk komposit kayu",
+        "origin": "SKAYU International",
+        "about": "Perusahaan di balik Wepece, komposit kayu-plastik yang kami hadirkan untuk decking, cladding, dan louver."
       },
       {
         "name": "Wepece",
-        "category": "Komposit kayu-plastik (WPC)"
+        "category": "Komposit kayu-plastik (WPC)",
+        "origin": "Dari SKAYU International, berlisensi Inggris",
+        "about": "Komposit kayu-plastik dari 55% kayu oak, 35% HDPE, dan 10% R-Shield, lapisan atas yang menolak air dan menjaga warna agar tidak pudar oleh matahari. Untuk decking, cladding, dan louver."
       },
       {
         "name": "Panelku",
-        "category": "Panel dinding, plafon & akustik"
+        "category": "Panel dinding, plafon & akustik",
+        "origin": "Panel dinding Korea, Jakarta dan Seoul",
+        "about": "Panel ringan, tahan air, dan tahan rayap untuk dinding dan plafon.",
+        "collections": "Panel akustik, WPC sheet, panel dinding, plafon WPC"
       },
       {
         "name": "Timberlab",
-        "category": "Struktur kayu glulam"
+        "category": "Struktur kayu glulam",
+        "about": "Struktur kayu laminasi (glulam) dari Keruing, kayu keras padat dari Kalimantan, bersertifikat GL20 dari Glued Laminated Timber Association of Australia. Timberlab merancang, menghitung, dan membangunnya, dengan balok hingga 16 m.",
+        "catalogues": [
+          "Profil perusahaan"
+        ]
       },
       {
         "name": "Daalderop",
-        "category": "Pemanas air"
+        "category": "Pemanas air",
+        "origin": "Belanda, sejak 1880",
+        "about": "Pemanas air buatan Belanda dengan tabung tembaga murni 99,9%, dalam enam kapasitas dari 15 hingga 150 liter, memanaskan air hingga 85 °C.",
+        "collections": "15, 30, 50, 80, 120, dan 150 liter",
+        "catalogues": [
+          "Brand & produk",
+          "Kapasitas & spesifikasi"
+        ]
       },
       {
         "name": "Puffin",
-        "category": "Cat dekoratif"
+        "category": "Cat dekoratif",
+        "origin": "Jakarta",
+        "about": "Cat dekoratif untuk dinding dan plafon dalam tiga keluarga: tekstur batu dan pasir, topcoat stucco dengan efek marmer, pearl, dan travertine, serta finishing motif kayu."
       },
       {
         "name": "Forise Living",
-        "category": "Kitchen & partisi aluminium"
+        "category": "Kitchen & partisi aluminium",
+        "origin": "Brand dari Allure Industries",
+        "about": "Kitchen, lemari, pintu, dan partisi aluminium, dari kitchen full aluminium Astoria hingga pintu berbingkai ramping Saraya dan Taxo, dengan finishing seperti Nebula Coffee dan Porcelain Black.",
+        "collections": "Kitchen Astoria dan Sierra; pintu Duae, Ploum, Taxo, dan Saraya; partisi Scarpa, Hori, Deco, dan Vero",
+        "catalogues": [
+          "Kitchen & interior",
+          "Pintu & partisi"
+        ]
       }
     ]
   },
@@ -118,6 +170,8 @@
     "visit": "Jadwalkan kunjungan",
     "visitMessage": "Halo Sajiwa, saya ingin menjadwalkan kunjungan untuk melihat {product}.",
     "breadcrumb": "Navigasi halaman",
+    "brandLabel": "Pembuatnya",
+    "brandMore": "Selengkapnya tentang {brand}",
     "specLabels": {
       "finish": "Finishing",
       "size": "Ukuran",
@@ -155,6 +209,7 @@
         "name": "Lembaran batu berurat karat",
         "text": "Lembaran setinggi ruang dengan urat karat, emas, dan abu-abu, berdiri tegak agar polanya terbaca seperti kelak di dinding.",
         "alt": "Lembaran batu setinggi ruang berurat karat, emas, dan abu-abu di samping lembaran yang lebih pucat",
+        "galleryAlt": ["Urat karat dan emas lembaran batu dari dekat, di samping lembaran bermotif gelombang"],
         "story": [
           "Lembaran ini berdiri setinggi aslinya, sehingga Anda melihatnya hampir seperti saat sudah terpasang di dinding. Warna karat, oker, dan emas menyebar di atas dasar abu-abu yang sejuk, membentuk bidang lembut menyerupai awan, dengan tekstur berlapis halus yang menangkap cahaya. Di sampingnya, lembaran pucat berwarna pasir dan abu-abu perak membuat kehangatannya semakin menonjol.",
           "Batu dengan corak sehidup ini biasanya diberi ruang untuk tampil: dinding aksen di ruang keluarga, dinding di belakang tempat tidur, atau kamar mandi tempat satu bidang lebar menggantikan banyak ubin kecil. Karena tak ada dua lembaran yang bercorak sama, batu yang Anda pilih akan menjadi pusat ruangan, menghadirkan kehangatan dan kedalaman yang tak dimiliki permukaan polos.",
@@ -165,6 +220,7 @@
         "name": "Lembaran batu bermotif gelombang",
         "text": "Batu abu-abu kecokelatan dengan guratan gelap yang mengalir, tampil setinggi aslinya di ujung galeri batu tempat cahaya alami jatuh.",
         "alt": "Lembaran batu abu-abu kecokelatan setinggi ruang dengan guratan gelap mengalir",
+        "galleryAlt": ["Permukaan lembaran dari dekat, guratan gelapnya melintang seperti gelombang"],
         "story": [
           "Di sini batu seolah bergerak. Guratan gelap mengalir melintasi dasar abu-abu kecokelatan, berlapis seperti air yang mengalir di atas pasir, dan nada hangatnya semakin dalam di bagian yang tersentuh cahaya. Ditampilkan setinggi aslinya, lembaran ini memungkinkan Anda mengikuti setiap guratan dari tepi ke tepi, seperti saat kelak terpasang di dinding.",
           "Lembaran dengan corak berarah kuat sering dipilih untuk dinding panjang, dinding tangga, dan lantai yang luas, tempat alurnya dapat menuntun pandangan melintasi ruang. Saat dipasang berdampingan, guratannya dapat diselaraskan agar corak mengalir dari satu lembar ke lembar berikutnya. Hasilnya tenang dan membumi, dengan tekstur yang lebih mengingatkan pada bentang alam daripada sebuah pola.",
@@ -276,7 +332,8 @@
         "alt": "Volume atas bangunan yang terlipat berlapis panel batu abu-abu di bawah langit biru",
         "galleryAlt": [
           "Tampak depan bangunan, volume atasnya yang terlipat berlapis batu abu-abu di atas dasar hitam keemasan",
-          "Sudut fasad tempat batu abu-abu bertemu teras bertanaman"
+          "Sudut fasad tempat batu abu-abu bertemu teras bertanaman",
+          "Volume batu abu-abu dilihat dari bawah, di atas kisi kayu dan taman atap"
         ],
         "story": [
           "Panel batu abu-abu membalut volume atas bangunan SAJIWA yang terlipat, tersusun selang-seling dalam bentuk persegi panjang memanjang dengan beberapa gradasi abu-abu. Setiap panel memiliki tekstur sisir halus yang menangkap sinar matahari. Di bawahnya, batu hitam keemasan di bagian dasar dan deretan tanaman hijau menonjolkan warnanya yang pucat dan merata.",
@@ -288,7 +345,7 @@
         "name": "Balok plafon bernuansa karat",
         "text": "Balok plafon berlapis finishing warna karat dan tembaga membentang sepanjang aula utama, di atas lantai terrazzo.",
         "alt": "Balok plafon warna karat dan tembaga membentang sepanjang aula",
-        "galleryAlt": ["Balok bernuansa karat di atas aula utama, dilihat dari atas tangga"],
+        "galleryAlt": ["Balok bernuansa karat di atas aula utama, dilihat dari atas tangga", "Balok bernuansa karat membentang sepanjang aula, di atas lantai terrazzo bergambar"],
         "story": [
           "Tengadahlah di aula utama, dan Anda akan melihat deretan balok yang membentang sepanjang ruang, berlapis permukaan kaya bernuansa karat, tembaga, dan arang. Warnanya mengalir dan berbintik seperti logam yang teroksidasi atau batu yang ditempa cuaca, sementara cahaya hangat menyapu setiap balok. Jauh di bawahnya, lantai terrazzo yang dipoles memantulkannya kembali.",
           "Plafon kerap disebut dinding kelima, dan mengolahnya dengan material yang kuat adalah salah satu cara paling memukau untuk membentuk ruang. Balok yang berulang memberi ritme pada ruang yang panjang dan menuntun pandangan ke ujungnya, sementara finishing yang hangat dan bertekstur di atas kepala membuat ruang tinggi terasa lebih akrab. Gagasan ini cocok untuk aula, ruang tangga, dan ruang keluarga terbuka.",
@@ -348,7 +405,11 @@
           "Pintu ini diukir dengan relief abstrak yang dalam: lengkungan yang menyapu, sudut yang tajam, dan bidang berisi lekukan bulat kecil, semuanya diberi warna biru keabuan lembut yang tetap memperlihatkan serat kayunya. Gagang kuningan panjang yang berbentuk pahatan membentang di salah satu sisinya. Panel kayu polos di kiri dan kanan membuat ukirannya semakin menonjol.",
           "Pintu berukir mengubah sebuah pintu masuk menjadi karya kriya. Ukiran relief memberi kayu bayangan dan kedalaman yang berubah sepanjang hari, dan sentuhan warna dapat membuat teknik lama terasa sepenuhnya modern. Pintu seperti ini sering menjadi elemen rumah yang paling diingat tamu, baik di pintu depan, ruang kerja pribadi, maupun kamar utama.",
           "Di SAJIWA, pintu ini berdiri di antara dinding kayu, di samping bangku kayu solid dan deretan pintu geser kaca. Lihatlah dari samping, tempat reliefnya menangkap cahaya, dan rasakan lengkungannya dengan tangan Anda. Jika Anda membayangkan pintu istimewa untuk rumah sendiri, tim kami siap membahasnya bersama Anda."
-        ]
+        ],
+        "specs": {
+          "finish": "Veneer oak dengan panel ukir, finishing berbasis air",
+          "technical": "Panel pintu dengan handle pesanan khusus, buatan Smartwood"
+        }
       },
       {
         "name": "Pintu kayu dengan gagang batu",
@@ -379,7 +440,7 @@
         "name": "Bangku kayu solid",
         "text": "Bangku dari satu balok kayu tebal berwarna cokelat kemerahan, lingkar tahunnya terlihat di ujung, di ruang gelap dekat pintu geser kaca.",
         "alt": "Bangku dari satu balok kayu tebal cokelat kemerahan dekat pintu geser kaca",
-        "galleryAlt": ["Bangku kayu solid memanjang di ruang gelap, lingkar tahunnya terlihat di ujung"],
+        "galleryAlt": ["Bangku kayu solid memanjang di ruang gelap, lingkar tahunnya terlihat di ujung", "Bangku kayu solid di depan dinding abu-abu bertekstur, dengan dinding pakis dan rak batu merah di baliknya"],
         "story": [
           "Bangku ini dipotong dari satu balok kayu tebal berwarna cokelat kemerahan, panjang dan rendah, tanpa sambungan sama sekali. Permukaan atasnya halus dan berkilau, dan di kedua ujungnya terlihat lingkar tahun serta retakan alami halus dari pohon asalnya. Di ruang yang gelap dan tenang, bangku inilah yang paling hangat di pandangan.",
           "Sebongkah kayu solid adalah furnitur dalam bentuknya yang paling sederhana, dan ia membawa karakter pohonnya dengan lebih jujur dibanding veneer mana pun. Bangku seperti ini cocok di ruang masuk, di ujung tempat tidur, di samping meja makan, atau di ruang yang menghadap taman. Seiring waktu, warnanya menjadi semakin dalam dan membentuk patina yang personal.",
@@ -406,7 +467,8 @@
         "alt": "Papan abu-abu di tangga masuk yang lebar di antara tiang kayu gelap",
         "galleryAlt": [
           "Anak tangga abu-abu di antara tiang kayu gelap, dengan ornamen batu pucat",
-          "Tangga masuk yang naik di bawah pergola"
+          "Tangga masuk yang naik di bawah pergola",
+          "Tangga sempit beranak tangga abu-abu di siang hari, di bawah plafon batu bermotif kayu"
         ],
         "story": [
           "Papan abu-abu membentang di teras masuk dan naik di sepanjang tangga yang lebar, dengan permukaan yang rata dan warna yang lembut. Tiang kayu gelap menjulang di antara anak tangga untuk menopang pergola di atasnya, dan ornamen batu pucat diletakkan di atas pijakan. Di samping tangga, dinding abu-abu bergurat melengkapi palet warna yang tenang dan redup.",
@@ -573,7 +635,8 @@
         "alt": "Dinding abu-abu hangat dengan tekstur kasar seperti pasir",
         "galleryAlt": [
           "Tekstur kasar finishing dinding dari dekat, di samping label model pintu",
-          "Dinding arang bertekstur di sekitar deretan pintu interior"
+          "Dinding arang bertekstur di sekitar deretan pintu interior",
+          "Cahaya matahari lewat bilah kayu membentuk garis di dinding abu-abu bertekstur di samping tangga luar"
         ],
         "story": [
           "Finishing bertekstur kasar seperti pasir melapisi dinding, berwarna arang di sekitar deretan pintu interior dan abu-abu pucat yang hangat di dekat penanda Performance Lab. Dari dekat, permukaannya tersusun dari butiran kecil yang tak terhitung, sehingga cahaya menyapu di atasnya dan menciptakan bayangan lembut. Dari kejauhan, dinding tampak tenang dan rata, dengan kedalaman yang halus.",
@@ -607,53 +670,361 @@
     "browse": "Lihat katalog"
   },
   "projects": {
-    "kicker": "Proyek",
-    "heading": "Rumah dan ruang yang diselesaikan bersama Sajiwa",
-    "description": "Hunian, kantor, dan ruang hospitality yang telah selesai di berbagai kota di Jawa, didokumentasikan per ruang.",
-    "filters": [
-      "Semua",
-      "Hunian",
-      "Komersial",
-      "Hospitality"
-    ],
-    "items": [
-      {
+    "brands": {
+      "astral": "Bingkai aluminium ramping untuk dinding kaca, pintu geser, dan jendela, di dua rumah dan sebuah kantor.",
+      "primestone": "Batu alam dan batu tembus cahaya, diterangi dari belakang di sebuah lobi dan bar, serta menjadi dinding aksen di toko roti dan rumah tinggal.",
+      "smartwood": "Pintu kayu dalam berbagai skala: pintu pivot, pintu masuk beralur, hingga satu fasad toko utuh.",
+      "skayu": "Papan komposit kayu pada bangku taman, plafon ruang keluarga, dan kanopi pintu masuk Malibu Seafood.",
+      "daalderop": "Pemanas air 30 hingga 150 liter, terpasang di rumah-rumah dan di PAG BSB."
+    },
+    "more": {
+      "astral": [
+        "Ruang keluarga dua lantai dengan jendela tinggi berbingkai hitam menghadap danau dan pohon pinus",
+        "Pintu kaca pivot berbingkai hitam ramping, membuka hall ke taman dalam",
+        "Rumah saat senja di atas kolam renang yang menyala, dinding kacanya terbuka ke teras",
+        "Muka rumah saat senja: layar berkisi, kanopi kayu, dan pintu garasi",
+        "Lantai atas yang melayang di atas kolam panjang, ruang keluarganya berkaca dari lantai ke plafon",
+        "Rumah saat senja dengan dua kotak beton yang melayang dan plafon kayu",
+        "Kotak beton yang melayang dengan plafon kayu dan jendela berbingkai aluminium"
+      ]
+    },
+    "items": {
+      "sun-seeker-house": {
         "name": "Sun Seeker House",
-        "type": "Hunian",
-        "brand": "Smartwood · Astral",
-        "image": "sunseeker"
+        "scope": "Kaca berbingkai aluminium dan pintu kayu",
+        "text": "Rumah dengan massa bertumpuk yang dibalut kisi-kisi vertikal, menurun mengikuti lereng ke teras dan halaman rumput. Bingkai aluminium Astral menopang kaca setinggi plafon di ruang keluarga, ruang makan, dan kamar tidurnya, sehingga ruang-ruangnya terbuka ke taman dan pemandangan. Pintu-pintu kayunya dari Smartwood, termasuk pintu masuk tinggi beralur dengan pegangan bundar berukir.",
+        "alts": [
+          "Rumah saat senja, massa berkisi menyala dari dalam di atas garasi",
+          "Teras-teras di malam hari, menurun di samping ramp bertanaman",
+          "Ruang keluarga di balik kaca setinggi plafon, menghadap kota",
+          "Ruang makan dan dapur, terbuka ke taman dalam lewat dinding kaca",
+          "Sayap atas di atas taman, tepi atapnya ditanami rumput",
+          "Kamar tidur dengan dinding kaca ke taman cahaya",
+          "Tangga di samping dinding pajang berkaca di hall",
+          "Ruang keluarga di bawah atap yang menjorok, dinding kacanya menghadap halaman rumput",
+          "Pintu masuk kayu dengan pegangan bundar berukir",
+          "Pegangan berukir pada pintu kayu beralur, dari dekat",
+          "Teras saat senja memandang ke kota, dinding kacanya menyala dari dalam",
+          "Kamar tidur dengan dinding media dan dinding kaca ke tanaman rumput",
+          "Ruang kerja dengan meja kayu panjang, rak menyala, dan jendela berbingkai hitam",
+          "Kamar tidur berlapis kisi kayu dan rak menyala, jendela di ujungnya",
+          "Kamar tidur utama dengan dinding marmer dan jendela setinggi plafon menghadap pemandangan",
+          "Kamar mandi dengan cermin bundar dan meja wastafel kayu melengkung",
+          "Kamar mandi berlapis keramik biru di bawah skylight",
+          "Ruang kerja dengan meja kayu untuk dua orang di antara jendela berbingkai hitam",
+          "Taman dalam di antara dinding kaca dan dinding penahan batu",
+          "Rumah dari jalan di siang hari, massa berkisinya di atas garasi",
+          "Pintu pivot kayu yang tinggi dengan pegangan bundar, di samping dinding kaca",
+          "Ruang keluarga di bawah plafon kayu, dinding kacanya terbuka ke taman dan pemandangan",
+          "Ruang makan dan dapur, pintu kayu tinggi terbuka ke taman dalam",
+          "Ruang duduk di samping tangga terbuka, ruang makan di baliknya",
+          "Ruang kerja dengan rak menyala dan jendela berkisi ke taman cahaya"
+        ]
       },
-      {
+      "a-house": {
+        "name": "A House",
+        "scope": "Kaca berbingkai aluminium",
+        "text": "Ruang-ruang kayu dan batu yang langsung terbuka ke taman dalam, kolam pantul, dan dek kayu. Bingkai aluminium Astral berwarna gelap yang ramping menopang kaca di antara dalam dan luar, dari dinding geser ruang keluarga hingga jendela tinggi di samping taman cahayanya.",
+        "alts": [
+          "Ruang keluarga dan ruang makan di bawah skylight, dengan dinding kayu dan dapur panjang",
+          "Teras beratap berlantai kayu gelap, terbuka ke kolam pantul dan pepohonan",
+          "Meja dapur di sepanjang galeri kayu dan kaca",
+          "Taman cahaya dengan sebatang pohon, di antara dinding abu-abu bertekstur",
+          "Dek kayu di bawah pergola berkisi, dengan pintu geser kaca ke dalam rumah",
+          "Ruang makan dengan meja batu bundar dan rak buku menyala",
+          "Taman sempit yang tinggi dengan pohon di antara dinding abu-abu",
+          "Kamar tidur berlapis kayu terang, dengan jendela ke taman",
+          "Meja dapur menghadap taman dalam berkaca dengan pohon dalam pot",
+          "Ruang makan di bawah void dua lantai berlapis kayu",
+          "Dapur dan meja makan panjang yang mengarah ke ruang keluarga",
+          "Ruang duduk dengan sofa panjang dan dinding kaca ke taman",
+          "Dapur berkabinet kayu dengan jendela panjang ke tanaman",
+          "Kamar tidur dengan pintu kaca geser ke taman dalam berpohon",
+          "Kamar tidur dengan dinding media dan dinding kaca ke taman",
+          "Kamar mandi marmer terang di balik kaca",
+          "Koridor di balik dinding kaca bertirai, dengan bangku kayu di sepanjangnya",
+          "Ruang kerja dalam ruang kaca di sisi koridor kayu",
+          "Taman cahaya bertanam pohon di antara dinding abu-abu bertekstur",
+          "Ruang keluarga di bawah void dua lantai, dinding kaca menghadap taman"
+        ]
+      },
+      "ap-consultant-office": {
+        "name": "Kantor AP Consultant",
+        "scope": "Pintu geser aluminium dan pintu kayu",
+        "spec": "Smartwood: panel pintu veneer oak dengan pegangan custom, finishing natural berbahan dasar air",
+        "text": "Kantor di Semarang yang ruang-ruangnya menghadap dek kayu dan teras. Pintu geser Astral setinggi plafon berbingkai aluminium hitam mengisi dinding-dinding itu, sehingga ruangan memandang lepas ke seberang dek; pintu masuknya berupa pintu Smartwood yang tinggi dari veneer oak, salah satunya pintu pivot beralur.",
+        "alts": [
+          "Pintu geser berbingkai hitam setinggi plafon di sepanjang dek kayu",
+          "Pintu geser dilihat dari dek, di bawah atap yang menjorok",
+          "Dinding kaca dari dalam, di seberang lantai batu mengilap",
+          "Dek kayu sempit di samping pintu kaca setinggi plafon di bawah atap berkisi",
+          "Sudut dek dengan pintu kaca geser di bawah atap berkisi",
+          "Pintu kaca geser bertirai, dengan kolam di baliknya",
+          "Pintu masuk veneer oak beralur di antara dinding berkisi",
+          "Pintu pivot kayu yang tinggi, terbuka ke hall masuk yang gelap"
+        ]
+      },
+      "padma-piazza": {
         "name": "Padma Piazza",
-        "type": "Komersial",
-        "brand": "Primestone",
-        "image": "padma"
+        "scope": "Inti lift berlapis batu menyala",
+        "text": "Di Padma Piazza, inti lift dilapisi Primestone tembus cahaya dan diterangi dari dalam, sehingga seluruh massanya berpendar kuning keemasan di lobi. Lempengan batunya membungkus inti di setiap sisi, mengelilingi pintu lift dan di belakang deretan wastafel.",
+        "alts": [
+          "Inti lift berlapis batu tembus cahaya yang menyala kuning keemasan di lobi",
+          "Pintu lift di tengah batu yang menyala",
+          "Wastafel di depan inti batu yang menyala",
+          "Urat batu, diterangi dari belakang",
+          "Inti lift dari samping, di sebelah pintu liftnya",
+          "Batu menyala di samping dinding kaca",
+          "Inti lift dilihat dari lantai atas",
+          "Inti batu yang menyala dilihat dari seberang lantai lobi",
+          "Batu di samping pintu lift, dari dekat",
+          "Inti lift menjulang dari lobi di samping tangga",
+          "Inti lift dilihat melewati pagar lantai atas",
+          "Inti batu yang menyala menjulang di samping eskalator",
+          "Inti batu di lobi, pintu masuk di baliknya"
+        ]
       },
-      {
+      "the-concierge-bar": {
         "name": "The Concierge Bar",
-        "type": "Hospitality",
-        "brand": "Primestone",
-        "image": "concierge"
+        "scope": "Dinding bar batu menyala",
+        "text": "Di belakang meja The Concierge Bar, dinding Primestone tembus cahaya diterangi dari belakang dan membentang sepanjang bar. Rak botol berdiri di depannya, sehingga setiap botol tampil berlatar urat batu yang berpendar.",
+        "alts": [
+          "Dinding bar: deretan botol berlatar dinding batu yang diterangi dari belakang",
+          "Bar dari area duduk, batu menyala membentang sepanjang meja",
+          "Dinding bar berbelok di sudut ruangan",
+          "Meja bar dan stasiun kerjanya di depan dinding batu",
+          "Rak botol di depan batu yang berpendar",
+          "Dinding batu di sepanjang meja, dengan gelas-gelas di bawahnya",
+          "Rak yang bertemu batu menyala di sudut",
+          "Botol-botol berlatar batu berurat, dari dekat",
+          "Dinding bar dengan bak cuci dan kerannya di depan batu menyala",
+          "Dinding bar dilihat dari balik jendela",
+          "Meja bar di depan dinding batu",
+          "Rak botol di sepanjang batu, dilihat menyamping",
+          "Botol di rak yang dibingkai batu",
+          "Ruangan dari kursi lounge, dinding batu berpendar di belakang",
+          "Bar dari depan, raknya melintang di atas batu",
+          "Dinding bar yang menyala selebar ruangan, dilihat dari dalam ruang"
+        ]
       },
-      {
+      "virgin-bakery": {
+        "name": "Virgin Bakery",
+        "scope": "Dinding aksen batu",
+        "text": "Dinding tinggi dari Primestone hijau keabuan berdiri di belakang meja kasir dan membawa papan nama toko roti yang menyala. Dari dekat, batunya memperlihatkan urat abu-abu, hijau, dan karat.",
+        "alts": [
+          "Meja kasir di depan dinding batu tinggi yang membawa papan nama toko roti",
+          "Dinding batu dan meja kasir dari samping",
+          "Etalase yang mengarah ke dinding batu",
+          "Dinding batu menjulang di belakang meja kasir",
+          "Urat abu-abu dan karat pada batu, dari dekat",
+          "Permukaan batu yang berbintik, dari dekat"
+        ]
+      },
+      "solo-residence": {
+        "name": "Rumah Tinggal di Solo",
+        "scope": "Panel dinding batu",
+        "text": "Dinding ruang keluarga dari panel Primestone gelap berurat emas, dilengkapi rak-rak menyala dan lampu vertikal yang ramping. Cahaya dari rak menyapu permukaan batu yang terbelah alami.",
+        "alts": [
+          "Dinding ruang keluarga dari panel batu gelap berurat emas, dengan rak-rak menyala",
+          "Dinding batu dengan lampu vertikal ramping di samping rak",
+          "Rak menyala melintasi panel batu",
+          "Lampu vertikal di antara dua kolom rak",
+          "Cahaya mengalir di sepanjang rak melintasi batu",
+          "Lampu berlatar batu berurat emas",
+          "Cahaya menyapu permukaan batu yang terbelah",
+          "Tepi rak menyala berlatar panel batu",
+          "Cahaya lampu pada batu berurat emas, dari dekat",
+          "Dinding batu berak di samping meja kecil",
+          "Lampu vertikal di antara rak"
+        ]
+      },
+      "henis-pik": {
+        "name": "Henis PIK 2",
+        "scope": "Fasad toko dan pintu kayu",
+        "spec": "Veneer oak, kayu solid engineering",
+        "text": "Toko Henis di PIK 2: pintu ganda, jendela menjorok, dan panel dari kayu terang di bawah fasad berlapis bata, semuanya oleh Smartwood. Di dalam, kayu yang sama membingkai pintu dan jendela kaca yang menghadap ke jalan.",
+        "alts": [
+          "Fasad toko Henis: pintu ganda dan jendela menjorok dari kayu terang di bawah fasad berlapis bata",
+          "Di dalam toko, pintu dan jendela kayu berkaca di belakang deretan toples",
+          "Fasad toko dari jalan",
+          "Pintu ganda berkaca dari dalam",
+          "Jendela menjorok dan anak tangga di samping pintu masuk",
+          "Meja pajang dibingkai jendela kayu",
+          "Pintu masuk di ujung anak tangga",
+          "Papan nama Henis dan plafon kayu dilihat dari bawah",
+          "Pintu kayu berkaca yang terbuka ke jalan",
+          "Jendela menjorok dari kayu terang dengan pajangan di dalamnya",
+          "Fasad toko dari samping, di sepanjang anak tangga",
+          "Pintu ganda berkaca dari dekat"
+        ]
+      },
+      "levi-grup-salatiga": {
+        "name": "Levi Grup",
+        "scope": "Pintu kayu",
+        "spec": "Panel pintu veneer oak dengan pegangan custom, finishing natural berbahan dasar air",
+        "text": "Pintu-pintu Smartwood di Salatiga: pintu masuk ganda yang lebar dengan alur vertikal dan pegangan bundar berukir, diapit dinding batu putih yang kasar, serta pintu polos setinggi plafon di dalam, di antara dinding abu-abu bertekstur.",
+        "alts": [
+          "Pintu ganda kayu yang lebar dengan alur vertikal dan pegangan bundar berukir, di antara dinding batu putih yang kasar",
+          "Pintu ganda terbuka ke lorong berlapis kayu",
+          "Pegangan bundar pada pintu beralur, dari dekat",
+          "Tepi pintu dengan engsel tersembunyi",
+          "Pintu kayu polos setinggi plafon di antara dinding abu-abu bertekstur",
+          "Pintu kayu polos yang terbuka",
+          "Pintu kayu polos setinggi plafon dengan kunci pintar",
+          "Pintu kayu polos di dinding abu-abu bertekstur"
+        ]
+      },
+      "nadia-salatiga": {
+        "name": "Nadia",
+        "scope": "Pintu pivot",
+        "spec": "Panel pintu veneer oak dengan pegangan custom, finishing natural berbahan dasar air",
+        "text": "Dua pintu pivot Smartwood yang tinggi di Salatiga, masing-masing berputar pada poros tersembunyi: satu terbuka ke hall putih yang terang, satu lagi menutup ke dinding batu.",
+        "alts": [
+          "Pintu pivot kayu yang tinggi, terbuka berputar pada porosnya",
+          "Pintu pivot yang terbuka ke hall putih yang terang"
+        ]
+      },
+      "sje-solo": {
+        "name": "SJE",
+        "scope": "Pintu pivot",
+        "spec": "Panel pintu pivot custom, 350 × 250 × 7, finishing HPL",
+        "text": "Pintu pivot Smartwood setinggi plafon dari kayu gelap, di hall dua lantai di Solo yang dilapisi rak pajang menyala.",
+        "alts": [
+          "Pintu pivot kayu gelap yang tinggi, terbuka di hall dua lantai",
+          "Hall dengan rak pajang menyala dan pintu pivotnya",
+          "Pintu kayu gelap setinggi plafon di tengah hall",
+          "Pintu yang sama dalam keadaan terbuka, dengan tangga di belakangnya"
+        ]
+      },
+      "rocher-house": {
         "name": "Rocher House",
-        "type": "Hunian",
-        "brand": "SKAYU",
-        "image": "rocher"
+        "scope": "Bangku taman dan pelapis",
+        "text": "Di taman Rocher House, bangku melingkar berlapis papan komposit kayu SKAYU mengelilingi meja batu bundar, dibingkai pagar tanaman yang rapi. Di sepanjang batas taman, papan yang sama melapisi bangku panjang di bawah teralis.",
+        "alts": [
+          "Bangku melingkar dari papan komposit kayu di sekeliling meja batu, dibingkai pagar tanaman",
+          "Jalan setapak di antara bedeng tanaman menuju bangku",
+          "Bangku dari samping, di bawah pepohonan",
+          "Bangku dilihat dari seberang taman",
+          "Bangku dibingkai pagar tanaman di depan rumah",
+          "Serat kayu pada papan, dari dekat",
+          "Bangku di sepanjang batas taman, berlapis papan yang sama",
+          "Bangku di batas taman, di bawah teralis",
+          "Lengkung bangku",
+          "Lengkung bangku yang tumbuh dari halaman rumput",
+          "Bangku dan alas granitnya",
+          "Bangku dilihat di antara pagar tanaman dari seberang taman",
+          "Papan sandaran dan tepi meja batu",
+          "Bangku di bawah pepohonan",
+          "Lingkar bangku dibingkai pagar tanaman di depan rumah",
+          "Dinding batas berlapis papan yang sama, dari dekat",
+          "Lingkar bangku dilihat dari jalan setapak",
+          "Bangku di bawah pepohonan, rumah di belakangnya"
+        ]
       },
-      {
-        "name": "Henis PIK",
-        "type": "Komersial",
-        "brand": "Smartwood",
-        "image": "henis"
+      "bukit-sari-residence": {
+        "name": "Bukit Sari Residence",
+        "scope": "Panel plafon",
+        "text": "Papan komposit kayu SKAYU berwarna gelap membentang sepanjang plafon ruang keluarga, ditepikan pita cahaya tersembunyi. Di ujung ruangan, dinding kaca memandang lepas ke kota.",
+        "alts": [
+          "Papan komposit kayu gelap di plafon ruang keluarga, ditepikan cahaya tersembunyi",
+          "Ruang keluarga yang panjang di bawah plafon papan",
+          "Area duduk di bawah plafon",
+          "Dinding kaca di ujung ruangan, dengan pemandangan kota",
+          "Plafon di atas dinding media",
+          "Plafon papan yang membentang ke arah jendela",
+          "Plafon di atas ruangan yang menghadap pemandangan",
+          "Papan dan celah bayangan di antaranya, dari dekat",
+          "Dinding media di bawah plafon papan",
+          "Dinding kaca di bawah plafon, memandang ke kota",
+          "Tepi plafon dan pita cahayanya",
+          "Papan plafon dari dekat"
+        ]
       },
-      {
-        "name": "Proyek Astral",
-        "type": "Komersial",
-        "brand": "Astral",
-        "image": "astral"
+      "malibu-seafood": {
+        "name": "Malibu Seafood",
+        "scope": "Plafon kanopi",
+        "text": "Kanopi-kanopi dalam di pintu masuk Malibu Seafood dilapisi papan komposit kayu SKAYU di bagian bawahnya, mengikuti setiap kemiringan atap, di atas kolom-kolom berlapis batu terang dan sebuah kolam bundar.",
+        "alts": [
+          "Kanopi pintu masuk Malibu Seafood, bagian bawahnya dilapisi papan komposit kayu",
+          "Sudut kanopi di atas kolom berlapis batu",
+          "Pintu masuk di seberang kolam bundar",
+          "Bagian bawah kanopi berlatar langit",
+          "Kanopi di atas kolom batu di samping kolam",
+          "Plafon kanopi berlapis papan di atas sebuah kolom",
+          "Tepi kanopi di atas atap kaca",
+          "Bidang-bidang plafon kanopi yang bertemu di bubungan",
+          "Tepi kanopi berlatar langit",
+          "Sudut atap utama di atas lis batu",
+          "Kanopi di atas jalan setapak di samping saluran air",
+          "Sudut kanopi di atas kolom berlapis batu",
+          "Kanopi di atas atap kaca jalan setapak",
+          "Bagian bawah kanopi yang membingkai langit",
+          "Kanopi di atas kolom batu dan atap kaca",
+          "Plafon kanopi berlapis papan dilihat dari bawah, di atas kolom",
+          "Papan di sepanjang tepi kanopi, dari dekat",
+          "Kanopi pintu masuk di atas kolom berlapis batu, dilihat dari jalan masuk"
+        ]
+      },
+      "damai-residence": {
+        "name": "Damai Residence",
+        "scope": "Pemanas air, 30 L",
+        "text": "Pemanas air Daalderop 30 liter dipasang tinggi di dinding, tepat di bawah plafon, dengan pipa-pipanya dirapikan ke atas.",
+        "alts": [
+          "Pemanas air Daalderop 30 liter dipasang tinggi di dinding, di bawah plafon"
+        ]
+      },
+      "pag-bsb": {
+        "name": "PAG BSB",
+        "scope": "Pemanas air, 80 L",
+        "text": "Pemanas air Daalderop 80 liter dipasang di dinding PAG di BSB, dengan tombol pengaturnya di bagian bawah yang mudah dijangkau.",
+        "alts": [
+          "Pemanas air Daalderop 80 liter di dinding, tombol pengaturnya di bagian bawah",
+          "Badan dan tombol pengatur pemanas, dari dekat",
+          "Pemanas air dengan pipa-pipanya"
+        ]
+      },
+      "temanggung-residence": {
+        "name": "Rumah Tinggal Temanggung",
+        "scope": "Pemanas air, 80 L",
+        "text": "Pemanas air Daalderop 80 liter di dinding luar sebuah rumah di Temanggung, di samping jendela dan pompa air.",
+        "alts": [
+          "Pemanas air Daalderop 80 liter di dinding beton di samping jendela",
+          "Pemanas dan pipa hijaunya di samping pompa air",
+          "Pemanas dari bawah, dengan labelnya",
+          "Pemanas di dinding bertekstur",
+          "Pemanas dan labelnya, dari dekat",
+          "Pemanas dan pipa-pipanya dari bawah"
+        ]
+      },
+      "residence-150l": {
+        "name": "Rumah Pribadi",
+        "scope": "Pemanas air, 150 L",
+        "text": "Pemanas air Daalderop 150 liter yang tinggi berdiri di samping tangki air baja di area servis sebuah rumah.",
+        "alts": [
+          "Pemanas air Daalderop 150 liter yang tinggi di samping tangki air baja"
+        ]
+      },
+      "bukit-sari-150l": {
+        "name": "Rumah Tinggal di Bukit Sari",
+        "scope": "Pemanas air, 150 L",
+        "text": "Pemanas air Daalderop 150 liter di dinding gelap di Bukit Sari, dialiri pipa hijau.",
+        "alts": [
+          "Pemanas air Daalderop 150 liter di dinding gelap, dialiri pipa hijau",
+          "Label Daalderop dan tombol pengatur pemanas, dari dekat"
+        ]
+      },
+      "residence-50l": {
+        "name": "Rumah Pribadi",
+        "scope": "Pemanas air, 50 L",
+        "text": "Pemanas air Daalderop 50 liter berdiri di luar ruangan di atas rangka baja hitam, tersambung dengan selang fleksibel.",
+        "alts": [
+          "Pemanas air Daalderop 50 liter di atas rangka baja hitam di luar ruangan",
+          "Pemanas dan rangkanya berlatar atap",
+          "Pemanas dengan labelnya, dari dekat",
+          "Selang yang tersambung di bawah pemanas"
+        ]
       }
-    ]
+    }
   },
   "values": {
     "tag": "Nilai Brand",
@@ -821,16 +1192,16 @@
   "projectsFeature": {
     "kicker": "Proyek",
     "heading": "Proyek",
-    "description": "Hunian, kantor, dan ruang hospitality di berbagai kota di Jawa, diselesaikan dengan material kurasi Sajiwa.",
+    "description": "Hunian, toko, kantor, dan ruang hospitality, diselesaikan dengan brand yang dipajang di SAJIWA.",
     "cta": "Lihat proyek"
   },
   "projectOptions": {
     "bigTitle": "Proyek",
     "stat": {
-      "value": "6+",
       "label": "proyek selesai"
     },
-    "cta": "Semua proyek"
+    "cta": "Semua proyek",
+    "itemCta": "Lihat proyek"
   },
   "showroomFeature": {
     "kicker": "Showroom",
@@ -1135,12 +1506,53 @@
     "projects": {
       "meta": {
         "title": "Proyek - SAJIWA",
-        "description": "Hunian, kantor, dan ruang hospitality yang diselesaikan dengan material kurasi SAJIWA."
+        "description": "Proyek yang telah selesai, per brand: Astral, Primestone, Smartwood, SKAYU, dan Daalderop, setiap material tampil di rumah, toko, dan kantor."
       },
       "hero": {
         "kicker": "Karya terpilih",
         "title": "Proyek",
-        "description": "Hunian, kantor, dan ruang hospitality di berbagai kota di Jawa, diselesaikan dengan material kurasi Sajiwa."
+        "description": "Hunian, toko, kantor, dan ruang hospitality, diselesaikan dengan brand yang dipajang di SAJIWA."
+      },
+      "opening": {
+        "kicker": "Per brand",
+        "title": "Material yang *bekerja*",
+        "text": "Setiap proyek di sini diselesaikan dengan brand yang bisa Anda lihat dan sentuh di galeri kami. Proyek dikelompokkan per brand, sehingga Anda bisa mengikuti setiap material dari showroom hingga ke ruang yang sudah jadi.",
+        "index": "Brand dengan proyek selesai",
+        "count": "{n} proyek",
+        "countOne": "1 proyek"
+      },
+      "chapters": {
+        "rail": "Brand",
+        "more": "Karya lain yang sudah selesai",
+        "brand": "Lihat brand"
+      },
+      "detail": {
+        "breadcrumb": "Navigasi halaman",
+        "back": "Semua proyek",
+        "facts": {
+          "brand": "Brand",
+          "brands": "Brand",
+          "material": "Material",
+          "location": "Lokasi",
+          "capacity": "Kapasitas",
+          "spec": "Spesifikasi"
+        },
+        "litres": "{n} liter",
+        "photos": "Foto",
+        "video": {"pause": "Jeda video", "play": "Putar video"},
+        "gallery": {
+          "list": "Foto {project}",
+          "count": "Foto {n} dari {total}",
+          "enlarge": "Lihat foto {n} lebih besar",
+          "close": "Tutup",
+          "prev": "Foto sebelumnya",
+          "next": "Foto berikutnya"
+        },
+        "brandKicker": "Brand",
+        "brandLink": "Lihat {brand} di Brand & Material",
+        "used": "Material yang dipakai",
+        "more": "Proyek lain *{brand}*",
+        "moreMixed": "Proyek *lainnya*"
       },
       "closing": {
         "kicker": "Proyek Anda",

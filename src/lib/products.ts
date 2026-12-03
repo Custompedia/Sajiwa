@@ -7,10 +7,14 @@
  * `family` indexes FAMILY_IDS and `materials.items` (stone, wood, aluminium,
  * tiles & terrazzo, bath & water, walls & finishes). `brand` indexes
  * `brandList.items` and is set only where a photo shows the brand's label
- * (Titanium, Astral, Forise Living, Daalderop) or the brand is the only one
- * listed for that material (Madana: terrazzo). The finish sample plates carry
- * an Allure Industries print, but Allure is not in brandList, so they have no
- * brand yet. Photos: Drive "Showroom Sajiwa" and "FOTO", without people.
+ * (Titanium, Astral, Forise Living, Daalderop), the brand is the only one
+ * listed for that material (Madana: terrazzo), or the brand's own catalogue
+ * names the piece (Smartwood's portfolio, p. 39: "Door Panel, Veneer Oak with
+ * Carving Panel and Custom Handle, Finish Water Based. Entrance Door,
+ * Showroom Sajiwa", the carved door; its specs come from there). The finish
+ * sample plates carry an Allure Industries print; Allure makes both Astral and
+ * Forise Living (Forise catalogue p. 2, Astral back cover), so the plates stay without a
+ * brand. Photos: Drive "Showroom Sajiwa" and "FOTO", without people.
  */
 export const FAMILY_IDS = ["stone", "wood", "aluminium", "terrazzo", "water", "finishes"] as const;
 
@@ -39,7 +43,7 @@ export const PRODUCTS: Product[] = [
   { slug: "perforated-timber-wall-panel", image: "/home/showroom/products/perforated-timber-wall-panel.webp", family: 1, position: "50% 15%" },
   { slug: "timber-media-wall", image: "/home/showroom/products/media-wall.webp", family: 1, position: "50% 35%" },
   { slug: "full-height-timber-doors", image: "/home/showroom/products/full-height-timber-doors.webp", family: 1, position: "70% 50%" },
-  { slug: "carved-timber-door", image: "/home/showroom/products/carved-timber-door.webp", family: 1 },
+  { slug: "carved-timber-door", image: "/home/showroom/products/carved-timber-door.webp", family: 1, brand: 4 },
   { slug: "timber-door-with-stone-handle", image: "/home/showroom/products/timber-door-with-stone-handle.webp", family: 1 },
   { slug: "timber-wall-and-ceiling-panelling", image: "/home/showroom/products/timber-wall-and-ceiling-panelling.webp", family: 1 },
   { slug: "solid-timber-bench", image: "/home/showroom/products/solid-timber-bench.webp", family: 1 },
@@ -61,3 +65,6 @@ export const PRODUCTS: Product[] = [
 ];
 
 export const productIndex = (slug: string) => PRODUCTS.findIndex((p) => p.slug === slug);
+
+/** A brand's filter id and deep link on /materials (#forise-living): its name in lower case with hyphens. */
+export const brandId = (name: string) => name.toLowerCase().replace(/\s+/g, "-");

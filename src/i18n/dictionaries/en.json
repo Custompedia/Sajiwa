@@ -35,54 +35,106 @@
     "onDisplay": "On display at SAJIWA",
     "itemCta": "Request e-catalogue",
     "itemMessage": "Hello Sajiwa, I would like to request the {brand} e-catalogue.",
+    "download": "Download e-catalogue",
+    "ask": "Ask on WhatsApp",
+    "askMessage": "Hello Sajiwa, I would like to know more about {brand}.",
+    "fromCatalogue": "From the e-catalogue",
     "items": [
       {
         "name": "Astral",
-        "category": "Aluminium systems"
+        "category": "Aluminium systems",
+        "origin": "An Allure Industries brand",
+        "about": "Aluminium window, door and facade systems, from the Pacifica series, inspired by European windows, to the Sierra series, inspired by Japanese design. Every system is tested to ASTM standards for water and air tightness.",
+        "collections": "Luce, Lumine, Pacifica, Sierra, Ashta, Magnifica, Upfold, Upslide, Venti"
       },
       {
         "name": "Primestone",
-        "category": "Natural & translucent stone"
+        "category": "Natural & translucent stone",
+        "about": "Sheets of real stone just 1 to 3 mm thin, light and flexible enough for walls inside and out, in sizes up to 150 × 300 cm. The translucent stones glow when lit from behind.",
+        "more": "16 natural and 4 translucent stones in the e-catalogue"
       },
       {
         "name": "Titanium Rejuvenate",
-        "category": "Sintered stone"
+        "category": "Sintered stone",
+        "origin": "Made in Sidoarjo, East Java",
+        "about": "The Nu Vogue series of Titanium Lamina Granite: sintered stone 8 mm thick, in slabs up to 120 × 300 cm, glossy or matt, with veins that run on from one slab to the next.",
+        "more": "More designs in the e-catalogue"
       },
       {
         "name": "Madana",
-        "category": "Cement tiles & terrazzo"
+        "category": "Cement tiles & terrazzo",
+        "origin": "Surabaya",
+        "about": "Cement tiles made entirely by hand, coloured with German pigments in a layer at least 2 mm thick, on a 20 × 20 cm base. The name is Sanskrit for 'what comes from the land'. Madana also makes terrazzo.",
+        "more": "Every pattern and colour in the e-catalogue",
+        "catalogues": [
+          "Cement tiles",
+          "Terrazzo"
+        ]
       },
       {
         "name": "Smartwood",
-        "category": "Wood"
+        "category": "Wood",
+        "origin": "Semarang",
+        "about": "Door panels in oak and teak veneer or solid wood, with water-based natural finishes and handles made to order, for homes and businesses from Semarang to Bali. The carved door at SAJIWA's own entrance is theirs.",
+        "collections": "Door panels, pivot doors, timber screens",
+        "catalogues": [
+          "Portfolio"
+        ]
       },
       {
         "name": "SKAYU",
-        "category": "Wood-composite products"
+        "category": "Wood-composite products",
+        "origin": "SKAYU International",
+        "about": "The company behind Wepece, the wood-plastic composite we carry for decking, cladding and louvres."
       },
       {
         "name": "Wepece",
-        "category": "Wood-plastic composite"
+        "category": "Wood-plastic composite",
+        "origin": "By SKAYU International, licensed in the UK",
+        "about": "Wood-plastic composite of 55% oak timber, 35% HDPE and 10% R-Shield, a top layer that repels water and keeps the colour from fading in the sun. For decking, cladding and louvres."
       },
       {
         "name": "Panelku",
-        "category": "Wall, ceiling & acoustic panels"
+        "category": "Wall, ceiling & acoustic panels",
+        "origin": "Korean wall panels, Jakarta and Seoul",
+        "about": "Light, waterproof and termite-resistant panels for walls and ceilings.",
+        "collections": "Acoustic panels, WPC sheets, wall panels, WPC ceilings"
       },
       {
         "name": "Timberlab",
-        "category": "Glulam timber structures"
+        "category": "Glulam timber structures",
+        "about": "Glued-laminated timber structures in Keruing, a dense hardwood from Kalimantan, GL20-certified by the Glued Laminated Timber Association of Australia. Timberlab designs, engineers and builds them, with beams up to 16 m long.",
+        "catalogues": [
+          "Company profile"
+        ]
       },
       {
         "name": "Daalderop",
-        "category": "Water heaters"
+        "category": "Water heaters",
+        "origin": "The Netherlands, since 1880",
+        "about": "Water heaters made in the Netherlands, with a tank of 99.9% pure copper, in six sizes from 15 to 150 litres, heating water up to 85 °C.",
+        "collections": "15, 30, 50, 80, 120 and 150 litres",
+        "catalogues": [
+          "Brand & products",
+          "Sizes & specifications"
+        ]
       },
       {
         "name": "Puffin",
-        "category": "Decorative paint"
+        "category": "Decorative paint",
+        "origin": "Jakarta",
+        "about": "Decorative paints for walls and ceilings in three families: stone and sand textures, stucco topcoats with marble, pearl and travertine effects, and wood-grain finishes."
       },
       {
         "name": "Forise Living",
-        "category": "Aluminium kitchens & partitions"
+        "category": "Aluminium kitchens & partitions",
+        "origin": "An Allure Industries brand",
+        "about": "Aluminium kitchens, wardrobes, doors and partitions, from the full-aluminium Astoria kitchen to the slim-framed Saraya and Taxo doors, in finishes such as Nebula Coffee and Porcelain Black.",
+        "collections": "Astoria and Sierra kitchens; Duae, Ploum, Taxo and Saraya doors; Scarpa, Hori, Deco and Vero partitions",
+        "catalogues": [
+          "Kitchens & interiors",
+          "Doors & partitions"
+        ]
       }
     ]
   },
@@ -118,6 +170,8 @@
     "visit": "Book a visit",
     "visitMessage": "Hello Sajiwa, I would like to book a visit to see the {product}.",
     "breadcrumb": "Breadcrumb",
+    "brandLabel": "The maker",
+    "brandMore": "More about {brand}",
     "specLabels": {
       "finish": "Finish",
       "size": "Size",
@@ -155,6 +209,7 @@
         "name": "Rust-veined stone slab",
         "text": "A full-height slab with rust, gold and grey running through it, stood upright so the pattern reads as it would on a wall.",
         "alt": "A full-height stone slab veined in rust, gold and grey beside paler slabs",
+        "galleryAlt": ["The rust and gold veins of the slab up close, beside the wave-patterned slab"],
         "story": [
           "This slab stands at full height, so you meet it much as you would on a finished wall. Rust, ochre and gold drift across a cool grey ground in soft, cloud-like patches, and the surface carries a faint layered texture that catches the light. Beside it, paler slabs in sand and silver grey make its warmth all the more striking.",
           "A stone with this much movement is usually given room to speak: a feature wall in a living room, the wall behind a bed, or a bathroom where one generous piece replaces many small tiles. Because no two slabs share the same pattern, the piece you choose becomes the one your space is built around, bringing a warmth and depth that a plain surface cannot.",
@@ -165,6 +220,7 @@
         "name": "Wave-patterned stone slab",
         "text": "Grey-brown stone crossed by dark, flowing bands, shown at full height at the end of the stone gallery where daylight falls on it.",
         "alt": "A full-height grey-brown stone slab with dark flowing bands",
+        "galleryAlt": ["The slab face up close, its dark bands running across the grain like waves"],
         "story": [
           "Here the stone seems to move. Dark, flowing bands sweep across a grey-brown ground, layered like water running over sand, and the warm tones deepen wherever the light falls across them. Shown at full height, the slab lets you follow each band from one edge to the other, the way it would read once set on a wall.",
           "Slabs with a strong directional pattern are often chosen for long walls, stair walls and wide floors, where the movement can carry the eye through a space. Laid side by side, the bands can be lined up so the pattern flows from one piece to the next. The effect is calm and grounded, with a texture that recalls a landscape more than a pattern.",
@@ -276,7 +332,8 @@
         "alt": "The building's folded upper volumes clad in grey stone panels under a blue sky",
         "galleryAlt": [
           "The front of the building, its folded upper volumes clad in grey stone above the black and gold base",
-          "A corner of the facade where the grey stone meets the planted terrace"
+          "A corner of the facade where the grey stone meets the planted terrace",
+          "The grey stone volumes seen from below, over a timber lattice and the roof garden"
         ],
         "story": [
           "Grey stone panels wrap the folded upper volumes of the SAJIWA building, laid in a staggered pattern of long rectangles in several shades of grey. Each panel carries a fine combed texture that catches the sun. Below them, the black and gold stone of the base and a band of planting set off their pale, even tone.",
@@ -288,7 +345,7 @@
         "name": "Rust-toned ceiling beams",
         "text": "Ceiling beams faced in a rust and copper-coloured finish run the length of the main hall, above the terrazzo floor.",
         "alt": "Rust and copper-coloured ceiling beams running the length of a hall",
-        "galleryAlt": ["The rust-toned beams above the main hall, seen from the top of the stairs"],
+        "galleryAlt": ["The rust-toned beams above the main hall, seen from the top of the stairs", "The rust-toned beams running the length of the hall, above the pictorial terrazzo floor"],
         "story": [
           "Look up in the main hall and a series of beams runs its full length, faced in a rich surface of rust, copper and charcoal. The colours flow and mottle like oxidised metal or weathered stone, and warm light washes along each beam. Far below, the polished terrazzo floor reflects them back.",
           "The ceiling is often called the fifth wall, and treating it with a strong material is one of the most striking ways to shape a room. Repeated beams give a long space rhythm and lead the eye towards the far end, while a warm, textured finish overhead makes a tall room feel more intimate. The idea suits halls, stairwells and open living areas.",
@@ -348,7 +405,11 @@
           "This door is carved in deep abstract relief: sweeping curves, sharp angles and fields of small rounded dimples, all stained a soft blue-grey that lets the wood grain show through. A long, sculpted brass pull runs down one side. Plain timber panels on either side make the carving stand out even more.",
           "A carved door turns an entrance into a work of craft. Relief carving gives timber shadow and depth that change through the day, and a coloured stain can make an old technique feel entirely modern. A door like this is often the one piece of a house that guests remember, whether at the front entrance, a private study or the main bedroom.",
           "At SAJIWA the door stands between timber walls, beside a solid timber bench and a run of sliding glass. Look at it from the side, where the relief catches the light, and run your hand along the curves. If you are imagining a statement door of your own, our team is ready to talk it through with you."
-        ]
+        ],
+        "specs": {
+          "finish": "Oak veneer with a carved panel, water-based finish",
+          "technical": "Door panel with a handle made to order, by Smartwood"
+        }
       },
       {
         "name": "Timber door with stone handle",
@@ -379,7 +440,7 @@
         "name": "Solid timber bench",
         "text": "A bench cut from one thick block of red-brown timber, its growth rings visible at the ends, in the dark room by the sliding glass doors.",
         "alt": "A bench cut from one thick block of red-brown timber by sliding glass doors",
-        "galleryAlt": ["The solid timber bench lengthwise in the dark room, its growth rings showing at the end"],
+        "galleryAlt": ["The solid timber bench lengthwise in the dark room, its growth rings showing at the end", "The solid timber bench against a textured grey wall, the fern wall and red stone shelving beyond"],
         "story": [
           "This bench is cut from a single thick block of red-brown timber, long and low, with no joints at all. Its top is smooth and glowing, and at each end you can see the growth rings and fine natural cracks of the tree it came from. In a dark, quiet room, it is the warmest thing in sight.",
           "A solid block of wood is furniture at its simplest, and it carries the character of the tree more honestly than any veneer. A piece like this works as a bench in an entrance hall, at the end of a bed, beside a dining table or in a garden room. Over time the timber deepens in colour, gaining a patina that feels personal.",
@@ -406,7 +467,8 @@
         "alt": "Grey boards on a wide entrance stair between dark timber posts",
         "galleryAlt": [
           "Grey stair treads between dark timber posts, with a pale stone ornament",
-          "The entrance stair climbing under the pergola"
+          "The entrance stair climbing under the pergola",
+          "A narrow stair of grey treads in daylight, under a ceiling of wood-grain stone"
         ],
         "story": [
           "Grey boards run across the entrance terrace and up a wide flight of stairs, even in surface and soft in colour. Dark timber posts rise between the steps to carry a pergola overhead, and pale stone ornaments rest on the treads. Beside the stair, a grooved grey wall completes a calm, muted palette.",
@@ -573,7 +635,8 @@
         "alt": "A warm grey wall with a coarse, sand-like texture",
         "galleryAlt": [
           "The coarse texture of the wall finish up close, beside a door's model label",
-          "The textured charcoal walls around the interior door range"
+          "The textured charcoal walls around the interior door range",
+          "Sunlight through timber slats striping the textured grey wall beside the outdoor stair"
         ],
         "story": [
           "A coarse, sand-like finish covers the walls, in charcoal around the row of interior doors and in a warm, pale grey near the Performance Lab sign. Up close, the surface is made of countless tiny grains, so light skims across it and casts soft shadows. From a distance it reads as calm and even, with a gentle depth.",
@@ -607,53 +670,361 @@
     "browse": "Browse the catalogue"
   },
   "projects": {
-    "kicker": "Projects",
-    "heading": "Homes and spaces, finished in Sajiwa",
-    "description": "Completed residences, offices and hospitality spaces across Java, documented room by room.",
-    "filters": [
-      "All",
-      "Residential",
-      "Commercial",
-      "Hospitality"
-    ],
-    "items": [
-      {
+    "brands": {
+      "astral": "Slim aluminium frames for glass walls, sliding doors and windows, in two houses and an office.",
+      "primestone": "Natural and translucent stone, lit from behind in a lobby and a bar, and set as feature walls in a bakery and a home.",
+      "smartwood": "Timber doors at every scale: pivot doors, grooved entrance doors and a whole shopfront.",
+      "skayu": "Wood-composite boards on a garden bench, a living room ceiling and the entrance canopies of Malibu Seafood.",
+      "daalderop": "Water heaters from 30 to 150 litres, installed in homes and at PAG BSB."
+    },
+    "more": {
+      "astral": [
+        "A double-height living room with tall black-framed windows over a lake and pine trees",
+        "Pivot glass doors in slim black frames, opening a hall onto a planted court",
+        "A house at dusk above a lit swimming pool, its glass walls open to the terrace",
+        "A street front at dusk: a slatted screen, a timber canopy and a garage door",
+        "A cantilevered upper floor above a long pool, the living room glazed floor to ceiling",
+        "A house at dusk with two cantilevered concrete boxes and timber soffits",
+        "A cantilevered concrete box with a timber soffit and aluminium-framed windows"
+      ]
+    },
+    "items": {
+      "sun-seeker-house": {
         "name": "Sun Seeker House",
-        "type": "Residential",
-        "brand": "Smartwood · Astral",
-        "image": "sunseeker"
+        "scope": "Aluminium glazing and timber doors",
+        "text": "A house of stacked volumes wrapped in vertical slats, stepping down a slope to terraces and a lawn. Astral aluminium frames hold the full-height glass of its living, dining and sleeping rooms, so the rooms open to the garden and the view. Its timber doors are by Smartwood, among them a tall grooved entrance door with a carved round pull.",
+        "alts": [
+          "The house at dusk, its slatted volumes lit from within above the garage",
+          "The terraces at night, stepping down beside a ramp lined with planting",
+          "The living room behind full-height glass, looking out over the city",
+          "The dining room and kitchen, opening onto planted courts through glass walls",
+          "The upper wing above the garden, its roof edge planted with grasses",
+          "A bedroom with a glass wall onto a planted light well",
+          "The stair beside a glazed display wall in the hall",
+          "The living room under a deep overhang, its glass walls facing the lawn",
+          "The timber entrance door with its round carved pull",
+          "The carved pull on the grooved timber door, close up",
+          "A terrace at dusk looking over the city, its glass wall lit from inside",
+          "A bedroom with a media wall and a glass wall onto planted grasses",
+          "A study with a long timber desk, lit shelves and black-framed windows",
+          "A bedroom lined with timber slats and lit shelves, a window at the end",
+          "The main bedroom with a marble wall and full-height windows to the view",
+          "A bathroom with a round mirror and a curved timber vanity",
+          "A bathroom lined in blue tiles under a skylight",
+          "A study with a timber desk for two between black-framed windows",
+          "A planted court between a glass wall and a stone retaining wall",
+          "The house from the street by day, its slatted volumes above the garage",
+          "A tall timber pivot door with a round pull, beside a glass wall",
+          "The living room under a timber ceiling, its glass walls open to the garden and the view",
+          "The dining room and kitchen, a tall timber door open to a planted court",
+          "A lounge beside the open stair, the dining room beyond",
+          "A study with lit shelves and slatted shutters onto a light well"
+        ]
       },
-      {
+      "a-house": {
+        "name": "A House",
+        "scope": "Aluminium glazing",
+        "text": "Rooms of timber and stone open straight onto planted courts, a reflecting pool and a timber deck. Slim dark Astral aluminium frames carry the glass between inside and out, from the sliding walls of the living room to the tall windows beside its light wells.",
+        "alts": [
+          "The living and dining room under a skylight, with timber walls and a long kitchen",
+          "A covered terrace of dark timber opening onto a reflecting pool and trees",
+          "The kitchen island along a gallery of timber and glass",
+          "A light well planted with a tree, between textured grey walls",
+          "A timber deck under a slatted pergola, with sliding glass doors into the house",
+          "A dining room with a round stone table and a lit bookcase",
+          "A tall, narrow court with a tree between grey walls",
+          "A bedroom lined in pale timber, with a window onto a court",
+          "A kitchen counter facing a glazed court with a potted tree",
+          "The dining room under a double-height void lined in timber",
+          "The kitchen and a long dining table running towards the living room",
+          "A sitting room with a long sofa and a glass wall to the garden",
+          "A kitchen of timber cabinets with a long window onto planting",
+          "A bedroom with sliding glass doors onto a court with a tree",
+          "A bedroom with a media wall and a glass wall to the garden",
+          "A bathroom in pale marble behind glass",
+          "A corridor behind a glass wall with blinds, a timber bench along it",
+          "A study in a glass room off a timber corridor",
+          "A light well planted with trees between textured grey walls",
+          "The living room under a double-height void, glass walls on the garden"
+        ]
+      },
+      "ap-consultant-office": {
+        "name": "AP Consultant Office",
+        "scope": "Aluminium sliding doors and timber doors",
+        "spec": "Smartwood: oak veneer door panels with custom handles, natural water-based finish",
+        "text": "An office in Semarang whose rooms face a timber deck and a terrace. Full-height Astral sliding doors in black aluminium line those walls, so the rooms look straight out across the deck; the entrance has tall Smartwood doors in oak veneer, a grooved pivot door among them.",
+        "alts": [
+          "Full-height black-framed sliding doors along a timber deck",
+          "The sliding doors seen from the deck, under a deep overhang",
+          "The glass wall from inside, across a polished stone floor",
+          "A narrow timber deck beside full-height glass doors under a slatted roof",
+          "A deck corner with sliding glass doors under a slatted roof",
+          "Sliding glass doors with curtains, a pool beyond",
+          "A grooved oak-veneer entrance door between slatted walls",
+          "A tall timber pivot door turned open onto a dark entrance hall"
+        ]
+      },
+      "padma-piazza": {
         "name": "Padma Piazza",
-        "type": "Commercial",
-        "brand": "Primestone",
-        "image": "padma"
+        "scope": "Backlit stone lift core",
+        "text": "At Padma Piazza a lift core is clad in translucent Primestone and lit from within, so the whole volume glows amber in the lobby. The slabs wrap the core on every side, around the lift doors and behind a row of washbasins.",
+        "alts": [
+          "The lift core clad in backlit translucent stone, glowing amber in the lobby",
+          "The lift doors set into the lit stone",
+          "Washbasins in front of the lit stone core",
+          "The stone's veining, lit from behind",
+          "The core from the side, beside its lift door",
+          "The lit stone beside a glass wall",
+          "The core seen from the floor above",
+          "The lit stone core seen across the lobby floor",
+          "The stone beside a lift door, close up",
+          "The core rising from the lobby beside the stairs",
+          "The core seen past the railing of the floor above",
+          "The lit stone core rising beside the escalator",
+          "The stone core in the lobby, the entrance beyond"
+        ]
       },
-      {
+      "the-concierge-bar": {
         "name": "The Concierge Bar",
-        "type": "Hospitality",
-        "brand": "Primestone",
-        "image": "concierge"
+        "scope": "Backlit stone back bar",
+        "text": "Behind the counter of The Concierge Bar, a wall of translucent Primestone is lit from behind and runs the length of the bar. The bottle shelves stand in front of it, so every bottle is set against the glowing veins of the stone.",
+        "alts": [
+          "The back bar: rows of bottles against a wall of backlit stone",
+          "The bar from the seating, the lit stone running the length of the counter",
+          "The back bar turning a corner of the room",
+          "The counter and its stations in front of the stone wall",
+          "Bottle shelves in front of the glowing stone",
+          "The stone wall along the counter, with glassware below",
+          "Shelves meeting the lit stone at an angle",
+          "Bottles against the veined stone, close up",
+          "The back bar with its sinks and taps in front of the lit stone",
+          "The back bar seen through the window",
+          "The counter in front of the stone wall",
+          "Bottle shelves along the stone, seen at an angle",
+          "Bottles in a shelf framed by the stone",
+          "The room from the lounge seats, the stone wall glowing at the back",
+          "The bar from the front, its shelves across the stone",
+          "The back bar lit across its full width, seen from the room"
+        ]
       },
-      {
+      "virgin-bakery": {
+        "name": "Virgin Bakery",
+        "scope": "Stone feature wall",
+        "text": "A tall wall of green-grey Primestone rises behind the cashier counter and carries the bakery's illuminated sign. Seen close, the stone shows grey, green and rust veining.",
+        "alts": [
+          "The cashier counter in front of a tall stone wall carrying the bakery's sign",
+          "The stone wall and the counter from the side",
+          "The display cases leading to the stone wall",
+          "The stone wall rising behind the counter",
+          "The stone's grey and rust veining, close up",
+          "The stone's speckled surface, close up"
+        ]
+      },
+      "solo-residence": {
+        "name": "Residence in Solo",
+        "scope": "Stone wall panels",
+        "text": "A living room wall of dark Primestone panels with gold veining, lined with lit shelves and a slim vertical lamp. Light from the shelves grazes the split face of the stone.",
+        "alts": [
+          "A living room wall of dark stone panels with gold veining, lined with lit shelves",
+          "The stone wall with a slim vertical lamp beside the shelves",
+          "The lit shelves across the stone panels",
+          "The vertical lamp between two columns of shelves",
+          "Light running along the shelves across the stone",
+          "The lamp against the gold-veined stone",
+          "Light grazing the split face of the stone",
+          "Lit shelf edges against the stone panels",
+          "The lamp's light on the gold-veined stone, close up",
+          "The shelved stone wall beside a side table",
+          "The vertical lamp between the shelves"
+        ]
+      },
+      "henis-pik": {
+        "name": "Henis PIK 2",
+        "scope": "Timber shopfront and doors",
+        "spec": "Oak veneer, solid engineered timber",
+        "text": "The Henis shop in PIK 2: double doors, bay windows and panelling in light timber under a brick-tiled fascia, all by Smartwood. Inside, the same timber frames the glazed doors and windows that look out to the street.",
+        "alts": [
+          "The Henis shopfront: double doors and bay windows in light timber under a brick-tiled fascia",
+          "Inside the shop, glazed timber doors and windows behind a display of jars",
+          "The shopfront from the street",
+          "The glazed double doors from inside",
+          "A bay window and the steps beside the entrance",
+          "A display table framed by the timber windows",
+          "The entrance doors at the top of the steps",
+          "The Henis sign and the timber soffit seen from below",
+          "A glazed timber door opened to the street",
+          "A bay window of light timber with a display inside",
+          "The shopfront from the side, along the steps",
+          "The glazed double doors close up"
+        ]
+      },
+      "levi-grup-salatiga": {
+        "name": "Levi Grup",
+        "scope": "Timber doors",
+        "spec": "Oak veneer door panels with custom handles, natural water-based finish",
+        "text": "Smartwood doors in Salatiga: a wide double entrance door with vertical grooves and a round carved pull, set between walls of rough white stone, and full-height flush doors inside between textured grey walls.",
+        "alts": [
+          "A wide timber double door with vertical grooves and a round carved pull, between walls of rough white stone",
+          "The double doors open onto a timber-lined passage",
+          "The round pull on the grooved door, close up",
+          "The edge of the door with its concealed hinges",
+          "A full-height flush timber door between textured grey walls",
+          "A flush timber door standing open",
+          "A full-height flush timber door with a smart lock",
+          "A flush timber door set into a textured grey wall"
+        ]
+      },
+      "nadia-salatiga": {
+        "name": "Nadia",
+        "scope": "Pivot doors",
+        "spec": "Oak veneer door panels with custom handles, natural water-based finish",
+        "text": "Two tall Smartwood pivot doors in Salatiga, each turning on a hidden axis: one opens onto a bright white hall, the other closes against a stone wall.",
+        "alts": [
+          "A tall timber pivot door turned open on its axis",
+          "A pivot door opening onto a bright white hall"
+        ]
+      },
+      "sje-solo": {
+        "name": "SJE",
+        "scope": "Pivot doors",
+        "spec": "Custom pivot door panel, 350 × 250 × 7, HPL finish",
+        "text": "Full-height Smartwood pivot doors in dark timber, in a double-height hall in Solo lined with lit display shelves.",
+        "alts": [
+          "A tall dark timber pivot door turned open in a double-height hall",
+          "The hall with its lit display shelves and the pivot door",
+          "A full-height dark timber door in the middle of the hall",
+          "The same door turned open, with the stair behind it"
+        ]
+      },
+      "rocher-house": {
         "name": "Rocher House",
-        "type": "Residential",
-        "brand": "SKAYU",
-        "image": "rocher"
+        "scope": "Garden bench and cladding",
+        "text": "In the garden of Rocher House, a circular bench clad in SKAYU wood-composite boards wraps a round stone table, ringed by clipped hedges. Along the boundary, the same boards clad a long bench beneath a trellis.",
+        "alts": [
+          "A circular bench of wood-composite boards around a stone table, ringed by hedges",
+          "The path between planted beds leading to the bench",
+          "The bench from the side, under the trees",
+          "The bench seen across the garden",
+          "The bench framed by hedges in front of the house",
+          "The boards' wood grain, close up",
+          "The bench along the boundary, clad in the same boards",
+          "The boundary bench beneath a trellis",
+          "The curve of the bench",
+          "The curve of the bench rising from the lawn",
+          "The bench and its granite base",
+          "The bench seen between hedges across the garden",
+          "The backrest boards and the edge of the stone table",
+          "The bench under the trees",
+          "The ring of the bench framed by hedges in front of the house",
+          "The boundary wall clad in the same boards, close up",
+          "The bench ring seen from the path",
+          "The bench under the trees, the house behind"
+        ]
       },
-      {
-        "name": "Henis PIK",
-        "type": "Commercial",
-        "brand": "Smartwood",
-        "image": "henis"
+      "bukit-sari-residence": {
+        "name": "Bukit Sari Residence",
+        "scope": "Ceiling panels",
+        "text": "Dark SKAYU wood-composite boards run the length of a living room ceiling, edged with a band of concealed light. At the far end, a wall of glass looks out over the city.",
+        "alts": [
+          "Dark wood-composite boards across the living room ceiling, edged with concealed light",
+          "The long living room under the boarded ceiling",
+          "The sitting area under the ceiling",
+          "A glass wall at the end of the room, with a view over the city",
+          "The ceiling above the media wall",
+          "The boarded ceiling running towards the window",
+          "The ceiling over the room facing the view",
+          "The boards and the shadow gaps between them, close up",
+          "The media wall under the boarded ceiling",
+          "A glass wall under the ceiling, looking out over the city",
+          "The edge of the ceiling and its band of light",
+          "The ceiling boards close up"
+        ]
       },
-      {
-        "name": "Astral Project",
-        "type": "Commercial",
-        "brand": "Astral",
-        "image": "astral"
+      "malibu-seafood": {
+        "name": "Malibu Seafood",
+        "scope": "Canopy soffits",
+        "text": "The deep canopies at the entrance of Malibu Seafood are lined underneath with SKAYU wood-composite boards that follow every slope of the roof, above pale stone-clad columns and a round pool.",
+        "alts": [
+          "The entrance canopies of Malibu Seafood, lined underneath with wood-composite boards",
+          "The corner of a canopy above a stone-clad column",
+          "The entrance across the round pool",
+          "A canopy's underside against the sky",
+          "Canopies on stone columns beside the pool",
+          "The boarded soffit above a column",
+          "A canopy edge above a glass roof",
+          "The planes of a canopy's underside meeting at the ridge",
+          "A canopy's edge against the sky",
+          "The corner of the main roof above a stone cornice",
+          "A canopy over the walkway beside the water channel",
+          "A canopy corner above a stone-clad column",
+          "A canopy above the glass roof of the walkway",
+          "The underside of a canopy framing the sky",
+          "A canopy above a stone column and the glass roof",
+          "The boarded soffit seen from below, above a column",
+          "The boards along a canopy's edge, close up",
+          "The entrance canopy on stone-clad columns, seen from the drive"
+        ]
+      },
+      "damai-residence": {
+        "name": "Damai Residence",
+        "scope": "Water heater, 30 L",
+        "text": "A 30-litre Daalderop water heater mounted high on a wall, just below the ceiling, with its pipework run up out of sight.",
+        "alts": [
+          "A 30-litre Daalderop water heater mounted high on a wall, below the ceiling"
+        ]
+      },
+      "pag-bsb": {
+        "name": "PAG BSB",
+        "scope": "Water heater, 80 L",
+        "text": "An 80-litre Daalderop water heater mounted on a wall at PAG in BSB, its controls at the bottom within reach.",
+        "alts": [
+          "An 80-litre Daalderop water heater on the wall, its controls at the bottom",
+          "The heater's body and controls, close up",
+          "The water heater with its pipework"
+        ]
+      },
+      "temanggung-residence": {
+        "name": "Temanggung Residence",
+        "scope": "Water heater, 80 L",
+        "text": "An 80-litre Daalderop water heater on an outside wall of a house in Temanggung, beside a window and the water pump.",
+        "alts": [
+          "An 80-litre Daalderop water heater on a concrete wall beside a window",
+          "The heater and its green pipework next to the water pump",
+          "The heater from below, with its label",
+          "The heater on the textured wall",
+          "The heater and its label, close up",
+          "The heater and its pipework from below"
+        ]
+      },
+      "residence-150l": {
+        "name": "Private Residence",
+        "scope": "Water heater, 150 L",
+        "text": "A tall 150-litre Daalderop water heater standing beside the steel water tanks in a house's service area.",
+        "alts": [
+          "A tall 150-litre Daalderop water heater beside a steel water tank"
+        ]
+      },
+      "bukit-sari-150l": {
+        "name": "Residence in Bukit Sari",
+        "scope": "Water heater, 150 L",
+        "text": "A 150-litre Daalderop water heater on a dark wall in Bukit Sari, fed by green pipework.",
+        "alts": [
+          "A 150-litre Daalderop water heater on a dark wall, fed by green pipework",
+          "The heater's Daalderop label and controls, close up"
+        ]
+      },
+      "residence-50l": {
+        "name": "Private Residence",
+        "scope": "Water heater, 50 L",
+        "text": "A 50-litre Daalderop water heater standing outdoors on a black steel frame, connected with flexible hoses.",
+        "alts": [
+          "A 50-litre Daalderop water heater on a black steel frame outdoors",
+          "The heater and its frame against the roof",
+          "The heater with its label, close up",
+          "The hoses connected below the heater"
+        ]
       }
-    ]
+    }
   },
   "values": {
     "tag": "Brand Values",
@@ -821,16 +1192,16 @@
   "projectsFeature": {
     "kicker": "Projects",
     "heading": "Projects",
-    "description": "Homes, offices and hospitality spaces across Java, finished with materials curated by Sajiwa.",
+    "description": "Homes, shops, offices and hospitality spaces, finished with the brands on display at SAJIWA.",
     "cta": "See projects"
   },
   "projectOptions": {
     "bigTitle": "Projects",
     "stat": {
-      "value": "6+",
       "label": "completed projects"
     },
-    "cta": "All projects"
+    "cta": "All projects",
+    "itemCta": "View project"
   },
   "showroomFeature": {
     "kicker": "The Showroom",
@@ -1135,12 +1506,53 @@
     "projects": {
       "meta": {
         "title": "Projects - SAJIWA",
-        "description": "Homes, offices and hospitality spaces finished with materials curated by SAJIWA."
+        "description": "Completed projects, brand by brand: Astral, Primestone, Smartwood, SKAYU and Daalderop, each material shown at work in homes, shops and offices."
       },
       "hero": {
         "kicker": "Selected work",
         "title": "Projects",
-        "description": "Homes, offices and hospitality spaces across Java, finished with materials curated by Sajiwa."
+        "description": "Homes, shops, offices and hospitality spaces, finished with the brands on display at SAJIWA."
+      },
+      "opening": {
+        "kicker": "Brand by brand",
+        "title": "Materials at *work*",
+        "text": "Every project here was completed with a brand you can see and touch in our gallery. They are grouped by brand, so you can follow each material from the showroom into finished rooms.",
+        "index": "Brands with completed projects",
+        "count": "{n} projects",
+        "countOne": "1 project"
+      },
+      "chapters": {
+        "rail": "Brands",
+        "more": "More finished work",
+        "brand": "View the brand"
+      },
+      "detail": {
+        "breadcrumb": "Breadcrumb",
+        "back": "All projects",
+        "facts": {
+          "brand": "Brand",
+          "brands": "Brands",
+          "material": "Material",
+          "location": "Location",
+          "capacity": "Capacity",
+          "spec": "Specification"
+        },
+        "litres": "{n} litres",
+        "photos": "Photos",
+        "video": {"pause": "Pause video", "play": "Play video"},
+        "gallery": {
+          "list": "Photos of {project}",
+          "count": "Photo {n} of {total}",
+          "enlarge": "View photo {n} large",
+          "close": "Close",
+          "prev": "Previous photo",
+          "next": "Next photo"
+        },
+        "brandKicker": "The brand",
+        "brandLink": "See {brand} in Brand & Material",
+        "used": "Materials used",
+        "more": "More by *{brand}*",
+        "moreMixed": "More *projects*"
       },
       "closing": {
         "kicker": "Your project",

@@ -16,6 +16,7 @@ import { Events } from "@/components/home/Events";
 import { LocationMap } from "@/components/home/location/LocationMap";
 import { INSTAGRAM_URL, MAPS_URL, PHONE_E164 } from "@/lib/contact";
 import { OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site";
+import { PROJECTS } from "@/lib/projects";
 
 /*
  * Hero intro video (sketch → white model → real facade), 15.6 s, built from the
@@ -140,8 +141,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
         <FeatureSection
           id="Projects"
-          background="/home/projects/sunseeker.webp"
-          card="/home/projects/padma.webp"
+          background="/home/projects/sun-seeker-house/1.webp"
+          card="/home/projects/padma-piazza/1.webp"
           kicker={t.projectsFeature.kicker}
           heading={t.projectsFeature.heading}
           description={t.projectsFeature.description}
@@ -150,14 +151,19 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         <OptionsSection
           id="ProjectOptions"
           tone="dark"
-          items={t.projects.items.map((p) => ({
-            name: p.name,
-            text: `${p.type} · ${p.brand}`,
-            image: `/home/projects/${p.image}.webp`,
-          }))}
+          items={PROJECTS.filter((p) => p.featured).map((p) => {
+            const copy = (t.projects.items as Record<string, { name: string; scope: string }>)[p.slug];
+            return {
+              name: copy.name,
+              text: `${p.brands.map((b) => t.brandList.items[b].name).join(" & ")} · ${copy.scope}`,
+              image: p.photos[0].src,
+              href: `/${lang}/projects/${p.slug}`,
+            };
+          })}
           bigTitle={t.projectOptions.bigTitle}
-          stat={t.projectOptions.stat}
+          stat={{ value: String(PROJECTS.length), label: t.projectOptions.stat.label }}
           cta={{ href: `/${lang}/projects`, label: t.projectOptions.cta }}
+          itemCta={t.projectOptions.itemCta}
         />
 
         <Values lang={lang} t={t.values} />

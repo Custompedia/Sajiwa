@@ -79,6 +79,12 @@
     ],
     "c": "#889797"
   },
+  "/home/brands/primestone.webp": {
+    "w": 673,
+    "h": 841,
+    "v": [],
+    "c": "#564e39"
+  },
   "/home/brands/smartwood.webp": {
     "w": 1400,
     "h": 1750,
@@ -87,6 +93,14 @@
       1080
     ],
     "c": "#7c563a"
+  },
+  "/home/brands/titanium-rejuvenate.webp": {
+    "w": 850,
+    "h": 1062,
+    "v": [
+      640
+    ],
+    "c": "#565149"
   },
   "/home/dim/atrium-stairs.webp": {
     "w": 2000,
@@ -97,16 +111,6 @@
       1600
     ],
     "c": "#85705a"
-  },
-  "/home/dim/consultation.webp": {
-    "w": 2000,
-    "h": 1333,
-    "v": [
-      640,
-      1080,
-      1600
-    ],
-    "c": "#9a7f68"
   },
   "/home/dim/entrance.webp": {
     "w": 2000,
@@ -613,6 +617,14 @@
     ],
     "c": "#807c76"
   },
+  "/home/materials/gallery/grey-decking-and-stair-treads-4.webp": {
+    "w": 1125,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#8a877e"
+  },
   "/home/materials/gallery/grey-stone-facade-cladding-2.webp": {
     "w": 2000,
     "h": 1333,
@@ -631,6 +643,16 @@
       1080
     ],
     "c": "#838e93"
+  },
+  "/home/materials/gallery/grey-stone-facade-cladding-4.webp": {
+    "w": 2000,
+    "h": 1236,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#8a9fb8"
   },
   "/home/materials/gallery/interior-door-range-3.webp": {
     "w": 2000,
@@ -738,6 +760,26 @@
     ],
     "c": "#817560"
   },
+  "/home/materials/gallery/rust-toned-ceiling-beams-3.webp": {
+    "w": 2000,
+    "h": 1125,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#75614e"
+  },
+  "/home/materials/gallery/rust-veined-stone-slab-2.webp": {
+    "w": 1938,
+    "h": 2000,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#ada090"
+  },
   "/home/materials/gallery/sintered-stone-panel-display-2.webp": {
     "w": 2000,
     "h": 1125,
@@ -757,6 +799,16 @@
       1600
     ],
     "c": "#6c5443"
+  },
+  "/home/materials/gallery/solid-timber-bench-3.webp": {
+    "w": 2000,
+    "h": 1815,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#90887b"
   },
   "/home/materials/gallery/standing-stone-monolith-2.webp": {
     "w": 2000,
@@ -796,6 +848,16 @@
       1600
     ],
     "c": "#555651"
+  },
+  "/home/materials/gallery/textured-wall-finish-4.webp": {
+    "w": 2000,
+    "h": 1125,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#7b7872"
   },
   "/home/materials/gallery/timber-door-with-stone-handle-2.webp": {
     "w": 1333,
@@ -864,6 +926,15 @@
     ],
     "c": "#8f6d41"
   },
+  "/home/materials/gallery/wave-patterned-stone-slab-2.webp": {
+    "w": 1653,
+    "h": 2000,
+    "v": [
+      640,
+      1080
+    ],
+    "c": "#b1a89c"
+  },
   "/home/materials/panels.webp": {
     "w": 942,
     "h": 1400,
@@ -898,54 +969,1763 @@
     ],
     "c": "#a57e57"
   },
-  "/home/projects/astral.webp": {
-    "w": 1400,
-    "h": 933,
+  "/home/projects/a-house/1.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#825c47"
+  },
+  "/home/projects/a-house/10.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#7e614f"
+  },
+  "/home/projects/a-house/11.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#7b644b"
+  },
+  "/home/projects/a-house/12.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#75563d"
+  },
+  "/home/projects/a-house/13.webp": {
+    "w": 2000,
+    "h": 1334,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#774c2f"
+  },
+  "/home/projects/a-house/14.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#947457"
+  },
+  "/home/projects/a-house/15.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#7a5e48"
+  },
+  "/home/projects/a-house/16.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#a08d7b"
+  },
+  "/home/projects/a-house/17.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#7e593f"
+  },
+  "/home/projects/a-house/18.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#7b5c41"
+  },
+  "/home/projects/a-house/19.webp": {
+    "w": 1333,
+    "h": 2000,
     "v": [
       640,
       1080
+    ],
+    "c": "#5b5d3c"
+  },
+  "/home/projects/a-house/2.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#63624c"
+  },
+  "/home/projects/a-house/20.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#80654d"
+  },
+  "/home/projects/a-house/3.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#7f664b"
+  },
+  "/home/projects/a-house/4.webp": {
+    "w": 1333,
+    "h": 2000,
+    "v": [
+      640,
+      1080
+    ],
+    "c": "#767858"
+  },
+  "/home/projects/a-house/5.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#6f624a"
+  },
+  "/home/projects/a-house/6.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#86634e"
+  },
+  "/home/projects/a-house/7.webp": {
+    "w": 1333,
+    "h": 2000,
+    "v": [
+      640,
+      1080
+    ],
+    "c": "#616a37"
+  },
+  "/home/projects/a-house/8.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#906f5c"
+  },
+  "/home/projects/a-house/9.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#6c4c30"
+  },
+  "/home/projects/ap-consultant-office/1.webp": {
+    "w": 2000,
+    "h": 1125,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#9c9289"
+  },
+  "/home/projects/ap-consultant-office/2.webp": {
+    "w": 1125,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#989894"
+  },
+  "/home/projects/ap-consultant-office/3.webp": {
+    "w": 1125,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#9e9b95"
+  },
+  "/home/projects/ap-consultant-office/4.webp": {
+    "w": 1125,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#9d8c77"
+  },
+  "/home/projects/ap-consultant-office/5.webp": {
+    "w": 1125,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#8b887e"
+  },
+  "/home/projects/ap-consultant-office/6.webp": {
+    "w": 1125,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#938e84"
+  },
+  "/home/projects/ap-consultant-office/7.webp": {
+    "w": 909,
+    "h": 1137,
+    "v": [
+      640
+    ],
+    "c": "#90694f"
+  },
+  "/home/projects/ap-consultant-office/8.webp": {
+    "w": 736,
+    "h": 1308,
+    "v": [],
+    "c": "#947969"
+  },
+  "/home/projects/astral-more/1.webp": {
+    "w": 1080,
+    "h": 1350,
+    "v": [
+      640
+    ],
+    "c": "#889797"
+  },
+  "/home/projects/astral-more/2.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
     ],
     "c": "#6b6d66"
   },
-  "/home/projects/concierge.webp": {
-    "w": 1050,
-    "h": 1400,
+  "/home/projects/astral-more/3.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#566f95"
+  },
+  "/home/projects/astral-more/4.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#5d657d"
+  },
+  "/home/projects/astral-more/5.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#6b676c"
+  },
+  "/home/projects/astral-more/6.webp": {
+    "w": 1313,
+    "h": 875,
+    "v": [
+      640,
+      1080
+    ],
+    "c": "#576375"
+  },
+  "/home/projects/astral-more/7.webp": {
+    "w": 875,
+    "h": 1313,
     "v": [
       640
     ],
-    "c": "#815522"
+    "c": "#9c7d65"
   },
-  "/home/projects/henis.webp": {
-    "w": 788,
-    "h": 1400,
-    "v": [],
-    "c": "#a3856f"
-  },
-  "/home/projects/padma.webp": {
-    "w": 1050,
-    "h": 1400,
+  "/home/projects/bukit-sari-150l/1.webp": {
+    "w": 1125,
+    "h": 2000,
     "v": [
       640
+    ],
+    "c": "#5e7c6c"
+  },
+  "/home/projects/bukit-sari-150l/2.webp": {
+    "w": 1125,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#898f87"
+  },
+  "/home/projects/bukit-sari-residence/1.webp": {
+    "w": 1500,
+    "h": 2000,
+    "v": [
+      640,
+      1080
+    ],
+    "c": "#938067"
+  },
+  "/home/projects/bukit-sari-residence/10.webp": {
+    "w": 2000,
+    "h": 1125,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#7c7d77"
+  },
+  "/home/projects/bukit-sari-residence/11.webp": {
+    "w": 1125,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#a38a6e"
+  },
+  "/home/projects/bukit-sari-residence/12.webp": {
+    "w": 1333,
+    "h": 2000,
+    "v": [
+      640,
+      1080
+    ],
+    "c": "#837e78"
+  },
+  "/home/projects/bukit-sari-residence/2.webp": {
+    "w": 1500,
+    "h": 2000,
+    "v": [
+      640,
+      1080
+    ],
+    "c": "#7a5e41"
+  },
+  "/home/projects/bukit-sari-residence/3.webp": {
+    "w": 1500,
+    "h": 2000,
+    "v": [
+      640,
+      1080
+    ],
+    "c": "#878885"
+  },
+  "/home/projects/bukit-sari-residence/4.webp": {
+    "w": 2000,
+    "h": 1125,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#848884"
+  },
+  "/home/projects/bukit-sari-residence/5.webp": {
+    "w": 1500,
+    "h": 2000,
+    "v": [
+      640,
+      1080
+    ],
+    "c": "#8c7f67"
+  },
+  "/home/projects/bukit-sari-residence/6.webp": {
+    "w": 1500,
+    "h": 2000,
+    "v": [
+      640,
+      1080
+    ],
+    "c": "#6f645a"
+  },
+  "/home/projects/bukit-sari-residence/7.webp": {
+    "w": 1125,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#777a76"
+  },
+  "/home/projects/bukit-sari-residence/8.webp": {
+    "w": 1125,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#b89a74"
+  },
+  "/home/projects/bukit-sari-residence/9.webp": {
+    "w": 1500,
+    "h": 2000,
+    "v": [
+      640,
+      1080
+    ],
+    "c": "#817059"
+  },
+  "/home/projects/damai-residence/1.webp": {
+    "w": 1125,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#989894"
+  },
+  "/home/projects/henis-pik/1.webp": {
+    "w": 1125,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#a3846d"
+  },
+  "/home/projects/henis-pik/10.webp": {
+    "w": 1500,
+    "h": 2000,
+    "v": [
+      640,
+      1080
+    ],
+    "c": "#a49176"
+  },
+  "/home/projects/henis-pik/11.webp": {
+    "w": 1125,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#9d8a6e"
+  },
+  "/home/projects/henis-pik/12.webp": {
+    "w": 1125,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#b19e80"
+  },
+  "/home/projects/henis-pik/2.webp": {
+    "w": 1125,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#95816b"
+  },
+  "/home/projects/henis-pik/3.webp": {
+    "w": 1125,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#af947f"
+  },
+  "/home/projects/henis-pik/4.webp": {
+    "w": 1125,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#9a7b5c"
+  },
+  "/home/projects/henis-pik/5.webp": {
+    "w": 1125,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#ae997b"
+  },
+  "/home/projects/henis-pik/6.webp": {
+    "w": 1125,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#a1896b"
+  },
+  "/home/projects/henis-pik/7.webp": {
+    "w": 1500,
+    "h": 2000,
+    "v": [
+      640,
+      1080
+    ],
+    "c": "#a79275"
+  },
+  "/home/projects/henis-pik/8.webp": {
+    "w": 1125,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#ad9271"
+  },
+  "/home/projects/henis-pik/9.webp": {
+    "w": 1125,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#7a6148"
+  },
+  "/home/projects/levi-grup-salatiga/1.webp": {
+    "w": 1500,
+    "h": 2000,
+    "v": [
+      640,
+      1080
+    ],
+    "c": "#886c51"
+  },
+  "/home/projects/levi-grup-salatiga/2.webp": {
+    "w": 1125,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#836341"
+  },
+  "/home/projects/levi-grup-salatiga/3.webp": {
+    "w": 1500,
+    "h": 2000,
+    "v": [
+      640,
+      1080
+    ],
+    "c": "#9f753c"
+  },
+  "/home/projects/levi-grup-salatiga/4.webp": {
+    "w": 1500,
+    "h": 2000,
+    "v": [
+      640,
+      1080
+    ],
+    "c": "#92673f"
+  },
+  "/home/projects/levi-grup-salatiga/5.webp": {
+    "w": 1125,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#86684c"
+  },
+  "/home/projects/levi-grup-salatiga/6.webp": {
+    "w": 1500,
+    "h": 2000,
+    "v": [
+      640,
+      1080
+    ],
+    "c": "#7d644c"
+  },
+  "/home/projects/levi-grup-salatiga/7.webp": {
+    "w": 1500,
+    "h": 2000,
+    "v": [
+      640,
+      1080
+    ],
+    "c": "#8a6f55"
+  },
+  "/home/projects/levi-grup-salatiga/8.webp": {
+    "w": 1500,
+    "h": 2000,
+    "v": [
+      640,
+      1080
+    ],
+    "c": "#735942"
+  },
+  "/home/projects/malibu-seafood/1.webp": {
+    "w": 2000,
+    "h": 1125,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#8b969c"
+  },
+  "/home/projects/malibu-seafood/10.webp": {
+    "w": 1125,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#4d5a6b"
+  },
+  "/home/projects/malibu-seafood/11.webp": {
+    "w": 1125,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#758caa"
+  },
+  "/home/projects/malibu-seafood/12.webp": {
+    "w": 1125,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#738bb7"
+  },
+  "/home/projects/malibu-seafood/13.webp": {
+    "w": 1125,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#7389a5"
+  },
+  "/home/projects/malibu-seafood/14.webp": {
+    "w": 1125,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#8195a9"
+  },
+  "/home/projects/malibu-seafood/15.webp": {
+    "w": 1125,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#7e91a8"
+  },
+  "/home/projects/malibu-seafood/16.webp": {
+    "w": 1125,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#8695a2"
+  },
+  "/home/projects/malibu-seafood/17.webp": {
+    "w": 1125,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#668bb2"
+  },
+  "/home/projects/malibu-seafood/18.webp": {
+    "w": 1008,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#7790af"
+  },
+  "/home/projects/malibu-seafood/2.webp": {
+    "w": 1125,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#758db3"
+  },
+  "/home/projects/malibu-seafood/3.webp": {
+    "w": 1125,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#7798b2"
+  },
+  "/home/projects/malibu-seafood/4.webp": {
+    "w": 1125,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#8098be"
+  },
+  "/home/projects/malibu-seafood/5.webp": {
+    "w": 2000,
+    "h": 1125,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#6c7570"
+  },
+  "/home/projects/malibu-seafood/6.webp": {
+    "w": 1125,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#8496a3"
+  },
+  "/home/projects/malibu-seafood/7.webp": {
+    "w": 1125,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#839bbc"
+  },
+  "/home/projects/malibu-seafood/8.webp": {
+    "w": 2000,
+    "h": 1125,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#7f8e9c"
+  },
+  "/home/projects/malibu-seafood/9.webp": {
+    "w": 2000,
+    "h": 1125,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#768798"
+  },
+  "/home/projects/nadia-salatiga/1.webp": {
+    "w": 1125,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#69533f"
+  },
+  "/home/projects/nadia-salatiga/2.webp": {
+    "w": 1125,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#867563"
+  },
+  "/home/projects/padma-piazza/1.webp": {
+    "w": 1600,
+    "h": 2000,
+    "v": [
+      640,
+      1080
+    ],
+    "c": "#b17331"
+  },
+  "/home/projects/padma-piazza/10.webp": {
+    "w": 1125,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#896b48"
+  },
+  "/home/projects/padma-piazza/11.webp": {
+    "w": 1125,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#937a4e"
+  },
+  "/home/projects/padma-piazza/12.webp": {
+    "w": 1600,
+    "h": 2000,
+    "v": [
+      640,
+      1080
+    ],
+    "c": "#816548"
+  },
+  "/home/projects/padma-piazza/13.webp": {
+    "w": 1125,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#8a795b"
+  },
+  "/home/projects/padma-piazza/2.webp": {
+    "w": 1500,
+    "h": 2000,
+    "v": [
+      640,
+      1080
+    ],
+    "c": "#865924"
+  },
+  "/home/projects/padma-piazza/3.webp": {
+    "w": 1500,
+    "h": 2000,
+    "v": [
+      640,
+      1080
     ],
     "c": "#9d632e"
   },
-  "/home/projects/rocher.webp": {
-    "w": 1400,
-    "h": 933,
+  "/home/projects/padma-piazza/4.webp": {
+    "w": 1500,
+    "h": 2000,
     "v": [
       640,
       1080
     ],
-    "c": "#8d957e"
+    "c": "#9d5824"
   },
-  "/home/projects/sunseeker.webp": {
-    "w": 1400,
-    "h": 933,
+  "/home/projects/padma-piazza/5.webp": {
+    "w": 1125,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#946730"
+  },
+  "/home/projects/padma-piazza/6.webp": {
+    "w": 1500,
+    "h": 2000,
     "v": [
       640,
       1080
+    ],
+    "c": "#7d522d"
+  },
+  "/home/projects/padma-piazza/7.webp": {
+    "w": 1125,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#8b8065"
+  },
+  "/home/projects/padma-piazza/8.webp": {
+    "w": 1125,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#8e7055"
+  },
+  "/home/projects/padma-piazza/9.webp": {
+    "w": 1500,
+    "h": 2000,
+    "v": [
+      640,
+      1080
+    ],
+    "c": "#745834"
+  },
+  "/home/projects/pag-bsb/1.webp": {
+    "w": 1125,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#a09682"
+  },
+  "/home/projects/pag-bsb/2.webp": {
+    "w": 1125,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#8c8c88"
+  },
+  "/home/projects/pag-bsb/3.webp": {
+    "w": 1125,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#857c6a"
+  },
+  "/home/projects/residence-150l/1.webp": {
+    "w": 1125,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#7d7e79"
+  },
+  "/home/projects/residence-50l/1.webp": {
+    "w": 1125,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#84888d"
+  },
+  "/home/projects/residence-50l/2.webp": {
+    "w": 1125,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#8d97aa"
+  },
+  "/home/projects/residence-50l/3.webp": {
+    "w": 1125,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#817b79"
+  },
+  "/home/projects/residence-50l/4.webp": {
+    "w": 1125,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#837f7e"
+  },
+  "/home/projects/rocher-house/1.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#818f61"
+  },
+  "/home/projects/rocher-house/10.webp": {
+    "w": 1333,
+    "h": 2000,
+    "v": [
+      640,
+      1080
+    ],
+    "c": "#88a963"
+  },
+  "/home/projects/rocher-house/11.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#868f73"
+  },
+  "/home/projects/rocher-house/12.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#7f8c57"
+  },
+  "/home/projects/rocher-house/13.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#83846e"
+  },
+  "/home/projects/rocher-house/14.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#67774f"
+  },
+  "/home/projects/rocher-house/15.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#777e54"
+  },
+  "/home/projects/rocher-house/16.webp": {
+    "w": 1333,
+    "h": 2000,
+    "v": [
+      640,
+      1080
+    ],
+    "c": "#8e908a"
+  },
+  "/home/projects/rocher-house/17.webp": {
+    "w": 1500,
+    "h": 2000,
+    "v": [
+      640,
+      1080
+    ],
+    "c": "#737f6f"
+  },
+  "/home/projects/rocher-house/18.webp": {
+    "w": 1500,
+    "h": 2000,
+    "v": [
+      640,
+      1080
+    ],
+    "c": "#707765"
+  },
+  "/home/projects/rocher-house/2.webp": {
+    "w": 1500,
+    "h": 2000,
+    "v": [
+      640,
+      1080
+    ],
+    "c": "#7d8778"
+  },
+  "/home/projects/rocher-house/3.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#7a805b"
+  },
+  "/home/projects/rocher-house/4.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#68704e"
+  },
+  "/home/projects/rocher-house/5.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#747d4e"
+  },
+  "/home/projects/rocher-house/6.webp": {
+    "w": 1333,
+    "h": 2000,
+    "v": [
+      640,
+      1080
+    ],
+    "c": "#7c807e"
+  },
+  "/home/projects/rocher-house/7.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#918d7d"
+  },
+  "/home/projects/rocher-house/8.webp": {
+    "w": 1333,
+    "h": 2000,
+    "v": [
+      640,
+      1080
+    ],
+    "c": "#899077"
+  },
+  "/home/projects/rocher-house/9.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#6f7a5f"
+  },
+  "/home/projects/sje-solo/1.webp": {
+    "w": 854,
+    "h": 855,
+    "v": [
+      640
+    ],
+    "c": "#958c7f"
+  },
+  "/home/projects/sje-solo/2.webp": {
+    "w": 1280,
+    "h": 854,
+    "v": [
+      640,
+      1080
+    ],
+    "c": "#86837e"
+  },
+  "/home/projects/sje-solo/3.webp": {
+    "w": 1280,
+    "h": 854,
+    "v": [
+      640,
+      1080
+    ],
+    "c": "#695f56"
+  },
+  "/home/projects/sje-solo/4.webp": {
+    "w": 1280,
+    "h": 854,
+    "v": [
+      640,
+      1080
+    ],
+    "c": "#7e7062"
+  },
+  "/home/projects/solo-residence/1.webp": {
+    "w": 1500,
+    "h": 2000,
+    "v": [
+      640,
+      1080
+    ],
+    "c": "#817c72"
+  },
+  "/home/projects/solo-residence/10.webp": {
+    "w": 1125,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#7d7266"
+  },
+  "/home/projects/solo-residence/11.webp": {
+    "w": 1500,
+    "h": 2000,
+    "v": [
+      640,
+      1080
+    ],
+    "c": "#85795d"
+  },
+  "/home/projects/solo-residence/2.webp": {
+    "w": 1500,
+    "h": 2000,
+    "v": [
+      640,
+      1080
+    ],
+    "c": "#8a7f69"
+  },
+  "/home/projects/solo-residence/3.webp": {
+    "w": 1500,
+    "h": 2000,
+    "v": [
+      640,
+      1080
+    ],
+    "c": "#736c5f"
+  },
+  "/home/projects/solo-residence/4.webp": {
+    "w": 1125,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#807152"
+  },
+  "/home/projects/solo-residence/5.webp": {
+    "w": 1125,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#8a7f6b"
+  },
+  "/home/projects/solo-residence/6.webp": {
+    "w": 1500,
+    "h": 2000,
+    "v": [
+      640,
+      1080
+    ],
+    "c": "#887a62"
+  },
+  "/home/projects/solo-residence/7.webp": {
+    "w": 1500,
+    "h": 2000,
+    "v": [
+      640,
+      1080
+    ],
+    "c": "#7d796e"
+  },
+  "/home/projects/solo-residence/8.webp": {
+    "w": 1500,
+    "h": 2000,
+    "v": [
+      640,
+      1080
+    ],
+    "c": "#787061"
+  },
+  "/home/projects/solo-residence/9.webp": {
+    "w": 1500,
+    "h": 2000,
+    "v": [
+      640,
+      1080
+    ],
+    "c": "#868073"
+  },
+  "/home/projects/sun-seeker-house/1.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#667696"
+  },
+  "/home/projects/sun-seeker-house/10.webp": {
+    "w": 1500,
+    "h": 2000,
+    "v": [
+      640,
+      1080
+    ],
+    "c": "#ae8c65"
+  },
+  "/home/projects/sun-seeker-house/11.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#827979"
+  },
+  "/home/projects/sun-seeker-house/12.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#9a765d"
+  },
+  "/home/projects/sun-seeker-house/13.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#96735a"
+  },
+  "/home/projects/sun-seeker-house/14.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#7a5136"
+  },
+  "/home/projects/sun-seeker-house/15.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#98735b"
+  },
+  "/home/projects/sun-seeker-house/16.webp": {
+    "w": 1333,
+    "h": 2000,
+    "v": [
+      640,
+      1080
+    ],
+    "c": "#935a38"
+  },
+  "/home/projects/sun-seeker-house/17.webp": {
+    "w": 1333,
+    "h": 2000,
+    "v": [
+      640,
+      1080
+    ],
+    "c": "#426a84"
+  },
+  "/home/projects/sun-seeker-house/18.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
     ],
     "c": "#936f59"
+  },
+  "/home/projects/sun-seeker-house/19.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#4e4b3b"
+  },
+  "/home/projects/sun-seeker-house/2.webp": {
+    "w": 2000,
+    "h": 2000,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#656977"
+  },
+  "/home/projects/sun-seeker-house/20.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#8a7866"
+  },
+  "/home/projects/sun-seeker-house/21.webp": {
+    "w": 1125,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#887c6d"
+  },
+  "/home/projects/sun-seeker-house/22.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#9c7c57"
+  },
+  "/home/projects/sun-seeker-house/23.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#8d7a68"
+  },
+  "/home/projects/sun-seeker-house/24.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#906b50"
+  },
+  "/home/projects/sun-seeker-house/25.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#977a66"
+  },
+  "/home/projects/sun-seeker-house/3.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#83533b"
+  },
+  "/home/projects/sun-seeker-house/4.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#9b7053"
+  },
+  "/home/projects/sun-seeker-house/5.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#5d4b3d"
+  },
+  "/home/projects/sun-seeker-house/6.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#845c3e"
+  },
+  "/home/projects/sun-seeker-house/7.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#754d31"
+  },
+  "/home/projects/sun-seeker-house/8.webp": {
+    "w": 2000,
+    "h": 1333,
+    "v": [
+      640,
+      1080,
+      1600
+    ],
+    "c": "#8a6850"
+  },
+  "/home/projects/sun-seeker-house/9.webp": {
+    "w": 1500,
+    "h": 2000,
+    "v": [
+      640,
+      1080
+    ],
+    "c": "#926f51"
+  },
+  "/home/projects/temanggung-residence/1.webp": {
+    "w": 1125,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#878077"
+  },
+  "/home/projects/temanggung-residence/2.webp": {
+    "w": 1125,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#817d74"
+  },
+  "/home/projects/temanggung-residence/3.webp": {
+    "w": 1125,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#787871"
+  },
+  "/home/projects/temanggung-residence/4.webp": {
+    "w": 1125,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#797871"
+  },
+  "/home/projects/temanggung-residence/5.webp": {
+    "w": 1125,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#7f7f78"
+  },
+  "/home/projects/temanggung-residence/6.webp": {
+    "w": 1125,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#787a72"
+  },
+  "/home/projects/the-concierge-bar/1.webp": {
+    "w": 1500,
+    "h": 2000,
+    "v": [
+      640,
+      1080
+    ],
+    "c": "#927759"
+  },
+  "/home/projects/the-concierge-bar/10.webp": {
+    "w": 1500,
+    "h": 2000,
+    "v": [
+      640,
+      1080
+    ],
+    "c": "#8e7551"
+  },
+  "/home/projects/the-concierge-bar/11.webp": {
+    "w": 1500,
+    "h": 2000,
+    "v": [
+      640,
+      1080
+    ],
+    "c": "#947452"
+  },
+  "/home/projects/the-concierge-bar/12.webp": {
+    "w": 1500,
+    "h": 2000,
+    "v": [
+      640,
+      1080
+    ],
+    "c": "#946d3d"
+  },
+  "/home/projects/the-concierge-bar/13.webp": {
+    "w": 1500,
+    "h": 2000,
+    "v": [
+      640,
+      1080
+    ],
+    "c": "#9e7b54"
+  },
+  "/home/projects/the-concierge-bar/14.webp": {
+    "w": 1500,
+    "h": 2000,
+    "v": [
+      640,
+      1080
+    ],
+    "c": "#725339"
+  },
+  "/home/projects/the-concierge-bar/15.webp": {
+    "w": 1500,
+    "h": 2000,
+    "v": [
+      640,
+      1080
+    ],
+    "c": "#886b4c"
+  },
+  "/home/projects/the-concierge-bar/16.webp": {
+    "w": 1500,
+    "h": 2000,
+    "v": [
+      640,
+      1080
+    ],
+    "c": "#8c6d4c"
+  },
+  "/home/projects/the-concierge-bar/2.webp": {
+    "w": 1500,
+    "h": 2000,
+    "v": [
+      640,
+      1080
+    ],
+    "c": "#755e41"
+  },
+  "/home/projects/the-concierge-bar/3.webp": {
+    "w": 1500,
+    "h": 2000,
+    "v": [
+      640,
+      1080
+    ],
+    "c": "#906c4b"
+  },
+  "/home/projects/the-concierge-bar/4.webp": {
+    "w": 1500,
+    "h": 2000,
+    "v": [
+      640,
+      1080
+    ],
+    "c": "#7e5e42"
+  },
+  "/home/projects/the-concierge-bar/5.webp": {
+    "w": 1500,
+    "h": 2000,
+    "v": [
+      640,
+      1080
+    ],
+    "c": "#977249"
+  },
+  "/home/projects/the-concierge-bar/6.webp": {
+    "w": 1500,
+    "h": 2000,
+    "v": [
+      640,
+      1080
+    ],
+    "c": "#9e6d4a"
+  },
+  "/home/projects/the-concierge-bar/7.webp": {
+    "w": 1500,
+    "h": 2000,
+    "v": [
+      640,
+      1080
+    ],
+    "c": "#94663c"
+  },
+  "/home/projects/the-concierge-bar/8.webp": {
+    "w": 1500,
+    "h": 2000,
+    "v": [
+      640,
+      1080
+    ],
+    "c": "#a27f55"
+  },
+  "/home/projects/the-concierge-bar/9.webp": {
+    "w": 1500,
+    "h": 2000,
+    "v": [
+      640,
+      1080
+    ],
+    "c": "#815622"
+  },
+  "/home/projects/virgin-bakery/1.webp": {
+    "w": 1125,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#8c8974"
+  },
+  "/home/projects/virgin-bakery/2.webp": {
+    "w": 1500,
+    "h": 2000,
+    "v": [
+      640,
+      1080
+    ],
+    "c": "#7d8a82"
+  },
+  "/home/projects/virgin-bakery/3.webp": {
+    "w": 1500,
+    "h": 2000,
+    "v": [
+      640,
+      1080
+    ],
+    "c": "#978963"
+  },
+  "/home/projects/virgin-bakery/4.webp": {
+    "w": 1125,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#868473"
+  },
+  "/home/projects/virgin-bakery/5.webp": {
+    "w": 1125,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#999283"
+  },
+  "/home/projects/virgin-bakery/6.webp": {
+    "w": 1125,
+    "h": 2000,
+    "v": [
+      640
+    ],
+    "c": "#979185"
   },
   "/home/services/consultation.webp": {
     "w": 1650,

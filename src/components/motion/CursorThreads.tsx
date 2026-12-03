@@ -88,14 +88,23 @@ export function CursorThreads() {
       }
       // settled threads have collapsed onto the pointer: stop drawing until it moves again
       frame = motion > 0.05 ? requestAnimationFrame(step) : 0;
-      if (!frame) ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      if (!frame) rest();
+    };
+
+    // a cleared full-screen canvas still costs the compositor a full-screen layer every frame: hide it while idle
+    const rest = () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      canvas.style.visibility = "";
     };
 
     const move = (e: PointerEvent) => {
       pointer.x = e.clientX;
       pointer.y = e.clientY;
       if (!threads.length) spawn();
-      if (!frame) frame = requestAnimationFrame(step);
+      if (!frame) {
+        canvas.style.visibility = "visible";
+        frame = requestAnimationFrame(step);
+      }
     };
 
     const start = () => {
@@ -109,7 +118,7 @@ export function CursorThreads() {
       cancelAnimationFrame(frame);
       frame = 0;
       threads = [];
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      rest();
     };
     const sync = () => (mq.matches ? start() : stop());
 
@@ -121,5 +130,5 @@ export function CursorThreads() {
     };
   }, []);
 
-  return <canvas ref={canvasRef} aria-hidden className="pointer-events-none fixed inset-0 z-850 h-full w-full" />;
+  return <canvas ref={canvasRef} aria-hidden className="pointer-events-none invisible fixed inset-0 z-850 h-full w-full" />;
 }
