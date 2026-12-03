@@ -14,6 +14,7 @@ type Props = {
     follow: string;
     contact: string;
     rights: string;
+    imageAlt: string;
   };
   waMessage: string;
   bookLabel: string;
@@ -27,7 +28,6 @@ type Props = {
 export function Footer({ lang, nav, t, waMessage, bookLabel }: Props) {
   const links = [
     ["about", `/${lang}/about`],
-    ["brands", `/${lang}/brands`],
     ["materials", `/${lang}/materials`],
     ["projects", `/${lang}/projects`],
     ["showroom", `/${lang}/showroom`],
@@ -46,11 +46,11 @@ export function Footer({ lang, nav, t, waMessage, bookLabel }: Props) {
 
         <div className="mt-16 grid grid-cols-4 gap-10 border-t border-cream/15 pt-10 max-lg:grid-cols-2 max-md:mt-12 max-md:gap-x-6 max-md:gap-y-9 max-md:pt-9">
           <div className="max-md:col-span-2">
-            <p className="kicker mb-4 text-taupe-light">{t.visit}</p>
+            <p className="kicker mb-4 text-taupe">{t.visit}</p>
             <p className="paragraph text-cream/75">{t.address}</p>
           </div>
           <div>
-            <p className="kicker mb-4 text-taupe-light">{t.contact}</p>
+            <p className="kicker mb-4 text-taupe">{t.contact}</p>
             <a href={whatsappHref(waMessage)} target="_blank" rel="noopener noreferrer" className="paragraph block py-1 text-cream/75 hover:text-cream max-md:py-2">
               WhatsApp <span className="whitespace-nowrap">+62 822-6039-3160</span>
             </a>
@@ -59,7 +59,7 @@ export function Footer({ lang, nav, t, waMessage, bookLabel }: Props) {
             </a>
           </div>
           <div>
-            <p className="kicker mb-4 text-taupe-light">{t.follow}</p>
+            <p className="kicker mb-4 text-taupe">{t.follow}</p>
             <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="paragraph block py-1 text-cream/75 hover:text-cream max-md:py-2">
               Instagram <span className="whitespace-nowrap">{INSTAGRAM_HANDLE}</span>
             </a>
@@ -80,7 +80,7 @@ export function Footer({ lang, nav, t, waMessage, bookLabel }: Props) {
         <Img
           sizes="100vw"
           src="/home/footer-dusk.webp"
-          alt="SAJIWA showroom at dusk, BSB City Semarang"
+          alt={t.imageAlt}
           loading="lazy"
           className="foot-photo absolute inset-0 h-full w-full object-cover object-[50%_55%]"
         />

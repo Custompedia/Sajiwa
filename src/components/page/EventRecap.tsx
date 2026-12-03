@@ -22,8 +22,8 @@ export function EventRecap({ t, images }: Props) {
   return (
     <RecapMotion id="Recap" className="relative overflow-x-clip bg-charcoal py-40 text-cream max-md:py-24">
       <div className="wrapper">
-        <p className="kicker mb-6 text-taupe-light">{t.kicker}</p>
-        <h2 className="rc-title hero text-cream-light uppercase" style={{ fontSize: "clamp(2.5rem, 8.5vw, 9rem)" }}>
+        <p className="kicker mb-6 text-terracotta-light">{t.kicker}</p>
+        <h2 className="rc-title hero text-cream uppercase" style={{ fontSize: "clamp(2.5rem, 8.5vw, 9rem)" }}>
           {t.title}
         </h2>
 

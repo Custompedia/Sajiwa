@@ -5,6 +5,7 @@ import "../globals.css";
 import { hasLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
+import { CursorThreads } from "@/components/motion/CursorThreads";
 import { SITE_NAME, SITE_URL, pageMetadata } from "@/lib/site";
 
 /*
@@ -66,6 +67,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
     <html lang={lang} className={`${heading.variable} ${body.variable}`}>
       <body>
         <SmoothScroll>{children}</SmoothScroll>
+        <CursorThreads />
       </body>
     </html>
   );

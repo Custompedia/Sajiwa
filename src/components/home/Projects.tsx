@@ -94,7 +94,7 @@ export function Projects({ t }: Props) {
               className={`small rounded-full border px-5 py-2.5 uppercase transition-colors duration-300 ${
                 filter === f
                   ? "border-terracotta bg-terracotta text-cream"
-                  : "border-cream/30 text-cream/80 hover:border-cream/70"
+                  : "border-cream/30 text-cream/80 hover:border-cream/70 hover:text-cream"
               }`}
             >
               {f}
@@ -118,7 +118,7 @@ export function Projects({ t }: Props) {
                 <h3 className="heading-3">{p.name}</h3>
                 <span className="small whitespace-nowrap text-cream/60 uppercase">{p.type}</span>
               </div>
-              <p className="small mt-1 text-terracotta-light">{p.brand}</p>
+              <p className="small mt-1 text-taupe">{p.brand}</p>
             </div>
           ))}
         </div>

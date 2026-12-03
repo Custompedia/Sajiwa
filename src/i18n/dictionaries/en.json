@@ -6,16 +6,17 @@
   "nav": {
     "home": "Home",
     "about": "About",
-    "brands": "Brands",
-    "materials": "Materials",
+    "materials": "Brands & Materials",
     "projects": "Projects",
     "showroom": "Showroom",
     "events": "Talks & Events",
     "menu": "Menu",
-    "close": "Close"
+    "close": "Close",
+    "homeLabel": "Sajiwa home"
   },
   "hero": {
-    "title": "Sajiwa"
+    "title": "Sajiwa",
+    "loading": "Loading Sajiwa"
   },
   "intro": {
     "kicker": "One Heart",
@@ -23,14 +24,15 @@
     "heading2": "Our logomark is drawn from the lines of our building, an architectural icon rising in Semarang.",
     "heading3": "Curated for Perfection",
     "paragraph": "From artisan tiles to precision aluminium, every collection is handpicked, then carried from discussion and shop drawings to installation and after-sales care.",
-    "cta": "Discover Sajiwa"
+    "cta": "Discover Sajiwa",
+    "cta2": "Explore the building"
   },
   "brandList": {
     "kicker": "Our Brands",
-    "heading": "A curated house of makers",
+    "heading": "A curated house of *makers*",
     "description": "Every brand here is chosen by our team for how its material looks, how it feels and how it ages, then shown in our gallery in BSB City, where every surface can be seen and touched.",
-    "cta": "Request the e-catalogue",
     "message": "Hello Sajiwa, I would like to request the e-catalogue.",
+    "onDisplay": "On display at SAJIWA",
     "itemCta": "Request e-catalogue",
     "itemMessage": "Hello Sajiwa, I would like to request the {brand} e-catalogue.",
     "items": [
@@ -85,53 +87,30 @@
     ]
   },
   "materials": {
-    "kicker": "Materials",
-    "cta": "Request the e-catalogue",
     "items": [
       {
-        "name": "Stone & Granite",
-        "text": [
-          "Large-format slabs with quiet veining, from natural and translucent stone to sintered surfaces.",
-          "See them standing at full height in our stone gallery."
-        ]
+        "name": "Stone & Granite"
       },
       {
-        "name": "Wood",
-        "text": [
-          "Warm grain in solid, engineered and composite wood, for façades, ceilings, walls, decking and structure.",
-          "Every board can be held, compared and matched to your palette."
-        ]
+        "name": "Wood"
       },
       {
-        "name": "Aluminium",
-        "text": [
-          "Precision frames for windows, doors, kitchens and partitions.",
-          "Open and close the systems yourself before you decide."
-        ]
+        "name": "Aluminium"
       },
       {
-        "name": "Tiles & Terrazzo",
-        "text": [
-          "Cement tiles and terrazzo with depth and texture, made to be lived on.",
-          "Compare colours and patterns side by side with our team."
-        ]
+        "name": "Tiles & Terrazzo"
       },
       {
-        "name": "Bath & Water",
-        "text": [
-          "Water heaters and fixtures chosen to sit quietly in a finished room.",
-          "Ask our team which model suits the way your home uses water."
-        ]
+        "name": "Bath & Water"
+      },
+      {
+        "name": "Walls & finishes"
       }
     ]
   },
   "products": {
-    "title": "On display",
-    "filterLabel": "Filter by material",
-    "all": "All",
     "count": "{n} pieces",
     "countOne": "1 piece",
-    "cta": "Ask about this piece",
     "message": "Hello Sajiwa, I would like to know more about the {product} in your showroom.",
     "ask": "Ask on WhatsApp",
     "sample": "Request a sample",
@@ -139,7 +118,6 @@
     "visit": "Book a visit",
     "visitMessage": "Hello Sajiwa, I would like to book a visit to see the {product}.",
     "breadcrumb": "Breadcrumb",
-    "specs": "Specifications",
     "specLabels": {
       "finish": "Finish",
       "size": "Size",
@@ -147,98 +125,486 @@
       "technical": "Technical"
     },
     "listen": "Listen to its story",
+    "play": "Play the story of the {product}",
     "pause": "Pause the story",
+    "seek": "Story position",
+    "timeOf": "{elapsed} of {total}",
+    "unavailable": "Narration is not available in this browser",
+    "speed": "Playback speed {rate}, change speed",
+    "voice": "Choose a voice",
+    "noVoice": "No English voice in this browser",
     "gallery": "Photo {n} of {total}",
+    "enlarge": "View photo {n} large",
+    "galleryLabel": "Photos of the {product}",
+    "close": "Close",
+    "prev": "Previous photo",
+    "next": "Next photo",
+    "onRequest": "Finishes, sizes and technical details on request. Ask us and we send them over WhatsApp.",
+    "save": "Save to moodboard",
+    "saved": "Saved to moodboard",
+    "savedStatus": "Saved. Your moodboard now holds {count}.",
+    "removedStatus": "Removed from your moodboard.",
+    "viewMoodboard": "View moodboard",
+    "saveCard": "Save the {product} to your moodboard",
+    "unsaveCard": "Remove the {product} from your moodboard",
     "related": "More in {family}",
+    "relatedMixed": "More from the *showroom*",
     "back": "Back to the catalogue",
     "items": [
       {
         "name": "Rust-veined stone slab",
         "text": "A full-height slab with rust, gold and grey running through it, stood upright so the pattern reads as it would on a wall.",
-        "alt": "A full-height stone slab veined in rust, gold and grey"
+        "alt": "A full-height stone slab veined in rust, gold and grey beside paler slabs",
+        "story": [
+          "This slab stands at full height, so you meet it much as you would on a finished wall. Rust, ochre and gold drift across a cool grey ground in soft, cloud-like patches, and the surface carries a faint layered texture that catches the light. Beside it, paler slabs in sand and silver grey make its warmth all the more striking.",
+          "A stone with this much movement is usually given room to speak: a feature wall in a living room, the wall behind a bed, or a bathroom where one generous piece replaces many small tiles. Because no two slabs share the same pattern, the piece you choose becomes the one your space is built around, bringing a warmth and depth that a plain surface cannot.",
+          "At SAJIWA it stands in the stone gallery, in a row of upright slabs where daylight reaches across the floor. Step back to read the whole pattern, then come close to see how the colours shift with the light. Our team can help you compare it with its neighbours and talk through how it might sit in your own project."
+        ]
       },
       {
         "name": "Wave-patterned stone slab",
         "text": "Grey-brown stone crossed by dark, flowing bands, shown at full height at the end of the stone gallery where daylight falls on it.",
-        "alt": "A full-height grey-brown stone slab with dark flowing bands"
+        "alt": "A full-height grey-brown stone slab with dark flowing bands",
+        "story": [
+          "Here the stone seems to move. Dark, flowing bands sweep across a grey-brown ground, layered like water running over sand, and the warm tones deepen wherever the light falls across them. Shown at full height, the slab lets you follow each band from one edge to the other, the way it would read once set on a wall.",
+          "Slabs with a strong directional pattern are often chosen for long walls, stair walls and wide floors, where the movement can carry the eye through a space. Laid side by side, the bands can be lined up so the pattern flows from one piece to the next. The effect is calm and grounded, with a texture that recalls a landscape more than a pattern.",
+          "You will find it at the end of the stone gallery at SAJIWA, where daylight falls across its surface. Run your hand over the bands and watch how their colour changes as you move. If it speaks to you, ask our team how the pattern could be arranged across a wall or floor in your own home."
+        ]
       },
       {
         "name": "Red stone table top",
         "text": "A long meeting table topped in deep red stone with white veins, under timber walls and a timber ceiling. Sit at it and see the stone up close.",
-        "alt": "A long meeting table topped in red stone with white veins"
+        "alt": "A long meeting table topped in red stone with white veins",
+        "galleryAlt": [
+          "The red stone meeting table with black chairs, against timber-panelled walls",
+          "The whole meeting table from the side, under the recessed timber ceiling"
+        ],
+        "story": [
+          "A long meeting table, topped in deep red stone threaded with fine white veins. The red runs from wine to almost black, and the white lines cross it like frost on glass, so the surface seems to change as you walk its length. It rests on solid bases, surrounded by black chairs, beneath a warm timber ceiling.",
+          "Stone is a natural choice for a table that is used every day. It is cool to the touch, it keeps its colour, and a single long top gives a dining or meeting table real presence. A red stone like this one becomes the focus of a room, and it pairs especially well with warm timber, brass and dark leather.",
+          "At SAJIWA the table furnishes our meeting room, where clients sit down to plan their projects. Take a seat and look at the stone up close, from the depth of the red to the fine detail of each vein. It is a good place to talk with our team about stone for your own dining table, kitchen island or desk."
+        ]
       },
       {
         "name": "Stone veneer rack",
-        "text": "Thin stone sheets in copper and slate tones, set at an angle on lit shelves so their textures can be compared side by side.",
+        "text": "Thin stone sheets in copper and slate tones, set at an angle on lit shelves so their textures can be compared side by side. Lift one out to see it up close.",
         "alt": "Thin stone sheets set at an angle on lit shelves",
-        "galleryAlt": ["Stone veneer sheets in grey, copper and slate, set at an angle on lit shelves"]
+        "galleryAlt": ["Stone veneer sheets in grey, copper and slate, set at an angle on lit shelves"],
+        "story": [
+          "Thin sheets of stone rest at an angle along a run of lit shelves, each one catching the light in its own way. Some glow copper and bronze, others are silver grey or deep slate, and their surfaces ripple with the natural texture of split stone. Set side by side like this, the differences between them are easy to see.",
+          "Stone veneer is a thin layer of real stone, light enough, and often flexible enough, to go where a heavy slab cannot: across a ceiling, around a curved wall, on cabinet doors or a feature panel. It keeps the texture and colour of the rock, so a space gains the character of stone without the weight or thickness of a full slab.",
+          "At SAJIWA the rack lets you compare the sheets in a single glance, under warm light that brings out every ridge. Look along the shelves from the side to see how the texture rises, and point out the tones you like. Our team can tell you more about each sheet and how veneer could be used in your project."
+        ]
       },
       {
         "name": "Black and gold stone wall",
         "text": "Dark stone with gold veins clads the entrance wall behind the SAJIWA name, shown at full height in daylight.",
         "alt": "A black stone wall with gold veins behind the SAJIWA letters",
-        "galleryAlt": ["The SAJIWA letters on the black stone wall with gold veins, beside the entrance glass"]
+        "galleryAlt": [
+          "The SAJIWA letters on the black stone wall with gold veins, beside the entrance glass",
+          "The black and gold stone wall seen across the entrance, with the SAJIWA name on it",
+          "The same black and gold stone on the outside wall, beside the garden"
+        ],
+        "story": [
+          "Dark stone, close to charcoal, is shot through with bright veins of gold and amber that branch and scatter across the surface like lightning. It clads the wall behind the SAJIWA name at the entrance, rising to full height, and the same stone wraps the base of the building outside, beside the garden.",
+          "A dark stone with vivid veining is often used where a space needs to make a first impression: an entrance hall, a reception wall, a fireplace surround or the base of a facade. The deep ground gives a sense of weight and calm, while the gold lifts it with warmth, so the effect is both bold and refined.",
+          "This is the first stone most visitors see at SAJIWA, so take a moment before you move on. Notice how the veins catch the daylight from the entrance glass, then step outside to see the same stone in the open air. Our team will gladly talk you through using it at your own front door."
+        ]
       },
       {
         "name": "Red stone shelving",
-        "text": "Timber shelves set between columns of red veined stone and lit from within, with small stone trays and boxes on the counter below.",
-        "alt": "Timber shelves between lit columns of red veined stone"
+        "text": "Timber shelves held apart by blocks of deep red stone with white veins, each lit by a strip of light under the shelf above, over a timber desk.",
+        "alt": "Timber shelves held apart by lit blocks of red stone with white veins",
+        "galleryAlt": ["The red stone shelving above a timber desk, with a long stone bench along the wall"],
+        "story": [
+          "Open timber shelves step up the wall, held apart by upright blocks of deep red stone with fine white veins. A strip of warm light runs beneath each shelf, so the stone glows from above and its veins stand out against the darker wall. Below sits a timber desk, with a long stone bench running along the wall.",
+          "Pairing stone with timber is one of the oldest ways to give a room warmth and weight at once. Used in small pieces, as supports, plinths or shelf ends, a bold stone adds richness without overwhelming a space. The idea works just as well in a study, a living room display or a walk-in wardrobe.",
+          "At SAJIWA the shelving stands in a quiet corner near the courtyard, styled with a few objects and fresh flowers. Look at how the light sits on each block, and how the red changes against the timber. If you would like joinery like this, our team can help you choose the stone and the wood together."
+        ]
+      },
+      {
+        "name": "Sintered stone panel display",
+        "text": "Large stone-look panels hang side by side in a tall rack, each with a Titanium label giving its name, finish and size. The front one, Brece Naturale, is cream with rust and brown veins.",
+        "alt": "Large sintered stone panels in a tall rack, the front one cream with rust and brown veins",
+        "galleryAlt": ["The sintered stone panels hanging in their tall rack on a raised floor"],
+        "specs": {
+          "finish": "Matt (R10), on the Brece Naturale and Belgium labels",
+          "size": "120 × 240, as printed on the labels",
+          "variants": "Brece Naturale, Belgium and Ardesia are among the panels on the rack"
+        },
+        "story": [
+          "Large panels hang side by side in a tall rack on a raised black floor, each carrying a Titanium label with its name, finish and size. The panel at the front, Brece Naturale, is cream with bold diagonal veins of rust and brown. Behind it wait quieter surfaces in white and soft grey, among them Belgium and Ardesia.",
+          "Sintered stone is made by pressing natural minerals together under great pressure and firing them at a very high temperature. The result is a dense, hard surface in large formats with few joints, well suited to floors, walls, kitchen worktops and even facades. It can capture the look of marble, slate or concrete while staying easy to clean and care for.",
+          "At SAJIWA the rack works like a large catalogue you can walk through. Move along it, compare the panels at their real size, and read the labels to note the ones you like. The range is by Titanium Rejuvenate, and our team can arrange samples or a consultation to match a panel to your project."
+        ]
+      },
+      {
+        "name": "Copper-toned stone slab",
+        "text": "A full-height slab of grey stone with a copper-coloured sheen across its rough, split surface, stood upright in the stone gallery.",
+        "alt": "A full-height grey stone slab with a copper-coloured sheen beside dark veined slabs",
+        "story": [
+          "At first glance this slab is grey, but as you come closer a copper sheen spreads across it, pooling in warm patches over a rough, split surface. The texture is open and granular, almost like sand pressed into rock. Beside it stand darker slabs streaked with white, which make its glow feel all the warmer.",
+          "A textured stone with a metallic warmth suits spaces that want character without high gloss: a feature wall, a covered terrace, a bathroom wall or the face of a kitchen island. Its uneven surface plays with light through the day, soft in the morning and glowing under evening lamps, so the wall never looks quite the same twice.",
+          "The slab stands upright in the stone gallery at SAJIWA, where you can see it at its full height. Touch the surface to feel the split texture, and step to one side to watch the copper tone come and go. Our team can help you compare it with the other textured stones on display."
+        ]
+      },
+      {
+        "name": "Standing stone monolith",
+        "text": "A tall, rough-edged piece of stone in rust, green and grey stands on a black base by the window, beside the water heaters.",
+        "alt": "A tall rough-edged stone in rust, green and grey on a black base by a window",
+        "galleryAlt": ["The water heater shelf by the window, with the monolith's rust and green surface close up at the right"],
+        "story": [
+          "A tall, rough-edged piece of stone rises from a low black base, standing on its own like a sculpture. Its surface mixes rust, moss green, grey and gold in swirling layers, with darker veins running through. Light from the long window beside it picks out every ridge, and its edges are left raw, so you can see the depth of the stone.",
+          "Stone shown as an object rather than a surface reminds us how much character a single piece can carry. A slab like this can become a freestanding feature in a lobby or a garden, a sculptural divider, or the inspiration for a wall in the same stone. Its colours bring the outdoors in, and its raw edges add an honest, natural touch.",
+          "At SAJIWA the monolith stands by the window, beside the shelf of water heaters, on the polished terrazzo floor. Walk around it and look at the stone from every side, including the raw edges. If its colours appeal to you, our team can show you related stones and talk about using them on a larger scale."
+        ]
+      },
+      {
+        "name": "Blue-grey slate cladding",
+        "text": "Blue-grey slate with flecks of gold and a split, layered surface clads walls and columns at the entrance and along the garden path.",
+        "alt": "A wall clad in blue-grey slate along a garden path",
+        "galleryAlt": ["Blue-grey slate on the walls around a black-framed door at the entrance"],
+        "story": [
+          "Blue-grey slate covers the walls and columns at the entrance and along the garden path, in large panels with a split, layered surface. Look closely and you will find soft flecks of gold and rust where the layers part. Beside thick tropical planting, the cool stone reads almost like water, calm and quietly shaded.",
+          "Slate splits naturally into thin layers, which gives it its characteristic texture and has made it a long-standing choice for cladding walls inside and out. It suits facades, entrance walls, garden walls and bathrooms, where its matt, textured face adds depth without glare. Its cool colour pairs well with timber, black metal and greenery.",
+          "You meet this slate as you arrive at SAJIWA, around the black-framed entrance door and along the path through the garden. Run your fingers across the layers and look for the gold in the surface. If you are planning a facade or a garden wall, our team can talk you through the options."
+        ]
+      },
+      {
+        "name": "Grey stone facade cladding",
+        "text": "Grey stone panels with a fine combed texture wrap the folded upper volumes of the building, above the black and gold stone base.",
+        "alt": "The building's folded upper volumes clad in grey stone panels under a blue sky",
+        "galleryAlt": [
+          "The front of the building, its folded upper volumes clad in grey stone above the black and gold base",
+          "A corner of the facade where the grey stone meets the planted terrace"
+        ],
+        "story": [
+          "Grey stone panels wrap the folded upper volumes of the SAJIWA building, laid in a staggered pattern of long rectangles in several shades of grey. Each panel carries a fine combed texture that catches the sun. Below them, the black and gold stone of the base and a band of planting set off their pale, even tone.",
+          "Stone on a facade gives a building weight and a sense of permanence, and a pale, textured surface keeps a large wall from feeling heavy. Panels in mixed shades break up a broad elevation and give it depth from a distance, while the texture rewards a closer look. The same approach works for the front of a house, a boundary wall or a gate.",
+          "This is the building itself, so the best view is from the street before you come in, or from the corner where the stone meets the planted terrace. Look up to see how the panels follow the folds of the roof. If you are planning a new facade, our team can discuss stone cladding for your project."
+        ]
+      },
+      {
+        "name": "Rust-toned ceiling beams",
+        "text": "Ceiling beams faced in a rust and copper-coloured finish run the length of the main hall, above the terrazzo floor.",
+        "alt": "Rust and copper-coloured ceiling beams running the length of a hall",
+        "galleryAlt": ["The rust-toned beams above the main hall, seen from the top of the stairs"],
+        "story": [
+          "Look up in the main hall and a series of beams runs its full length, faced in a rich surface of rust, copper and charcoal. The colours flow and mottle like oxidised metal or weathered stone, and warm light washes along each beam. Far below, the polished terrazzo floor reflects them back.",
+          "The ceiling is often called the fifth wall, and treating it with a strong material is one of the most striking ways to shape a room. Repeated beams give a long space rhythm and lead the eye towards the far end, while a warm, textured finish overhead makes a tall room feel more intimate. The idea suits halls, stairwells and open living areas.",
+          "The best view at SAJIWA is from the top of the stairs, where you can see the beams lined up over the hall towards the garden. Stand beneath them and notice how their colour shifts with the light from outside. Ask our team about the finish, and about how a ceiling feature could work in your own space."
+        ]
       },
       {
         "name": "Perforated timber wall panel",
         "text": "Timber panels with a fine grid of holes line the wood room and frame open shelves made from the same wood.",
-        "alt": "Perforated timber wall panels beside timber shelves",
-        "galleryAlt": ["Close-up of a timber panel with a fine grid of holes"]
+        "alt": "A wall of perforated timber panels behind a leather lounge chair and a blue pouf",
+        "galleryAlt": [
+          "Close-up of a timber panel with a fine grid of holes",
+          "Perforated timber panels framing open shelves made from the same wood",
+          "The lit timber shelves set into the perforated panel wall"
+        ],
+        "story": [
+          "Warm brown timber panels, their grain clearly visible, are pierced by a fine, even grid of small round holes. They line the wood room from floor to ceiling and frame open shelves made from the same wood, lit from above. In front of them sit a deep leather lounge chair and a blue pouf, inviting you to stay a while.",
+          "Perforated panels bring together two things a room needs: the warmth of timber and a softer sound. The holes help to absorb echo, which is why such panels often appear in living rooms, home cinemas, studies and meeting rooms. Up close the grid adds a fine texture, while from across the room the wall still reads as one calm surface of wood.",
+          "At SAJIWA the panels wrap a reading corner in the wood room, with books and records on the shelves. Sit down, speak softly and notice how the room sounds. Then look closely at how the holes meet the grain. Our team can help you choose a panel for your own living room, study or meeting space."
+        ]
       },
       {
         "name": "Timber media wall",
         "text": "Shelves, a low cabinet and perforated panels built in one timber, with warm light under each shelf: a whole wall of joinery to judge at once.",
         "alt": "A timber media wall with lit shelves and perforated panels",
-        "galleryAlt": ["The timber media wall seen straight on: lit shelves with records above a television"]
+        "galleryAlt": ["The timber media wall seen straight on: lit shelves with records above a television"],
+        "story": [
+          "A whole wall of joinery in one warm timber: open shelves above, a low cabinet below, perforated panels at either side and a large screen set into the middle. A soft line of light glows beneath each shelf and along the base. Records and small objects on display show how the wall looks once it is lived with.",
+          "A media wall gathers what a living room needs into one built-in piece, so the screen, speakers, books and cables each have a place and the room stays calm. Making it from a single timber ties every part together, while lighting under the shelves adds depth in the evening. The same idea suits a family room, a bedroom or a study.",
+          "At SAJIWA you can judge the whole composition at once, from the grain of the timber to the way the light falls. Look at how the shelves meet the panels, then picture the wall in your own home. Our team can talk you through sizes, timber and layout for a media wall of your own."
+        ]
       },
       {
         "name": "Full-height timber doors",
         "text": "A run of floor-to-ceiling timber doors with bronze handles, lit from above so the grain shows along their full height.",
-        "alt": "A row of floor-to-ceiling timber doors with bronze handles"
+        "alt": "A row of floor-to-ceiling timber doors with bronze handles",
+        "galleryAlt": [
+          "The row of timber doors lit from above, seen past the curved glass of the tree court",
+          "The timber doors meeting the glass wall of the tree court",
+          "The timber doors and panels beside a planted light well"
+        ],
+        "story": [
+          "A run of timber doors rises from floor to ceiling, so tall that together they read as one continuous wall of wood. The grain is warm and straight, and spotlights above wash down each leaf so the pattern shows along its full height. Slim dark handles and a single narrow glass panel are the only interruptions.",
+          "Full-height doors are a hallmark of calm, contemporary interiors. With no frame or wall above them, they make a ceiling feel higher and let the doors to bedrooms, storage or service rooms disappear into a single panelled wall. In timber the effect is warm rather than stark, and the grain becomes the decoration, so the hardware can stay simple.",
+          "At SAJIWA the doors line a gallery beside the curved glass of the tree court, where daylight and greenery meet the wood. Stand back to see the whole run, then come close to look at the grain. Our team can help you plan full-height doors for your own home."
+        ]
+      },
+      {
+        "name": "Carved timber door",
+        "text": "A door carved in deep abstract relief and stained blue-grey, with a long brass pull, set between plain timber panels.",
+        "alt": "A blue-grey door carved in abstract relief with a long brass pull",
+        "galleryAlt": [
+          "The carved door from the side, its deep relief catching the light",
+          "The carved blue-grey door between timber walls, beside a solid timber bench"
+        ],
+        "story": [
+          "This door is carved in deep abstract relief: sweeping curves, sharp angles and fields of small rounded dimples, all stained a soft blue-grey that lets the wood grain show through. A long, sculpted brass pull runs down one side. Plain timber panels on either side make the carving stand out even more.",
+          "A carved door turns an entrance into a work of craft. Relief carving gives timber shadow and depth that change through the day, and a coloured stain can make an old technique feel entirely modern. A door like this is often the one piece of a house that guests remember, whether at the front entrance, a private study or the main bedroom.",
+          "At SAJIWA the door stands between timber walls, beside a solid timber bench and a run of sliding glass. Look at it from the side, where the relief catches the light, and run your hand along the curves. If you are imagining a statement door of your own, our team is ready to talk it through with you."
+        ]
+      },
+      {
+        "name": "Timber door with stone handle",
+        "text": "A tall door in warm, dark timber with a smooth green stone knob, at the entrance to the meeting room.",
+        "alt": "A dark timber door with a smooth green stone knob",
+        "galleryAlt": [
+          "The green stone knob on the dark timber door",
+          "The edge of the timber door against a dark textured wall"
+        ],
+        "story": [
+          "A tall door in warm, dark timber, its grain running in long, even lines from top to bottom. At hand height sits a smooth, egg-shaped knob of green stone, flecked and polished, set on a small brass rose. Beside the door, a dark textured wall makes the timber look even richer.",
+          "Hardware is where you touch a home every day, and a natural material in the hand changes how a door feels. Stone, cool and solid, contrasts beautifully with the warmth of timber, and a single well-chosen knob can lift a plain door into something personal. It is a small detail that designers often use to give a room its signature.",
+          "At SAJIWA this door leads into the meeting room. Before you open it, take a moment to hold the knob and feel its weight and smoothness against the timber. Our team can show you how materials like stone and wood can be combined in the details of your own doors and joinery."
+        ]
+      },
+      {
+        "name": "Timber wall and ceiling panelling",
+        "text": "Wide timber panels line the meeting room from floor to ceiling, with a recessed timber ceiling lit around its edge.",
+        "alt": "Wide timber wall panels behind a meeting table and black chairs",
+        "galleryAlt": ["The timber-panelled meeting room with its recessed, lit timber ceiling"],
+        "story": [
+          "Wide timber panels line the meeting room from floor to ceiling, their grain running vertically in soft brown tones. Overhead, a recessed timber ceiling is outlined by a warm band of hidden light, and a timber floor completes the room. Against all this wood, the red stone table and black chairs stand out clearly.",
+          "Timber on walls and ceilings wraps a room in warmth and helps to soften sound, which is why it is a favourite for studies, meeting rooms, libraries and bedrooms. Wide panels with few joints feel calm and generous, and hidden lighting around a recessed ceiling makes the wood glow without glare. The result feels both formal and welcoming.",
+          "At SAJIWA this is the room where we sit down with clients, so you can experience the panelling as it is meant to be used. Notice how the light from the ceiling warms the grain, and how quiet the room feels. Ask our team about panelling for your own study, meeting room or living space."
+        ]
+      },
+      {
+        "name": "Solid timber bench",
+        "text": "A bench cut from one thick block of red-brown timber, its growth rings visible at the ends, in the dark room by the sliding glass doors.",
+        "alt": "A bench cut from one thick block of red-brown timber by sliding glass doors",
+        "galleryAlt": ["The solid timber bench lengthwise in the dark room, its growth rings showing at the end"],
+        "story": [
+          "This bench is cut from a single thick block of red-brown timber, long and low, with no joints at all. Its top is smooth and glowing, and at each end you can see the growth rings and fine natural cracks of the tree it came from. In a dark, quiet room, it is the warmest thing in sight.",
+          "A solid block of wood is furniture at its simplest, and it carries the character of the tree more honestly than any veneer. A piece like this works as a bench in an entrance hall, at the end of a bed, beside a dining table or in a garden room. Over time the timber deepens in colour, gaining a patina that feels personal.",
+          "At SAJIWA the bench sits by the sliding glass doors, looking out to the planting beyond the slats. Sit on it, run your hand along the top and look at the rings at either end. Our team can tell you more about solid timber pieces and how one might fit into your home."
+        ]
+      },
+      {
+        "name": "Vertical slat screen",
+        "text": "Closely spaced dark brown vertical slats screen the upper walkway, casting striped shadows across the floor.",
+        "alt": "Dark brown vertical slats screening a walkway, with striped shadows on the floor",
+        "galleryAlt": [
+          "The slat screen along the upper walkway, casting striped shadows",
+          "The walkway behind the slats, seen from its end"
+        ],
+        "story": [
+          "Closely spaced dark brown slats rise from floor to ceiling along the upper walkway, slim and perfectly upright. Sunlight passing between them falls across the floor in crisp stripes of light and shadow that shift through the day. Through the gaps you can still glimpse the garden and the street, softened and filtered.",
+          "Slat screens are a natural answer to tropical light. They filter sun and glare, keep a sense of privacy and let air move freely, all without closing a space in. Used on a facade, along a balcony, around a staircase or as a room divider, they add rhythm and depth, and the shadows they cast become part of the design.",
+          "At SAJIWA the screen lines the walkway on the upper level. Walk along it slowly to watch the view open and close between the slats, and notice the pattern of shadows at your feet. Our team can talk with you about spacing, colour and material for a screen on your own home."
+        ]
+      },
+      {
+        "name": "Grey decking and stair treads",
+        "text": "Grey boards cover the entrance stairs and the terrace, between dark timber posts.",
+        "alt": "Grey boards on a wide entrance stair between dark timber posts",
+        "galleryAlt": [
+          "Grey stair treads between dark timber posts, with a pale stone ornament",
+          "The entrance stair climbing under the pergola"
+        ],
+        "story": [
+          "Grey boards run across the entrance terrace and up a wide flight of stairs, even in surface and soft in colour. Dark timber posts rise between the steps to carry a pergola overhead, and pale stone ornaments rest on the treads. Beside the stair, a grooved grey wall completes a calm, muted palette.",
+          "Decking turns an outdoor floor into somewhere you want to sit and linger. Boards like these are used for terraces, pool surrounds, balconies and garden steps, and they can be timber or a composite made to look and feel like wood. A soft grey keeps outdoor spaces cool to the eye and sits easily beside stone, plants and dark metal.",
+          "At SAJIWA the decking is the first thing beneath your feet as you climb to the entrance under the pergola. Pause on the steps, look at the boards up close and feel the surface underfoot. If you are planning a terrace or an outdoor stair, our team can help you compare the options."
+        ]
       },
       {
         "name": "Aluminium window system",
         "text": "Black-framed aluminium windows at the entrance, with the Astral label on the wall beside them. Open and close them yourself.",
-        "alt": "Black aluminium window frames with an Astral label beside them"
+        "alt": "Black aluminium window frames with an Astral label beside them",
+        "galleryAlt": ["The Astral label on the slate column beside the window"],
+        "specs": {
+          "variants": "Astral Upfold Window and Astral Pacifica Fixed Window, as named on the label",
+          "size": "1183 (D) × 3240 (H), as printed on the label",
+          "technical": "Clear 8 mm glass, as printed on the label"
+        },
+        "story": [
+          "Tall black-framed aluminium windows look out from the entrance to the garden, their slim profiles letting the greenery fill each pane. On the slate column beside them, a small Astral label names the system: an Astral Upfold Window alongside an Astral Pacifica Fixed Window, glazed with clear glass eight millimetres thick.",
+          "Aluminium is a natural material for windows in a tropical climate. It is light and strong, it does not rot or warp, and it can be shaped into slender frames that hold large panes of glass. A black finish like this one frames the view like a picture, and pairing opening and fixed panes balances fresh air with an uninterrupted outlook.",
+          "At SAJIWA these windows are part of the building, so you can see them at work in real conditions. Open and close them yourself, feel how they move, and look at how the frames meet the stone. Our team can introduce you to the Astral range and help you choose windows for your project."
+        ]
       },
       {
         "name": "Interior door range",
         "text": "Door leaves stand side by side in slim frames, from clear and fluted glass to a textured panel and a solid black door, each with its model label.",
         "alt": "A row of interior doors in slim frames, glass and solid",
-        "galleryAlt": ["Interior doors in slim frames between textured dark walls, each with its model label"]
+        "galleryAlt": [
+          "Interior doors in slim frames between textured dark walls, each with its model label",
+          "Six interior doors seen straight on, from clear glass to a solid black door"
+        ],
+        "story": [
+          "Six door leaves stand side by side between dark textured walls, each in a slim frame with a fine metallic edge. They range from clear, fluted and frosted glass to a pale textured panel and a solid matt black door, all with slender black handles. A small model label sits on the wall beside each one.",
+          "Slim-framed doors bring a light, architectural feel to an interior. Glass leaves let daylight travel deeper into a home while still marking the edge of a room, and fluted or frosted glass adds privacy where it is needed. Solid leaves in the same frame keep bedrooms and bathrooms closed and quiet, so a whole house can share one consistent look.",
+          "At SAJIWA the range is laid out so you can compare every option in one place, from the most open to the most private. Open each door, feel the handles and note the models you like from their labels. The doors are by Forise Living, and our team can help you plan a set for your home."
+        ]
       },
       {
         "name": "Black-framed glass partition",
         "text": "A glass room in slim black frames with a glass door, so you can see how much light a partition lets through.",
-        "alt": "A glass partition in slim black frames around a meeting room"
+        "alt": "A glass room in slim black frames around a lounge with a leather sofa",
+        "galleryAlt": ["The glass room's black frames and glass door, with the lounge inside"],
+        "story": [
+          "Slim black frames and tall panes of clear glass enclose a small lounge, creating a room within a room. Inside you can see a leather sofa, a blue pouf, green armchairs and shelves of books, all in full view. A glass door with black handles leads in, and planting just beyond the frame adds a touch of green.",
+          "Glass partitions divide a space without dividing the light. They are often used for home offices, walk-in wardrobes, kitchens and meeting rooms, where you want separation for sound or privacy but still want the room to feel open. Thin black frames give the glass a crisp outline, a look that suits both industrial and refined modern interiors.",
+          "At SAJIWA the glass room stands near the stairs, so you can walk around it and see just how much light it lets through. Step inside, close the door and notice how the space feels separate yet connected. Our team can help you plan a partition for your own home or office."
+        ]
+      },
+      {
+        "name": "Blue aluminium window sample",
+        "text": "A blue-framed aluminium window in the atrium, combining top-hung and fixed panes, with its Astral label on the glass.",
+        "alt": "A blue aluminium window frame with an Astral label on the glass",
+        "specs": {
+          "variants": "Astral Pacifica and Astral Sierra, each as top-hung and fixed windows, as named on the label",
+          "size": "1645 (W) × 2415 (H), as printed on the label",
+          "technical": "8 mm glass, as printed on the label"
+        },
+        "story": [
+          "A window framed in deep blue aluminium stands in the atrium, its slim profiles crisp against the timber slats and the stairs behind. The label on the glass explains what you are looking at: a combination of top-hung and fixed Astral windows, the Pacifica among them, glazed with glass eight millimetres thick.",
+          "Colour changes how a window feels in a room. Where black and grey frames recede, a coloured frame becomes a design element in its own right, picking up tones from furniture, tiles or a front door. Top-hung panes open outwards from the bottom, so they can let in air even in light rain, while fixed panes keep the view open.",
+          "At SAJIWA this sample shows the frame and glass at full size, so you can judge the colour in real light. Look at the profile from the side, read the label on the glass and compare it with the black windows at the entrance. Our team can talk you through colours and window types in the Astral range."
+        ]
+      },
+      {
+        "name": "Fluted glass sliding partition",
+        "text": "Tall sliding panels of fluted glass in slim black frames close off the Performance Lab, blurring the room behind while letting light through.",
+        "alt": "Tall sliding panels of fluted glass in slim black frames",
+        "galleryAlt": [
+          "The fluted glass panels slid together in front of the Performance Lab",
+          "The partition opened, showing the lit shelves behind",
+          "The black-framed glass doors and the fluted panels from across the room"
+        ],
+        "story": [
+          "Tall sliding panels of fluted glass, held in slim black frames, close off the Performance Lab. The vertical ribs in the glass blur everything behind into soft shapes and light, so the room beyond is hinted at rather than shown. When the panels slide aside, lit shelves and a warm timber floor come into view.",
+          "Fluted glass, also called reeded glass, has a ribbed surface that scatters light and obscures detail while still letting daylight through. It is a favourite for sliding doors between living and dining areas, and for kitchens, bathrooms and wardrobes, wherever you want privacy without losing brightness. Its vertical lines also add height and a quiet, crafted texture.",
+          "At SAJIWA the partition marks the entrance to the Performance Lab. Slide a panel along its track, step back to see the blur from a distance, then look through the glass up close. Our team can help you decide whether fluted glass suits a room in your own home and how the panels might be arranged."
+        ]
+      },
+      {
+        "name": "Black glazed double doors",
+        "text": "A pair of black doors with gridded glass above and panelled bases, opening from the gallery onto the garden.",
+        "alt": "A pair of black doors with gridded glass and panelled bases",
+        "galleryAlt": ["One leaf of the black double doors open onto the garden"],
+        "story": [
+          "A pair of tall black doors opens from the gallery onto the garden. Their upper halves are divided into a grid of clear glass panes, and their lower halves are solid, with raised, framed panels. Through the glass you can see planting and daylight, and the polished terrazzo floor in front reflects the strong lines of the doors.",
+          "Glazed doors with divided panes and panelled bases have a timeless, classic character, often seen in townhouses and garden rooms. In black, the look turns crisp and contemporary. Double doors like these suit openings onto a terrace or garden, a study or a dining room, where they frame the view and let the light in while keeping a sense of enclosure.",
+          "At SAJIWA the doors lead from the gallery out to the garden, so you can see them both closed and open. Open one leaf, look at the profile of the frames and the panels below, and notice how the grid frames the planting outside. Our team can talk with you about doors like these for your own project."
+        ]
+      },
+      {
+        "name": "Finish sample plates",
+        "text": "Metal sample plates in solid colours and wood-grain finishes stand upright in a slotted tray on the consultation desk, so finishes can be compared in hand.",
+        "alt": "Metal sample plates in solid colours and wood grain standing in a slotted tray",
+        "galleryAlt": ["Sample plates in wood grain, blue, grey and pink standing in the tray"],
+        "story": [
+          "Rows of small metal plates stand upright in a slotted tray, like a library of colour. Some are solid, in black, charcoal, slate blue, sage green, soft pink and cream, while others carry a convincing wood grain in light and dark tones. Each plate is printed with its maker's name, and together they make it easy to compare finishes side by side.",
+          "The finish on a metal frame decides how a window, door or partition will sit in a room. Solid colours can blend into a wall or stand out as an accent, while wood-grain finishes bring the warmth of timber to the slim strength of metal. Seeing the real finish in your hand is always more reliable than a printed brochure or a screen.",
+          "At SAJIWA the tray sits on the consultation desk, so you can pick up the plates as you talk through your project. Hold two finishes together, take them to the window to see them in daylight, and set them against the stone or timber you are considering. Our team will help you narrow the choice."
+        ]
+      },
+      {
+        "name": "Colour profile wall",
+        "text": "Slim vertical profiles in wood grain, metallic, blue, green and cream finishes stand in rows on a dark shelf frame in the atrium.",
+        "alt": "Rows of slim vertical profiles in wood grain, metallic, blue, green and cream",
+        "galleryAlt": [
+          "The colour profile wall from the side, on the polished terrazzo floor",
+          "The profile wall beside the glass doors to the garden",
+          "The profile wall at the end of the atrium, beside tall dark panels"
+        ],
+        "story": [
+          "Slim vertical profiles stand in rows on a dark shelf frame, arranged like the spines of books. Their finishes range from light and dark wood grain to metallic silver, deep blue, pale green and cream, so each row reads as a small palette. The frame sits against a tall wall of dark panels at the end of the atrium.",
+          "In aluminium joinery the profile is the visible edge of every window, door and partition, so its finish shapes the character of a whole facade or interior. Wood-grain finishes bring warmth, metallic tones feel crisp and modern, and colour can echo a floor, a wall or a brand. Choosing the finish early helps every frame in a project feel consistent.",
+          "At SAJIWA the profile wall stands in the atrium, on the polished terrazzo floor and near the glass doors to the garden, where daylight lets you judge each colour honestly. Walk along the rows, compare warm and cool tones, and pick out the ones that suit your materials. Our team can help you pair them with stone, timber and glass."
+        ]
       },
       {
         "name": "Pictorial terrazzo floor",
         "text": "The atrium floor is one large terrazzo picture in yellow, grey, black and white, polished to a soft shine.",
         "alt": "A terrazzo floor with a large picture in yellow, grey, black and white",
-        "galleryAlt": ["The atrium's terrazzo floor picture in yellow, grey, black and white, seen across the room"]
+        "galleryAlt": [
+          "The atrium's terrazzo floor picture in yellow, grey, black and white, seen across the room",
+          "The terrazzo picture filling the atrium floor up to the stairs"
+        ],
+        "story": [
+          "The atrium floor is a single large picture in terrazzo, laid out in bold shapes of yellow, grey, black and white. Leaves, flowing bands and graphic forms spread from wall to wall and up to the foot of the stairs, each colour flecked with fine chips. Polished to a soft shine, the floor reflects the daylight from the tall windows.",
+          "Terrazzo is made by setting chips of stone or glass into a binder, then grinding and polishing the surface smooth. Because it is formed on site or in panels, it can be laid in almost any pattern, from a simple field of colour to a full illustration like this one. It is durable, nearly seamless and easy to care for, ideal for halls, lobbies and busy family rooms.",
+          "This floor greets you at the heart of SAJIWA. See it whole from the top of the stairs, then walk across it to find the chips within each colour. The terrazzo is by Madana, and our team can show you how a floor like this is designed, from a simple pattern to a picture made for your own space."
+        ]
       },
       {
         "name": "Inlaid terrazzo floor",
         "text": "Dark terrazzo set with pale rectangular inlays, polished so the planting outside reflects in it.",
-        "alt": "A dark polished terrazzo floor with pale rectangular inlays"
+        "alt": "A dark polished terrazzo floor with pale rectangular inlays",
+        "story": [
+          "A deep charcoal terrazzo floor, flecked with fine pale chips, is set with rows of light grey rectangles that cross it like stepping stones. Polished to a mirror-like shine, it catches the planting and daylight from the long window above, so the garden seems to continue across the floor.",
+          "Inlays let a terrazzo floor carry its pattern as part of the surface itself, so there is nothing to wear off over time. Simple geometric inlays like these can mark a path through a room, define a seating area or echo the lines of the architecture. Set in a dark ground, they bring rhythm and a quiet sense of luxury to entrances and living spaces.",
+          "At SAJIWA you will find this floor by the long window, beneath the water heater shelf and the standing stone monolith, and in front of the black double doors to the garden. Look down to see your reflection among the plants. The terrazzo is by Madana, and our team can help you design inlays for your own floor."
+        ]
       },
       {
         "name": "Water heaters",
-        "text": "Daalderop water heaters in several sizes on one shelf, with a copper tank beside them, so you can compare them before choosing.",
-        "alt": "White Daalderop water heaters in several sizes and a copper tank on a shelf"
+        "text": "Daalderop water heaters in several sizes on one shelf, with a copper cylinder beside them, so you can compare them before choosing.",
+        "alt": "White Daalderop water heaters in several sizes and a copper cylinder on a shelf",
+        "galleryAlt": ["The water heaters and copper cylinder on their shelf above the window"],
+        "story": [
+          "White Daalderop water heaters stand in a row on a long dark shelf, from a compact unit to a tall cylinder, so you can see the difference in size at a glance. A copper cylinder completes the line. Below the shelf, a long window frames the garden outside, and spotlights pick out each unit from above.",
+          "A storage water heater keeps a tank of hot water ready, so showers and taps run warm the moment you need them. Choosing the right size matters: too small and the hot water runs out, too large and you heat more than you use. The number of bathrooms, the people in a household and the space available all shape the choice.",
+          "At SAJIWA the heaters are displayed side by side by the window, beside the standing stone monolith, so you can compare their size and shape before deciding. Picture where each would fit in your bathroom or utility area, and ask our team for advice on the capacity your household needs."
+        ]
       },
       {
         "name": "Freestanding taps",
         "text": "Two floor-mounted taps in brushed copper and brushed steel, set in gravel against a grooved grey wall.",
-        "alt": "Two floor-mounted taps in brushed copper and brushed steel"
+        "alt": "Two floor-mounted taps in brushed copper and brushed steel",
+        "story": [
+          "Two tall taps rise straight from the ground, one in brushed copper and one in brushed steel, each with a slender curved spout and a single lever. They stand in a bed of pale pebbles against a grooved grey wall, with planting just behind, so the warm and cool metals are easy to compare.",
+          "Floor-mounted taps are usually paired with a freestanding bathtub, where there is no wall or deck to mount a tap on. Their tall, sculptural shape makes them part of the bathroom's design rather than an afterthought. Brushed finishes soften reflections and show fewer marks, and a warm metal like copper brings a gentle glow to stone and timber.",
+          "At SAJIWA the two taps stand together so you can see the finishes side by side in natural light. Move around them to follow the curve of the spouts, and imagine each one beside a bath in your own home. Our team can help you match the finish to the stone, tiles and fittings you are choosing."
+        ]
+      },
+      {
+        "name": "Textured wall finish",
+        "text": "A coarse, sand-like textured finish in charcoal and warm grey covers the walls around the door range and the Performance Lab entrance.",
+        "alt": "A warm grey wall with a coarse, sand-like texture",
+        "galleryAlt": [
+          "The coarse texture of the wall finish up close, beside a door's model label",
+          "The textured charcoal walls around the interior door range"
+        ],
+        "story": [
+          "A coarse, sand-like finish covers the walls, in charcoal around the row of interior doors and in a warm, pale grey near the Performance Lab sign. Up close, the surface is made of countless tiny grains, so light skims across it and casts soft shadows. From a distance it reads as calm and even, with a gentle depth.",
+          "Textured wall finishes give a room character without adding a single object. Applied over plaster or board, they hide small imperfections, soften harsh light and add a tactile quality that plain paint cannot match. In dark tones they make a space feel enveloping and intimate, while lighter shades bring a natural, mineral warmth to halls and living rooms.",
+          "At SAJIWA you can see the finish in both its dark and light versions, around the door range and at the entrance to the Performance Lab. Touch the wall to feel the grain, and notice how its colour changes under daylight and spotlights. Our team can talk you through textures and colours for your own walls."
+        ]
       }
     ]
+  },
+  "moodboard": {
+    "meta": {
+      "title": "My Moodboard - SAJIWA",
+      "description": "The pieces you saved from the SAJIWA catalogue and showroom, ready to send to us on WhatsApp."
+    },
+    "button": "My Moodboard",
+    "buttonCount": "My Moodboard, {n} saved",
+    "title": "Your *moodboard*",
+    "line": "{count}, ready to send to us on WhatsApp.",
+    "loading": "Opening your moodboard",
+    "send": "Send my moodboard via WhatsApp",
+    "messageIntro": "Hello SAJIWA, these are the pieces on my moodboard:",
+    "messageOutro": "Could you tell me more about them?",
+    "remove": "Remove the {product}",
+    "removed": "{product} removed.",
+    "undo": "Undo",
+    "clear": "Clear moodboard",
+    "clearConfirm": "Tap again to clear all",
+    "add": "Add from the catalogue",
+    "emptyTitle": "Nothing saved *yet*",
+    "emptyText": "Save pieces from the catalogue or in the showroom, and they gather here.",
+    "browse": "Browse the catalogue"
   },
   "projects": {
     "kicker": "Projects",
@@ -260,13 +626,13 @@
       {
         "name": "Padma Piazza",
         "type": "Commercial",
-        "brand": "Prime Stone",
+        "brand": "Primestone",
         "image": "padma"
       },
       {
         "name": "The Concierge Bar",
         "type": "Hospitality",
-        "brand": "Prime Stone",
+        "brand": "Primestone",
         "image": "concierge"
       },
       {
@@ -291,6 +657,7 @@
   },
   "values": {
     "tag": "Brand Values",
+    "imageAlts": ["Meeting room at Sajiwa", "The Sajiwa sign on a slate wall"],
     "huge": "Curated",
     "description": "Handpicked quality, honest guidance and one shared vision with every architect, designer and homeowner we work with.",
     "cta": "Our story",
@@ -350,7 +717,8 @@
     "address": "SAJIWA Showroom, Jalan Puri Arga Golf, BSB City, Semarang",
     "follow": "Follow",
     "contact": "Contact",
-    "rights": "All rights reserved."
+    "rights": "All rights reserved.",
+    "imageAlt": "SAJIWA showroom at dusk, BSB City Semarang"
   },
   "whatsapp": {
     "label": "Book a Visit",
@@ -385,15 +753,15 @@
     "items": [
       {
         "name": "Stone & Granite",
-        "text": "Large-format slabs with quiet veining, shown at full scale in the stone gallery."
+        "text": "Large-format slabs with bold veining, book-matched and lit at full height in the stone gallery."
       },
       {
         "name": "Wood",
-        "text": "Warm grain in engineered and fibre-cement wood, for façades, ceilings and decking."
+        "text": "Warm grain in engineered and composite wood, for façades, ceilings and decking."
       },
       {
         "name": "Aluminium",
-        "text": "Precision sliding, folding and swing systems you can open and close yourself."
+        "text": "Black-framed aluminium windows, doors and glass partitions you can open and close yourself."
       },
       {
         "name": "Tiles & Terrazzo",
@@ -439,7 +807,7 @@
       },
       {
         "name": "The Atrium",
-        "text": "The heart of Sajiwa: a sculpted stair rising around a living tree."
+        "text": "The heart of Sajiwa: a wide stair rising to a living tree in a round glass court."
       },
       {
         "name": "Stone Gallery",
@@ -451,13 +819,14 @@
       },
       {
         "name": "Meeting Room",
-        "text": "A quiet room to review drawings and finalise your material board."
+        "text": "A timber-lined room around a long red stone table, to review drawings and finalise your material board."
       }
     ]
   },
   "services": {
     "kicker": "From exploration to realisation",
     "heading": "Where materials meet purpose",
+    "imageAlt": "The consultation desk at Sajiwa, set with rows of finish samples under louvred light",
     "description": "Sajiwa supports every step of choosing and applying materials.",
     "items": [
       "Curated Material Consultation",
@@ -482,86 +851,174 @@
         "description": "A curated building-materials showroom in BSB City, Semarang, founded by three people from the building-materials industry.",
         "cta": "Visit the showroom"
       },
-      "opening": {
+      "background": {
         "kicker": "Our story",
-        "statement": "Born and rooted in Semarang, Sajiwa gathers materials that do more than function: each one is chosen to help a house become a soulful home.",
+        "title": "Background *Overview*",
+        "statement": "Three founders from the building-materials industry, one shared passion for innovation and aesthetics, and one belief: beauty, quality and precision belong together.",
+        "body": [
+          "Born and rooted in Semarang, Sajiwa curates materials that are as artful as they are functional, from artisan tiles to modern aluminium, for homes and commercial projects alike.",
+          "Every project is guided in person, from the first discussion and in-depth consultation to a seamless installation."
+        ],
         "imageAlts": [
-          "The entrance stair of the Sajiwa showroom under dark timber beams, lit at dusk",
-          "A stone bench and a blossom wall panel inside the Sajiwa showroom"
+          "Textured stone and metal samples set at an angle on lit shelves",
+          "A terrazzo floor with ochre and grey patterns"
         ]
       },
-      "story": {
-        "kicker": "Philosophy & curation",
-        "statement": "A destination for materials, not a shop. Every brand on our walls is chosen for the harmony of beauty, quality and precision it brings to a space.",
-        "body": [
-          "Curation comes first. We handpick premium building materials and decorative products, from natural stone and artisan tiles to timber and modern aluminium, and keep the collection current as new materials and techniques arrive.",
-          "Then we stay with you. A consultant guides each project from the first discussion and shop drawings to careful installation and after-sales support, so every design makes a seamless transition into reality."
+      "name": {
+        "kicker": "Behind the name",
+        "gloss": [
+          "One",
+          "heart"
         ],
-        "note": "For homes and commercial projects alike, and for the architects, interior designers and contractors behind them.",
-        "title": "Curated, considered, cared for",
-        "closing": "Meet the makers we work with and the materials each of them brings, from stone and wood to tiles and aluminium.",
-        "link": "Meet our brands"
+        "meaning": "Sajiwa means one heart.",
+        "title": "Behind *the* Story",
+        "text": "Sajiwa was born from the collaboration of three people with diverse expertise in building materials. Brought together by a passion for well-built, beautiful homes and innovative design, they set out to create more than a store: a brand that elevates the art of building and design in Indonesia, and a trusted icon in Semarang for turning ideas into perfectly realised projects.",
+        "imageAlt": "The Sajiwa team in conversation with visitors in the showroom"
       },
-      "building": {
-        "kicker": "The building",
-        "cta": "Explore the showroom",
-        "chapters": [
+      "concept": {
+        "kicker": "Our concept",
+        "title": "The *Concept*",
+        "intro": "Six principles behind every material we choose and every project we guide.",
+        "more": "More",
+        "less": "Less",
+        "pillars": [
           {
-            "title": "An icon for Semarang",
-            "tag": "Jalan Puri Arga Golf, BSB City",
-            "text": [
-              "Stone-clad volumes tilt over a garden, above dark timber louvres and a gold-veined marble base.",
-              "The showroom was built as a destination in its own right: a place to see materials in their real context."
-            ],
-            "imageAlt": "The Sajiwa showroom facade in BSB City, Semarang"
+            "title": "Curated for Perfection",
+            "points": [
+              "A handpicked selection of high-quality, premium building materials and decorative products.",
+              "Installation done with the same care, for a seamless transition from design to reality."
+            ]
           },
           {
-            "title": "The mark",
-            "tag": "Logomark",
-            "text": [
-              "Our logomark is drawn from the lines of this building: clean, slanted planes, minimal and timeless.",
-              "In the logotype, the curved A is a bridge: the bond we build with every client."
-            ],
-            "imageAlt": "The Sajiwa sign beneath a slanted stone plane"
+            "title": "Innovative Design",
+            "points": [
+              "Modern design trends combined with timeless aesthetics, to bring out the beauty of homes and spaces.",
+              "Cutting-edge materials and techniques that bring sophisticated design ideas to life."
+            ]
           },
           {
-            "title": "The arrival",
-            "tag": "Stone and timber",
-            "text": [
-              "A timber stair rises between stone-clad walls and dark timber columns towards the glass doors of the gallery.",
-              "The building's own materials are the first samples you walk past."
-            ],
-            "imageAlt": "Timber steps between stone-clad walls leading into the showroom"
+            "title": "Trusted Expertise",
+            "points": [
+              "Professional guidance through detailed discussions, so you choose the right materials.",
+              "Insightful recommendations backed by years of experience and a deep understanding of the industry."
+            ]
           },
           {
-            "title": "Inside",
-            "tag": "Atrium · galleries · lounge",
-            "text": [
-              "A round glass atrium with a tree at its heart, and around it the stone gallery, the wood room and the lounge.",
-              "Each room shows materials in place, at full scale and in real light."
-            ],
-            "imageAlt": "Visitors in the round glass atrium of the Sajiwa showroom"
+            "title": "One Heart Collaboration",
+            "points": [
+              "Meaningful conversations with clients, designers and architects, towards one shared vision for each project.",
+              "A collaborative atmosphere that brings out the best outcome for every unique project."
+            ]
+          },
+          {
+            "title": "Semarang Icon",
+            "points": [
+              "The aspiration to make Sajiwa a landmark in Semarang, known for its architectural presence and its curated selection.",
+              "Collections updated continuously, to stay at the forefront of building and design."
+            ]
+          },
+          {
+            "title": "Seamless Service",
+            "points": [
+              "One end-to-end service, from discussion and shop drawings to installation and after-sales support.",
+              "Clear communication and dependable support at every step of the project."
+            ]
           }
         ]
       },
-      "heart": {
+      "mark": {
+        "kicker": "Brand identity",
+        "title": "The *Mark*",
+        "logogram": {
+          "label": "Logogram",
+          "text": "Our logomark draws on the architecture of our building: clean lines and slanted planes, modern and minimal, made to stay timeless."
+        },
+        "logotype": {
+          "label": "Logotype",
+          "letter": "The curved A",
+          "text": "Simple and modern, with a quiet nod to Indonesian heritage. The curved A is a bridge: the connection we build with every client."
+        },
+        "imageAlt": "The Sajiwa name beneath a slanted stone plane of the building"
+      },
+      "building": {
+        "kicker": "The building",
+        "title": "A Semarang *Icon*",
+        "statement": "We aspire to make Sajiwa a landmark in Semarang, known for its architectural presence and for the materials it gathers.",
+        "text": "Stone-clad volumes tilt over a garden in BSB City; inside, every room shows materials in place. The collection keeps changing, to stay at the forefront of building and design.",
+        "imageAlts": [
+          "The Sajiwa showroom facade in BSB City, Semarang, behind its mature garden",
+          "The lit entrance stair under dark timber beams at dusk",
+          "The side of the building, its stone volumes above a frangipani in bloom",
+          "Timber steps between stone-clad walls leading into the showroom",
+          "The round glass atrium with a tree at its heart",
+          "Stairs rising from a terrazzo floor towards the atrium",
+          "A wall of full-height timber doors and panels, each lit from above"
+        ]
+      },
+      "closing": {
         "kicker": "One heart",
-        "statement": "Sajiwa means one heart: founders, team and clients working towards one vision for every space.",
-        "text": "Three founders from the building-materials industry, material consultants who stay with each project from the first discussion to after-sales care, and the architects, interior designers and homeowners we build with.",
-        "visit": "Visits are by appointment, with a consultant by your side throughout.",
-        "imageAlt": "A Sajiwa consultant in conversation with visitors in the showroom"
+        "quote": "Sajiwa means one heart: founders, team and clients working towards one vision for every space.",
+        "next": "Next chapter",
+        "nextImageAlt": "Marble slabs on display in the stone gallery",
+        "visit": "Visit the showroom"
       }
     },
-    "brands": {
+    "materials": {
       "meta": {
         "title": "Brands & Materials - SAJIWA",
-        "description": "Curated brands of stone, wood, aluminium, tile and water fixtures, on show in Semarang."
+        "description": "Stone, wood, aluminium, terrazzo and bath and water fixtures on display in the SAJIWA showroom in Semarang, each piece with its own page, plus the brands we carry and their e-catalogues."
       },
       "hero": {
-        "kicker": "Curated brands",
+        "kicker": "The catalogue",
         "title": "Brands & Materials",
-        "description": "Stone, wood, aluminium, tile and water fixtures from brands we trust, each one selected for how it looks, how it feels and how it ages.",
-        "cta": "Request the e-catalogue"
+        "description": "Everything on display in our showroom, by material and by brand. Open a piece to see it up close, or request a brand's e-catalogue.",
+        "cta": "Browse the catalogue"
+      },
+      "opening": {
+        "kicker": "In the showroom",
+        "title": "Seen, *touched*, then chosen",
+        "text": "Stone, wood, aluminium, terrazzo, bath fittings and wall finishes from the makers we carry, each piece shown at full size in our gallery in BSB City, Semarang.",
+        "ledger": {
+          "families": "Material families",
+          "brands": "Brands we carry",
+          "pieces": "Pieces on display"
+        }
+      },
+      "families": {
+        "brands": "{n} brands",
+        "brandsOne": "1 brand",
+        "pieces": "{n} pieces",
+        "piecesOne": "1 piece",
+        "view": "See the pieces",
+        "lines": [
+          "Slabs with bold veining, stood upright and lit at full height in the stone gallery.",
+          "Perforated panels, a media wall and floor-to-ceiling doors, all in warm timber.",
+          "Black-framed windows, doors and glass partitions you can open and close yourself.",
+          "Polished terrazzo underfoot, from the atrium's pictorial floor to dark inlaid slabs.",
+          "Water heaters and freestanding taps, set side by side to compare before you choose.",
+          "Textured finishes on the gallery's own walls, alongside the wall panels and paints of the brands we carry."
+        ]
+      },
+      "catalogue": {
+        "kicker": "The catalogue",
+        "title": "Every piece on *display*",
+        "text": "Each piece below stands in our showroom. Open one for its details and story, or save it to your moodboard and send us the list.",
+        "filters": "Filter the catalogue",
+        "toggle": "Filter",
+        "open": "Filter & search",
+        "close": "Close the filters",
+        "active": "{n} active",
+        "apply": "Show {n} pieces",
+        "applyOne": "Show 1 piece",
+        "material": "Material",
+        "brand": "Brand",
+        "all": "All",
+        "search": "Search by name or brand",
+        "clear": "Clear search",
+        "shown": "{n} of {total} pieces",
+        "reset": "Reset filters",
+        "empty": "No piece matches “{q}”.",
+        "emptyText": "Try another name, or reset the filters to see every piece."
       },
       "closing": {
         "kicker": "Visit & e-catalogue",
@@ -570,31 +1027,6 @@
         "cta": "Request via WhatsApp",
         "secondary": "Book a visit"
       }
-    },
-    "materials": {
-      "meta": {
-        "title": "Materials - SAJIWA",
-        "description": "Stone, wood, aluminium, terrazzo and bath and water fixtures on display in the SAJIWA showroom in Semarang, each piece with its own page."
-      },
-      "hero": {
-        "kicker": "The catalogue",
-        "title": "Materials",
-        "description": "Everything on display in our showroom, grouped by material. Open a piece to see it up close, then ask about it or request a sample.",
-        "cta": "Browse the catalogue"
-      },
-      "intro": {
-        "kicker": "In the showroom",
-        "title": "Seen, touched, then chosen",
-        "text": "Every piece below stands in our showroom at full size. Open one for its details, ask us about it, or request a sample.",
-        "link": "See our brands"
-      },
-      "closing": {
-        "kicker": "Visit us",
-        "title": "See it in person",
-        "text": "Visits are by appointment. Tell us which pieces you would like to see and we will have them ready before you arrive.",
-        "cta": "Book a visit"
-      },
-      "familyLink": "See the pieces on display"
     },
     "projects": {
       "meta": {
@@ -666,20 +1098,22 @@
           },
           {
             "name": "Wood Room",
-            "text": "Timber lines the walls and ceiling around a long table topped in red stone. A media wall of shelves and perforated panels shows one wood worked several ways.",
+            "text": "A long wall of floor-to-ceiling timber doors and panels, each lit from above so the grain shows along its full height. It runs beside the glass court of the atrium tree, so you see the wood in daylight and under warm light.",
             "alts": [
-              "A long red stone table under timber walls and a timber ceiling",
-              "A timber media wall with lit shelves between perforated panels",
-              "Open timber shelves framed by perforated timber panels"
+              "Floor-to-ceiling timber doors under spotlights, one with a narrow glass panel, beside a planted court",
+              "A wall of full-height timber panels beside the round glass court of the atrium tree",
+              "A row of floor-to-ceiling timber doors with bronze handles"
             ]
           },
           {
             "name": "Lounge",
-            "text": "Where the visit slows down: a timber counter, a table beside glass-walled rooms and a living wall of fern and moss. Sit with a consultant, lay the samples side by side and decide.",
+            "text": "Where the visit slows down: a timber counter, a table beside glass-walled rooms and a living wall of fern and moss. In the glass-walled room, a leather sofa faces a timber media wall framed by perforated timber panels. Sit with a consultant, lay the samples side by side and decide.",
             "alts": [
               "A timber counter with a clay vase and flowering branches",
               "A timber table beside black-framed glass partitions",
-              "A living wall of fern and moss above a timber stair"
+              "A living wall of fern and moss above a timber stair",
+              "A timber media wall with lit shelves between perforated panels",
+              "Open timber shelves framed by perforated timber panels"
             ]
           }
         ]

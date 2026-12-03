@@ -36,8 +36,8 @@ export function CtaSection({ id, tone = "light", image, imageAlt = "", kicker, h
 
         <div className="cta-content flex w-7/12 flex-col justify-between max-lg:w-full">
           <div>
-            <p className={`kicker mb-5 ${dark ? "text-taupe-light" : "text-taupe"}`}>{kicker}</p>
-            <h2 className={`cta-heading heading-2 ${dark ? "text-cream-light" : "text-charcoal"}`}>{heading}</h2>
+            <p className={`kicker mb-5 ${dark ? "text-terracotta-light" : "text-terracotta"}`}>{kicker}</p>
+            <h2 className={`cta-heading heading-2 ${dark ? "text-cream" : "text-ink"}`}>{heading}</h2>
             <p className={`paragraph mt-6 max-w-lg ${dark ? "text-cream/70" : "text-ink/65"}`}>{description}</p>
           </div>
 
@@ -46,7 +46,7 @@ export function CtaSection({ id, tone = "light", image, imageAlt = "", kicker, h
               <ul className={`cta-details divide-y border-y ${dark ? "divide-cream/15 border-cream/15" : "divide-taupe/30 border-taupe/30"}`}>
                 {details.map((d) => (
                   <li key={d.label} className="cta-row flex items-baseline justify-between gap-6 py-4">
-                    <span className={`small uppercase ${dark ? "text-cream/55" : "text-taupe"}`}>{d.label}</span>
+                    <span className={`small uppercase ${dark ? "text-cream/55" : "text-taupe-dark"}`}>{d.label}</span>
                     <span className="detail text-right">{d.value}</span>
                   </li>
                 ))}

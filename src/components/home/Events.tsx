@@ -25,7 +25,7 @@ type Props = {
 export function Events({ t, ctaHref }: Props) {
   const f = t.featured;
   return (
-    <EventsMotion id="Events" className="relative overflow-hidden bg-cream-dark py-40 max-md:py-24">
+    <EventsMotion id="Events" className="relative overflow-hidden bg-cream py-40 max-md:py-24">
       <Img
         sizes="100vw"
         src="/home/showroom/gallery.webp"
@@ -53,15 +53,15 @@ export function Events({ t, ctaHref }: Props) {
                 <span className="heading-3 text-ink italic">{f.title}</span>
               </li>
               <li className="flex justify-between gap-6 py-4">
-                <span className="small text-taupe uppercase">{t.labels.date}</span>
+                <span className="small text-taupe-dark uppercase">{t.labels.date}</span>
                 <span className="detail text-ink">{f.date}</span>
               </li>
               <li className="flex justify-between gap-6 py-4">
-                <span className="small text-taupe uppercase">{t.labels.time}</span>
+                <span className="small text-taupe-dark uppercase">{t.labels.time}</span>
                 <span className="detail text-ink">{f.time}</span>
               </li>
               <li className="flex justify-between gap-6 py-4">
-                <span className="small text-taupe uppercase">{t.labels.venue}</span>
+                <span className="small text-taupe-dark uppercase">{t.labels.venue}</span>
                 <span className="detail text-right text-ink">{f.venue}</span>
               </li>
             </ul>
@@ -70,7 +70,7 @@ export function Events({ t, ctaHref }: Props) {
                 href={whatsappHref(`${f.title} - ${f.date}`)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="kicker rounded-full bg-terracotta px-8 py-4 text-cream transition-colors hover:bg-espresso"
+                className="kicker rounded-full bg-terracotta px-8 py-4 text-cream transition-colors hover:bg-charcoal focus-visible:outline-terracotta"
               >
                 {t.register}
               </a>

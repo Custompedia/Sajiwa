@@ -83,7 +83,7 @@ export function ShowroomRooms({ id, kicker, inRoom, rooms }: Props) {
                 return (
                   <li
                     key={photo.src}
-                    className={`sr-photo group relative overflow-hidden rounded-[1.25rem] bg-taupe-dark max-md:aspect-[4/3] max-md:w-[84vw] max-md:shrink-0 max-md:snap-start ${
+                    className={`sr-photo group relative overflow-hidden rounded-[1.25rem] bg-taupe max-md:aspect-[4/3] max-md:w-[84vw] max-md:shrink-0 max-md:snap-start ${
                       lead ? "" : "md:aspect-[3/2]"
                     }`}
                     style={{ gridRow, gridColumn }}

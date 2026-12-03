@@ -20,25 +20,43 @@
 
 /*
  * SAJIWA design tokens.
- * Colours come from the brand manual (Brainchild Communication 2024).
- * espresso is a warm dark derived from the palette for dark sections.
+ * Palette from the brand manual (Brainchild Communication 2024, p.14):
+ * black #000000, terracotta #9F5738, taupe #9E8F7F, cream #F4EEE6.
+ * The manual's pages are ~50% cream, ~25% black, taupe and terracotta as
+ * full-bleed accents; sections follow that rhythm. charcoal and ink are both
+ * the brand black (charcoal names surfaces, ink names text).
+ * Three helper shades exist only where a brand colour fails WCAG AA:
+ * taupe-dark (taupe text on cream is 2.7:1), terracotta-light (terracotta
+ * text on black is 3.9:1), cream-dark (image placeholders only).
+ *
+ * Per-surface rules (contrast measured against the surface):
+ * cream      text ink 18.2 · muted ink/65+ 6.6 · kicker, links, selected
+ *            fill terracotta 4.7 · labels, numbers taupe-dark 5.2 ·
+ *            lines taupe/30 · indicators ink · button .btn-dark
+ * black      text cream 18.2 · muted cream/60+ 6.5 · kicker, links
+ *            terracotta-light 5.9 · labels, numbers taupe 6.7 ·
+ *            lines cream/15 · indicators cream · button .btn-light
+ * taupe      text ink 6.7 · muted, labels ink/80 5.4 · kickers, links ink ·
+ *            lines ink/20 · indicators ink · button .btn-dark ·
+ *            no cream or terracotta text (2.7 / 1.7)
+ * terracotta every text full cream 4.7 (no alpha) · lines cream/25 ·
+ *            indicators cream · button .btn-light
+ * States: hover takes muted text to full text (cream on black, ink on cream)
+ * or a cream-surface link to terracotta; outline buttons fill with their
+ * text colour; filled terracotta buttons go black. Focus is a 2px outline
+ * in the element's text colour; filled controls set their own outline.
  * Fonts: --font-heading / --font-body are lookalikes until the licensed
  * Bentinck + Avenir files arrive; swap them in [lang]/layout.tsx only.
  */
 @theme {
-  /* SAJIWA brand palette (brand manual + Custompedia brief: warm cream, charcoal, warm taupe) */
   --color-cream: #f4eee6;
-  --color-cream-light: #faf7f2;
   --color-cream-dark: #e8dfd3;
   --color-taupe: #9e8f7f;
-  --color-taupe-light: #c8bcae;
   --color-taupe-dark: #6e6156;
-  --color-charcoal: #2c2c2c;
+  --color-charcoal: #000000;
   --color-terracotta: #9f5738;
   --color-terracotta-light: #b9785a;
   --color-ink: #000000;
-  /* legacy aliases (mapped onto the brand palette, no extra hues) */
-  --color-espresso: #2c2c2c;
 
   --font-heading: var(--font-heading-face), "Times New Roman", serif;
   --font-body: var(--font-body-face), "Helvetica Neue", Arial, sans-serif;
@@ -57,6 +75,11 @@
     font-family: var(--font-body);
     background: var(--color-cream);
     overflow-x: clip;
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
   }
 
   ::selection {
@@ -101,6 +124,13 @@ html.lenis body {
     font-size: 10rem;
     line-height: 0.95;
     font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+  .heading-1 {
+    font-family: var(--font-heading);
+    font-size: 6.25rem;
+    line-height: 1;
+    font-weight: 300;
     letter-spacing: -0.02em;
   }
   .heading-2 {
@@ -164,9 +194,9 @@ html.lenis body {
   .btn:hover svg {
     transform: translateX(0.25rem);
   }
-  .btn-light { color: var(--color-cream); border-color: rgb(244 238 230 / 0.45); }
+  .btn-light { color: var(--color-cream); border-color: color-mix(in srgb, var(--color-cream) 45%, transparent); }
   .btn-light:hover { background: var(--color-cream); color: var(--color-charcoal); border-color: var(--color-cream); }
-  .btn-dark { color: var(--color-charcoal); border-color: rgb(44 44 44 / 0.35); }
+  .btn-dark { color: var(--color-charcoal); border-color: color-mix(in srgb, var(--color-charcoal) 35%, transparent); }
   .btn-dark:hover { background: var(--color-charcoal); color: var(--color-cream); border-color: var(--color-charcoal); }
 
   .link {
@@ -199,17 +229,26 @@ html.lenis body {
     inset: -0.75rem -0.25rem;
   }
 
+  /* SplitText line masks (About page): room for descenders and the italic's overhang */
+  .ab-line-mask {
+    padding: 0.12em 0.08em;
+    margin: -0.12em -0.08em;
+  }
+
   @media (max-width: 1280px) {
     .hero { font-size: 7.5rem; }
+    .heading-1 { font-size: 5.25rem; }
     .heading-2 { font-size: 3rem; }
   }
   @media (max-width: 1024px) {
     .hero { font-size: 5.25rem; }
+    .heading-1 { font-size: 4.25rem; }
     .heading-2 { font-size: 2.5rem; }
   }
   @media (max-width: 600px) {
     /* 13vw keeps a 10-letter uppercase word (e.g. PERFECTION) on one line down to 320px */
     .hero { font-size: min(3.25rem, 13vw); }
+    .heading-1 { font-size: min(3.25rem, 12vw); }
     .heading-2 { font-size: min(2rem, 8.6vw); }
     .heading-3 { font-size: 1.75rem; }
   }

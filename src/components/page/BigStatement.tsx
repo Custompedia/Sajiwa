@@ -14,7 +14,7 @@ type Props = {
 const TONE = {
   cream: { bg: "bg-cream text-ink", kicker: "text-terracotta", muted: "text-ink/70", link: "text-terracotta" },
   charcoal: { bg: "bg-charcoal text-cream", kicker: "text-terracotta-light", muted: "text-cream/80", link: "text-terracotta-light" },
-  taupe: { bg: "bg-taupe-dark text-cream", kicker: "text-cream-dark", muted: "text-cream/80", link: "text-cream" },
+  taupe: { bg: "bg-taupe text-ink", kicker: "text-ink", muted: "text-ink/80", link: "text-ink" },
 };
 
 /**

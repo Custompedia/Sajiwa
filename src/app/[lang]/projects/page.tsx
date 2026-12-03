@@ -40,7 +40,7 @@ export default async function ProjectsPage({ params }: PageProps<"/[lang]/projec
         heading={p.closing.heading}
         description={p.closing.description}
         primary={{ href: whatsappHref(p.closing.message), label: p.closing.cta, external: true }}
-        secondary={{ href: `/${lang}/brands`, label: p.closing.secondary }}
+        secondary={{ href: `/${lang}/materials#brands`, label: p.closing.secondary }}
       />
     </PageShell>
   );

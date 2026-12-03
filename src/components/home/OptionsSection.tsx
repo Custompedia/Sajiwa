@@ -20,8 +20,8 @@ type Props = {
 
 /**
  * Port of the reference "…Options" sections: a list of choices on the left
- * (active item in italic), a large photo on the right that wipes to the
- * selected option, round prev/next buttons, a faint giant title and a stat.
+ * (the picked name rolls into italic), a large photo on the right that wipes
+ * to the selected option, frosted round prev/next buttons, a giant title and a stat.
  */
 export function OptionsSection({ id, items, bigTitle, stat, cta, tone = "light" }: Props) {
   const scope = useRef<HTMLElement>(null);
@@ -92,14 +92,14 @@ export function OptionsSection({ id, items, bigTitle, stat, cta, tone = "light" 
     <section ref={scope} id={id} className={`relative ${dark ? "bg-charcoal text-cream" : "bg-cream text-ink"}`}>
       <div className="flex min-h-screen items-stretch max-lg:flex-col">
         {/* list panel */}
-        <div className="opt-panel flex w-[38%] flex-col justify-between px-20 pt-36 pb-16 max-xl:px-12 max-lg:w-full max-lg:pt-28 max-md:px-5">
+        <div className="opt-panel flex w-[42%] flex-col justify-between px-20 pt-36 pb-16 max-xl:px-12 max-lg:w-full max-lg:pt-28 max-md:px-5">
           <ul
-            className="relative flex flex-col gap-1"
+            className="relative flex flex-col"
             onMouseLeave={() => setMarker((m) => (m ? { ...m, on: false } : m))}
           >
             <span
               aria-hidden
-              className={`pointer-events-none absolute top-0 -left-6 w-px transition-[transform,height,opacity] duration-500 ease-(--ease-sajiwa) max-md:-left-3 ${dark ? "bg-terracotta-light" : "bg-terracotta"}`}
+              className={`pointer-events-none absolute top-0 -left-6 w-px transition-[transform,height,opacity] duration-500 ease-(--ease-sajiwa) max-md:-left-3 ${dark ? "bg-cream" : "bg-charcoal"}`}
               style={{ height: marker?.height ?? 0, transform: `translateY(${marker?.top ?? 0}px)`, opacity: marker?.on ? 1 : 0 }}
             />
             {items.map((it, i) => (
@@ -111,16 +111,31 @@ export function OptionsSection({ id, items, bigTitle, stat, cta, tone = "light" 
                   setMarker({ top: li.offsetTop + li.offsetHeight * 0.15, height: li.offsetHeight * 0.7, on: true });
                 }}
               >
-                {/* click (or Enter / Space) only: hovering down the list would start a wipe per row */}
+                {/*
+                  click (or Enter / Space) only: hovering down the list would start a wipe per row.
+                  Picking rolls the name: the upright line slides up and out while the italic copy rises in.
+                */}
                 <button
                   type="button"
                   aria-pressed={i === active}
                   onClick={() => select(i)}
-                  className={`cursor-pointer text-left font-heading text-[2.5rem] leading-[1.15] transition-[color,font-style] duration-500 max-xl:text-[2rem] max-lg:min-h-11 max-md:text-[length:clamp(1.75rem,8vw,2rem)] ${
-                    i === active ? (dark ? "text-cream italic" : "text-charcoal italic") : dark ? "text-taupe-light/70 hover:text-cream" : "text-taupe hover:text-charcoal"
-                  }`}
+                  className="group relative block w-full cursor-pointer overflow-hidden text-left max-lg:min-h-11"
                 >
-                  {it.name}
+                  <span
+                    className={`font-heading text-[length:clamp(2rem,2.9vw,3.5rem)] font-normal tracking-[-0.01em] whitespace-nowrap max-md:text-[length:min(2rem,8vw)] block pt-3 pb-3 leading-none transition-[translate,color] duration-500 ease-(--ease-sajiwa) ${
+                      i === active ? "-translate-y-full" : ""
+                    } ${dark ? "text-taupe group-hover:text-cream" : "text-taupe-dark group-hover:text-charcoal"}`}
+                  >
+                    {it.name}
+                  </span>
+                  <span
+                    aria-hidden
+                    className={`font-heading text-[length:clamp(2rem,2.9vw,3.5rem)] font-normal tracking-[-0.01em] whitespace-nowrap max-md:text-[length:min(2rem,8vw)] absolute top-0 left-0 w-full pt-3 pb-3 leading-none italic transition-[translate] duration-500 ease-(--ease-sajiwa) ${
+                      i === active ? "translate-y-0" : "translate-y-[120%]"
+                    } ${dark ? "text-cream" : "text-charcoal"}`}
+                  >
+                    {it.name}
+                  </span>
                 </button>
               </li>
             ))}
@@ -130,8 +145,8 @@ export function OptionsSection({ id, items, bigTitle, stat, cta, tone = "light" 
 
           <div className={`opt-foot mt-12 flex flex-wrap items-center justify-between gap-6 border-t pt-8 max-md:mt-10 max-md:gap-y-5 ${dark ? "border-cream/15" : "border-taupe/30"}`}>
             <div className="flex items-center gap-3">
-              <span className="font-heading text-[3rem] leading-none">{stat.value}</span>
-              <span className={`small max-w-[6rem] uppercase ${dark ? "text-cream/60" : "text-taupe"}`}>{stat.label}</span>
+              <span className="font-heading text-[length:clamp(2rem,2.9vw,3.5rem)] leading-none">{stat.value}</span>
+              <span className={`small max-w-[6rem] leading-tight ${dark ? "text-taupe" : "text-taupe-dark"}`}>{stat.label}</span>
             </div>
             <PillButton href={cta.href} tone={dark ? "light" : "dark"} external={cta.external}>
               {cta.label}
@@ -140,7 +155,7 @@ export function OptionsSection({ id, items, bigTitle, stat, cta, tone = "light" 
         </div>
 
         {/* media */}
-        <div className="opt-media relative w-[62%] overflow-hidden max-lg:aspect-[4/3] max-lg:w-full">
+        <div className="opt-media relative w-[58%] overflow-hidden max-lg:aspect-[4/3] max-lg:w-full">
           {items.map((it, i) => (
             <div
               key={it.image + i}
@@ -148,7 +163,7 @@ export function OptionsSection({ id, items, bigTitle, stat, cta, tone = "light" 
               className="absolute inset-0"
               style={i === 0 ? { zIndex: 1 } : { visibility: "hidden" }}
             >
-              <Img sizes="(max-width: 1024px) 100vw, 62vw" src={it.image} alt={it.name} loading="lazy" className="h-full w-full object-cover" />
+              <Img sizes="(max-width: 1024px) 100vw, 58vw" src={it.image} alt={it.name} loading="lazy" className="h-full w-full object-cover" />
             </div>
           ))}
           <div className="pointer-events-none absolute inset-0 z-3 bg-linear-to-t from-charcoal/45 via-transparent to-transparent" />
@@ -160,9 +175,9 @@ export function OptionsSection({ id, items, bigTitle, stat, cta, tone = "light" 
                 type="button"
                 aria-label={dir < 0 ? "Previous" : "Next"}
                 onClick={() => select(active + dir)}
-                className="flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-cream/50 bg-charcoal/20 text-cream transition-colors duration-500 hover:bg-cream hover:text-charcoal"
+                className="flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-cream/40 bg-charcoal/35 text-cream backdrop-blur-[0.375rem] transition-colors duration-500 hover:border-cream/70 hover:bg-charcoal/70 max-md:h-11 max-md:w-11"
               >
-                <svg viewBox="0 0 25 10" className={`w-5 ${dir < 0 ? "rotate-180" : ""}`} fill="none" aria-hidden>
+                <svg viewBox="0 0 25 10" className={`w-4 ${dir < 0 ? "rotate-180" : ""}`} fill="none" aria-hidden>
                   <path d="M0.5 5H24.5" stroke="currentColor" strokeLinecap="round" />
                   <path d="M19.5 0.5L24.5 5L19.5 9.5" stroke="currentColor" strokeLinecap="round" strokeLinejoin="bevel" />
                 </svg>

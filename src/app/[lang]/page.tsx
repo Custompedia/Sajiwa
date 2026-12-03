@@ -4,6 +4,7 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
+import { MoodboardButton } from "@/components/moodboard/MoodboardButton";
 import { Hero } from "@/components/home/Hero";
 import { Introduction } from "@/components/home/Introduction";
 import { FeatureSection } from "@/components/home/FeatureSection";
@@ -47,10 +48,10 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   ];
   const showroomImages = [
     "/home/dim/entrance.webp",
-    "/home/dim/atrium-stairs.webp",
+    "/home/showroom/atrium-court.webp",
     "/home/dim/stone-gallery.webp",
     "/home/dim/material-library.webp",
-    "/home/dim/meeting-room.webp",
+    "/home/showroom/meeting-table.webp",
   ];
 
   // Structured data for search engines and maps: who and where the showroom is.
@@ -88,6 +89,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           poster="/home/hero-poster.jpg"
           mobilePoster="/home/hero-poster-m.jpg"
           title={t.hero.title}
+          loadingLabel={t.hero.loading}
         />
         <Introduction lang={lang} t={t.intro} />
 
@@ -124,7 +126,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           kicker={t.materialsFeature.kicker}
           heading={t.materialsFeature.heading}
           description={t.materialsFeature.description}
-          cta={{ href: `/${lang}/brands`, label: t.materialsFeature.cta }}
+          cta={{ href: `/${lang}/materials`, label: t.materialsFeature.cta }}
           flip
         />
         <OptionsSection
@@ -132,7 +134,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           items={t.materialOptions.items.map((it, i) => ({ ...it, image: materialImages[i] }))}
           bigTitle={t.materialOptions.bigTitle}
           stat={t.materialOptions.stat}
-          cta={{ href: `/${lang}/brands`, label: t.materialOptions.cta }}
+          cta={{ href: `/${lang}/materials`, label: t.materialOptions.cta }}
         />
 
         <FeatureSection
@@ -161,8 +163,9 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
         <FeatureSection
           id="Showroom"
-          background="/home/showroom/corridor.webp"
-          card="/home/dim/meeting-room.webp"
+          background="/home/dim/atrium-stairs.webp"
+          backgroundClassName="object-[40%_50%] max-md:top-1/2"
+          card="/home/showroom/consult-corner.webp"
           kicker={t.showroomFeature.kicker}
           heading={t.showroomFeature.heading}
           description={t.showroomFeature.description}
@@ -182,6 +185,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       </main>
       <Footer lang={lang} nav={t.nav} t={t.footer} waMessage={t.whatsapp.message} bookLabel={t.whatsapp.label} />
       <WhatsAppButton label={t.whatsapp.label} message={t.whatsapp.message} />
+      <MoodboardButton lang={lang} label={t.moodboard.button} countLabel={t.moodboard.buttonCount} />
     </>
   );
 }

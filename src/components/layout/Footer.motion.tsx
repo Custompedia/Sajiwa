@@ -1,9 +1,10 @@
 "use client";
 
-import { gsap, SplitText } from "@/lib/gsap";
+import { gsap, SplitText, prefersReducedMotion } from "@/lib/gsap";
 import { scoped } from "@/components/motion/scoped";
 
 export const FooterMotion = scoped(() => {
+  if (prefersReducedMotion()) return;
   const h = SplitText.create(".foot-heading", { type: "words" });
   gsap.from(h.words, {
     opacity: 0, y: "2rem", duration: 0.8, stagger: 0.04, ease: "power2.out",

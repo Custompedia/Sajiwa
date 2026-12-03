@@ -4,15 +4,16 @@ import { WalkthroughMotion } from "./Walkthrough.motion";
 
 type Props = { t: { heading: string; markers: string[] } };
 
-// The showroom journey from the brief: arrival from the garden, the round atrium,
-// then the gallery rooms (Stone Gallery, Wood Room) and the consultation lounge.
+// The showroom journey from the brief: the entrance hall, the round atrium,
+// then the gallery rooms (Stone Gallery, Wood Room) and the glass-walled lounge.
+// One empty interior per room, so the strip reads as the spaces themselves.
 // Index-matched to walkthrough.markers in the dictionaries.
 const STOPS = [
-  "/home/values/exterior.webp",
-  "/home/intro/atrium.webp",
+  "/home/walkthrough/arrival.webp",
+  "/home/walkthrough/atrium.webp",
   "/home/walkthrough/stone-gallery.webp",
-  "/home/materials/shelf.webp",
-  "/home/dim/conversation.webp",
+  "/home/walkthrough/wood-room.webp",
+  "/home/walkthrough/lounge.webp",
 ];
 
 /**
@@ -44,7 +45,7 @@ export function Walkthrough({ t }: Props) {
                 <Img sizes="(max-width: 768px) 90vw, 50vw" src={src} alt={t.markers[i]} loading="lazy" className="h-full w-full object-cover" />
               </div>
               <figcaption className="mt-4 flex items-center gap-3 text-ink max-md:mt-3">
-                <span className="small text-terracotta">0{i + 1}</span>
+                <span className="small text-taupe-dark">0{i + 1}</span>
                 <span className="h-px w-10 bg-taupe" />
                 <span className="detail">{t.markers[i]}</span>
               </figcaption>

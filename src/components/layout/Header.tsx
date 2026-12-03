@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { useLenis } from "@/components/providers/SmoothScroll";
 import { Logogram, Logotype } from "@/components/brand/Logo";
@@ -22,6 +22,7 @@ export function Header({ lang, nav }: Props) {
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
   const pathname = usePathname();
+  const router = useRouter();
   const lenis = useLenis();
 
   useEffect(() => {
@@ -57,6 +58,10 @@ export function Header({ lang, nav }: Props) {
       gsap.fromTo(".menu-foot", { opacity: 0 }, { opacity: 1, duration: 0.6, delay: 0.6 });
     } else {
       lenis.current?.start();
+      // the links are leaving the tab order: a focused one would strand focus in the hidden menu
+      if (document.getElementById("site-menu")?.contains(document.activeElement)) {
+        document.querySelector<HTMLButtonElement>('[aria-controls="site-menu"]')?.focus();
+      }
       gsap.to(".menu-item, .menu-foot", { opacity: 0, duration: 0.25 });
       gsap.to(el, { height: BAR_H, borderRadius: 28, duration: 0.7, delay: 0.1, ease: "power3.inOut" });
     }
@@ -74,7 +79,6 @@ export function Header({ lang, nav }: Props) {
   const links = [
     ["home", `/${lang}`],
     ["about", `/${lang}/about`],
-    ["brands", `/${lang}/brands`],
     ["materials", `/${lang}/materials`],
     ["projects", `/${lang}/projects`],
     ["showroom", `/${lang}/showroom`],
@@ -96,7 +100,7 @@ export function Header({ lang, nav }: Props) {
       >
         <div
           style={{ height: BAR_H, borderRadius: 28 }}
-          className="menu-card relative w-[40rem] max-w-full overflow-hidden border border-cream/12 bg-[#2f2a25]/80 text-cream shadow-[0_10px_40px_-14px_rgba(0,0,0,0.5)] backdrop-blur-md [transform:translateZ(0)]"
+          className="menu-card relative w-[40rem] max-w-full overflow-hidden border border-cream/12 bg-charcoal/80 text-cream shadow-[0_10px_40px_-14px_rgba(0,0,0,0.5)] backdrop-blur-md [transform:translateZ(0)]"
         >
           {/* bar */}
           <div className="grid h-14 grid-cols-[1fr_auto_1fr] items-center pr-2 pl-6 max-md:pl-4">
@@ -111,9 +115,9 @@ export function Header({ lang, nav }: Props) {
                 <span className={`h-px bg-current transition-transform duration-500 ${open ? "translate-y-[3.5px] rotate-45" : ""}`} />
                 <span className={`h-px bg-current transition-transform duration-500 ${open ? "-translate-y-[3.5px] -rotate-45" : ""}`} />
               </span>
-              <span className="max-[380px]:hidden">{open ? nav.close : nav.menu}</span>
+              <span className="max-[380px]:sr-only">{open ? nav.close : nav.menu}</span>
             </button>
-            <Link href={`/${lang}`} aria-label="Sajiwa home" className="flex h-11 items-center px-2 text-taupe-light transition-colors hover:text-cream">
+            <Link href={`/${lang}`} aria-label={nav.homeLabel} className="flex h-11 items-center px-2 text-taupe transition-colors hover:text-cream">
               <Logogram className="h-8 w-auto max-md:h-7" />
             </Link>
             <div className="flex h-10 items-center gap-1 justify-self-end rounded-full border border-cream/30 px-1.5 max-md:h-9">
@@ -121,8 +125,14 @@ export function Header({ lang, nav }: Props) {
                 <Link
                   key={l}
                   href={switchTo(l)}
+                  // the catalogue keeps its filter in the hash (written with replaceState, so read it at click time)
+                  onNavigate={(e) => {
+                    if (!window.location.hash) return;
+                    e.preventDefault();
+                    router.push(switchTo(l) + window.location.hash);
+                  }}
                   className={`small relative flex h-7 min-w-9 items-center justify-center rounded-full px-2 uppercase transition-colors before:absolute before:-inset-y-2 before:inset-x-0 ${
-                    l === lang ? "bg-cream text-charcoal" : "text-cream/70 hover:text-cream"
+                    l === lang ? "bg-cream text-ink focus-visible:outline-cream" : "text-cream/70 hover:text-cream"
                   }`}
                 >
                   {l}
@@ -133,7 +143,7 @@ export function Header({ lang, nav }: Props) {
 
           {/* dropdown card content */}
           <nav id="site-menu" aria-hidden={!open} className="flex flex-col items-center justify-between px-6 pt-6 pb-8">
-            <Logotype className="menu-foot h-6 w-auto text-taupe-light opacity-0" />
+            <Logotype className="menu-foot h-6 w-auto text-taupe opacity-0" />
             <ul className="flex flex-col items-center gap-1">
               {links.map(([key, href]) => {
                 const current = pathname === href || (key !== "home" && pathname.startsWith(href));
@@ -153,7 +163,7 @@ export function Header({ lang, nav }: Props) {
                 );
               })}
             </ul>
-            <p className="menu-foot small text-center text-cream/50 opacity-0">BSB City · Semarang</p>
+            <p className="menu-foot small text-center text-cream/60 opacity-0">BSB City · Semarang</p>
           </nav>
         </div>
       </div>

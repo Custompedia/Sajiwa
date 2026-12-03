@@ -24,6 +24,8 @@ type HeroProps = {
   mobilePoster?: string;
   /** Accessible text of the big title (drawn as the SAJIWA logotype), revealed when the video ends. */
   title: string;
+  /** Accessible name of the loader mark. */
+  loadingLabel: string;
 };
 
 /**
@@ -36,7 +38,7 @@ type HeroProps = {
  * A refresh always replays the intro from the top of the page; coming back
  * through a client-side navigation shows the hero as it was left.
  */
-export function Hero({ src, mobileSrc, poster, mobilePoster, title }: HeroProps) {
+export function Hero({ src, mobileSrc, poster, mobilePoster, title, loadingLabel }: HeroProps) {
   const scope = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const titleWrap = useRef<HTMLDivElement>(null);
@@ -175,7 +177,7 @@ export function Hero({ src, mobileSrc, poster, mobilePoster, title }: HeroProps)
 
       {loading && (
         <div className="loader fixed inset-0 z-1000 flex flex-col items-center justify-center gap-8 bg-cream text-terracotta">
-          <LoaderMark ref={loaderMark} />
+          <LoaderMark ref={loaderMark} label={loadingLabel} />
           <p ref={loaderPercent} className="font-heading text-[1.75rem] leading-none tabular-nums text-taupe-dark">
             0%
           </p>
@@ -212,9 +214,9 @@ function barFill(progress: number, i: number) {
  * along its slant, in step with the percentage. Rendered once at 0%; the
  * hero's counter then sets the clip widths directly (see showProgress).
  */
-function LoaderMark({ ref }: { ref: Ref<SVGSVGElement> }) {
+function LoaderMark({ ref, label }: { ref: Ref<SVGSVGElement>; label: string }) {
   return (
-    <svg ref={ref} viewBox={LOGOGRAM.viewBox} className="h-24 w-auto overflow-visible" aria-label="Loading Sajiwa">
+    <svg ref={ref} viewBox={LOGOGRAM.viewBox} className="h-24 w-auto overflow-visible" aria-label={label}>
       <defs>
         {LOGOGRAM.paths.map((_, i) => (
           <clipPath key={i} id={`ld-${i}`}>

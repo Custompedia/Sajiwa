@@ -28,7 +28,7 @@ export function BrandsClosing({ id, image, kicker, title, text, primary, seconda
       <div className="wrapper relative py-24 max-md:pt-40 max-md:pb-16">
         <p className="bs-fade kicker mb-8 text-cream/80">{kicker}</p>
         <div className="flex items-end justify-between gap-12 max-lg:flex-col max-lg:items-start">
-          <h2 className="bs-title hero w-[66%] text-[length:min(8.5rem,7.6vw)] leading-[0.92] text-cream-light uppercase max-lg:w-full max-lg:text-[length:min(5rem,12vw)]">
+          <h2 className="bs-title hero w-[66%] text-[length:min(8.5rem,7.6vw)] leading-[0.92] text-cream uppercase max-lg:w-full max-lg:text-[length:min(5rem,12vw)]">
             {title}
           </h2>
           <div className="w-[26%] pb-2 max-xl:w-[30%] max-lg:w-full max-lg:max-w-[30rem]">

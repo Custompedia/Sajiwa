@@ -2,6 +2,8 @@ import { NextResponse, type NextRequest } from "next/server";
 import { defaultLocale, locales } from "@/i18n/config";
 import { productIndex } from "@/lib/products";
 
+const BRANDS = new RegExp(`^(?:/(${locales.join("|")}))?/brands/?$`);
+
 function preferredLocale(request: NextRequest) {
   const header = request.headers.get("accept-language") ?? "";
   // "id" for Indonesian browsers, English for everyone else.
@@ -10,6 +12,15 @@ function preferredLocale(request: NextRequest) {
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  // The Brands page was merged into Materials; old links and search results land on its brand index.
+  const brands = pathname.match(BRANDS);
+  if (brands) {
+    request.nextUrl.pathname = `/${brands[1] ?? preferredLocale(request)}/materials`;
+    request.nextUrl.hash = "brands";
+    return NextResponse.redirect(request.nextUrl, 308);
+  }
+
   const hasLocale = locales.some(
     (l) => pathname === `/${l}` || pathname.startsWith(`/${l}/`),
   );

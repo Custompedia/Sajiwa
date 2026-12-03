@@ -9,9 +9,15 @@ type Props = {
   kicker: string;
   heading: string;
   description: string;
-  cta: { href: string; label: string };
+  /** `arrow: "down"` for a link further down the same page (e.g. a catalogue filter, `#stone`). */
+  cta: { href: string; label: string; arrow?: "down" };
   /** Heading on the right (default) or left. */
   flip?: boolean;
+  /**
+   * Extra classes for the background photo, for subjects that sit off-centre: phones show a narrow,
+   * full-height slice, so an object-position only moves it sideways and a `max-md:top-*` moves it down.
+   */
+  backgroundClassName?: string;
 };
 
 /**
@@ -19,14 +25,14 @@ type Props = {
  * Amenities): a full-bleed image wiped in from the left, background and inset
  * card on scroll parallax, a huge uppercase heading and a short paragraph.
  */
-export function FeatureSection({ id, background, card, kicker, heading, description, cta, flip }: Props) {
+export function FeatureSection({ id, background, card, kicker, heading, description, cta, flip, backgroundClassName = "" }: Props) {
   return (
     <FeatureMotion id={id} className="relative z-1">
       <div className="trigger relative flex min-h-screen w-full items-stretch overflow-clip">
         <Img sizes="100vw"
           src={background}
           alt=""
-          className="background absolute top-1/3 h-[calc(100%+20rem)] w-full -translate-y-1/2 object-cover"
+          className={`background absolute top-1/3 h-[calc(100%+20rem)] w-full -translate-y-1/2 object-cover ${backgroundClassName}`}
           loading="lazy"
         />
         <div className="absolute inset-0 bg-charcoal/40" />
@@ -46,7 +52,7 @@ export function FeatureSection({ id, background, card, kicker, heading, descript
             <div className="mt-10 max-lg:mt-8 max-md:mt-7">
               <p className="kicker mb-4 text-cream/75">{kicker}</p>
               <p className="paragraph w-4/5 text-cream/90 max-xl:w-full max-lg:max-w-[32rem]">{description}</p>
-              <PillButton href={cta.href} tone="light" className="mt-8">
+              <PillButton href={cta.href} tone="light" className="mt-8" arrow={cta.arrow}>
                 {cta.label}
               </PillButton>
             </div>
@@ -56,7 +62,7 @@ export function FeatureSection({ id, background, card, kicker, heading, descript
             className={`flex w-2/3 flex-col justify-end py-30 max-lg:w-full max-lg:flex-1 max-lg:items-start max-lg:pt-0 max-lg:pb-16 max-md:pb-12 ${flip ? "items-start" : "items-end"}`}
           >
             <h2
-              className={`hero text-[length:min(10rem,8.5vw)] text-cream-light uppercase max-lg:text-left max-lg:text-[12vw] max-md:text-[13vw] ${flip ? "text-left" : "text-right"}`}
+              className={`hero text-[length:min(10rem,8.5vw)] text-cream uppercase max-lg:text-left max-lg:text-[12vw] max-md:text-[13vw] ${flip ? "text-left" : "text-right"}`}
             >
               {heading}
             </h2>

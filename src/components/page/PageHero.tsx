@@ -36,7 +36,7 @@ export function PageHero({ image, position, kicker, title, description, cta, sha
 
       <div className="ph-content invisible wrapper relative z-1 flex h-full flex-col justify-end pb-16 max-lg:pb-24 max-md:pb-22">
         {kicker && <p className="ph-kicker kicker mb-6 text-cream/80">{kicker}</p>}
-        <h1 className="ph-title hero max-w-[14ch] text-[length:clamp(3rem,10vw,11rem)] text-cream-light uppercase max-md:text-[length:clamp(2.75rem,13vw,3.75rem)]">
+        <h1 className="ph-title hero max-w-[14ch] text-[length:clamp(3rem,10vw,11rem)] text-cream uppercase max-md:text-[length:clamp(2.75rem,13vw,3.75rem)]">
           {title}
         </h1>
         {(description || cta) && (

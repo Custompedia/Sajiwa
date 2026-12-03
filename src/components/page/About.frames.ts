@@ -1,6 +1,6 @@
 /*
  * The slanted SAJIWA frames as CSS clip-paths (same corners as FRAME1/FRAME2 in
- * home/Introduction.shapes and mask-slant-a.svg, in percent), so the photos can
+ * home/Introduction.shapes, in percent), so the photos can
  * stay responsive <Img> elements. `from` is the collapsed start of the reveal
  * (every corner on the bottom edge), `a` the resting shape, `b` the shape the
  * frame leans into while it scrolls past. Same point count, so GSAP tweens them.

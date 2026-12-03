@@ -135,10 +135,10 @@ export function LocationMap({ kicker, heading, description, cta, places, siteLab
     >
       <div className="wrapper relative z-10 min-[1121px]:pointer-events-none">
         <div className="min-[1121px]:pointer-events-auto min-[1121px]:max-w-[34vw]">
-          <p className="kicker text-taupe-dark">{kicker}</p>
+          <p className="kicker text-terracotta">{kicker}</p>
           {heading && <h2 className="heading-2 mt-6 text-balance text-charcoal max-md:mt-4">{heading}</h2>}
           {description && (
-            <p className="paragraph mt-6 max-w-[28rem] leading-[1.7] text-pretty text-taupe-dark max-[1120px]:max-w-[34rem] max-md:mt-4">
+            <p className="paragraph mt-6 max-w-[28rem] leading-[1.7] text-pretty text-ink/65 max-[1120px]:max-w-[34rem] max-md:mt-4">
               {description}
             </p>
           )}
@@ -243,7 +243,7 @@ export function PlacePin({
             active ? "scale-100" : "scale-0"
           }`}
         >
-          <div className="relative aspect-4/3 overflow-hidden rounded-xl bg-cream-dark shadow-[0_10px_30px_-12px_rgb(44_44_44/0.45)]">
+          <div className="relative aspect-4/3 overflow-hidden rounded-xl bg-cream-dark shadow-[0_10px_30px_-12px_rgb(0_0_0/0.45)]">
             <Img src={image} alt={name} sizes="176px" className="absolute inset-0 h-full w-full object-cover" />
           </div>
         </div>
@@ -258,7 +258,7 @@ export function PlacePin({
         className="pointer-events-auto absolute top-0 left-0 flex -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center"
       >
         <span
-          className={`grid size-6 place-items-center rounded-full border shadow-[0_2px_8px_-2px_rgb(44_44_44/0.35)] transition-[scale,background-color,border-color,color] duration-500 ease-(--ease-sajiwa) motion-reduce:transition-none ${
+          className={`grid size-6 place-items-center rounded-full border shadow-[0_2px_8px_-2px_rgb(0_0_0/0.35)] transition-[scale,background-color,border-color,color] duration-500 ease-(--ease-sajiwa) motion-reduce:transition-none ${
             active ? "scale-130 border-charcoal bg-charcoal text-cream" : "border-taupe/50 bg-cream text-taupe-dark"
           }`}
         >
@@ -272,7 +272,7 @@ export function PlacePin({
             : labelSide === "bottom"
               ? "top-4 left-0 -translate-x-1/2"
               : "top-0 left-4.5 -translate-y-1/2"
-        } font-body text-[0.6875rem] font-medium tracking-[0.18em] whitespace-nowrap uppercase transition-colors duration-500 [text-shadow:0_0_6px_#f4eee6,0_0_2px_#f4eee6] ${
+        } font-body text-[0.6875rem] font-medium tracking-[0.18em] whitespace-nowrap uppercase transition-colors duration-500 [text-shadow:0_0_6px_var(--color-cream),0_0_2px_var(--color-cream)] ${
           active ? "text-charcoal" : "text-taupe-dark"
         }`}
       >
@@ -300,7 +300,7 @@ export function SitePin({ label, image, active, onActive, dot }: PinProps & { la
               active ? "scale-100" : "scale-0"
             }`}
           >
-            <div className="relative aspect-4/3 overflow-hidden rounded-xl bg-cream-dark shadow-[0_10px_30px_-12px_rgb(44_44_44/0.45)]">
+            <div className="relative aspect-4/3 overflow-hidden rounded-xl bg-cream-dark shadow-[0_10px_30px_-12px_rgb(0_0_0/0.45)]">
               <Img src={image} alt={label} sizes="192px" className="absolute inset-0 h-full w-full object-cover" />
             </div>
           </div>
@@ -312,7 +312,7 @@ export function SitePin({ label, image, active, onActive, dot }: PinProps & { la
           onMouseEnter={() => onActive(true)}
           onMouseLeave={() => onActive(false)}
           onClick={() => onActive(!active)}
-          className={`pointer-events-auto relative flex cursor-pointer items-center gap-2 rounded-full bg-terracotta before:absolute before:-inset-y-2 before:-inset-x-1 py-1.5 pr-3.5 pl-2.5 text-cream shadow-[0_8px_20px_-8px_rgb(159_87_56/0.7)] transition-transform duration-500 ease-(--ease-sajiwa) motion-reduce:transition-none ${
+          className={`pointer-events-auto relative flex cursor-pointer items-center gap-2 rounded-full bg-terracotta before:absolute before:-inset-y-2 before:-inset-x-1 py-1.5 pr-3.5 pl-2.5 text-cream focus-visible:outline-terracotta shadow-[0_8px_20px_-8px_rgb(159_87_56/0.7)] transition-transform duration-500 ease-(--ease-sajiwa) motion-reduce:transition-none ${
             active ? "scale-110" : ""
           }`}
         >
@@ -359,7 +359,7 @@ function TapPin({
         className="absolute top-0 left-0 grid size-11 -translate-x-1/2 -translate-y-1/2 cursor-pointer place-items-center"
       >
         <span
-          className={`grid size-7 place-items-center rounded-full border shadow-[0_2px_8px_-2px_rgb(44_44_44/0.35)] transition-[scale,background-color,border-color,color] duration-500 ease-(--ease-sajiwa) motion-reduce:transition-none ${
+          className={`grid size-7 place-items-center rounded-full border shadow-[0_2px_8px_-2px_rgb(0_0_0/0.35)] transition-[scale,background-color,border-color,color] duration-500 ease-(--ease-sajiwa) motion-reduce:transition-none ${
             active ? "scale-115 border-charcoal bg-charcoal text-cream" : "border-taupe/50 bg-cream text-taupe-dark"
           }`}
         >
@@ -368,7 +368,7 @@ function TapPin({
       </button>
       <span
         aria-hidden
-        className={`pointer-events-none absolute rounded-full bg-cream px-2.5 py-1 font-body text-[0.625rem] font-semibold tracking-[0.14em] whitespace-nowrap text-charcoal uppercase shadow-[0_6px_18px_-8px_rgb(44_44_44/0.45)] transition-[opacity,scale] duration-400 ease-(--ease-sajiwa) motion-reduce:transition-none ${
+        className={`pointer-events-none absolute rounded-full bg-cream px-2.5 py-1 font-body text-[0.625rem] font-semibold tracking-[0.14em] whitespace-nowrap text-charcoal uppercase shadow-[0_6px_18px_-8px_rgb(0_0_0/0.45)] transition-[opacity,scale] duration-400 ease-(--ease-sajiwa) motion-reduce:transition-none ${
           labelSide === "left"
             ? "top-0 right-5 origin-right -translate-y-1/2"
             : labelSide === "bottom"

@@ -13,7 +13,7 @@ import { ShowroomVisit } from "@/components/page/ShowroomVisit";
 
 /*
  * The rooms, index-matched to pages.showroom.rooms.items (photo i ↔ alts[i]).
- * Photos: Drive "Showroom Sajiwa"; each room lists only the products that can
+ * Photos: Drive "Showroom Sajiwa" and "FOTO"; each room lists only the products that can
  * be seen in its own photos. Slugs are product page URLs: /<lang>/materials/<slug>.
  */
 const ROOMS: { photos: [string, string?][]; products: string[] }[] = [
@@ -33,14 +33,15 @@ const ROOMS: { photos: [string, string?][]; products: string[] }[] = [
     products: ["rust-veined-stone-slab", "wave-patterned-stone-slab", "stone-veneer-rack"],
   },
   {
-    // IMG_6634, IMG_6624, IMG_6625
-    photos: [["wood-meeting", "50% 70%"], ["wood-media-wall"], ["wood-shelf"]],
-    products: ["red-stone-table-top", "timber-media-wall", "perforated-timber-wall-panel"],
+    // DIM07121, DIM07083, IMG_6691. The red stone table (IMG_6634) is in the
+    // meeting room, which has no entry in this list.
+    photos: [["wood-doors"], ["wood-court"], ["products/oak-doors"]],
+    products: ["full-height-timber-doors"],
   },
   {
-    // IMG_6704, IMG_6703, IMG_6587
-    photos: [["lounge-counter", "50% 70%"], ["lounge-table"], ["lounge-fern", "30% 50%"]],
-    products: ["black-framed-glass-partition"],
+    // IMG_6704, IMG_6703, IMG_6587, IMG_6624, IMG_6625 (the media wall is in the glass-walled sofa room)
+    photos: [["lounge-counter", "50% 70%"], ["lounge-table"], ["lounge-fern", "30% 50%"], ["wood-media-wall"], ["wood-shelf"]],
+    products: ["black-framed-glass-partition", "timber-media-wall", "perforated-timber-wall-panel"],
   },
 ];
 

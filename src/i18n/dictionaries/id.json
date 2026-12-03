@@ -6,31 +6,33 @@
   "nav": {
     "home": "Beranda",
     "about": "Tentang",
-    "brands": "Brand",
-    "materials": "Material",
+    "materials": "Brand & Material",
     "projects": "Proyek",
     "showroom": "Showroom",
     "events": "Talks & Events",
     "menu": "Menu",
-    "close": "Tutup"
+    "close": "Tutup",
+    "homeLabel": "Beranda Sajiwa"
   },
   "hero": {
-    "title": "Sajiwa"
+    "title": "Sajiwa",
+    "loading": "Memuat Sajiwa"
   },
   "intro": {
-    "kicker": "Satu Jiwa",
-    "heading1": "Sajiwa berarti satu jiwa. Tiga pendiri, satu keyakinan: setiap ruang layak mendapat material yang dipilih dengan sepenuh hati.",
+    "kicker": "Satu Hati",
+    "heading1": "Sajiwa berarti satu hati. Tiga pendiri, satu keyakinan: setiap ruang layak mendapat material yang dipilih dengan sepenuh hati.",
     "heading2": "Logo kami digambar dari garis-garis gedung kami, sebuah ikon arsitektur yang berdiri di Semarang.",
     "heading3": "Curated for Perfection",
     "paragraph": "Dari ubin artisan hingga aluminium presisi, setiap koleksi dipilih dengan teliti, lalu kami dampingi dari diskusi dan shop drawing hingga instalasi dan layanan purna jual.",
-    "cta": "Kenali Sajiwa"
+    "cta": "Kenali Sajiwa",
+    "cta2": "Jelajahi gedung"
   },
   "brandList": {
     "kicker": "Brand Kami",
-    "heading": "Rumah kurasi para pembuat",
+    "heading": "Rumah kurasi para *pembuat*",
     "description": "Setiap brand di sini dipilih langsung oleh tim kami dari tampilan materialnya, rasanya, dan caranya menua, lalu dihadirkan di galeri kami di BSB City, tempat setiap permukaan bisa dilihat dan disentuh.",
-    "cta": "Minta e-katalog",
     "message": "Halo Sajiwa, saya ingin meminta e-katalog.",
+    "onDisplay": "Dipajang di SAJIWA",
     "itemCta": "Minta e-katalog",
     "itemMessage": "Halo Sajiwa, saya ingin meminta e-katalog {brand}.",
     "items": [
@@ -85,53 +87,30 @@
     ]
   },
   "materials": {
-    "kicker": "Material",
-    "cta": "Minta e-katalog",
     "items": [
       {
-        "name": "Batu & Granit",
-        "text": [
-          "Slab berformat besar dengan urat yang tenang, dari batu alam dan batu translusen hingga sintered stone.",
-          "Lihat langsung dalam tinggi penuh di galeri batu kami."
-        ]
+        "name": "Batu & Granit"
       },
       {
-        "name": "Kayu",
-        "text": [
-          "Serat hangat dalam kayu solid, engineered, dan komposit, untuk fasad, plafon, dinding, decking, dan struktur.",
-          "Setiap papan bisa dipegang, dibandingkan, dan dipadukan dengan palet Anda."
-        ]
+        "name": "Kayu"
       },
       {
-        "name": "Aluminium",
-        "text": [
-          "Kusen presisi untuk jendela, pintu, kitchen, dan partisi.",
-          "Buka dan tutup sendiri sistemnya sebelum Anda memutuskan."
-        ]
+        "name": "Aluminium"
       },
       {
-        "name": "Ubin & Terrazzo",
-        "text": [
-          "Tegel semen dan terrazzo dengan kedalaman dan tekstur, dibuat untuk dihuni.",
-          "Bandingkan warna dan motifnya berdampingan bersama tim kami."
-        ]
+        "name": "Ubin & Terrazzo"
       },
       {
-        "name": "Kamar Mandi & Air",
-        "text": [
-          "Pemanas air dan fixture yang dipilih agar tenang di ruang yang sudah jadi.",
-          "Tanyakan kepada tim kami model yang sesuai dengan kebutuhan air di rumah Anda."
-        ]
+        "name": "Kamar Mandi & Air"
+      },
+      {
+        "name": "Dinding & finishing"
       }
     ]
   },
   "products": {
-    "title": "Dipamerkan",
-    "filterLabel": "Saring menurut material",
-    "all": "Semua",
     "count": "{n} produk",
     "countOne": "1 produk",
-    "cta": "Tanyakan produk ini",
     "message": "Halo Sajiwa, saya ingin tahu lebih lanjut tentang {product} di showroom Anda.",
     "ask": "Tanya via WhatsApp",
     "sample": "Minta sampel",
@@ -139,106 +118,493 @@
     "visit": "Jadwalkan kunjungan",
     "visitMessage": "Halo Sajiwa, saya ingin menjadwalkan kunjungan untuk melihat {product}.",
     "breadcrumb": "Navigasi halaman",
-    "specs": "Spesifikasi",
     "specLabels": {
       "finish": "Finishing",
       "size": "Ukuran",
       "variants": "Varian",
       "technical": "Teknis"
     },
-    "listen": "Dengarkan kisahnya",
-    "pause": "Jeda kisahnya",
+    "listen": "Dengarkan ceritanya",
+    "play": "Putar cerita {product}",
+    "pause": "Jeda ceritanya",
+    "seek": "Posisi cerita",
+    "timeOf": "{elapsed} dari {total}",
+    "unavailable": "Narasi tidak tersedia di browser ini",
+    "speed": "Kecepatan {rate}, ubah kecepatan",
+    "voice": "Pilih suara",
+    "noVoice": "Tidak ada suara bahasa Indonesia di browser ini",
     "gallery": "Foto {n} dari {total}",
+    "enlarge": "Lihat foto {n} lebih besar",
+    "galleryLabel": "Foto {product}",
+    "close": "Tutup",
+    "prev": "Foto sebelumnya",
+    "next": "Foto berikutnya",
+    "onRequest": "Finishing, ukuran, dan detail teknis tersedia atas permintaan. Tanyakan kepada kami, kami kirim lewat WhatsApp.",
+    "save": "Simpan ke moodboard",
+    "saved": "Tersimpan di moodboard",
+    "savedStatus": "Tersimpan. Moodboard Anda kini berisi {count}.",
+    "removedStatus": "Dihapus dari moodboard Anda.",
+    "viewMoodboard": "Lihat moodboard",
+    "saveCard": "Simpan {product} ke moodboard Anda",
+    "unsaveCard": "Hapus {product} dari moodboard Anda",
     "related": "Lainnya di {family}",
+    "relatedMixed": "Lainnya dari *showroom*",
     "back": "Kembali ke katalog",
     "items": [
       {
         "name": "Lembaran batu berurat karat",
         "text": "Lembaran setinggi ruang dengan urat karat, emas, dan abu-abu, berdiri tegak agar polanya terbaca seperti kelak di dinding.",
-        "alt": "Lembaran batu setinggi ruang dengan urat karat, emas, dan abu-abu"
+        "alt": "Lembaran batu setinggi ruang berurat karat, emas, dan abu-abu di samping lembaran yang lebih pucat",
+        "story": [
+          "Lembaran ini berdiri setinggi aslinya, sehingga Anda melihatnya hampir seperti saat sudah terpasang di dinding. Warna karat, oker, dan emas menyebar di atas dasar abu-abu yang sejuk, membentuk bidang lembut menyerupai awan, dengan tekstur berlapis halus yang menangkap cahaya. Di sampingnya, lembaran pucat berwarna pasir dan abu-abu perak membuat kehangatannya semakin menonjol.",
+          "Batu dengan corak sehidup ini biasanya diberi ruang untuk tampil: dinding aksen di ruang keluarga, dinding di belakang tempat tidur, atau kamar mandi tempat satu bidang lebar menggantikan banyak ubin kecil. Karena tak ada dua lembaran yang bercorak sama, batu yang Anda pilih akan menjadi pusat ruangan, menghadirkan kehangatan dan kedalaman yang tak dimiliki permukaan polos.",
+          "Di SAJIWA, lembaran ini berdiri di galeri batu, di antara deretan lembaran tegak yang disinari cahaya alami. Mundurlah sejenak untuk membaca coraknya secara utuh, lalu mendekatlah untuk melihat warnanya berubah mengikuti cahaya. Tim kami siap membantu Anda membandingkannya dengan lembaran di sekitarnya dan membicarakan penerapannya dalam proyek Anda."
+        ]
       },
       {
         "name": "Lembaran batu bermotif gelombang",
         "text": "Batu abu-abu kecokelatan dengan guratan gelap yang mengalir, tampil setinggi aslinya di ujung galeri batu tempat cahaya alami jatuh.",
-        "alt": "Lembaran batu abu-abu kecokelatan setinggi ruang dengan guratan gelap mengalir"
+        "alt": "Lembaran batu abu-abu kecokelatan setinggi ruang dengan guratan gelap mengalir",
+        "story": [
+          "Di sini batu seolah bergerak. Guratan gelap mengalir melintasi dasar abu-abu kecokelatan, berlapis seperti air yang mengalir di atas pasir, dan nada hangatnya semakin dalam di bagian yang tersentuh cahaya. Ditampilkan setinggi aslinya, lembaran ini memungkinkan Anda mengikuti setiap guratan dari tepi ke tepi, seperti saat kelak terpasang di dinding.",
+          "Lembaran dengan corak berarah kuat sering dipilih untuk dinding panjang, dinding tangga, dan lantai yang luas, tempat alurnya dapat menuntun pandangan melintasi ruang. Saat dipasang berdampingan, guratannya dapat diselaraskan agar corak mengalir dari satu lembar ke lembar berikutnya. Hasilnya tenang dan membumi, dengan tekstur yang lebih mengingatkan pada bentang alam daripada sebuah pola.",
+          "Anda akan menemukannya di ujung galeri batu SAJIWA, tempat cahaya alami jatuh di permukaannya. Rasakan guratannya dengan tangan dan perhatikan warnanya berubah saat Anda bergerak. Jika corak ini menarik hati Anda, tanyakan kepada tim kami bagaimana ia dapat disusun di dinding atau lantai rumah Anda."
+        ]
       },
       {
         "name": "Meja berlapis batu merah",
         "text": "Meja rapat panjang berlapis batu merah tua berurat putih, di bawah dinding dan plafon kayu. Duduk di sana dan lihat batunya dari dekat.",
-        "alt": "Meja rapat panjang berlapis batu merah berurat putih"
+        "alt": "Meja rapat panjang berlapis batu merah berurat putih",
+        "galleryAlt": [
+          "Meja rapat batu merah dengan kursi hitam, berlatar dinding panel kayu",
+          "Meja rapat utuh dari samping, di bawah plafon kayu yang menjorok"
+        ],
+        "story": [
+          "Sebuah meja rapat panjang berlapis batu merah tua yang dijalin urat putih halus. Merahnya bergradasi dari warna anggur hingga nyaris hitam, sementara garis putihnya melintas seperti embun beku di atas kaca, sehingga permukaannya seolah berubah saat Anda menyusuri panjangnya. Meja ini bertumpu pada kaki yang kokoh, dikelilingi kursi hitam, di bawah plafon kayu yang hangat.",
+          "Batu adalah pilihan alami untuk meja yang digunakan setiap hari. Permukaannya sejuk saat disentuh, warnanya terjaga, dan satu bidang panjang memberi meja makan atau meja rapat kehadiran yang kuat. Batu merah seperti ini menjadi pusat perhatian ruangan, dan sangat serasi dipadukan dengan kayu yang hangat, kuningan, serta kulit berwarna gelap.",
+          "Di SAJIWA, meja ini mengisi ruang rapat kami, tempat klien duduk merencanakan proyek mereka. Silakan duduk dan amati batunya dari dekat, dari kedalaman warna merahnya hingga detail setiap urat. Inilah tempat yang tepat untuk berbincang dengan tim kami tentang batu untuk meja makan, meja dapur, atau meja kerja Anda."
+        ]
       },
       {
         "name": "Rak veneer batu",
-        "text": "Lembaran batu tipis bernuansa tembaga dan batu sabak, dipasang miring di rak bercahaya agar teksturnya bisa dibandingkan berdampingan.",
+        "text": "Lembaran batu tipis bernuansa tembaga dan batu sabak, dipasang miring di rak bercahaya agar teksturnya bisa dibandingkan berdampingan. Angkat salah satunya untuk melihat dari dekat.",
         "alt": "Lembaran batu tipis dipasang miring di rak bercahaya",
-        "galleryAlt": ["Lembaran batu tipis abu-abu, tembaga, dan slate yang disusun miring di rak berlampu"]
+        "galleryAlt": ["Lembaran batu tipis abu-abu, tembaga, dan slate yang disusun miring di rak berlampu"],
+        "story": [
+          "Lembaran batu tipis bersandar miring di sepanjang deretan rak berlampu, masing-masing menangkap cahaya dengan caranya sendiri. Ada yang berkilau tembaga dan perunggu, ada pula yang abu-abu perak atau sabak gelap, dan permukaannya bergelombang dengan tekstur alami batu yang terbelah. Disusun berdampingan seperti ini, perbedaan di antara mereka mudah terlihat.",
+          "Veneer batu adalah lapisan tipis batu asli, cukup ringan dan sering kali cukup lentur untuk dipasang di tempat yang tak bisa dijangkau lembaran tebal: plafon, dinding lengkung, pintu kabinet, atau panel aksen. Tekstur dan warna batuannya tetap terjaga, sehingga ruang mendapatkan karakter batu tanpa bobot dan ketebalan lembaran utuh.",
+          "Di SAJIWA, rak ini memungkinkan Anda membandingkan setiap lembaran dalam sekali pandang, di bawah cahaya hangat yang menonjolkan setiap guratan. Lihatlah rak dari samping untuk melihat tekstur yang timbul, lalu tunjukkan nuansa yang Anda sukai. Tim kami akan menjelaskan setiap lembaran dan bagaimana veneer dapat diterapkan dalam proyek Anda."
+        ]
       },
       {
         "name": "Dinding batu hitam keemasan",
         "text": "Batu gelap berurat emas melapisi dinding masuk di belakang tulisan SAJIWA, tampil setinggi aslinya di bawah cahaya alami.",
         "alt": "Dinding batu hitam berurat emas di belakang huruf SAJIWA",
-        "galleryAlt": ["Huruf SAJIWA di dinding batu hitam berurat emas, di samping kaca pintu masuk"]
+        "galleryAlt": [
+          "Huruf SAJIWA di dinding batu hitam berurat emas, di samping kaca pintu masuk",
+          "Dinding batu hitam keemasan dilihat dari seberang pintu masuk, dengan tulisan SAJIWA",
+          "Batu hitam keemasan yang sama di dinding luar, di samping taman"
+        ],
+        "story": [
+          "Batu gelap yang hampir berwarna arang ini dialiri urat emas dan kuning tua yang bercabang dan menyebar di permukaannya bagai kilat. Batu ini melapisi dinding di belakang tulisan SAJIWA di pintu masuk, setinggi ruang, dan batu yang sama membalut dasar bangunan di luar, di samping taman.",
+          "Batu gelap dengan urat yang tegas sering dipakai di tempat yang perlu memberi kesan pertama: ruang masuk, dinding resepsionis, sekeliling perapian, atau bagian dasar fasad. Warna dasarnya yang dalam memberi kesan kokoh dan tenang, sementara urat emasnya menghadirkan kehangatan, sehingga hasilnya berani sekaligus anggun.",
+          "Inilah batu pertama yang dilihat sebagian besar tamu di SAJIWA, jadi luangkan waktu sejenak sebelum melangkah lebih jauh. Perhatikan bagaimana uratnya menangkap cahaya dari kaca pintu masuk, lalu keluarlah untuk melihat batu yang sama di udara terbuka. Tim kami dengan senang hati membahas penggunaannya untuk pintu masuk rumah Anda."
+        ]
       },
       {
         "name": "Rak batu merah",
-        "text": "Rak kayu di antara kolom batu merah berurat yang menyala dari dalam, dengan baki dan kotak batu kecil di meja bawahnya.",
-        "alt": "Rak kayu di antara kolom batu merah berurat yang menyala"
+        "text": "Rak kayu yang ditopang balok batu merah tua berurat putih, masing-masing disinari lampu strip di bawah rak di atasnya, di atas meja kayu.",
+        "alt": "Rak kayu yang ditopang balok batu merah berurat putih yang disinari lampu",
+        "galleryAlt": ["Rak batu merah di atas meja kayu, dengan bangku batu panjang di sepanjang dinding"],
+        "story": [
+          "Rak kayu terbuka tersusun bertingkat di dinding, ditopang balok tegak dari batu merah tua berurat putih halus. Lampu strip yang hangat menyala di bawah setiap rak, sehingga batu tampak bercahaya dari atas dan uratnya menonjol di depan dinding yang lebih gelap. Di bawahnya ada meja kayu, dengan bangku batu panjang menyusuri dinding.",
+          "Memadukan batu dan kayu adalah salah satu cara tertua untuk menghadirkan kehangatan sekaligus bobot dalam ruangan. Dalam potongan kecil, sebagai penopang, alas, atau ujung rak, batu yang berkarakter memberi kesan mewah tanpa membuat ruang terasa penuh. Gagasan ini sama indahnya di ruang kerja, lemari pajang ruang keluarga, maupun ruang ganti.",
+          "Di SAJIWA, rak ini berada di sudut tenang dekat halaman dalam, ditata dengan beberapa benda pilihan dan bunga segar. Perhatikan bagaimana cahaya jatuh di setiap balok, dan bagaimana warna merahnya berubah di samping kayu. Jika Anda menginginkan furnitur serupa, tim kami dapat membantu memilih batu dan kayunya sekaligus."
+        ]
+      },
+      {
+        "name": "Display panel batu sinter",
+        "text": "Panel besar bermotif batu tergantung berjajar di rak tinggi, masing-masing dengan label Titanium berisi nama, finishing, dan ukurannya. Panel terdepan, Brece Naturale, berwarna krem dengan urat karat dan cokelat.",
+        "alt": "Panel batu sinter besar di rak tinggi, yang terdepan krem dengan urat karat dan cokelat",
+        "galleryAlt": ["Panel batu sinter tergantung di rak tingginya di atas lantai yang ditinggikan"],
+        "specs": {
+          "finish": "Matt (R10), pada label Brece Naturale dan Belgium",
+          "size": "120 × 240, sesuai yang tercetak di label",
+          "variants": "Brece Naturale, Belgium, dan Ardesia termasuk panel di rak ini"
+        },
+        "story": [
+          "Panel-panel besar tergantung berjajar di rak tinggi di atas lantai hitam yang ditinggikan, masing-masing dengan label Titanium yang mencantumkan nama, finishing, dan ukurannya. Panel terdepan, Brece Naturale, berwarna krem dengan urat diagonal tegas berwarna karat dan cokelat. Di belakangnya tersusun permukaan yang lebih tenang dalam warna putih dan abu-abu lembut, di antaranya Belgium dan Ardesia.",
+          "Batu sinter dibuat dengan memadatkan mineral alami di bawah tekanan besar, lalu membakarnya pada suhu yang sangat tinggi. Hasilnya adalah permukaan yang padat dan keras dalam format besar dengan sedikit sambungan, cocok untuk lantai, dinding, meja dapur, bahkan fasad. Material ini dapat menghadirkan tampilan marmer, batu sabak, atau beton, sekaligus mudah dibersihkan dan dirawat.",
+          "Di SAJIWA, rak ini bekerja layaknya katalog besar yang bisa Anda jelajahi. Susuri raknya, bandingkan panel dalam ukuran sebenarnya, dan baca labelnya untuk mencatat pilihan Anda. Koleksi ini berasal dari Titanium Rejuvenate, dan tim kami dapat menyiapkan sampel atau sesi konsultasi untuk mencocokkan panel dengan proyek Anda."
+        ]
+      },
+      {
+        "name": "Lembaran batu bernuansa tembaga",
+        "text": "Lembaran batu abu-abu setinggi ruang dengan kilau warna tembaga di permukaannya yang kasar dan terbelah, berdiri tegak di galeri batu.",
+        "alt": "Lembaran batu abu-abu setinggi ruang berkilau tembaga di samping lembaran gelap berurat",
+        "story": [
+          "Sekilas lembaran ini tampak abu-abu, tetapi saat Anda mendekat, kilau tembaga menyebar di permukaannya, berkumpul dalam bidang-bidang hangat di atas permukaan yang kasar dan terbelah. Teksturnya terbuka dan berbutir, hampir seperti pasir yang dipadatkan menjadi batu. Di sampingnya berdiri lembaran yang lebih gelap bergaris putih, yang membuat kilaunya terasa semakin hangat.",
+          "Batu bertekstur dengan kehangatan metalik cocok untuk ruang yang ingin berkarakter tanpa kilap berlebih: dinding aksen, teras beratap, dinding kamar mandi, atau sisi depan meja dapur. Permukaannya yang tidak rata bermain dengan cahaya sepanjang hari, lembut di pagi hari dan berpendar di bawah lampu malam, sehingga dindingnya tak pernah tampak sama.",
+          "Lembaran ini berdiri tegak di galeri batu SAJIWA, tempat Anda dapat melihatnya setinggi aslinya. Sentuh permukaannya untuk merasakan tekstur yang terbelah, lalu bergeserlah ke samping untuk melihat nuansa tembaganya muncul dan memudar. Tim kami dapat membantu Anda membandingkannya dengan batu bertekstur lain yang dipajang."
+        ]
+      },
+      {
+        "name": "Monolit batu berdiri",
+        "text": "Sebongkah batu tinggi bertepi kasar bernuansa karat, hijau, dan abu-abu berdiri di atas alas hitam dekat jendela, di samping pemanas air.",
+        "alt": "Batu tinggi bertepi kasar bernuansa karat, hijau, dan abu-abu di atas alas hitam dekat jendela",
+        "galleryAlt": ["Rak pemanas air di dekat jendela, dengan permukaan monolit berwarna karat dan hijau dari dekat di kanan"],
+        "story": [
+          "Sebongkah batu tinggi bertepi kasar menjulang dari alas hitam yang rendah, berdiri tegak layaknya sebuah patung. Permukaannya memadukan warna karat, hijau lumut, abu-abu, dan emas dalam lapisan yang berpusar, dialiri urat yang lebih gelap. Cahaya dari jendela panjang di sampingnya menonjolkan setiap guratan, dan tepinya dibiarkan mentah sehingga kedalaman batunya terlihat.",
+          "Batu yang ditampilkan sebagai objek, bukan sekadar permukaan, mengingatkan kita betapa kuat karakter satu bongkah batu. Lembaran seperti ini dapat menjadi elemen mandiri di lobi atau taman, penyekat ruang yang artistik, atau inspirasi untuk dinding dari batu yang sama. Warnanya menghadirkan suasana alam ke dalam ruang, dan tepinya yang mentah memberi sentuhan alami yang jujur.",
+          "Di SAJIWA, monolit ini berdiri di dekat jendela, di samping rak pemanas air, di atas lantai terrazzo yang dipoles. Kelilingilah dan amati batunya dari segala sisi, termasuk tepinya yang mentah. Jika warnanya memikat Anda, tim kami dapat menunjukkan batu-batu serupa dan membahas penggunaannya dalam skala yang lebih besar."
+        ]
+      },
+      {
+        "name": "Pelapis dinding batu sabak biru keabuan",
+        "text": "Batu sabak biru keabuan berbintik emas dengan permukaan berlapis dan terbelah, melapisi dinding dan kolom di pintu masuk serta sepanjang jalur taman.",
+        "alt": "Dinding berlapis batu sabak biru keabuan di sepanjang jalur taman",
+        "galleryAlt": ["Batu sabak biru keabuan di dinding sekitar pintu berbingkai hitam di pintu masuk"],
+        "story": [
+          "Batu sabak biru keabuan melapisi dinding dan kolom di pintu masuk serta di sepanjang jalur taman, dalam panel besar dengan permukaan yang terbelah dan berlapis. Perhatikan lebih dekat, dan Anda akan menemukan bintik emas dan karat yang lembut di sela lapisannya. Di samping tanaman tropis yang rimbun, batu yang sejuk ini tampak hampir seperti air, tenang dan teduh.",
+          "Batu sabak secara alami terbelah menjadi lapisan tipis, yang memberinya tekstur khas dan menjadikannya pilihan klasik untuk melapisi dinding, baik di dalam maupun di luar ruangan. Batu ini cocok untuk fasad, dinding pintu masuk, dinding taman, dan kamar mandi, tempat permukaannya yang doff dan bertekstur menghadirkan kedalaman tanpa silau. Warnanya yang sejuk serasi dengan kayu, logam hitam, dan tanaman hijau.",
+          "Anda bertemu batu sabak ini saat tiba di SAJIWA, di sekitar pintu masuk berbingkai hitam dan di sepanjang jalur taman. Usapkan jari di lapisannya dan carilah semburat emas di permukaannya. Jika Anda sedang merencanakan fasad atau dinding taman, tim kami siap membahas berbagai pilihannya bersama Anda."
+        ]
+      },
+      {
+        "name": "Pelapis fasad batu abu-abu",
+        "text": "Panel batu abu-abu bertekstur sisir halus membungkus volume atas bangunan yang terlipat, di atas dasar batu hitam keemasan.",
+        "alt": "Volume atas bangunan yang terlipat berlapis panel batu abu-abu di bawah langit biru",
+        "galleryAlt": [
+          "Tampak depan bangunan, volume atasnya yang terlipat berlapis batu abu-abu di atas dasar hitam keemasan",
+          "Sudut fasad tempat batu abu-abu bertemu teras bertanaman"
+        ],
+        "story": [
+          "Panel batu abu-abu membalut volume atas bangunan SAJIWA yang terlipat, tersusun selang-seling dalam bentuk persegi panjang memanjang dengan beberapa gradasi abu-abu. Setiap panel memiliki tekstur sisir halus yang menangkap sinar matahari. Di bawahnya, batu hitam keemasan di bagian dasar dan deretan tanaman hijau menonjolkan warnanya yang pucat dan merata.",
+          "Batu pada fasad memberi bangunan bobot dan kesan abadi, dan permukaan pucat yang bertekstur menjaga dinding besar agar tidak terasa berat. Panel dalam gradasi warna yang beragam memecah bidang yang luas dan memberinya kedalaman dari kejauhan, sementara teksturnya memikat saat dilihat dari dekat. Pendekatan yang sama cocok untuk muka rumah, dinding pembatas, atau gerbang.",
+          "Inilah bangunan SAJIWA itu sendiri, jadi pemandangan terbaiknya adalah dari jalan sebelum Anda masuk, atau dari sudut tempat batu bertemu teras bertanaman. Tengadahlah untuk melihat bagaimana panel mengikuti lipatan atapnya. Jika Anda sedang merencanakan fasad baru, tim kami siap membahas pelapis batu untuk proyek Anda."
+        ]
+      },
+      {
+        "name": "Balok plafon bernuansa karat",
+        "text": "Balok plafon berlapis finishing warna karat dan tembaga membentang sepanjang aula utama, di atas lantai terrazzo.",
+        "alt": "Balok plafon warna karat dan tembaga membentang sepanjang aula",
+        "galleryAlt": ["Balok bernuansa karat di atas aula utama, dilihat dari atas tangga"],
+        "story": [
+          "Tengadahlah di aula utama, dan Anda akan melihat deretan balok yang membentang sepanjang ruang, berlapis permukaan kaya bernuansa karat, tembaga, dan arang. Warnanya mengalir dan berbintik seperti logam yang teroksidasi atau batu yang ditempa cuaca, sementara cahaya hangat menyapu setiap balok. Jauh di bawahnya, lantai terrazzo yang dipoles memantulkannya kembali.",
+          "Plafon kerap disebut dinding kelima, dan mengolahnya dengan material yang kuat adalah salah satu cara paling memukau untuk membentuk ruang. Balok yang berulang memberi ritme pada ruang yang panjang dan menuntun pandangan ke ujungnya, sementara finishing yang hangat dan bertekstur di atas kepala membuat ruang tinggi terasa lebih akrab. Gagasan ini cocok untuk aula, ruang tangga, dan ruang keluarga terbuka.",
+          "Pemandangan terbaiknya di SAJIWA adalah dari atas tangga, tempat Anda dapat melihat balok-balok berbaris di atas aula hingga ke arah taman. Berdirilah di bawahnya dan perhatikan warnanya berubah mengikuti cahaya dari luar. Tanyakan kepada tim kami tentang finishing ini, dan bagaimana elemen plafon serupa dapat diterapkan di ruang Anda."
+        ]
       },
       {
         "name": "Panel dinding kayu berlubang",
         "text": "Panel kayu dengan kisi lubang halus melapisi ruang kayu dan membingkai rak terbuka dari kayu yang sama.",
-        "alt": "Panel dinding kayu berlubang di samping rak kayu",
-        "galleryAlt": ["Detail panel kayu dengan kisi lubang halus"]
+        "alt": "Dinding panel kayu berlubang di belakang kursi santai kulit dan pouf biru",
+        "galleryAlt": [
+          "Detail panel kayu dengan kisi lubang halus",
+          "Panel kayu berlubang membingkai rak terbuka dari kayu yang sama",
+          "Rak kayu berlampu yang tertanam di dinding panel berlubang"
+        ],
+        "story": [
+          "Panel kayu cokelat hangat dengan serat yang jelas terlihat ini dilubangi kisi-kisi lubang bundar kecil yang rapi dan merata. Panel melapisi ruang kayu dari lantai hingga plafon dan membingkai rak terbuka dari kayu yang sama, diterangi dari atas. Di depannya ada kursi santai kulit yang dalam dan pouf biru, mengundang Anda untuk berlama-lama.",
+          "Panel berlubang memadukan dua hal yang dibutuhkan sebuah ruang: kehangatan kayu dan suara yang lebih lembut. Lubang-lubangnya membantu meredam gema, itulah sebabnya panel seperti ini sering dipakai di ruang keluarga, ruang menonton, ruang kerja, dan ruang rapat. Dari dekat, kisi-kisinya menghadirkan tekstur halus, sementara dari seberang ruangan dinding tetap terbaca sebagai satu bidang kayu yang tenang.",
+          "Di SAJIWA, panel ini membalut sudut baca di ruang kayu, dengan buku dan piringan hitam di raknya. Duduklah, bicaralah perlahan, dan rasakan bagaimana ruangan ini bersuara. Lalu perhatikan bagaimana lubang-lubangnya berpadu dengan serat kayu. Tim kami dapat membantu Anda memilih panel untuk ruang keluarga, ruang kerja, atau ruang rapat Anda."
+        ]
       },
       {
         "name": "Dinding media kayu",
         "text": "Rak, kabinet rendah, dan panel berlubang dari satu jenis kayu, dengan lampu hangat di bawah setiap rak: satu dinding furnitur utuh untuk dinilai sekaligus.",
         "alt": "Dinding media kayu dengan rak bercahaya dan panel berlubang",
-        "galleryAlt": ["Dinding media kayu dilihat dari depan: rak berlampu dengan piringan hitam di atas televisi"]
+        "galleryAlt": ["Dinding media kayu dilihat dari depan: rak berlampu dengan piringan hitam di atas televisi"],
+        "story": [
+          "Satu dinding furnitur utuh dari satu jenis kayu yang hangat: rak terbuka di atas, kabinet rendah di bawah, panel berlubang di kedua sisi, dan layar besar di tengahnya. Garis cahaya lembut menyala di bawah setiap rak dan di sepanjang bagian bawah. Piringan hitam dan benda-benda kecil yang dipajang memperlihatkan wujud dinding ini saat sudah dihuni.",
+          "Dinding media menghimpun kebutuhan ruang keluarga dalam satu furnitur tanam, sehingga layar, pengeras suara, buku, dan kabel memiliki tempatnya masing-masing dan ruang tetap tertata tenang. Menggunakan satu jenis kayu membuat setiap bagiannya menyatu, sementara lampu di bawah rak menambah kedalaman di malam hari. Gagasan yang sama cocok untuk ruang keluarga, kamar tidur, maupun ruang kerja.",
+          "Di SAJIWA, Anda dapat menilai keseluruhan komposisinya sekaligus, dari serat kayu hingga cara cahaya jatuh. Perhatikan bagaimana rak bertemu dengan panel, lalu bayangkan dinding ini di rumah Anda. Tim kami siap membahas ukuran, jenis kayu, dan tata letak untuk dinding media Anda sendiri."
+        ]
       },
       {
         "name": "Pintu kayu setinggi plafon",
         "text": "Deretan pintu kayu dari lantai hingga plafon dengan gagang perunggu, disorot dari atas agar seratnya terlihat sepanjang daun pintu.",
-        "alt": "Deretan pintu kayu setinggi plafon dengan gagang perunggu"
+        "alt": "Deretan pintu kayu setinggi plafon dengan gagang perunggu",
+        "galleryAlt": [
+          "Deretan pintu kayu yang disorot dari atas, dilihat melewati kaca lengkung taman pohon",
+          "Pintu kayu bertemu dinding kaca taman pohon",
+          "Pintu dan panel kayu di samping sumur cahaya bertanaman"
+        ],
+        "story": [
+          "Deretan pintu kayu menjulang dari lantai hingga plafon, begitu tinggi sehingga bersama-sama terbaca sebagai satu dinding kayu yang utuh. Seratnya hangat dan lurus, dan lampu sorot di atasnya menyinari setiap daun pintu sehingga coraknya terlihat di sepanjang tingginya. Gagang gelap yang ramping dan satu panel kaca sempit menjadi satu-satunya jeda.",
+          "Pintu setinggi plafon adalah ciri interior kontemporer yang tenang. Tanpa kusen atau dinding di atasnya, pintu seperti ini membuat plafon terasa lebih tinggi dan memungkinkan pintu kamar, gudang, atau ruang servis melebur dalam satu dinding berpanel. Dalam kayu, kesannya hangat alih-alih dingin, dan seratnya menjadi hiasan, sehingga perangkat kerasnya cukup sederhana.",
+          "Di SAJIWA, pintu-pintu ini berjajar di galeri di samping kaca lengkung taman pohon, tempat cahaya alami dan tanaman hijau bertemu dengan kayu. Mundurlah untuk melihat deretannya secara utuh, lalu mendekatlah untuk mengamati seratnya. Tim kami dapat membantu Anda merencanakan pintu setinggi plafon untuk rumah Anda."
+        ]
+      },
+      {
+        "name": "Pintu kayu berukir",
+        "text": "Pintu berukir relief abstrak yang dalam, diberi warna biru keabuan, dengan gagang kuningan panjang, diapit panel kayu polos.",
+        "alt": "Pintu biru keabuan berukir relief abstrak dengan gagang kuningan panjang",
+        "galleryAlt": [
+          "Pintu berukir dari samping, reliefnya yang dalam menangkap cahaya",
+          "Pintu berukir biru keabuan di antara dinding kayu, di samping bangku kayu solid"
+        ],
+        "story": [
+          "Pintu ini diukir dengan relief abstrak yang dalam: lengkungan yang menyapu, sudut yang tajam, dan bidang berisi lekukan bulat kecil, semuanya diberi warna biru keabuan lembut yang tetap memperlihatkan serat kayunya. Gagang kuningan panjang yang berbentuk pahatan membentang di salah satu sisinya. Panel kayu polos di kiri dan kanan membuat ukirannya semakin menonjol.",
+          "Pintu berukir mengubah sebuah pintu masuk menjadi karya kriya. Ukiran relief memberi kayu bayangan dan kedalaman yang berubah sepanjang hari, dan sentuhan warna dapat membuat teknik lama terasa sepenuhnya modern. Pintu seperti ini sering menjadi elemen rumah yang paling diingat tamu, baik di pintu depan, ruang kerja pribadi, maupun kamar utama.",
+          "Di SAJIWA, pintu ini berdiri di antara dinding kayu, di samping bangku kayu solid dan deretan pintu geser kaca. Lihatlah dari samping, tempat reliefnya menangkap cahaya, dan rasakan lengkungannya dengan tangan Anda. Jika Anda membayangkan pintu istimewa untuk rumah sendiri, tim kami siap membahasnya bersama Anda."
+        ]
+      },
+      {
+        "name": "Pintu kayu dengan gagang batu",
+        "text": "Pintu tinggi dari kayu gelap yang hangat dengan kenop batu hijau yang halus, di pintu masuk ruang rapat.",
+        "alt": "Pintu kayu gelap dengan kenop batu hijau yang halus",
+        "galleryAlt": [
+          "Kenop batu hijau di pintu kayu gelap",
+          "Tepi pintu kayu berlatar dinding gelap bertekstur"
+        ],
+        "story": [
+          "Sebuah pintu tinggi dari kayu gelap yang hangat, seratnya mengalir dalam garis panjang yang rata dari atas hingga bawah. Setinggi genggaman tangan terdapat kenop batu hijau berbentuk telur yang halus dan berbintik, terpasang di atas dudukan kuningan kecil. Di samping pintu, dinding gelap bertekstur membuat kayunya tampak semakin kaya.",
+          "Perangkat keras pintu adalah bagian rumah yang Anda sentuh setiap hari, dan material alami di genggaman mengubah cara sebuah pintu terasa. Batu yang sejuk dan padat berpadu indah dengan hangatnya kayu, dan satu kenop yang dipilih dengan cermat dapat mengubah pintu sederhana menjadi sesuatu yang personal. Detail kecil ini sering dipakai desainer untuk memberi ruang ciri khasnya.",
+          "Di SAJIWA, pintu ini mengantar Anda ke ruang rapat. Sebelum membukanya, luangkan waktu untuk menggenggam kenopnya dan rasakan bobot serta kehalusannya di samping kayu. Tim kami dapat menunjukkan bagaimana material seperti batu dan kayu dapat dipadukan dalam detail pintu dan furnitur di rumah Anda."
+        ]
+      },
+      {
+        "name": "Panel kayu dinding dan plafon",
+        "text": "Panel kayu lebar melapisi ruang rapat dari lantai sampai plafon, dengan plafon kayu yang menjorok dan diterangi di sekelilingnya.",
+        "alt": "Panel dinding kayu lebar di belakang meja rapat dan kursi hitam",
+        "galleryAlt": ["Ruang rapat berpanel kayu dengan plafon kayu yang menjorok dan berlampu"],
+        "story": [
+          "Panel kayu lebar melapisi ruang rapat dari lantai hingga plafon, seratnya mengalir vertikal dalam nuansa cokelat yang lembut. Di atas, plafon kayu yang menjorok dibingkai cahaya hangat yang tersembunyi, dan lantai kayu melengkapi ruangan. Di tengah kehangatan kayu ini, meja batu merah dan kursi hitam tampil begitu jelas.",
+          "Kayu di dinding dan plafon membalut ruang dengan kehangatan dan membantu meredam suara, itulah sebabnya ia menjadi favorit untuk ruang kerja, ruang rapat, perpustakaan, dan kamar tidur. Panel lebar dengan sedikit sambungan terasa tenang dan lapang, dan lampu tersembunyi di sekeliling plafon yang menjorok membuat kayu berpendar tanpa silau. Hasilnya terasa resmi sekaligus ramah.",
+          "Di SAJIWA, inilah ruang tempat kami duduk bersama klien, sehingga Anda dapat merasakan panel ini sebagaimana mestinya digunakan. Perhatikan bagaimana cahaya dari plafon menghangatkan seratnya, dan betapa tenangnya suasana ruangan. Tanyakan kepada tim kami tentang panel kayu untuk ruang kerja, ruang rapat, atau ruang keluarga Anda."
+        ]
+      },
+      {
+        "name": "Bangku kayu solid",
+        "text": "Bangku dari satu balok kayu tebal berwarna cokelat kemerahan, lingkar tahunnya terlihat di ujung, di ruang gelap dekat pintu geser kaca.",
+        "alt": "Bangku dari satu balok kayu tebal cokelat kemerahan dekat pintu geser kaca",
+        "galleryAlt": ["Bangku kayu solid memanjang di ruang gelap, lingkar tahunnya terlihat di ujung"],
+        "story": [
+          "Bangku ini dipotong dari satu balok kayu tebal berwarna cokelat kemerahan, panjang dan rendah, tanpa sambungan sama sekali. Permukaan atasnya halus dan berkilau, dan di kedua ujungnya terlihat lingkar tahun serta retakan alami halus dari pohon asalnya. Di ruang yang gelap dan tenang, bangku inilah yang paling hangat di pandangan.",
+          "Sebongkah kayu solid adalah furnitur dalam bentuknya yang paling sederhana, dan ia membawa karakter pohonnya dengan lebih jujur dibanding veneer mana pun. Bangku seperti ini cocok di ruang masuk, di ujung tempat tidur, di samping meja makan, atau di ruang yang menghadap taman. Seiring waktu, warnanya menjadi semakin dalam dan membentuk patina yang personal.",
+          "Di SAJIWA, bangku ini berada di dekat pintu geser kaca, menghadap tanaman di balik kisi-kisi. Duduklah, usapkan tangan di permukaannya, dan amati lingkar tahun di kedua ujungnya. Tim kami dapat bercerita lebih banyak tentang furnitur kayu solid dan bagaimana salah satunya dapat melengkapi rumah Anda."
+        ]
+      },
+      {
+        "name": "Kisi-kisi bilah vertikal",
+        "text": "Bilah vertikal cokelat gelap yang rapat menyaring selasar atas dan menjatuhkan bayangan bergaris di lantai.",
+        "alt": "Bilah vertikal cokelat gelap menyaring selasar, dengan bayangan bergaris di lantai",
+        "galleryAlt": [
+          "Kisi-kisi bilah di sepanjang selasar atas, menjatuhkan bayangan bergaris",
+          "Selasar di balik bilah, dilihat dari ujungnya"
+        ],
+        "story": [
+          "Bilah-bilah cokelat gelap berjajar rapat dari lantai hingga plafon di sepanjang selasar atas, ramping dan tegak sempurna. Sinar matahari yang lolos di antaranya jatuh di lantai sebagai garis-garis tegas cahaya dan bayangan yang bergeser sepanjang hari. Dari celahnya, Anda masih dapat melihat taman dan jalan, lembut dan tersaring.",
+          "Kisi-kisi bilah adalah jawaban alami untuk cahaya tropis. Kisi-kisi menyaring sinar matahari dan silau, menjaga privasi, dan membiarkan udara mengalir, tanpa membuat ruang terasa tertutup. Dipasang di fasad, di sepanjang balkon, di sekitar tangga, atau sebagai penyekat ruang, kisi-kisi menghadirkan ritme dan kedalaman, dan bayangannya menjadi bagian dari desain.",
+          "Di SAJIWA, kisi-kisi ini membingkai selasar di lantai atas. Berjalanlah perlahan di sepanjangnya untuk melihat pemandangan terbuka dan tertutup di sela bilah, dan perhatikan pola bayangan di kaki Anda. Tim kami siap membahas jarak, warna, dan material kisi-kisi untuk rumah Anda."
+        ]
+      },
+      {
+        "name": "Decking dan anak tangga abu-abu",
+        "text": "Papan abu-abu melapisi tangga masuk dan teras, di antara tiang kayu gelap.",
+        "alt": "Papan abu-abu di tangga masuk yang lebar di antara tiang kayu gelap",
+        "galleryAlt": [
+          "Anak tangga abu-abu di antara tiang kayu gelap, dengan ornamen batu pucat",
+          "Tangga masuk yang naik di bawah pergola"
+        ],
+        "story": [
+          "Papan abu-abu membentang di teras masuk dan naik di sepanjang tangga yang lebar, dengan permukaan yang rata dan warna yang lembut. Tiang kayu gelap menjulang di antara anak tangga untuk menopang pergola di atasnya, dan ornamen batu pucat diletakkan di atas pijakan. Di samping tangga, dinding abu-abu bergurat melengkapi palet warna yang tenang dan redup.",
+          "Decking mengubah lantai luar ruang menjadi tempat yang mengundang untuk duduk dan berlama-lama. Papan seperti ini dipakai untuk teras, tepi kolam renang, balkon, dan tangga taman, dan bisa berupa kayu atau material komposit yang dibuat menyerupai kayu. Warna abu-abu yang lembut membuat ruang luar terasa sejuk di mata dan mudah berpadu dengan batu, tanaman, dan logam gelap.",
+          "Di SAJIWA, decking inilah yang pertama kali Anda pijak saat menaiki tangga menuju pintu masuk di bawah pergola. Berhentilah sejenak di anak tangga, amati papannya dari dekat, dan rasakan permukaannya di bawah kaki Anda. Jika Anda sedang merencanakan teras atau tangga luar ruang, tim kami dapat membantu membandingkan pilihannya."
+        ]
       },
       {
         "name": "Sistem jendela aluminium",
         "text": "Jendela aluminium berbingkai hitam di pintu masuk, dengan label Astral di dinding sampingnya. Buka dan tutup sendiri jendelanya.",
-        "alt": "Bingkai jendela aluminium hitam dengan label Astral di sampingnya"
+        "alt": "Bingkai jendela aluminium hitam dengan label Astral di sampingnya",
+        "galleryAlt": ["Label Astral di kolom batu sabak di samping jendela"],
+        "specs": {
+          "variants": "Astral Upfold Window dan Astral Pacifica Fixed Window, sesuai nama di label",
+          "size": "1183 (D) × 3240 (H), sesuai yang tercetak di label",
+          "technical": "Kaca bening 8 mm, sesuai yang tercetak di label"
+        },
+        "story": [
+          "Jendela aluminium tinggi berbingkai hitam menghadap dari pintu masuk ke arah taman, profilnya yang ramping membiarkan tanaman hijau memenuhi setiap bidang kaca. Di kolom batu sabak di sampingnya, label kecil Astral menyebutkan sistemnya: Astral Upfold Window berdampingan dengan Astral Pacifica Fixed Window, dengan kaca bening setebal delapan milimeter.",
+          "Aluminium adalah material yang tepat untuk jendela di iklim tropis. Ringan dan kuat, tidak lapuk maupun melengkung, dan dapat dibentuk menjadi bingkai ramping yang menopang kaca berukuran besar. Warna hitam seperti ini membingkai pemandangan layaknya sebuah lukisan, sementara perpaduan panel yang bisa dibuka dan panel mati menyeimbangkan sirkulasi udara dengan pandangan yang lapang.",
+          "Di SAJIWA, jendela ini adalah bagian dari bangunan, sehingga Anda dapat melihatnya bekerja dalam kondisi nyata. Buka dan tutup sendiri jendelanya, rasakan gerakannya, dan perhatikan bagaimana bingkainya bertemu dengan batu. Tim kami dapat memperkenalkan koleksi Astral dan membantu Anda memilih jendela untuk proyek Anda."
+        ]
       },
       {
         "name": "Koleksi pintu interior",
         "text": "Daun pintu berjajar dalam bingkai ramping, dari kaca bening dan kaca bergaris hingga panel bertekstur dan pintu hitam polos, masing-masing dengan label modelnya.",
         "alt": "Deretan pintu interior berbingkai ramping, kaca dan polos",
-        "galleryAlt": ["Pintu interior berbingkai ramping di antara dinding gelap bertekstur, masing-masing dengan label modelnya"]
+        "galleryAlt": [
+          "Pintu interior berbingkai ramping di antara dinding gelap bertekstur, masing-masing dengan label modelnya",
+          "Enam pintu interior dilihat dari depan, dari kaca bening hingga pintu hitam polos"
+        ],
+        "story": [
+          "Enam daun pintu berdiri berjajar di antara dinding gelap bertekstur, masing-masing dalam bingkai ramping dengan tepi metalik yang halus. Pilihannya beragam, dari kaca bening, kaca bergaris, dan kaca buram hingga panel bertekstur pucat dan pintu hitam doff yang polos, semuanya dengan gagang hitam yang ramping. Label model kecil terpasang di dinding samping setiap pintu.",
+          "Pintu berbingkai ramping menghadirkan kesan ringan dan arsitektural pada interior. Daun pintu kaca membiarkan cahaya alami masuk lebih dalam ke rumah sambil tetap menandai batas ruang, dan kaca bergaris atau buram menambah privasi di tempat yang membutuhkannya. Daun pintu solid dalam bingkai yang sama menjaga kamar tidur dan kamar mandi tetap tertutup dan tenang, sehingga seluruh rumah tampil seragam.",
+          "Di SAJIWA, koleksi ini ditata agar Anda dapat membandingkan setiap pilihan di satu tempat, dari yang paling terbuka hingga yang paling privat. Bukalah setiap pintu, rasakan gagangnya, dan catat model yang Anda sukai dari labelnya. Pintu-pintu ini berasal dari Forise Living, dan tim kami dapat membantu merencanakan rangkaian pintu untuk rumah Anda."
+        ]
       },
       {
         "name": "Partisi kaca berbingkai hitam",
         "text": "Ruang kaca berbingkai hitam ramping dengan pintu kaca, agar Anda melihat seberapa banyak cahaya yang diteruskan sebuah partisi.",
-        "alt": "Partisi kaca berbingkai hitam ramping di sekeliling ruang rapat"
+        "alt": "Ruang kaca berbingkai hitam ramping di sekeliling lounge dengan sofa kulit",
+        "galleryAlt": ["Bingkai hitam dan pintu kaca ruang kaca, dengan lounge di dalamnya"],
+        "story": [
+          "Bingkai hitam ramping dan panel kaca bening yang tinggi membentuk sebuah lounge kecil, menghadirkan ruang di dalam ruang. Dari luar terlihat sofa kulit, pouf biru, kursi berlengan hijau, dan rak berisi buku, semuanya tampak jelas. Pintu kaca bergagang hitam menjadi jalan masuknya, dan tanaman di balik bingkai menambah sentuhan hijau.",
+          "Partisi kaca membagi ruang tanpa membagi cahaya. Partisi seperti ini sering dipakai untuk ruang kerja di rumah, ruang ganti, dapur, dan ruang rapat, ketika Anda membutuhkan pemisah untuk suara atau privasi namun tetap ingin ruangan terasa lapang. Bingkai hitam yang tipis memberi garis tegas pada kaca, tampilan yang cocok untuk interior bergaya industrial maupun modern yang elegan.",
+          "Di SAJIWA, ruang kaca ini berdiri di dekat tangga, sehingga Anda dapat mengelilinginya dan melihat seberapa banyak cahaya yang diteruskannya. Masuklah, tutup pintunya, dan rasakan bagaimana ruang ini terasa terpisah namun tetap terhubung. Tim kami dapat membantu Anda merencanakan partisi untuk rumah atau kantor Anda."
+        ]
+      },
+      {
+        "name": "Sampel jendela aluminium biru",
+        "text": "Jendela aluminium berbingkai biru di atrium, memadukan panel top-hung dan mati, dengan label Astral di kacanya.",
+        "alt": "Bingkai jendela aluminium biru dengan label Astral di kacanya",
+        "specs": {
+          "variants": "Astral Pacifica dan Astral Sierra, masing-masing jendela top-hung dan mati, sesuai nama di label",
+          "size": "1645 (W) × 2415 (H), sesuai yang tercetak di label",
+          "technical": "Kaca 8 mm, sesuai yang tercetak di label"
+        },
+        "story": [
+          "Sebuah jendela berbingkai aluminium biru tua berdiri di atrium, profilnya yang ramping tampak tegas di depan bilah kayu dan tangga di belakangnya. Label di kacanya menjelaskan apa yang Anda lihat: perpaduan jendela top-hung dan jendela mati dari Astral, di antaranya seri Pacifica, dengan kaca setebal delapan milimeter.",
+          "Warna mengubah cara sebuah jendela hadir di ruang. Bila bingkai hitam dan abu-abu cenderung menyatu dengan latar, bingkai berwarna menjadi elemen desain tersendiri, menggemakan nuansa furnitur, ubin, atau pintu depan. Panel top-hung terbuka ke luar dari bagian bawah, sehingga udara tetap bisa masuk bahkan saat gerimis, sementara panel mati menjaga pandangan tetap lapang.",
+          "Di SAJIWA, sampel ini menampilkan bingkai dan kaca dalam ukuran sebenarnya, sehingga Anda dapat menilai warnanya di bawah cahaya nyata. Amati profilnya dari samping, baca label di kacanya, lalu bandingkan dengan jendela hitam di pintu masuk. Tim kami siap membahas pilihan warna dan jenis jendela dari koleksi Astral bersama Anda."
+        ]
+      },
+      {
+        "name": "Partisi geser kaca bergaris",
+        "text": "Panel geser tinggi dari kaca bergaris dalam bingkai hitam ramping menutup Performance Lab, mengaburkan ruang di baliknya sambil tetap meneruskan cahaya.",
+        "alt": "Panel geser tinggi dari kaca bergaris dalam bingkai hitam ramping",
+        "galleryAlt": [
+          "Panel kaca bergaris digeser berdempetan di depan Performance Lab",
+          "Partisi terbuka, memperlihatkan rak berlampu di baliknya",
+          "Pintu kaca berbingkai hitam dan panel bergaris dari seberang ruang"
+        ],
+        "story": [
+          "Panel geser tinggi dari kaca bergaris dalam bingkai hitam ramping menutup Performance Lab. Rusuk vertikal pada kacanya mengaburkan apa pun di baliknya menjadi bentuk dan cahaya yang lembut, sehingga ruang di seberangnya hanya tersirat, tidak terlihat jelas. Saat panel digeser, rak berlampu dan lantai kayu yang hangat pun tampak.",
+          "Kaca bergaris, yang juga dikenal sebagai kaca fluted, memiliki permukaan berusuk yang menyebarkan cahaya dan menyamarkan detail, namun tetap meneruskan cahaya alami. Kaca ini menjadi favorit untuk pintu geser antara ruang keluarga dan ruang makan, juga untuk dapur, kamar mandi, dan lemari, ketika Anda menginginkan privasi tanpa kehilangan terang. Garis vertikalnya juga menambah kesan tinggi dan tekstur yang halus.",
+          "Di SAJIWA, partisi ini menandai pintu masuk Performance Lab. Geserlah satu panel di relnya, mundurlah untuk melihat efek samarnya dari kejauhan, lalu lihat melalui kacanya dari dekat. Tim kami dapat membantu Anda menentukan apakah kaca bergaris cocok untuk ruangan di rumah Anda dan bagaimana panelnya dapat disusun."
+        ]
+      },
+      {
+        "name": "Pintu ganda kaca berbingkai hitam",
+        "text": "Sepasang pintu hitam dengan kaca berkisi di atas dan panel di bagian bawah, membuka dari galeri ke taman.",
+        "alt": "Sepasang pintu hitam dengan kaca berkisi dan panel di bagian bawah",
+        "galleryAlt": ["Satu daun pintu ganda hitam terbuka ke taman"],
+        "story": [
+          "Sepasang pintu hitam yang tinggi membuka dari galeri menuju taman. Bagian atasnya terbagi menjadi kisi-kisi kaca bening, sementara bagian bawahnya solid dengan panel timbul berbingkai. Dari balik kaca terlihat tanaman dan cahaya alami, dan lantai terrazzo yang dipoles di depannya memantulkan garis-garis tegas pintu ini.",
+          "Pintu kaca berkisi dengan panel di bagian bawah memiliki karakter klasik yang tak lekang waktu, kerap ditemui di rumah kota dan ruang yang menghadap taman. Dalam warna hitam, tampilannya menjadi tegas dan kontemporer. Pintu ganda seperti ini sangat cocok untuk bukaan ke teras atau taman, ruang kerja, atau ruang makan, karena membingkai pemandangan dan memasukkan cahaya sambil tetap memberi rasa terlindungi.",
+          "Di SAJIWA, pintu ini menghubungkan galeri dengan taman, sehingga Anda dapat melihatnya dalam keadaan tertutup maupun terbuka. Bukalah satu daunnya, perhatikan profil bingkai dan panel di bagian bawah, dan lihat bagaimana kisi-kisinya membingkai tanaman di luar. Tim kami siap membahas pintu seperti ini untuk proyek Anda."
+        ]
+      },
+      {
+        "name": "Pelat sampel finishing",
+        "text": "Pelat sampel logam dalam warna polos dan motif serat kayu berdiri tegak di nampan berlubang di meja konsultasi, agar finishing bisa dibandingkan langsung.",
+        "alt": "Pelat sampel logam warna polos dan motif serat kayu berdiri di nampan berlubang",
+        "galleryAlt": ["Pelat sampel motif serat kayu, biru, abu-abu, dan merah muda berdiri di nampan"],
+        "story": [
+          "Deretan pelat logam kecil berdiri tegak di nampan berlubang, layaknya perpustakaan warna. Sebagian berwarna polos, mulai dari hitam, arang, biru keabuan, hijau sage, merah muda lembut, hingga krem, sementara sebagian lain bermotif serat kayu yang meyakinkan dalam nuansa terang dan gelap. Setiap pelat dicetak dengan nama pembuatnya, dan bersama-sama memudahkan Anda membandingkan finishing secara berdampingan.",
+          "Finishing pada bingkai logam menentukan bagaimana sebuah jendela, pintu, atau partisi hadir di ruang. Warna polos dapat menyatu dengan dinding atau tampil sebagai aksen, sementara motif serat kayu menghadirkan kehangatan kayu pada kekuatan logam yang ramping. Melihat finishing aslinya di tangan selalu lebih meyakinkan daripada brosur cetak atau layar.",
+          "Di SAJIWA, nampan ini berada di meja konsultasi, sehingga Anda dapat mengambil pelatnya sambil membahas proyek Anda. Sandingkan dua finishing, bawa ke dekat jendela untuk melihatnya di bawah cahaya alami, lalu letakkan di samping batu atau kayu yang sedang Anda pertimbangkan. Tim kami akan membantu mempersempit pilihan Anda."
+        ]
+      },
+      {
+        "name": "Dinding profil warna",
+        "text": "Profil vertikal ramping bermotif serat kayu, metalik, biru, hijau, dan krem berdiri berjajar di rangka rak gelap di atrium.",
+        "alt": "Deretan profil vertikal ramping bermotif serat kayu, metalik, biru, hijau, dan krem",
+        "galleryAlt": [
+          "Dinding profil warna dari samping, di atas lantai terrazzo yang dipoles",
+          "Dinding profil di samping pintu kaca menuju taman",
+          "Dinding profil di ujung atrium, di samping panel gelap yang tinggi"
+        ],
+        "story": [
+          "Profil vertikal yang ramping berdiri berjajar di rangka rak berwarna gelap, tersusun seperti punggung buku di perpustakaan. Finishingnya beragam, dari motif serat kayu terang dan gelap hingga perak metalik, biru tua, hijau pucat, dan krem, sehingga setiap baris terbaca sebagai palet kecil. Rangkanya berdiri di depan dinding panel gelap yang tinggi di ujung atrium.",
+          "Dalam kusen aluminium, profil adalah tepi yang terlihat dari setiap jendela, pintu, dan partisi, sehingga finishingnya membentuk karakter seluruh fasad atau interior. Motif serat kayu menghadirkan kehangatan, nuansa metalik terasa tegas dan modern, dan warna dapat menggemakan lantai, dinding, atau identitas sebuah merek. Memilih finishing sejak awal membuat setiap bingkai dalam proyek tampil selaras.",
+          "Di SAJIWA, dinding profil ini berdiri di atrium, di atas lantai terrazzo yang dipoles dan dekat pintu kaca menuju taman, tempat cahaya alami membantu Anda menilai setiap warna dengan jujur. Susuri barisannya, bandingkan nuansa hangat dan sejuk, lalu pilih yang serasi dengan material Anda. Tim kami dapat membantu memadukannya dengan batu, kayu, dan kaca."
+        ]
       },
       {
         "name": "Lantai terrazzo bergambar",
         "text": "Lantai atrium adalah satu gambar terrazzo besar berwarna kuning, abu-abu, hitam, dan putih, dipoles hingga berkilau lembut.",
         "alt": "Lantai terrazzo dengan gambar besar berwarna kuning, abu-abu, hitam, dan putih",
-        "galleryAlt": ["Lantai terrazzo bergambar di atrium, kuning, abu-abu, hitam, dan putih, dilihat dari seberang ruang"]
+        "galleryAlt": [
+          "Lantai terrazzo bergambar di atrium, kuning, abu-abu, hitam, dan putih, dilihat dari seberang ruang",
+          "Gambar terrazzo memenuhi lantai atrium hingga ke tangga"
+        ],
+        "story": [
+          "Lantai atrium adalah satu gambar besar dari terrazzo, terbentuk dari bidang-bidang tegas berwarna kuning, abu-abu, hitam, dan putih. Dedaunan, pita yang mengalir, dan bentuk-bentuk grafis menyebar dari dinding ke dinding hingga ke kaki tangga, dengan butiran halus di setiap warnanya. Dipoles hingga berkilau lembut, lantai ini memantulkan cahaya alami dari jendela-jendela tinggi.",
+          "Terrazzo dibuat dengan menanamkan butiran batu atau kaca ke dalam bahan pengikat, lalu menggerinda dan memoles permukaannya hingga halus. Karena dibentuk di lokasi atau dalam panel, terrazzo dapat dipasang dalam hampir semua pola, dari bidang warna polos hingga ilustrasi utuh seperti ini. Material ini awet, nyaris tanpa nat, dan mudah dirawat, sehingga ideal untuk aula, lobi, dan ruang keluarga yang ramai.",
+          "Lantai ini menyambut Anda di jantung SAJIWA. Lihatlah secara utuh dari atas tangga, lalu berjalanlah di atasnya untuk menemukan butiran di setiap warnanya. Terrazzo ini berasal dari Madana, dan tim kami dapat menunjukkan bagaimana lantai seperti ini dirancang, dari pola sederhana hingga gambar yang dibuat khusus untuk ruang Anda."
+        ]
       },
       {
         "name": "Lantai terrazzo bertatah",
         "text": "Terrazzo gelap bertatah persegi panjang terang, dipoles hingga tanaman di luar terpantul di permukaannya.",
-        "alt": "Lantai terrazzo gelap mengilap bertatah persegi panjang terang"
+        "alt": "Lantai terrazzo gelap mengilap bertatah persegi panjang terang",
+        "story": [
+          "Lantai terrazzo berwarna arang pekat, berbintik butiran pucat yang halus, ditatah deretan persegi panjang abu-abu muda yang melintas seperti batu pijakan. Dipoles hingga mengilap layaknya cermin, lantai ini menangkap bayangan tanaman dan cahaya alami dari jendela panjang di atasnya, sehingga taman seolah berlanjut di atas lantai.",
+          "Tatahan memungkinkan lantai terrazzo membawa pola sebagai bagian dari permukaannya sendiri, sehingga tidak ada yang terkikis seiring waktu. Tatahan geometris sederhana seperti ini dapat menandai jalur di dalam ruang, membatasi area duduk, atau menggemakan garis arsitektur. Di atas dasar yang gelap, tatahan menghadirkan ritme dan kemewahan yang tenang untuk ruang masuk dan ruang keluarga.",
+          "Di SAJIWA, lantai ini dapat Anda temukan di dekat jendela panjang, di bawah rak pemanas air dan monolit batu, serta di depan pintu ganda hitam menuju taman. Tundukkan pandangan dan lihat bayangan Anda di antara tanaman. Terrazzo ini berasal dari Madana, dan tim kami dapat membantu merancang tatahan untuk lantai Anda."
+        ]
       },
       {
         "name": "Pemanas air",
-        "text": "Pemanas air Daalderop dalam beberapa ukuran di satu rak, dengan tangki tembaga di sampingnya, agar Anda bisa membandingkan sebelum memilih.",
-        "alt": "Pemanas air Daalderop putih dalam beberapa ukuran dan tangki tembaga di rak"
+        "text": "Pemanas air Daalderop dalam beberapa ukuran di satu rak, dengan silinder tembaga di sampingnya, agar Anda bisa membandingkan sebelum memilih.",
+        "alt": "Pemanas air Daalderop putih dalam beberapa ukuran dan silinder tembaga di rak",
+        "galleryAlt": ["Pemanas air dan silinder tembaga di raknya di atas jendela"],
+        "story": [
+          "Pemanas air Daalderop berwarna putih berjajar di rak panjang berwarna gelap, dari unit yang ringkas hingga silinder yang tinggi, sehingga perbedaan ukurannya terlihat dalam sekali pandang. Sebuah silinder tembaga melengkapi ujung deretan. Di bawah rak, jendela panjang membingkai taman di luar, sementara lampu sorot menyinari setiap unit dari atas.",
+          "Pemanas air dengan tangki menyimpan air panas yang siap digunakan, sehingga pancuran dan keran langsung mengalirkan air hangat saat Anda membutuhkannya. Memilih ukuran yang tepat itu penting: terlalu kecil dan air panas cepat habis, terlalu besar dan Anda memanaskan lebih banyak dari yang dipakai. Jumlah kamar mandi, jumlah penghuni, dan ruang yang tersedia menentukan pilihannya.",
+          "Di SAJIWA, pemanas air ini dipajang berdampingan di dekat jendela, di samping monolit batu, agar Anda dapat membandingkan ukuran dan bentuknya sebelum memutuskan. Bayangkan di mana masing-masing akan terpasang di kamar mandi atau area servis Anda, dan mintalah saran tim kami tentang kapasitas yang sesuai dengan kebutuhan keluarga Anda."
+        ]
       },
       {
         "name": "Keran berdiri",
         "text": "Dua keran berdiri berlapis tembaga dan baja sikat, di atas kerikil dengan latar dinding abu-abu bergurat.",
-        "alt": "Dua keran berdiri berlapis tembaga dan baja sikat"
+        "alt": "Dua keran berdiri berlapis tembaga dan baja sikat",
+        "story": [
+          "Dua keran tinggi menjulang langsung dari lantai, satu berlapis tembaga sikat dan satu lagi dari baja sikat, masing-masing dengan cerat melengkung yang ramping dan satu tuas. Keduanya berdiri di atas hamparan kerikil pucat dengan latar dinding abu-abu bergurat dan tanaman di belakangnya, sehingga logam yang hangat dan yang sejuk mudah dibandingkan.",
+          "Keran berdiri biasanya dipadukan dengan bak mandi berdiri, yang tidak memiliki dinding atau tepian untuk memasang keran. Bentuknya yang tinggi dan artistik menjadikannya bagian dari desain kamar mandi, bukan sekadar pelengkap. Permukaan sikat meredam pantulan dan menyamarkan bekas sentuhan, sementara logam hangat seperti tembaga memberi pendar lembut di antara batu dan kayu.",
+          "Di SAJIWA, kedua keran ini berdiri bersama agar Anda dapat melihat finishingnya berdampingan di bawah cahaya alami. Kelilingilah untuk mengikuti lengkung ceratnya, dan bayangkan masing-masing di samping bak mandi di rumah Anda. Tim kami dapat membantu mencocokkan finishing dengan batu, ubin, dan perlengkapan yang sedang Anda pilih."
+        ]
+      },
+      {
+        "name": "Finishing dinding bertekstur",
+        "text": "Finishing bertekstur kasar seperti pasir dalam warna arang dan abu-abu hangat melapisi dinding di sekitar deretan pintu dan pintu masuk Performance Lab.",
+        "alt": "Dinding abu-abu hangat dengan tekstur kasar seperti pasir",
+        "galleryAlt": [
+          "Tekstur kasar finishing dinding dari dekat, di samping label model pintu",
+          "Dinding arang bertekstur di sekitar deretan pintu interior"
+        ],
+        "story": [
+          "Finishing bertekstur kasar seperti pasir melapisi dinding, berwarna arang di sekitar deretan pintu interior dan abu-abu pucat yang hangat di dekat penanda Performance Lab. Dari dekat, permukaannya tersusun dari butiran kecil yang tak terhitung, sehingga cahaya menyapu di atasnya dan menciptakan bayangan lembut. Dari kejauhan, dinding tampak tenang dan rata, dengan kedalaman yang halus.",
+          "Finishing dinding bertekstur memberi karakter pada ruang tanpa menambah satu benda pun. Diaplikasikan di atas plester atau papan, finishing ini menyamarkan ketidaksempurnaan kecil, melembutkan cahaya yang keras, dan menghadirkan kesan raba yang tidak dimiliki cat polos. Dalam warna gelap, ruang terasa memeluk dan akrab, sementara warna terang menghadirkan kehangatan mineral yang alami untuk aula dan ruang keluarga.",
+          "Di SAJIWA, Anda dapat melihat finishing ini dalam versi gelap dan terang, di sekitar deretan pintu dan di pintu masuk Performance Lab. Sentuhlah dindingnya untuk merasakan butirannya, dan perhatikan bagaimana warnanya berubah di bawah cahaya alami dan lampu sorot. Tim kami siap membahas tekstur dan warna untuk dinding Anda."
+        ]
       }
     ]
+  },
+  "moodboard": {
+    "meta": {
+      "title": "Moodboard Saya - SAJIWA",
+      "description": "Material yang Anda simpan dari katalog dan showroom SAJIWA, siap dikirim ke kami lewat WhatsApp."
+    },
+    "button": "Moodboard Saya",
+    "buttonCount": "Moodboard Saya, {n} tersimpan",
+    "title": "Moodboard *Anda*",
+    "line": "{count}, siap dikirim ke kami lewat WhatsApp.",
+    "loading": "Membuka moodboard Anda",
+    "send": "Kirim moodboard via WhatsApp",
+    "messageIntro": "Halo SAJIWA, ini material yang saya simpan di moodboard:",
+    "messageOutro": "Boleh minta info lebih lanjut?",
+    "remove": "Hapus {product}",
+    "removed": "{product} dihapus.",
+    "undo": "Urungkan",
+    "clear": "Kosongkan moodboard",
+    "clearConfirm": "Ketuk lagi untuk mengosongkan",
+    "add": "Tambah dari katalog",
+    "emptyTitle": "Belum ada yang *disimpan*",
+    "emptyText": "Simpan produk dari katalog atau di showroom, semuanya terkumpul di sini.",
+    "browse": "Lihat katalog"
   },
   "projects": {
     "kicker": "Proyek",
@@ -260,13 +626,13 @@
       {
         "name": "Padma Piazza",
         "type": "Komersial",
-        "brand": "Prime Stone",
+        "brand": "Primestone",
         "image": "padma"
       },
       {
         "name": "The Concierge Bar",
         "type": "Hospitality",
-        "brand": "Prime Stone",
+        "brand": "Primestone",
         "image": "concierge"
       },
       {
@@ -291,6 +657,7 @@
   },
   "values": {
     "tag": "Nilai Brand",
+    "imageAlts": ["Ruang rapat di Sajiwa", "Papan nama Sajiwa di dinding batu slate"],
     "huge": "Curated",
     "description": "Kualitas pilihan, pendampingan yang jujur, dan satu visi bersama setiap arsitek, desainer, dan pemilik rumah yang bekerja dengan kami.",
     "cta": "Cerita kami",
@@ -350,7 +717,8 @@
     "address": "Showroom SAJIWA, Jalan Puri Arga Golf, BSB City, Semarang",
     "follow": "Ikuti",
     "contact": "Kontak",
-    "rights": "Hak cipta dilindungi."
+    "rights": "Hak cipta dilindungi.",
+    "imageAlt": "Showroom SAJIWA saat senja, BSB City Semarang"
   },
   "whatsapp": {
     "label": "Jadwalkan Kunjungan",
@@ -385,15 +753,15 @@
     "items": [
       {
         "name": "Batu & Granit",
-        "text": "Slab besar dengan urat yang tenang, ditampilkan dalam skala penuh di galeri batu."
+        "text": "Slab besar dengan urat yang tegas, dipasang book-matched dan disorot setinggi aslinya di galeri batu."
       },
       {
         "name": "Kayu",
-        "text": "Serat hangat dalam kayu engineered dan fiber cement, untuk fasad, plafon, dan decking."
+        "text": "Serat hangat dalam kayu engineered dan komposit, untuk fasad, plafon, dan decking."
       },
       {
         "name": "Aluminium",
-        "text": "Sistem sliding, folding, dan swing presisi yang bisa Anda coba buka-tutup sendiri."
+        "text": "Jendela, pintu, dan partisi kaca aluminium berbingkai hitam yang bisa Anda coba buka-tutup sendiri."
       },
       {
         "name": "Ubin & Terrazzo",
@@ -439,7 +807,7 @@
       },
       {
         "name": "Atrium",
-        "text": "Jantung Sajiwa: tangga berpahat yang naik mengitari pohon hidup."
+        "text": "Jantung Sajiwa: tangga lebar yang naik menuju pohon hidup di dalam ruang kaca bundar."
       },
       {
         "name": "Galeri Batu",
@@ -451,13 +819,14 @@
       },
       {
         "name": "Ruang Meeting",
-        "text": "Ruang tenang untuk meninjau gambar dan memfinalkan material board Anda."
+        "text": "Ruang berlapis kayu dengan meja panjang berlapis batu merah, untuk meninjau gambar dan memfinalkan material board Anda."
       }
     ]
   },
   "services": {
     "kicker": "Dari eksplorasi hingga realisasi",
-    "heading": "Where materials meet purpose",
+    "heading": "Tempat material menemukan tujuannya",
+    "imageAlt": "Meja konsultasi di Sajiwa, dengan deretan sampel finishing di bawah cahaya kisi-kisi",
     "description": "Sajiwa mendukung setiap tahapan pemilihan dan pengaplikasian material.",
     "items": [
       "Konsultasi Material Terkurasi",
@@ -482,86 +851,174 @@
         "description": "Showroom material bangunan terkurasi di BSB City, Semarang, didirikan oleh tiga orang dari industri material bangunan.",
         "cta": "Kunjungi showroom"
       },
-      "opening": {
+      "background": {
         "kicker": "Kisah kami",
-        "statement": "Lahir dan berakar di Semarang, Sajiwa menghimpun material yang bukan sekadar berfungsi: setiap material dipilih untuk membantu sebuah rumah menjadi hunian yang berjiwa.",
+        "title": "Latar *Belakang*",
+        "statement": "Tiga pendiri dari industri material bangunan, satu semangat yang sama akan inovasi dan estetika, dan satu keyakinan: keindahan, kualitas, dan presisi harus berjalan bersama.",
+        "body": [
+          "Lahir dan berakar di Semarang, Sajiwa mengkurasi material yang indah sekaligus fungsional, dari ubin artisan hingga aluminium modern, untuk hunian maupun proyek komersial.",
+          "Setiap proyek kami dampingi langsung, dari diskusi pertama dan konsultasi mendalam sampai pemasangan yang rapi."
+        ],
         "imageAlts": [
-          "Tangga masuk showroom Sajiwa di bawah balok kayu gelap, menyala saat senja",
-          "Bangku batu dan panel dinding bunga di dalam showroom Sajiwa"
+          "Sampel batu dan logam bertekstur yang dipajang miring di rak berlampu",
+          "Lantai terrazzo bermotif oker dan abu-abu"
         ]
       },
-      "story": {
-        "kicker": "Filosofi & kurasi",
-        "statement": "Destinasi material, bukan sekadar toko. Setiap brand di dinding kami dipilih karena keselarasan keindahan, kualitas, dan presisi yang dibawanya ke sebuah ruang.",
-        "body": [
-          "Kurasi selalu yang pertama. Kami memilih sendiri material bangunan dan produk dekorasi premium, dari batu alam dan ubin artisan hingga kayu dan aluminium modern, dan terus memperbarui koleksi seiring hadirnya material dan teknik baru.",
-          "Lalu kami mendampingi Anda. Konsultan kami memandu setiap proyek sejak diskusi pertama dan shop drawing hingga instalasi yang cermat dan layanan purna jual, agar setiap desain berpindah mulus menjadi kenyataan."
+      "name": {
+        "kicker": "Di balik nama",
+        "gloss": [
+          "Satu",
+          "hati"
         ],
-        "note": "Untuk hunian maupun proyek komersial, serta arsitek, desainer interior, dan kontraktor di baliknya.",
-        "title": "Dikurasi, dirancang, didampingi",
-        "closing": "Kenali para pembuat yang bekerja sama dengan kami dan material yang dibawa masing-masing, dari batu dan kayu hingga ubin dan aluminium.",
-        "link": "Kenali brand kami"
+        "meaning": "Sajiwa berarti satu hati.",
+        "title": "Awal *Mula*",
+        "text": "Sajiwa lahir dari kolaborasi tiga orang dengan keahlian berbeda di bidang material bangunan. Dipertemukan oleh kecintaan pada rumah yang indah dan dibangun dengan baik, serta pada desain yang inovatif, mereka ingin menghadirkan lebih dari sekadar toko: sebuah merek yang mengangkat seni membangun dan mendesain di Indonesia, dan menjadi ikon tepercaya di Semarang yang mewujudkan setiap gagasan menjadi proyek yang sempurna.",
+        "imageAlt": "Tim Sajiwa berbincang dengan pengunjung di showroom"
       },
-      "building": {
-        "kicker": "Gedung kami",
-        "cta": "Jelajahi showroom",
-        "chapters": [
+      "concept": {
+        "kicker": "Konsep kami",
+        "title": "Konsep *Kami*",
+        "intro": "Enam prinsip di balik setiap material yang kami pilih dan setiap proyek yang kami dampingi.",
+        "more": "Selengkapnya",
+        "less": "Tutup",
+        "pillars": [
           {
-            "title": "Ikon untuk Semarang",
-            "tag": "Jalan Puri Arga Golf, BSB City",
-            "text": [
-              "Massa berlapis batu miring di atas taman, di atas kisi-kisi kayu gelap dan dasar marmer berurat emas.",
-              "Showroom ini dibangun sebagai destinasi tersendiri: tempat melihat material dalam konteks aslinya."
-            ],
-            "imageAlt": "Fasad showroom Sajiwa di BSB City, Semarang"
+            "title": "Kurasi Sempurna",
+            "points": [
+              "Pilihan material bangunan dan produk dekorasi premium berkualitas tinggi, diseleksi satu per satu.",
+              "Pemasangan dikerjakan dengan ketelitian yang sama, agar desain berpindah ke kenyataan dengan mulus."
+            ]
           },
           {
-            "title": "Logo kami",
-            "tag": "Logomark",
-            "text": [
-              "Logomark kami diambil dari garis gedung ini: bidang miring yang bersih, minimalis, dan abadi.",
-              "Pada logotype, huruf A yang melengkung adalah jembatan: ikatan yang kami bangun dengan setiap klien."
-            ],
-            "imageAlt": "Papan nama Sajiwa di bawah bidang batu yang miring"
+            "title": "Desain Inovatif",
+            "points": [
+              "Tren desain modern berpadu dengan estetika yang tak lekang waktu, untuk menonjolkan keindahan rumah dan ruang.",
+              "Material dan teknik terkini yang mewujudkan ide desain yang canggih."
+            ]
           },
           {
-            "title": "Kedatangan",
-            "tag": "Batu dan kayu",
-            "text": [
-              "Tangga kayu naik di antara dinding berlapis batu dan kolom kayu gelap menuju pintu kaca galeri.",
-              "Material gedung ini sendiri adalah sampel pertama yang Anda lewati."
-            ],
-            "imageAlt": "Anak tangga kayu di antara dinding berlapis batu menuju showroom"
+            "title": "Keahlian Tepercaya",
+            "points": [
+              "Pendampingan profesional lewat diskusi yang mendetail, agar Anda memilih material yang tepat.",
+              "Rekomendasi yang didukung pengalaman bertahun-tahun dan pemahaman mendalam tentang industri."
+            ]
           },
           {
-            "title": "Di dalam",
-            "tag": "Atrium · galeri · lounge",
-            "text": [
-              "Atrium kaca bundar dengan pohon di tengahnya, dikelilingi galeri batu, ruang kayu, dan lounge.",
-              "Setiap ruang menampilkan material pada tempatnya, dalam skala penuh dan cahaya nyata."
-            ],
-            "imageAlt": "Pengunjung di atrium kaca bundar showroom Sajiwa"
+            "title": "Kolaborasi Satu Hati",
+            "points": [
+              "Percakapan yang bermakna dengan klien, desainer, dan arsitek, menuju satu visi untuk setiap proyek.",
+              "Suasana kerja sama yang menghasilkan yang terbaik bagi setiap proyek yang unik."
+            ]
+          },
+          {
+            "title": "Ikon Semarang",
+            "points": [
+              "Cita-cita menjadikan Sajiwa landmark di Semarang, dikenal lewat kehadiran arsitekturnya dan pilihan produknya yang terkurasi.",
+              "Koleksi yang terus diperbarui agar selalu terdepan di dunia bangunan dan desain."
+            ]
+          },
+          {
+            "title": "Layanan Menyeluruh",
+            "points": [
+              "Satu layanan dari awal hingga akhir: diskusi, gambar kerja, pemasangan, sampai layanan purnajual.",
+              "Komunikasi yang jelas dan pendampingan di setiap tahap proyek."
+            ]
           }
         ]
       },
-      "heart": {
+      "mark": {
+        "kicker": "Identitas merek",
+        "title": "Logo *Kami*",
+        "logogram": {
+          "label": "Logogram",
+          "text": "Logogram kami terinspirasi dari arsitektur gedung kami: garis yang bersih dan bidang yang miring, modern, minimal, dan tak lekang waktu."
+        },
+        "logotype": {
+          "label": "Logotype",
+          "letter": "Huruf A yang melengkung",
+          "text": "Sederhana dan modern, dengan sentuhan halus warisan budaya Indonesia. Huruf A yang melengkung adalah jembatan: ikatan yang kami bangun dengan setiap klien."
+        },
+        "imageAlt": "Nama Sajiwa di bawah bidang batu gedung yang miring"
+      },
+      "building": {
+        "kicker": "Gedung kami",
+        "title": "Ikon *Semarang*",
+        "statement": "Kami ingin Sajiwa menjadi landmark di Semarang, dikenal lewat kehadiran arsitekturnya dan material yang dihadirkannya.",
+        "text": "Volume berlapis batu menjorok di atas taman di BSB City; di dalamnya, setiap ruang memperlihatkan material di tempatnya. Koleksinya terus berganti, agar selalu terdepan di dunia bangunan dan desain.",
+        "imageAlts": [
+          "Fasad showroom Sajiwa di BSB City, Semarang, di balik tamannya yang rimbun",
+          "Tangga masuk berlampu di bawah balok kayu gelap saat senja",
+          "Sisi gedung, volume batunya di atas pohon kamboja yang berbunga",
+          "Anak tangga kayu di antara dinding berlapis batu menuju showroom",
+          "Atrium kaca bundar dengan pohon di tengahnya",
+          "Tangga dari lantai terrazzo menuju atrium",
+          "Dinding pintu dan panel kayu setinggi plafon, masing-masing disorot dari atas"
+        ]
+      },
+      "closing": {
         "kicker": "Satu hati",
-        "statement": "Sajiwa berarti satu hati: pendiri, tim, dan klien yang bergerak menuju satu visi untuk setiap ruang.",
-        "text": "Tiga pendiri dari industri material bangunan, konsultan material yang mendampingi setiap proyek sejak diskusi pertama hingga layanan purna jual, serta arsitek, desainer interior, dan pemilik rumah yang membangun bersama kami.",
-        "visit": "Kunjungan dengan janji temu, dengan konsultan yang mendampingi Anda sepanjang kunjungan.",
-        "imageAlt": "Konsultan Sajiwa berbincang dengan pengunjung di showroom"
+        "quote": "Sajiwa berarti satu hati: pendiri, tim, dan klien bekerja menuju satu visi untuk setiap ruang.",
+        "next": "Bab berikutnya",
+        "nextImageAlt": "Lempengan marmer yang dipajang di galeri batu",
+        "visit": "Kunjungi showroom"
       }
     },
-    "brands": {
+    "materials": {
       "meta": {
         "title": "Brand & Material - SAJIWA",
-        "description": "Brand terkurasi untuk batu, kayu, aluminium, ubin, dan perlengkapan air, hadir di Semarang."
+        "description": "Batu, kayu, aluminium, terrazzo, serta perlengkapan kamar mandi dan air yang dipajang di showroom SAJIWA, Semarang. Setiap material punya halamannya sendiri, lengkap dengan brand yang kami bawa dan e-katalognya."
       },
       "hero": {
-        "kicker": "Brand terkurasi",
+        "kicker": "Katalog",
         "title": "Brand & Material",
-        "description": "Batu, kayu, aluminium, ubin, dan perlengkapan air dari brand yang kami percaya, dipilih dari tampilannya, rasanya, dan caranya menua.",
-        "cta": "Minta e-katalog"
+        "description": "Semua yang dipajang di showroom kami, menurut material dan brand. Buka satu untuk melihatnya lebih dekat, atau minta e-katalog sebuah brand.",
+        "cta": "Lihat katalog"
+      },
+      "opening": {
+        "kicker": "Di showroom",
+        "title": "Dilihat, *disentuh*, lalu dipilih",
+        "text": "Batu, kayu, aluminium, terrazzo, perlengkapan kamar mandi, dan finishing dinding dari para pembuat yang kami bawa, setiap material tampil dalam ukuran sebenarnya di galeri kami di BSB City, Semarang.",
+        "ledger": {
+          "families": "Kelompok material",
+          "brands": "Brand yang kami bawa",
+          "pieces": "Material yang dipajang"
+        }
+      },
+      "families": {
+        "brands": "{n} brand",
+        "brandsOne": "1 brand",
+        "pieces": "{n} material",
+        "piecesOne": "1 material",
+        "view": "Lihat materialnya",
+        "lines": [
+          "Lembaran batu berurat tegas, berdiri tegak dan disorot setinggi aslinya di galeri batu.",
+          "Panel berlubang, dinding media, dan pintu setinggi plafon, semuanya dalam kayu yang hangat.",
+          "Jendela, pintu, dan partisi kaca berbingkai hitam yang bisa Anda buka dan tutup sendiri.",
+          "Terrazzo yang dipoles di bawah kaki, dari lantai bergambar di atrium hingga lantai gelap bertatah.",
+          "Pemanas air dan keran berdiri, berdampingan agar bisa dibandingkan sebelum Anda memilih.",
+          "Finishing bertekstur di dinding galeri kami sendiri, berdampingan dengan panel dinding dan cat dari brand yang kami bawa."
+        ]
+      },
+      "catalogue": {
+        "kicker": "Katalog",
+        "title": "Setiap material yang *dipajang*",
+        "text": "Setiap material di bawah ini berdiri di showroom kami. Buka satu untuk detail dan kisahnya, atau simpan ke moodboard lalu kirimkan daftarnya kepada kami.",
+        "filters": "Saring katalog",
+        "toggle": "Filter",
+        "open": "Saring & cari",
+        "close": "Tutup filter",
+        "active": "{n} aktif",
+        "apply": "Lihat {n} material",
+        "applyOne": "Lihat 1 material",
+        "material": "Material",
+        "brand": "Brand",
+        "all": "Semua",
+        "search": "Cari nama atau brand",
+        "clear": "Hapus pencarian",
+        "shown": "{n} dari {total} material",
+        "reset": "Atur ulang",
+        "empty": "Tidak ada material yang cocok dengan “{q}”.",
+        "emptyText": "Coba nama lain, atau atur ulang filter untuk melihat semua material."
       },
       "closing": {
         "kicker": "Kunjungan & e-katalog",
@@ -570,31 +1027,6 @@
         "cta": "Minta via WhatsApp",
         "secondary": "Jadwalkan kunjungan"
       }
-    },
-    "materials": {
-      "meta": {
-        "title": "Material - SAJIWA",
-        "description": "Batu, kayu, aluminium, terrazzo, serta perlengkapan kamar mandi dan air yang dipajang di showroom SAJIWA, Semarang. Setiap material punya halamannya sendiri."
-      },
-      "hero": {
-        "kicker": "Katalog",
-        "title": "Material",
-        "description": "Semua yang dipajang di showroom kami, dikelompokkan menurut materialnya. Buka satu untuk melihatnya lebih dekat, lalu tanyakan atau minta sampelnya.",
-        "cta": "Lihat katalog"
-      },
-      "intro": {
-        "kicker": "Di showroom",
-        "title": "Dilihat, disentuh, lalu dipilih",
-        "text": "Setiap material di bawah ini berdiri di showroom kami dalam ukuran sebenarnya. Buka satu untuk detailnya, tanyakan kepada kami, atau minta sampelnya.",
-        "link": "Lihat brand kami"
-      },
-      "closing": {
-        "kicker": "Kunjungi kami",
-        "title": "Lihat langsung",
-        "text": "Kunjungan dengan janji temu. Sebutkan material yang ingin Anda lihat, dan kami siapkan sebelum Anda datang.",
-        "cta": "Jadwalkan kunjungan"
-      },
-      "familyLink": "Lihat yang dipajang"
     },
     "projects": {
       "meta": {
@@ -666,20 +1098,22 @@
           },
           {
             "name": "Ruang Kayu",
-            "text": "Kayu melapisi dinding dan plafon di sekeliling meja panjang berlapis batu merah. Dinding media berisi rak dan panel berlubang menunjukkan satu jenis kayu yang diolah dengan beberapa cara.",
+            "text": "Dinding panjang berisi pintu dan panel kayu setinggi plafon, masing-masing disorot dari atas agar seratnya terlihat sepanjang permukaan. Dinding ini berada di samping ruang kaca pohon atrium, sehingga kayunya terlihat di bawah cahaya alami maupun lampu hangat.",
             "alts": [
-              "Meja panjang berlapis batu merah di bawah dinding dan plafon kayu",
-              "Dinding media kayu dengan rak berlampu di antara panel berlubang",
-              "Rak kayu terbuka yang dibingkai panel kayu berlubang"
+              "Pintu kayu setinggi plafon di bawah lampu sorot, salah satunya berpanel kaca sempit, di samping taman",
+              "Dinding panel kayu setinggi plafon di samping ruang kaca bundar pohon atrium",
+              "Deretan pintu kayu setinggi plafon dengan gagang perunggu"
             ]
           },
           {
             "name": "Lounge",
-            "text": "Di sini kunjungan melambat: meja konter kayu, meja di samping ruang berdinding kaca, dan dinding hidup dari pakis dan lumut. Duduk bersama konsultan, jajarkan sampel, lalu putuskan.",
+            "text": "Di sini kunjungan melambat: meja konter kayu, meja di samping ruang berdinding kaca, dan dinding hidup dari pakis dan lumut. Di dalam ruang berdinding kaca, sofa kulit menghadap dinding media kayu yang dibingkai panel kayu berlubang. Duduk bersama konsultan, jajarkan sampel, lalu putuskan.",
             "alts": [
               "Meja konter kayu dengan vas tanah liat dan ranting berbunga",
               "Meja kayu di samping partisi kaca berbingkai hitam",
-              "Dinding hidup dari pakis dan lumut di atas tangga kayu"
+              "Dinding hidup dari pakis dan lumut di atas tangga kayu",
+              "Dinding media kayu dengan rak berlampu di antara panel berlubang",
+              "Rak kayu terbuka yang dibingkai panel kayu berlubang"
             ]
           }
         ]

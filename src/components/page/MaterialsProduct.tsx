@@ -1,130 +1,128 @@
+import type { ComponentProps } from "react";
 import Link from "next/link";
-import { Img } from "@/components/ui/Img";
-import { PillButton } from "@/components/ui/PillButton";
 import { MaterialsListen } from "./MaterialsListen";
+import { ProductActions } from "./ProductActions";
+import { ProductGallery, type Photo } from "./ProductGallery";
+import { ProductCoverMotion, ProductStoryMotion } from "./MaterialsProduct.motion";
 
-type Photo = { src: string; alt: string; position?: string };
 type Action = { href: string; label: string };
 
 type Props = {
-  /** Main photo first, then square extras; at most three. */
+  /** Main photo first, then the extra shots. */
   photos: Photo[];
+  galleryLabels: ComponentProps<typeof ProductGallery>["labels"];
   name: string;
-  /** "Daalderop · Bath & Water"; left out when the brand is not known, as the breadcrumb already names the material. */
-  meta?: string;
-  text: string;
-  /** "03 / 16" */
-  number: string;
+  /** Catalogue › material › brand, small above the title. */
   breadcrumb: { label: string; items: Action[] };
-  ask: Action;
-  secondary: Action[];
-  /** Rows that have data only; the block is left out when empty. */
-  specs: { title: string; rows: { label: string; value: string }[] };
-  audio?: { src: string; label: string; pauseLabel: string };
-  /** "Photo {n} of {total}" */
-  photoLabel: string;
+  /** The short description, opening the article. */
+  lede: string;
+  /** The full text, one string per paragraph; the lede stands alone without it. */
+  story?: string[];
+  /** Specifications that exist; the list is left out when empty. */
+  specs: { label: string; value: string }[];
+  /** Shown while the piece has no specifications. */
+  onRequest: string;
+  listen: Omit<ComponentProps<typeof MaterialsListen>, "parts" | "lang">;
+  lang: "en" | "id";
+  actions: ComponentProps<typeof ProductActions>;
 };
 
+/** The last word in the italic, as the brand guide sets its headings ("Water *heaters*"). */
+function Name({ text }: { text: string }) {
+  const cut = text.lastIndexOf(" ");
+  return cut < 0 ? <em>{text}</em> : (
+    <>
+      {text.slice(0, cut)} <em>{text.slice(cut + 1)}</em>
+    </>
+  );
+}
+
 /**
- * One piece, as it opens from its NFC tag or QR code: built for a phone held
- * in front of the material. Phones get the photo full-bleed (swipe for more),
- * then name, description and the WhatsApp actions within the first screen and
- * a half. From 1024px the photos fill the left half and the text stays beside
- * them in the right half, name at the top, actions level with the photo's
- * bottom edge. No scroll animation: the page has to be readable at once.
+ * One piece, as it opens from the catalogue or from its NFC tag or QR code
+ * (deck slides 11, 25–26), set as an article on one cream surface: a quiet
+ * breadcrumb and the centred title, the photos full width (swipe or
+ * thumbnails, tap to view large), then the text in one centred reading
+ * column: the short description, the full story, the specifications that
+ * exist as a small list, and the actions. The narration control floats at the
+ * bottom centre and reads this article (title, description, story), whose
+ * blocks carry `data-read` in reading order.
  */
-export function MaterialsProduct({ photos, name, meta, text, number, breadcrumb, ask, secondary, specs, audio, photoLabel }: Props) {
-  const many = photos.length > 1;
+export function MaterialsProduct({ photos, galleryLabels, name, breadcrumb, lede, story, specs, onRequest, listen, lang, actions }: Props) {
+  const body = story?.length ? story : [];
   return (
-    <section className="bg-cream pt-32 pb-32 text-ink max-lg:pt-28 max-lg:pb-24 max-md:pt-0 max-md:pb-20">
-      <div className="wrapper grid grid-cols-2 items-start gap-16 max-lg:grid-cols-1 max-lg:gap-10 max-md:gap-8 max-md:px-0">
-        <ul
-          className={`flex flex-col gap-8 max-lg:flex-row max-lg:gap-3 max-md:gap-0 ${many ? "max-lg:snap-x max-lg:snap-mandatory max-lg:overflow-x-auto max-lg:[scrollbar-width:none]" : ""}`}
-        >
-          {photos.map((p, i) => (
-            <li key={p.src} className="relative w-full shrink-0 snap-start">
-              <Img
-                sizes="(max-width: 1023px) 100vw, 50vw"
-                src={p.src}
-                alt={p.alt}
-                loading={i === 0 ? "eager" : "lazy"}
-                fetchPriority={i === 0 ? "high" : undefined}
-                style={p.position ? { objectPosition: p.position } : undefined}
-                className={`w-full rounded-[1.25rem] bg-cream-dark object-cover max-md:rounded-none max-md:rounded-b-[1.25rem] ${
-                  i === 0 ? "h-[calc(100svh-11rem)] max-h-[60rem] min-h-[32rem] max-lg:aspect-[4/5] max-lg:h-auto max-lg:max-h-[80svh] max-lg:min-h-0 max-md:aspect-square" : "aspect-square"
-                }`}
-              />
-              {many && (
-                <span className="small absolute right-4 bottom-4 rounded-full bg-charcoal/60 px-3 py-1.5 text-cream tabular-nums backdrop-blur-sm lg:hidden">
-                  <span aria-hidden>
-                    {i + 1} / {photos.length}
-                  </span>
-                  <span className="sr-only">{photoLabel.replace("{n}", String(i + 1)).replace("{total}", String(photos.length))}</span>
-                </span>
-              )}
-            </li>
-          ))}
-        </ul>
+    <>
+      <ProductCoverMotion id="Cover" className="bg-cream pt-36 text-ink max-lg:pt-32 max-md:pt-24">
+        <div className="wrapper flex flex-col items-center text-center">
+          <nav aria-label={breadcrumb.label}>
+            <ol className="small flex flex-wrap items-baseline justify-center gap-x-2 gap-y-1 uppercase text-taupe-dark max-md:text-[0.6875rem]">
+              {breadcrumb.items.map((b, i) => (
+                <li key={b.href} className="flex items-baseline gap-x-2">
+                  {i > 0 && <span aria-hidden>/</span>}
+                  <Link href={b.href} className="transition-colors duration-500 hover:text-terracotta">
+                    {b.label}
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          </nav>
+          <h1
+            data-read="0"
+            className="pv-title mt-7 max-w-[16ch] font-heading text-[length:clamp(3rem,6vw,6.25rem)] leading-[1] font-light tracking-[-0.02em] text-balance max-md:mt-5 max-md:text-[length:min(2.875rem,11.5vw)]"
+          >
+            <Name text={name} />
+          </h1>
+        </div>
+        <div className="wrapper mt-14 max-md:mt-9">
+          <ProductGallery
+            photos={photos}
+            labels={galleryLabels}
+            className="pv-frame aspect-[3/2] max-h-[80svh] w-full rounded-[1.5rem] max-lg:aspect-[4/3] max-md:aspect-[4/5] max-md:max-h-[72svh] max-md:rounded-2xl"
+          />
+        </div>
+      </ProductCoverMotion>
 
-        <div className="flex min-h-[min(calc(100svh-11rem),60rem)] flex-col justify-between gap-12 lg:sticky lg:top-32 max-lg:min-h-0 max-lg:gap-10 max-md:gap-6 max-md:px-5">
-          <div>
-            <div className="flex items-baseline justify-between gap-6">
-              <nav aria-label={breadcrumb.label}>
-                <ol className="kicker flex flex-wrap items-baseline gap-x-2 text-taupe-dark max-md:text-[0.75rem]">
-                  {breadcrumb.items.map((b, i) => (
-                    <li key={b.href} className="flex items-baseline gap-x-2">
-                      {i > 0 && <span aria-hidden className="text-taupe">/</span>}
-                      <Link href={b.href} className="transition-colors duration-500 hover:text-terracotta">
-                        {b.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ol>
-              </nav>
-              <span className="small shrink-0 text-taupe tabular-nums">{number}</span>
+      <ProductStoryMotion id="About" className="bg-cream pt-16 pb-32 text-ink max-md:pt-10 max-md:pb-24">
+        <div className="mx-auto w-full max-w-[40rem] px-5">
+          <p
+            data-read="1"
+            className="ps-lede font-heading text-[1.75rem] leading-[1.38] font-light text-ink transition-colors duration-500 max-md:text-[1.4375rem] max-md:leading-[1.4]"
+          >
+            {lede}
+          </p>
+          {body.length > 0 && (
+            <div className="mt-9 space-y-6 max-md:mt-7">
+              {body.map((p, i) => (
+                <p
+                  key={p}
+                  data-read={i + 2}
+                  className="ps-body text-[1.125rem] leading-[1.75] text-ink/80 transition-colors duration-500 data-reading:text-ink max-md:text-[1.0625rem] max-md:leading-[1.7]"
+                >
+                  {p}
+                </p>
+              ))}
             </div>
-            <h1 className="hero mt-8 text-[length:min(6rem,5.2vw)] leading-[0.95] uppercase max-lg:text-[length:min(4.5rem,9vw)] max-md:mt-5 max-md:text-[length:min(2.75rem,11.5vw)]">
-              {name}
-            </h1>
-            {meta && <p className="small mt-6 uppercase text-taupe-dark max-md:mt-4">{meta}</p>}
-            <div aria-hidden className="mt-6 border-b border-taupe/30 max-md:mt-4" />
-          </div>
+          )}
 
-          <div className="max-w-[34rem] max-lg:max-w-none">
-            <p className="paragraph text-ink/80">{text}</p>
-            <div className="mt-10 flex flex-wrap items-center gap-x-10 gap-y-6 max-md:mt-8">
-              <PillButton href={ask.href} external className="max-md:w-full max-md:justify-between">
-                {ask.label}
-              </PillButton>
-              <div className="flex flex-wrap gap-x-8 gap-y-5">
-                {secondary.map((s) => (
-                  <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="link text-terracotta">
-                    {s.label}
-                  </a>
-                ))}
-              </div>
-            </div>
-            {audio && (
-              <div className="mt-10 border-t border-taupe/30 pt-8">
-                <MaterialsListen {...audio} />
-              </div>
-            )}
-            {specs.rows.length > 0 && (
-              <div className="mt-10 border-t border-taupe/30 pt-8">
-                <h2 className="kicker text-terracotta">{specs.title}</h2>
-                <dl className="mt-6">
-                  {specs.rows.map((r) => (
-                    <div key={r.label} className="flex gap-6 border-b border-taupe/20 py-3">
-                      <dt className="small w-[9rem] shrink-0 pt-0.5 uppercase text-taupe-dark">{r.label}</dt>
-                      <dd className="paragraph">{r.value}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-            )}
+          {specs.length ? (
+            <dl className="mt-14 border-t border-taupe/30 max-md:mt-10">
+              {specs.map((r) => (
+                <div key={r.label} className="ps-row flex items-baseline justify-between gap-8 border-b border-taupe/30 py-3.5 last:border-b-0">
+                  <dt className="small shrink-0 uppercase text-taupe-dark">{r.label}</dt>
+                  <dd className="paragraph text-right text-ink/85">{r.value}</dd>
+                </div>
+              ))}
+            </dl>
+          ) : (
+            <p className="ps-body small mt-12 text-ink/65 max-md:mt-9">{onRequest}</p>
+          )}
+
+          <div data-book-avoid className="ps-actions mt-14 border-t border-taupe/30 pt-12 max-md:mt-10 max-md:pt-9">
+            <ProductActions {...actions} />
           </div>
         </div>
-      </div>
-    </section>
+      </ProductStoryMotion>
+
+      <MaterialsListen key={name} {...listen} lang={lang} parts={[name, lede, ...body]} />
+    </>
   );
 }
