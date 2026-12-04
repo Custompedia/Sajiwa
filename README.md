@@ -132,7 +132,22 @@ Logotype dan logogram outline disimpan sebagai file di `public/brand/` dan digam
 
 ## Deploy ke Cloudflare
 
-Deploy memakai [OpenNext untuk Cloudflare](https://opennext.js.org/cloudflare) (`wrangler.jsonc`, `open-next.config.ts`, `public/_headers`).
+Deploy memakai [OpenNext untuk Cloudflare](https://opennext.js.org/cloudflare) (`wrangler.jsonc`, `open-next.config.ts`, `public/_headers`). Worker-nya `sajiwa-web` di akun Cloudflare Custompedia, live di `https://sajiwa-web.hello-aaf.workers.dev`.
+
+Build berjalan di Cloudflare (Workers Builds), tidak memakai GitHub Actions: setiap push ke `main` di `github.com/Custompedia/Sajiwa` dibangun dan di-deploy otomatis. Setelannya di dasbor, Workers & Pages > `sajiwa-web` > Settings > Build:
+
+| Setelan | Nilai |
+|---|---|
+| Git repository | `Custompedia/Sajiwa`, branch produksi `main` |
+| Build command | `npx opennextjs-cloudflare build` |
+| Deploy command | `npx opennextjs-cloudflare deploy` |
+| Non-production branch deploy command | `npx opennextjs-cloudflare upload` (versi preview, tidak mengganti produksi) |
+| Root directory | `/` |
+| Build variables | `NEXT_PUBLIC_SITE_URL` (alamat situs yang live, tanpa `/` di akhir); `NEXT_PUBLIC_WHATSAPP_NUMBER` opsional (default `6282260393160`) |
+
+Versi Node untuk build dikunci di `.node-version`. Entri Worker adalah `worker.mjs`: Worker OpenNext ditambah jawaban byte range (206) untuk file `.mp4`, karena aset statis Workers selalu mengirim file utuh (200) dan Safari/iOS tidak memutar video tanpa 206. Karena itu `run_worker_first` di `wrangler.jsonc` berisi `/home/*.mp4`; video baru di luar `public/home/` perlu ditambahkan ke pola itu.
+
+Untuk mengetes sebelum produksi, `npx opennextjs-cloudflare upload` mengunggah versi baru tanpa menggantikan produksi dan memberi URL preview; setelah dicek, `npx wrangler versions deploy <version-id>@100%`. `npm run cf:preview` (wrangler dev lokal) saat ini membalas 500 untuk halaman, juga tanpa `worker.mjs`, sementara build yang sama berjalan normal di Cloudflare, jadi pakai URL preview. Deploy manual dari komputer tetap bisa: `npm run cf:deploy` (perlu `npx wrangler login` ke akun yang sama). Rollback: Workers & Pages > `sajiwa-web` > Deployments, pilih versi sebelumnya > Rollback, atau `npx wrangler rollback`.
 
 - Jangan set `NEXT_DIST_DIR` saat build Cloudflare: OpenNext membaca folder `.next`.
 - `NEXT_PUBLIC_SITE_URL` dan `NEXT_PUBLIC_WHATSAPP_NUMBER` dibaca saat **build**, jadi set di tempat build dijalankan (`.env.local` atau variabel CI), bukan sebagai variabel Worker.

@@ -1,12 +1,18 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "sajiwa-web",
-  "main": ".open-next/worker.js",
+  // worker.mjs wraps the OpenNext worker (.open-next/worker.js) to answer byte ranges for videos
+  "main": "worker.mjs",
   "compatibility_date": "2026-11-25",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": {
     "directory": ".open-next/assets",
-    "binding": "ASSETS"
+    "binding": "ASSETS",
+    // Videos go through the Worker so Safari gets the 206 range responses it needs (see worker.mjs).
+    "run_worker_first": ["/home/*.mp4"],
+    // Required by OpenNext once the Worker runs first: public files only at their exact path.
+    "html_handling": "none",
+    "not_found_handling": "none"
   },
   "services": [
     {
