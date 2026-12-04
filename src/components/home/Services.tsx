@@ -15,7 +15,7 @@ type Props = {
  */
 export function Services({ t, waMessage }: Props) {
   return (
-    <ServicesMotion id="Services" className="relative overflow-hidden bg-charcoal text-cream">
+    <ServicesMotion id="Services" className="relative overflow-hidden bg-terracotta text-cream">
       {/* Flush split like the reference "Installment": photo edge-to-edge on the left, panel on the right */}
       <div className="sv-trigger flex min-h-screen items-stretch max-lg:flex-col">
         <div className="sv-image relative w-[55%] overflow-hidden max-lg:aspect-[4/3] max-lg:w-full">
@@ -29,16 +29,16 @@ export function Services({ t, waMessage }: Props) {
         </div>
 
         <div className="sv-content flex w-[45%] flex-col justify-center px-20 py-28 max-xl:px-12 max-lg:w-full max-md:px-5 max-md:py-20">
-          <p className="kicker mb-5 text-terracotta-light">{t.kicker}</p>
+          <p className="kicker mb-5 text-cream">{t.kicker}</p>
           <h2 className="sv-heading heading-2">{t.heading}</h2>
-          <p className="paragraph mt-5 max-w-md text-cream/65">{t.description}</p>
-          <ol className="sv-list mt-12 divide-y divide-cream/15 border-b border-cream/15">
+          <p className="paragraph mt-5 max-w-md text-cream">{t.description}</p>
+          <ol className="sv-list mt-12 divide-y divide-cream/25 border-b border-cream/25">
             {t.items.map((item, i) => (
               <li key={item} className="sv-item flex items-center gap-7 py-[0.95rem]">
-                <span className="w-14 font-heading text-[2.25rem] leading-none text-taupe italic">
+                <span className="w-14 font-heading text-[2.25rem] leading-none text-cream/80 italic">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <span className="detail text-cream/90">{item}</span>
+                <span className="detail text-cream">{item}</span>
               </li>
             ))}
           </ol>

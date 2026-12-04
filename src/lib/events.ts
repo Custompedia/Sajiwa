@@ -142,12 +142,6 @@ export function splitEvents(events: EventEntry[], now: number) {
   return { upcoming, past };
 }
 
-/** The next upcoming real event, or else the most recent past one (home page, share fallbacks). */
-export function featuredEvent(now: number) {
-  const { upcoming, past } = splitEvents(EVENTS, now);
-  return upcoming[0] ?? past[0];
-}
-
 const INTL: Record<Locale, string> = { en: "en-GB", id: "id-ID" };
 
 /** Dates and times in the event's own zone, so the server's zone never shifts them. */

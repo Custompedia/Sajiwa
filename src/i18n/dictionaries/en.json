@@ -1066,16 +1066,6 @@
     ]
   },
   "events": {
-    "kicker": "Talks & Events",
-    "heading": "Conversations on craft",
-    "description": "Talks, tours and gatherings at the SAJIWA showroom in BSB City, Semarang.",
-    "view": "View event",
-    "all": "All events",
-    "labels": {
-      "date": "Date",
-      "time": "Time",
-      "venue": "Venue"
-    },
     "items": {
       "grand-opening-sajiwa": {
         "title": "Grand Opening SAJIWA",
@@ -1553,14 +1543,6 @@
         "used": "Materials used",
         "more": "More by *{brand}*",
         "moreMixed": "More *projects*"
-      },
-      "closing": {
-        "kicker": "Your project",
-        "heading": "Start with the right material",
-        "description": "Bring your drawings, or simply an idea. We will help you explore, pair and source the materials, then support the project through installation and after-sales.",
-        "cta": "Discuss your project",
-        "message": "Hello Sajiwa, I would like to discuss a project.",
-        "secondary": "Explore brands"
       }
     },
     "showroom": {

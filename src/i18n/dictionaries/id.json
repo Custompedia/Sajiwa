@@ -1066,16 +1066,6 @@
     ]
   },
   "events": {
-    "kicker": "Talks & Events",
-    "heading": "Percakapan tentang karya",
-    "description": "Talk, tur, dan pertemuan di showroom SAJIWA, BSB City, Semarang.",
-    "view": "Lihat acara",
-    "all": "Semua acara",
-    "labels": {
-      "date": "Tanggal",
-      "time": "Waktu",
-      "venue": "Lokasi"
-    },
     "items": {
       "grand-opening-sajiwa": {
         "title": "Grand Opening SAJIWA",
@@ -1553,14 +1543,6 @@
         "used": "Material yang dipakai",
         "more": "Proyek lain *{brand}*",
         "moreMixed": "Proyek *lainnya*"
-      },
-      "closing": {
-        "kicker": "Proyek Anda",
-        "heading": "Mulai dari material yang tepat",
-        "description": "Bawa gambar kerja Anda, atau cukup sebuah gagasan. Kami bantu menjelajahi, memadukan, dan mengadakan material, lalu mendampingi proyek hingga instalasi dan purna jual.",
-        "cta": "Diskusikan proyek Anda",
-        "message": "Halo Sajiwa, saya ingin mendiskusikan sebuah proyek.",
-        "secondary": "Jelajahi brand"
       }
     },
     "showroom": {

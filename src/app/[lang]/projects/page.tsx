@@ -3,15 +3,13 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { SITE_URL, pageMetadata } from "@/lib/site";
-import { whatsappHref } from "@/lib/contact";
 import { brandId } from "@/lib/products";
 import { BRAND, BRAND_MORE, PROJECTS, PROJECT_BRANDS, coverFor, loopFor, projectsOf } from "@/lib/projects";
 import imageManifest from "@/lib/image-manifest.json";
 import { PageShell } from "@/components/page/PageShell";
 import { PageHero } from "@/components/page/PageHero";
-import { CtaSection } from "@/components/page/CtaSection";
 import { ProjectsOpening } from "@/components/page/ProjectsOpening";
-import { ProjectsBrands, chapterTone, type BrandChapter, type ChapterLayout } from "@/components/page/ProjectsBrands";
+import { ProjectsBrands, type BrandChapter, type ChapterLayout } from "@/components/page/ProjectsBrands";
 
 const MANIFEST: Record<string, { w: number; h: number }> = imageManifest;
 
@@ -79,7 +77,6 @@ export default async function ProjectsPage({ params }: PageProps<"/[lang]/projec
       },
     };
   });
-  const lastTone = chapterTone(chapters.at(-1)!, chapters.length - 1);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -104,16 +101,6 @@ export default async function ProjectsPage({ params }: PageProps<"/[lang]/projec
       <PageHero image="/home/projects/sun-seeker-house/1.webp" position="50% 40%" shade={0.45} kicker={p.hero.kicker} title={p.hero.title} description={p.hero.description} />
       <ProjectsOpening t={p.opening} brands={chapters.map(({ id, name, category, count }) => ({ id, name, category, count }))} />
       <ProjectsBrands rail={p.chapters.rail} brandLabel={p.chapters.brand} chapters={chapters} />
-      <CtaSection
-        id="Start"
-        tone={lastTone === "light" ? "dark" : "light"}
-        image="/home/dim/material-library.webp"
-        kicker={p.closing.kicker}
-        heading={p.closing.heading}
-        description={p.closing.description}
-        primary={{ href: whatsappHref(p.closing.message), label: p.closing.cta, external: true }}
-        secondary={{ href: `/${lang}/materials#brands`, label: p.closing.secondary }}
-      />
     </PageShell>
   );
 }

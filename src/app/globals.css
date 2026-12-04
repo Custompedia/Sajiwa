@@ -72,6 +72,8 @@
   --font-body: var(--font-body-face), "Helvetica Neue", Arial, sans-serif;
 
   --ease-sajiwa: cubic-bezier(0.65, 0, 0.35, 1);
+  /* the GSAP "sajiwa-read" curve (About.kit READ) for CSS: a quick start that settles slowly */
+  --ease-read: cubic-bezier(0.32, 0, 0.29, 0.99);
 }
 
 @layer base {

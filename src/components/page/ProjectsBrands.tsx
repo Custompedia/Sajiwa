@@ -53,7 +53,7 @@ const TONE = {
 const pad = (n: number) => String(n).padStart(2, "0");
 
 /** Black and cream in turn; the ledger, the compact chapter, sits on terracotta. */
-export const chapterTone = (c: BrandChapter, i: number): Tone => (c.layout === "ledger" ? "accent" : i % 2 ? "light" : "dark");
+const chapterTone = (c: BrandChapter, i: number): Tone => (c.layout === "ledger" ? "accent" : i % 2 ? "light" : "dark");
 
 /**
  * The projects told brand by brand, one chapter each, in the order of the
