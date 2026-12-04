@@ -56,7 +56,7 @@
  * text colour; filled terracotta buttons go black. Focus is a 2px outline
  * in the element's text colour; filled controls set their own outline.
  * Fonts: --font-heading / --font-body are lookalikes until the licensed
- * Bentinck + Avenir files arrive; swap them in [lang]/layout.tsx only.
+ * Bentinck + Avenir files arrive; swap them in src/lib/fonts.ts only.
  */
 @theme {
   --color-cream: #f4eee6;

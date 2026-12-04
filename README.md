@@ -129,6 +129,14 @@ Supaya foto sudah ada saat animasinya berjalan (di jaringan nyata, bukan hanya d
 
 Logotype dan logogram outline disimpan sebagai file di `public/brand/` dan digambar dengan `<use>`, supaya data path yang besar tidak ikut di HTML dan JavaScript setiap halaman.
 
+## Font
+
+Huruf judul (Newsreader) dan huruf isi (Nunito Sans) adalah padanan sementara untuk font brand berlisensi (Bentinck / Avenir Medium). Keduanya berlisensi SIL Open Font License dan filenya disimpan di `src/assets/fonts/` (subset latin), dimuat lewat `next/font/local` di `src/lib/fonts.ts`. Build tidak mengunduh font dari Google: file yang diunduh saat build bisa berganti versi dan menggeser pemenggalan baris. Saat SAJIWA mengirim font berlisensi, ganti file dan definisinya di `src/lib/fonts.ts`; nama variabel CSS (`--font-heading-face`, `--font-body-face`) tetap.
+
+## Halaman 404
+
+Satu layar hitam tanpa header dan footer (`src/components/page/NotFound.tsx`): logogram, "404", satu kalimat, dan tombol kembali ke beranda, dalam bahasa Inggris. `src/app/global-not-found.tsx` menyajikannya untuk URL yang tidak cocok dengan rute mana pun (fitur `experimental.globalNotFound` di `next.config.ts`, karena root layout ada di bawah `[lang]`); slug produk, proyek, dan acara yang tidak dikenal diarahkan ke sana oleh `src/proxy.ts` supaya statusnya benar-benar 404. `src/app/[lang]/not-found.tsx` memakai komponen yang sama untuk `notFound()` yang dipanggil di dalam halaman.
+
 ## Tag, SEO, dan header
 
 - `src/lib/site.ts` : alamat situs (`NEXT_PUBLIC_SITE_URL`, default `https://sajiwa.co.id`) dan `pageMetadata()`, yang mengisi canonical, hreflang (`en`, `id`, `x-default`), Open Graph, dan Twitter card. Setiap halaman baru cukup memanggil `pageMetadata()` di `generateMetadata` dan didaftarkan di `PAGES` supaya masuk sitemap.

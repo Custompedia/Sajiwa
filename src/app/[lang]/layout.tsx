@@ -1,32 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import { Newsreader, Nunito_Sans } from "next/font/google";
 import "../globals.css";
 import { hasLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
 import { CursorThreads } from "@/components/motion/CursorThreads";
 import { PhotoWarmup } from "@/components/ui/PhotoWarmup";
-import { SITE_NAME, SITE_URL, pageMetadata } from "@/lib/site";
-
-/*
- * Lookalikes for the licensed brand fonts (Bentinck / Avenir Medium).
- * When SAJIWA sends the files, replace these two with next/font/local
- * and keep the same CSS variable names.
- */
-const heading = Newsreader({
-  subsets: ["latin"],
-  axes: ["opsz"],
-  style: ["normal", "italic"],
-  variable: "--font-heading-face",
-  display: "swap",
-});
-const body = Nunito_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-body-face",
-  display: "swap",
-});
+import { SITE_ICONS, SITE_NAME, SITE_URL, pageMetadata } from "@/lib/site";
+import { body, heading } from "@/lib/fonts";
 
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
@@ -42,13 +23,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
     applicationName: SITE_NAME,
     // Home-page defaults; each inner page overrides them with its own pageMetadata().
     ...pageMetadata({ lang, page: "", title: t.meta.title, description: t.meta.description }),
-    icons: {
-      icon: [
-        { url: "/favicon.ico", sizes: "48x48" },
-        { url: "/icon.svg", type: "image/svg+xml" },
-      ],
-      apple: "/apple-touch-icon.png",
-    },
+    icons: SITE_ICONS,
     robots: { index: true, follow: true },
     // Phone numbers and addresses are already real links; keep iOS from re-styling the text.
     formatDetection: { telephone: false, address: false, email: false },

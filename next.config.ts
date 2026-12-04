@@ -21,6 +21,8 @@ const nextConfig: NextConfig = {
   // Leave NEXT_DIST_DIR unset for the Cloudflare build: OpenNext reads ".next".
   distDir: process.env.NEXT_DIST_DIR || ".next",
   cacheComponents: true,
+  // src/app/global-not-found.tsx: the 404 page for URLs no route matches (the root layout is under [lang])
+  experimental: { globalNotFound: true },
   partialPrefetching: true,
   turbopack: {
     rules: {

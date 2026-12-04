@@ -10,6 +10,15 @@ import { defaultLocale, locales, type Locale } from "@/i18n/config";
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://sajiwa.co.id").replace(/\/+$/, "");
 export const SITE_NAME = "SAJIWA";
 
+/** Favicon and touch icon, the same on every page (the 404 page has no layout to inherit them from). */
+export const SITE_ICONS: Metadata["icons"] = {
+  icon: [
+    { url: "/favicon.ico", sizes: "48x48" },
+    { url: "/icon.svg", type: "image/svg+xml" },
+  ],
+  apple: "/apple-touch-icon.png",
+};
+
 /** Share image (1200×630), cropped from the hero's final frame. */
 export const OG_IMAGE = { url: "/og.jpg", width: 1200, height: 630, alt: "SAJIWA showroom, BSB City Semarang" };
 
