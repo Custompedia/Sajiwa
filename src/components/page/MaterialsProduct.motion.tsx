@@ -2,6 +2,7 @@
 
 import { gsap, prefersReducedMotion } from "@/lib/gsap";
 import { scoped } from "@/components/motion/scoped";
+import { whenPhotoReady } from "@/components/motion/photoReady";
 import { isClientNavigation } from "@/components/providers/SmoothScroll";
 import { linesIn, READ } from "./About.kit";
 
@@ -21,9 +22,11 @@ export const ProductCoverMotion = scoped(
     if (prefersReducedMotion() || !isClientNavigation()) return;
     // "top bottom": the whole cover plays at once, wherever it sits on the screen
     linesIn(root.querySelector(".pv-title"), { start: "top bottom", delay: 0.1 });
-    gsap.from(".pv-frame", { opacity: 0, y: "2rem", duration: 1.2, delay: 0.35, ease: READ });
-    const photo = root.querySelector(".pg-img");
-    if (photo) gsap.fromTo(photo, { scale: 1.12 }, { scale: 1, duration: 2.2, delay: 0.35, ease: "power2.out" });
+    const photo = root.querySelector<HTMLImageElement>(".pg-img");
+    const arrive = [gsap.from(".pv-frame", { opacity: 0, y: "2rem", duration: 1.2, delay: 0.35, ease: READ, paused: true })];
+    if (photo) arrive.push(gsap.fromTo(photo, { scale: 1.12 }, { scale: 1, duration: 2.2, delay: 0.35, ease: "power2.out", paused: true }));
+    // the frame opens once its photo is there, not on an empty frame
+    return whenPhotoReady(photo, () => arrive.forEach((tween) => tween.play()));
   },
   { immediate: true },
 );

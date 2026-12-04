@@ -65,6 +65,18 @@ function rowsOf<T extends { photo: DetailPhoto }>(items: T[]) {
   return rows;
 }
 
+/** A 4:5 cover frame from 768px: half of the pair, never taller than 82svh (so at most 66vh wide). */
+const PORTRAIT_PAIR = "min(46vw, 66vh)";
+
+/**
+ * `sizes` of a photo that takes `share` of its row. From 768px the row is as
+ * wide as the 76rem column or the page, or narrower when 82svh caps its
+ * height (`sum` is the row's ratios added up). Phones stack a row that has a
+ * landscape photo and keep a row of portraits side by side.
+ */
+const rowSizes = (share: number, sum: number, stack: boolean) =>
+  `(max-width: 767px) ${stack ? 92 : Math.ceil(share * 92)}vw, calc(min(76rem, 92vw, ${Math.round(82 * sum)}vh) * ${share.toFixed(3)})`;
+
 /**
  * One finished project as an article on one cream surface, like the product
  * pages: the brand and the centred title, then the cover large (two
@@ -131,15 +143,15 @@ export function ProjectDetail({ breadcrumb, name, meta, photos, labels, video, l
               <div className="pv-frame relative aspect-[4/5] overflow-hidden rounded-[1.5rem] bg-cream-dark max-md:rounded-2xl">
                 <LoopVideo loop={video.loop} trigger="view" labels={video.labels} />
               </div>
-              {beside >= 0 && frame(beside, "aspect-[4/5] max-md:hidden", "46vw", "lazy")}
+              {beside >= 0 && frame(beside, "aspect-[4/5] max-md:hidden", PORTRAIT_PAIR, "lazy")}
             </div>
           ) : diptych ? (
             <div className="mx-auto grid max-w-[calc(82svh*1.6)] grid-cols-2 gap-5 max-md:max-w-none max-md:grid-cols-1">
-              {frame(0, "aspect-[4/5]", "(max-width: 767px) 100vw, 46vw")}
-              {frame(1, "aspect-[4/5] max-md:hidden", "46vw", "lazy")}
+              {frame(0, "aspect-[4/5]", `(max-width: 767px) 92vw, ${PORTRAIT_PAIR}`)}
+              {frame(1, "aspect-[4/5] max-md:hidden", PORTRAIT_PAIR, "lazy")}
             </div>
           ) : portrait(cover) ? (
-            frame(0, "mx-auto aspect-[4/5] w-full max-w-[calc(82svh*0.8)]", "(max-width: 767px) 100vw, 60vw")
+            frame(0, "mx-auto aspect-[4/5] w-full max-w-[calc(82svh*0.8)]", `(max-width: 767px) 92vw, ${PORTRAIT_PAIR}`)
           ) : (
             frame(0, "aspect-[16/9] max-h-[82svh] w-full max-lg:aspect-[3/2] max-md:aspect-[4/5]", "(max-width: 1279px) 100vw, 92vw")
           )}
@@ -187,7 +199,7 @@ export function ProjectDetail({ breadcrumb, name, meta, photos, labels, video, l
                       >
                         <PhotoButton index={r.index} className="h-full w-full">
                           <Img
-                            sizes={row.length > 1 ? "(max-width: 767px) 100vw, 40vw" : "(max-width: 1279px) 100vw, 76rem"}
+                            sizes={rowSizes(r.photo.ratio / sum, sum, stack)}
                             src={r.photo.src}
                             alt={r.photo.alt}
                             className="pd-shot h-full w-full object-cover"

@@ -20,9 +20,11 @@ type Props = Omit<ImgHTMLAttributes<HTMLImageElement>, "src"> & {
 
 /**
  * Plain <img> with responsive `srcset` from pre-built static variants, so a
- * phone downloads a 640–1080px file instead of the 2000px original. Static
- * files only: no image-optimisation service, works on any host (Cloudflare).
- * Lazy + async decoding by default; pass loading="eager" for above-the-fold.
+ * phone downloads a 640–1080px file instead of the 2000px original and a
+ * thumbnail a 320px one. Static files only: no image-optimisation service,
+ * works on any host (Cloudflare). Lazy + async decoding by default; pass
+ * loading="eager" for above-the-fold. Lazy photos are fetched a few screens
+ * ahead by <PhotoWarmup> (in the layout).
  */
 export function Img({ src, sizes = "100vw", alt = "", loading = "lazy", decoding = "async", ...rest }: Props) {
   const srcSet = srcSetFor(src);

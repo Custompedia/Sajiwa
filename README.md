@@ -120,6 +120,13 @@ Acara contoh untuk menilai tata letak banyak kartu ada di `src/lib/events.sample
 
 Foto di `public/home` dipanggil lewat komponen `Img` (`src/components/ui/Img.tsx`) yang membuat `srcset` dari varian statis. Setelah menambah atau mengganti foto, jalankan `npm run images`. Tidak ada layanan optimasi gambar, jadi berjalan di host mana pun.
 
+Supaya foto sudah ada saat animasinya berjalan (di jaringan nyata, bukan hanya di lokal):
+
+- Varian dibuat di lebar 320, 640, 1080, dan 1600 px. Isi `sizes` sesuai lebar slot yang sebenarnya; untuk foto yang dipotong mengisi bingkai berbentuk lain (`object-cover`), `sizes` harus mengikuti lebar foto yang dilukis, bukan lebar kotaknya.
+- `PhotoWarmup` (`src/components/ui/PhotoWarmup.tsx`, dipasang di layout) mulai mengunduh foto lazy saat masih tiga layar di depan; jarak bawaan browser (sekitar 1250px) lebih pendek dari waktu unduh foto di koneksi ponsel.
+- Intro layar pertama yang menampilkan foto (hero halaman, sampul produk dan proyek, poster acara) dimulai lewat `whenPhotoReady` (`src/components/motion/photoReady.ts`): tween dibuat `paused`, lalu diputar begitu fotonya selesai dimuat, paling lama 1,5 detik.
+- Foto hero halaman tetap `loading="lazy"`: dengan `eager`, hero halaman yang di-prefetch Next ikut terunduh.
+
 Logotype dan logogram outline disimpan sebagai file di `public/brand/` dan digambar dengan `<use>`, supaya data path yang besar tidak ikut di HTML dan JavaScript setiap halaman.
 
 ## Tag, SEO, dan header

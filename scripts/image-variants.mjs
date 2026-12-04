@@ -3,7 +3,7 @@
  * image-optimisation service needed).
  *
  * For every photo under public/home it writes smaller copies next to the
- * original (`photo-640w.webp`, `-1080w`, `-1600w`) and a manifest that
+ * original (`photo-320w.webp`, `-640w`, `-1080w`, `-1600w`) and a manifest that
  * <Img> (src/components/ui/Img.tsx) uses to build `srcset`. The browser then
  * downloads the smallest file that is sharp enough for the screen. The
  * manifest also records each photo's size and key colour (`c`).
@@ -16,7 +16,8 @@ import sharp from "sharp";
 
 const ROOT = path.resolve("public");
 const DIR = path.join(ROOT, "home");
-const WIDTHS = [640, 1080, 1600];
+// 320 is for thumbnails (40-96px slots), which otherwise download a 640px file
+const WIDTHS = [320, 640, 1080, 1600];
 const SKIP = [/\/location\//, /-\d+w\.webp$/, /\/loop-poster\.jpg$/]; // map texture is used by WebGL; skip our own outputs and video posters (set straight on <video>)
 const manifest = {};
 

@@ -2,6 +2,7 @@
 
 import { gsap, SplitText, prefersReducedMotion } from "@/lib/gsap";
 import { scoped } from "@/components/motion/scoped";
+import { whenPhotoReady } from "@/components/motion/photoReady";
 
 // First thing on the page: set up in the same commit, so the title never paints un-split.
 export const PageHeroMotion = scoped(
@@ -11,8 +12,8 @@ export const PageHeroMotion = scoped(
 
     if (prefersReducedMotion()) return;
 
-    gsap
-      .timeline()
+    const intro = gsap
+      .timeline({ paused: true })
       .fromTo(".ph-image", { scale: 1.1, opacity: 0.6 }, { scale: 1, opacity: 1, duration: 3.2, ease: "power2.out" }, 0)
       .from(".ph-kicker", { opacity: 0, y: "1rem", duration: 0.8, ease: "power2.out" }, 0.3)
       .from(split.chars, { opacity: 0, y: "2rem", duration: 0.9, stagger: 0.05, ease: "power2.out" }, 0.4)
@@ -24,6 +25,9 @@ export const PageHeroMotion = scoped(
       ease: "none",
       scrollTrigger: { trigger: root, start: "top top", end: "bottom top", scrub: true },
     });
+
+    // the photo and the title arrive together, also when the photo takes a moment to download
+    return whenPhotoReady(root.querySelector<HTMLImageElement>(".ph-image"), () => intro.play());
   },
   { immediate: true },
 );
