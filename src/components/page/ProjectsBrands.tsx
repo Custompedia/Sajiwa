@@ -1,7 +1,6 @@
 import { Fragment, type CSSProperties } from "react";
 import Link from "next/link";
 import { Img } from "@/components/ui/Img";
-import { BrandMark } from "./BrandMark";
 import { ChapterRail } from "./ChapterRail";
 import type { LightboxLabels } from "./Lightbox";
 import { PhotoButton, ProjectPhotos } from "./ProjectPhotos";
@@ -23,7 +22,7 @@ export type BrandChapter = {
   name: string;
   category: string;
   line: string;
-  /** The brand on /materials. */
+  /** The brand's own page. */
   href: string;
   /** "4 projects" */
   count: string;
@@ -41,19 +40,36 @@ type Props = {
   chapters: BrandChapter[];
 };
 
-type Tone = "dark" | "light" | "accent";
+type Tone = "dark" | "light";
 
-/** Per-surface colours (globals.css): black and terracotta carry cream, cream carries ink. */
+/** Per-surface colours (globals.css): black carries white, white carries ink. */
 const TONE = {
-  dark: { bg: "bg-charcoal text-cream", label: "text-taupe", accent: "text-terracotta-light", muted: "text-cream/75" },
-  light: { bg: "bg-cream text-ink", label: "text-taupe-dark", accent: "text-terracotta", muted: "text-ink/70" },
-  accent: { bg: "bg-terracotta text-cream", label: "text-cream", accent: "text-cream", muted: "text-cream" },
+  dark: { bg: "bg-charcoal bg-[length:100%_auto] bg-top bg-no-repeat text-white", label: "text-neutral-400", accent: "text-white", muted: "text-white/75" },
+  light: { bg: "bg-white bg-[length:100%_auto] bg-top bg-no-repeat text-ink", label: "text-neutral-600", accent: "text-ink", muted: "text-ink/70" },
 };
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-/** Black and cream in turn; the ledger, the compact chapter, sits on terracotta. */
-const chapterTone = (c: BrandChapter, i: number): Tone => (c.layout === "ledger" ? "accent" : i % 2 ? "light" : "dark");
+/**
+ * Each chapter's ground is a scene of its brand, generated with Codex
+ * (originals in assets-src/fullres): Astral's black window frames in morning
+ * light, Primestone's backlit stone, a Smartwood oak door, SKAYU decking and
+ * louvres at dusk, Daalderop's copper tank. Each sits on its chapter's
+ * surface (light scenes on white, dark ones on black), washed a little
+ * toward it and faded at top and bottom. It spans the page width at the top
+ * of the chapter, behind the brand's name, and fades out before the
+ * projects, which never sit on it.
+ */
+const GROUND: Record<string, string> = {
+  astral: "bg-[url(/home/grounds/astral.webp)]",
+  primestone: "bg-[url(/home/grounds/primestone.webp)]",
+  smartwood: "bg-[url(/home/grounds/smartwood.webp)]",
+  skayu: "bg-[url(/home/grounds/skayu.webp)]",
+  daalderop: "bg-[url(/home/grounds/daalderop.webp)]",
+};
+
+/** White and black in turn, after the black opening. */
+const chapterTone = (i: number): Tone => (i % 2 ? "dark" : "light");
 
 /**
  * The projects told brand by brand, one chapter each, in the order of the
@@ -71,15 +87,15 @@ export function ProjectsBrands({ rail, brandLabel, chapters }: Props) {
       <h2 className="sr-only">{rail}</h2>
       <ChapterRail label={rail} prefix="brand" items={chapters.map(({ id, name }) => ({ id, name }))} />
       {chapters.map((c, i) => {
-        const tone = chapterTone(c, i);
+        const tone = chapterTone(i);
         const t = TONE[tone];
         return (
           <section
             key={c.id}
             id={`brand-${c.id}`}
             aria-labelledby={`brand-${c.id}-name`}
-            data-tone={tone === "light" ? "light" : "dark"}
-            className={`pb-chapter relative scroll-mt-0 py-40 max-lg:py-28 max-md:py-20 ${t.bg}`}
+            data-tone={tone}
+            className={`pb-chapter relative scroll-mt-0 py-40 max-lg:py-28 max-md:py-20 ${t.bg} ${GROUND[c.id] ?? ""}`}
           >
             <div className="wrapper">
               <header className="grid grid-cols-12 items-end gap-x-10 gap-y-10 max-lg:grid-cols-1 max-md:gap-y-7">
@@ -91,12 +107,12 @@ export function ProjectsBrands({ rail, brandLabel, chapters }: Props) {
                     id={`brand-${c.id}-name`}
                     className="pb-name mt-6 font-heading text-[length:clamp(3.75rem,8.6vw,10rem)] leading-[0.95] font-light tracking-[-0.02em] max-md:mt-4 max-md:text-[length:clamp(3rem,15vw,4.5rem)]"
                   >
-                    <BrandMark name={c.name} />
+                    {c.name}
                   </h3>
                 </div>
                 <div className="col-span-5 pb-4 max-lg:col-span-1 max-lg:pb-0">
                   <p className={`pb-fade kicker ${t.accent}`}>{c.category}</p>
-                  <p className={`pb-line mt-5 max-w-[30rem] font-heading text-[clamp(1.25rem,1.6vw,1.625rem)] leading-[1.4] font-light ${t.muted}`}>{c.line}</p>
+                  <p className={`pb-line mt-5 max-w-[30rem] text-[1.0625rem] leading-[1.65] ${t.muted}`}>{c.line}</p>
                   <Link href={c.href} className={`pb-fade link mt-8 inline-block ${t.accent}`}>
                     <span className="sr-only">{c.name}: </span>
                     {brandLabel}
@@ -122,14 +138,13 @@ const SWIPE_FRAME = "max-md:aspect-[4/5]";
 
 function Projects({ chapter, tone }: { chapter: BrandChapter; tone: Tone }) {
   const [lead, ...rest] = chapter.projects;
-  const cardTone = tone === "light" ? "light" : "dark";
   const card = (p: ProjectCardData, frame: string, sizes: string, extra: { lead?: boolean; depth?: number; className?: string } = {}) => (
-    <ProjectCard key={p.href} {...p} tone={cardTone} frame={frame} sizes={sizes} {...extra} />
+    <ProjectCard key={p.href} {...p} tone={tone} frame={frame} sizes={sizes} {...extra} />
   );
 
   switch (chapter.layout) {
     case "ledger":
-      return <Ledger projects={chapter.projects} />;
+      return <Ledger projects={chapter.projects} tone={tone} />;
 
     case "tower":
       return (
@@ -189,16 +204,17 @@ function Projects({ chapter, tone }: { chapter: BrandChapter; tone: Tone }) {
 }
 
 /**
- * Many small projects as rows on terracotta: a thumbnail, the name, where
- * (when known), and the size in litres set large. Each row is one link.
+ * Many small projects as rows: a thumbnail, the name, where (when known),
+ * and the size in litres set large. Each row is one link.
  */
-function Ledger({ projects }: { projects: BrandChapter["projects"] }) {
+function Ledger({ projects, tone }: { projects: BrandChapter["projects"]; tone: Tone }) {
+  const dark = tone === "dark";
   return (
     <ul className="grid grid-cols-1 gap-x-10 md:grid-cols-2 2xl:grid-cols-3">
       {projects.map((p) => (
-        <li key={p.href} className="pb-row -mt-px border-y border-cream/25">
-          <Link href={p.href} className="group flex items-center gap-5 py-6 focus-visible:outline-offset-2 focus-visible:outline-cream max-md:gap-4 max-md:py-5">
-            <span className="size-24 shrink-0 overflow-hidden rounded-xl bg-cream/10 max-md:size-20">
+        <li key={p.href} className={`pb-row -mt-px border-y ${dark ? "border-white/25" : "border-ink/15"}`}>
+          <Link href={p.href} className="group flex items-center gap-5 py-6 focus-visible:outline-offset-2 max-md:gap-4 max-md:py-5">
+            <span className={`size-24 shrink-0 overflow-hidden max-md:size-20 ${dark ? "bg-white/10" : "bg-neutral-100"}`}>
               <Img
                 sizes="96px"
                 src={p.image.src}
@@ -213,7 +229,7 @@ function Ledger({ projects }: { projects: BrandChapter["projects"] }) {
                   {p.name}
                 </span>
               </span>
-              {p.place && <span className="small mt-1.5 block uppercase">{p.place}</span>}
+              {p.place && <span className={`small mt-1.5 block uppercase ${TONE[tone].label}`}>{p.place}</span>}
             </span>
             {p.capacity !== undefined && (
               <span className="shrink-0 font-heading text-[2.5rem] leading-none font-light tabular-nums max-md:text-[2rem]">
@@ -248,7 +264,7 @@ function More({ more, tone }: { more: NonNullable<BrandChapter["more"]>; tone: T
   const breaks = rowStarts(more.photos.length, 4);
   return (
     <div className="mt-24 max-lg:mt-16 max-md:mt-12">
-      <p className={`pb-more small flex items-baseline justify-between gap-6 border-b pb-4 uppercase ${t.label} ${tone === "light" ? "border-taupe/30" : "border-cream/15"}`}>
+      <p className={`pb-more small flex items-baseline justify-between gap-6 border-b pb-4 uppercase ${t.label} ${tone === "light" ? "border-neutral-400/30" : "border-white/15"}`}>
         {more.label}
         <span className="tabular-nums">{pad(more.photos.length)}</span>
       </p>
@@ -260,7 +276,7 @@ function More({ more, tone }: { more: NonNullable<BrandChapter["more"]>; tone: T
               {breaks.has(i) && <li aria-hidden className="h-4 basis-full max-md:hidden" />}
               <li
                 style={{ "--r": p.ratio } as CSSProperties}
-                className="pb-shot relative aspect-[var(--r)] grow-[var(--r)] basis-0 overflow-hidden rounded-[1.125rem] bg-cream/5 max-md:basis-[calc(var(--r)*9rem)] max-md:rounded-xl"
+                className="pb-shot relative aspect-[var(--r)] grow-[var(--r)] basis-0 overflow-hidden bg-white/5 max-md:basis-[calc(var(--r)*9rem)]"
               >
                 <PhotoButton index={i} className="h-full w-full">
                   <Img sizes="(max-width: 767px) 60vw, 30vw" src={p.src} alt={p.alt} className="pc-img h-full w-full object-cover transition-[scale] duration-1000 ease-(--ease-sajiwa) hover:scale-[1.04]" />

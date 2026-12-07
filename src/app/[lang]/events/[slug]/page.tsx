@@ -18,14 +18,14 @@ import { EventDetail } from "@/components/page/EventDetail";
  */
 export const instant = false;
 
-/** Every locale × event; the locales come from the [lang] layout. Samples only exist in development. */
-export async function generateStaticParams() {
-  return (await getEvents()).map((e) => ({ slug: e.slug }));
+/** Every locale × event; the locales come from the [lang] layout. */
+export function generateStaticParams() {
+  return getEvents().map((e) => ({ slug: e.slug }));
 }
 
 async function load(params: PageProps<"/[lang]/events/[slug]">["params"]) {
   const { lang, slug } = await params;
-  const event = await findEvent(slug);
+  const event = findEvent(slug);
   if (!hasLocale(lang) || !event) return null;
   const t = await getDictionary(lang);
   return { lang, event, t, copy: eventCopy(event, lang, t.events.items) };
@@ -38,13 +38,15 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/events/[sl
   if (!data) return {};
   const { lang, event, copy } = data;
   const size = MANIFEST[event.poster];
-  return pageMetadata({
+  const metadata = pageMetadata({
     lang,
     page: `events/${event.slug}`,
     title: `${copy.title} - SAJIWA`,
     description: copy.summary,
     image: { url: event.poster, width: size?.w, height: size?.h, alt: copy.posterAlt },
   });
+  // a placeholder date must not turn up in search results as a real event
+  return event.example ? { ...metadata, robots: { index: false } } : metadata;
 }
 
 /** schema.org Event, for search results and maps. */
@@ -85,13 +87,13 @@ export default async function EventPage({ params }: PageProps<"/[lang]/events/[s
   const d = p.detail;
   const dates = eventDates(e, lang);
   const fill = (s: string) => s.replace("{event}", copy.title).replace("{date}", dates.long);
-  // one label wherever registration happens: Luma, the organiser's page, or WhatsApp
+  // one label wherever registration happens: Luma, the organiser's page, or WhatsApp (shown only while registration is open)
   const register = { href: e.lumaUrl ?? e.registrationUrl ?? whatsappHref(fill(d.message)), label: d.register };
   const gallery = e.gallery?.map((src, i) => ({ src, alt: copy.galleryAlt?.[i] ?? copy.title }));
 
   return (
     <PageShell lang={lang} t={t}>
-      {!e.sample && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(eventJsonLd(e, lang, copy.title, copy.summary)).replace(/</g, "\\u003c") }} />}
+      {!e.example && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(eventJsonLd(e, lang, copy.title, copy.summary)).replace(/</g, "\\u003c") }} />}
       <EventDetail
         back={{ href: `/${lang}/events`, label: d.back }}
         tag={`# ${p.board.type[e.type]}`}

@@ -30,43 +30,39 @@
 
 /*
  * SAJIWA design tokens.
- * Palette from the brand manual (Brainchild Communication 2024, p.14):
- * black #000000, terracotta #9F5738, taupe #9E8F7F, cream #F4EEE6.
- * The manual's pages are ~50% cream, ~25% black, taupe and terracotta as
- * full-bleed accents; sections follow that rhythm. charcoal and ink are both
- * the brand black (charcoal names surfaces, ink names text).
- * Three helper shades exist only where a brand colour fails WCAG AA:
- * taupe-dark (taupe text on cream is 2.7:1), terracotta-light (terracotta
- * text on black is 3.9:1), cream-dark (image placeholders only).
+ * Two tones, at the client's request (Dec 2026): black and white, nothing
+ * else, the "Book a Visit" button included (black, with a white hairline so
+ * it also reads on black sections). Colour comes from the photographs only.
+ * Black sections are never flat: each carries a dark stone or shadow ground
+ * from public/home/intro, varied so neighbours never match: leaf shadows
+ * (shade.webp: home Introduction, About audience), veined stone (vein.webp:
+ * home Values), polished black marble with smoky veins (smoke.webp: home
+ * Materials, About story) or with thin crisp veins (marquina.webp: Projects
+ * opening and chapters), or a
+ * soft CSS spotlight (About mark, 404). The stone grounds were generated
+ * with Codex (originals in assets-src/fullres), lifted to the site's black
+ * and faded at top and bottom so sections join cleanly; all are small
+ * greyscale files, no live blend modes.
+ * charcoal and ink are one soft black, #161616 (charcoal names surfaces, ink
+ * names text): pure #000 read too hard next to the photographs. Greys are Tailwind's neutral scale: neutral-600 for labels on
+ * white (5.7:1), neutral-400 for labels on black (8.3:1), neutral-100 for
+ * image placeholders.
  *
- * Per-surface rules (contrast measured against the surface):
- * cream      text ink 18.2 · muted ink/65+ 6.6 · kicker, links, selected
- *            fill terracotta 4.7 · labels, numbers taupe-dark 5.2 ·
- *            lines taupe/30 · indicators ink · button .btn-dark
- * black      text cream 18.2 · muted cream/60+ 6.5 · kicker, links
- *            terracotta-light 5.9 · labels, numbers taupe 6.7 ·
- *            lines cream/15 · indicators cream · button .btn-light
- * taupe      text ink 6.7 · muted, labels ink/80 5.4 · kickers, links ink ·
- *            lines ink/20 · indicators ink · button .btn-dark ·
- *            no cream or terracotta text (2.7 / 1.7)
- * terracotta every text full cream 4.7 (no alpha) · lines cream/25 ·
- *            indicators cream · button .btn-light
- * States: hover takes muted text to full text (cream on black, ink on cream)
- * or a cream-surface link to terracotta; outline buttons fill with their
- * text colour; filled terracotta buttons go black. Focus is a 2px outline
- * in the element's text colour; filled controls set their own outline.
+ * Per-surface rules:
+ * white  text ink · muted ink/65+ · labels neutral-600 · lines ink/15 ·
+ *        button .btn-dark
+ * black  text white · muted white/60+ · labels neutral-400 · lines white/15 ·
+ *        button .btn-light
+ * Neighbouring sections alternate between the two. Colour comes from the
+ * photographs. States: hover takes muted text to full text; outline buttons
+ * fill with their text colour. Focus is a 2px outline in the element's text
+ * colour; filled controls set their own outline.
  * Fonts: --font-heading / --font-body are lookalikes until the licensed
  * Bentinck + Avenir files arrive; swap them in src/lib/fonts.ts only.
  */
 @theme {
-  --color-cream: #f4eee6;
-  --color-cream-dark: #e8dfd3;
-  --color-taupe: #9e8f7f;
-  --color-taupe-dark: #6e6156;
-  --color-charcoal: #000000;
-  --color-terracotta: #9f5738;
-  --color-terracotta-light: #b9785a;
-  --color-ink: #000000;
+  --color-charcoal: #161616;
+  --color-ink: #161616;
 
   --font-heading: var(--font-heading-face), "Times New Roman", serif;
   --font-body: var(--font-body-face), "Helvetica Neue", Arial, sans-serif;
@@ -78,14 +74,14 @@
 
 @layer base {
   html {
-    background: var(--color-cream);
+    background: var(--color-white);
     color: var(--color-ink);
     -webkit-font-smoothing: antialiased;
   }
 
   body {
     font-family: var(--font-body);
-    background: var(--color-cream);
+    background: var(--color-white);
     overflow-x: clip;
   }
 
@@ -95,8 +91,8 @@
   }
 
   ::selection {
-    background: var(--color-terracotta);
-    color: var(--color-cream);
+    background: var(--color-ink);
+    color: var(--color-white);
   }
 }
 
@@ -206,10 +202,10 @@ html.lenis body {
   .btn:hover svg {
     transform: translateX(0.25rem);
   }
-  .btn-light { color: var(--color-cream); border-color: color-mix(in srgb, var(--color-cream) 45%, transparent); }
-  .btn-light:hover { background: var(--color-cream); color: var(--color-charcoal); border-color: var(--color-cream); }
+  .btn-light { color: var(--color-white); border-color: color-mix(in srgb, var(--color-white) 45%, transparent); }
+  .btn-light:hover { background: var(--color-white); color: var(--color-charcoal); border-color: var(--color-white); }
   .btn-dark { color: var(--color-charcoal); border-color: color-mix(in srgb, var(--color-charcoal) 35%, transparent); }
-  .btn-dark:hover { background: var(--color-charcoal); color: var(--color-cream); border-color: var(--color-charcoal); }
+  .btn-dark:hover { background: var(--color-charcoal); color: var(--color-white); border-color: var(--color-charcoal); }
 
   .link {
     font-family: var(--font-body);

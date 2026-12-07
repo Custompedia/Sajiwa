@@ -53,11 +53,11 @@ export function MoodboardButton({ lang, label, countLabel }: Props) {
       href={`/${lang}/moodboard`}
       aria-label={countLabel.replace("{n}", String(count))}
       inert={!shown}
-      className={`group fixed z-700 flex items-center rounded-full border border-cream/30 bg-charcoal/50 text-cream shadow-[0_14px_34px_-14px_rgb(0_0_0/0.6)] backdrop-blur-xl backdrop-brightness-75 transition-[opacity,scale,translate,visibility,background-color] duration-700 ease-[cubic-bezier(0.34,1.45,0.64,1)] hover:bg-charcoal/75 focus-visible:outline-charcoal focus-visible:ring-6 focus-visible:ring-cream max-lg:right-[max(1rem,env(safe-area-inset-right))] max-lg:bottom-[calc(max(1rem,env(safe-area-inset-bottom))+3.75rem)] max-md:bottom-[calc(max(1rem,env(safe-area-inset-bottom))+3.5rem)] max-lg:listening:bottom-[calc(max(1rem,env(safe-area-inset-bottom))+4.25rem)] lg:right-6 lg:bottom-6 ${
+      className={`group fixed z-700 flex items-center rounded-full border border-white/30 bg-charcoal/50 text-white shadow-[0_14px_34px_-14px_rgb(0_0_0/0.6)] backdrop-blur-xl backdrop-brightness-75 transition-[opacity,scale,translate,visibility,background-color] duration-700 ease-[cubic-bezier(0.34,1.45,0.64,1)] hover:bg-charcoal/75 focus-visible:outline-charcoal focus-visible:ring-6 focus-visible:ring-white max-lg:right-[max(1rem,env(safe-area-inset-right))] max-lg:bottom-[calc(max(1rem,env(safe-area-inset-bottom))+3.75rem)] max-md:bottom-[calc(max(1rem,env(safe-area-inset-bottom))+3.5rem)] max-lg:listening:bottom-[calc(max(1rem,env(safe-area-inset-bottom))+4.25rem)] lg:right-6 lg:bottom-6 ${
         shown && !aside ? "" : "pointer-events-none invisible translate-y-4 scale-75 opacity-0"
       }`}
     >
-      <span aria-hidden className="mf-ring pointer-events-none absolute inset-0 rounded-full border border-cream/70 opacity-0" />
+      <span aria-hidden className="mf-ring pointer-events-none absolute inset-0 rounded-full border border-white/70 opacity-0" />
       <span aria-hidden className="grid size-11 shrink-0 place-items-center max-md:listening:size-14">
         <SaveIcon filled className="h-4 w-3.5" />
       </span>
@@ -69,7 +69,7 @@ export function MoodboardButton({ lang, label, countLabel }: Props) {
       </span>
       <span
         aria-hidden
-        className="mf-badge absolute -top-1 -right-1 grid h-4.5 min-w-4.5 place-items-center rounded-full bg-terracotta px-1 text-[0.625rem] leading-none font-semibold text-cream tabular-nums"
+        className="mf-badge absolute -top-1 -right-1 grid h-4.5 min-w-4.5 place-items-center rounded-full bg-charcoal px-1 text-[0.625rem] leading-none font-semibold text-white tabular-nums"
       >
         {count || ""}
       </span>

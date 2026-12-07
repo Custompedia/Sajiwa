@@ -26,20 +26,27 @@ export function Introduction({ lang, t }: Props) {
   return (
     <IntroductionMotion id="Introduction" className="relative">
       <div className="intro-scroller relative h-[900vh] stack:h-[600vh] phone:h-[460vh]">
-        <div className="sticky top-0 isolate flex h-svh w-full items-center overflow-clip bg-charcoal text-cream">
-          {/* "curtain": light through louvers + leaf shadows, like the reference's leaf layer */}
+        <div className="sticky top-0 isolate flex h-svh w-full items-center overflow-clip bg-charcoal text-white">
+          {/*
+            "curtain": light through louvers + leaf shadows, like the reference's leaf layer. The file is
+            greyscale and the backdrop neutral black, so plain blending already gives what
+            mix-blend-luminosity did, without a blended full-screen pass on every scroll frame.
+          */}
           <Img
             sizes="100vw"
             src="/home/intro/curtain-baked.webp"
             alt=""
             aria-hidden
-            className="intro-curtain pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-70 mix-blend-luminosity will-change-transform"
+            className="intro-curtain pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-70 will-change-transform"
           />
-          <LogogramOutline className="pointer-events-none absolute -right-[12%] -bottom-[18%] w-[80vw] text-cream opacity-[0.04] stack:-right-[30%] stack:-bottom-[6%] stack:w-[120vw]" />
+          <LogogramOutline className="pointer-events-none absolute -right-[12%] -bottom-[18%] w-[80vw] text-white opacity-[0.04] stack:-right-[30%] stack:-bottom-[6%] stack:w-[120vw]" />
 
-          <div className="intro-parallax absolute inset-0">
+          {/* will-change: the scrubbed parallax moves it by fractions of a pixel, which otherwise repaints the whole screen every frame */}
+          <div className="intro-parallax absolute inset-0 will-change-transform">
             {/*
-              Morphing photo frames, in the right half of the screen. On the way to screen 2
+              Morphing photo frames, in the right half of the screen. Each photo has to say what SAJIWA is
+              at a glance, even this small: the entrance with its sign and the stone gallery, then the
+              stair hall and the facade. On the way to screen 2
               they swap sizes and the half slides to the left; on the way to screen 3 they blur out.
             */}
             <div className="morph-wrapper absolute inset-0">
@@ -51,8 +58,8 @@ export function Introduction({ lang, t }: Props) {
                         <path d={FRAME1.a} />
                       </clipPath>
                     </defs>
-                    <image href="/home/intro/louver-stair.webp" width="600" height="800" preserveAspectRatio="xMidYMid slice" clipPath="url(#frame1Clip)" />
-                    <image className="frame1-b" href="/home/intro/stone-door.webp" width="600" height="800" preserveAspectRatio="xMidYMid slice" clipPath="url(#frame1Clip)" opacity="0" />
+                    <image href="/home/intro/entrance.webp" width="600" height="800" preserveAspectRatio="xMidYMid slice" clipPath="url(#frame1Clip)" />
+                    <image className="frame1-b" href="/home/intro/atrium-stairs.webp" width="600" height="800" preserveAspectRatio="xMidYMid slice" clipPath="url(#frame1Clip)" opacity="0" />
                   </svg>
                 </div>
                 <div className="frame2 absolute right-[62%] bottom-[10%] h-[21rem] w-[21rem] max-xl:h-[16rem] max-xl:w-[16rem] stack:right-auto stack:bottom-[calc(12svh+min(46vw,34svh)*0.62)] stack:left-[9vw] stack:aspect-square stack:h-auto stack:w-[min(30vw,22svh)] phone:bottom-[calc(11svh+min(60vw,36svh)*0.7)] phone:left-[5vw] phone:w-[min(36vw,22svh)]">
@@ -62,7 +69,7 @@ export function Introduction({ lang, t }: Props) {
                         <path d={FRAME2.a} />
                       </clipPath>
                     </defs>
-                    <image href="/home/intro/terrazzo-floor-1080w.webp" width="560" height="560" preserveAspectRatio="xMidYMid slice" clipPath="url(#frame2Clip)" />
+                    <image href="/home/intro/stone-gallery.webp" width="560" height="560" preserveAspectRatio="xMidYMid slice" clipPath="url(#frame2Clip)" />
                     <image className="frame2-b" href="/home/intro/facade-sign-1080w.webp" width="560" height="560" preserveAspectRatio="xMidYMid slice" clipPath="url(#frame2Clip)" opacity="0" />
                   </svg>
                 </div>
@@ -72,7 +79,7 @@ export function Introduction({ lang, t }: Props) {
             {/* Screen 1 */}
             <div className="intro-screen intro-screen-1 absolute inset-0">
               <div className="wrapper flex h-full flex-col justify-center stack:justify-start stack:pt-36 phone:pt-28">
-                <p className="intro-kicker kicker mb-6 text-terracotta-light">{t.kicker}</p>
+                <p className="intro-kicker kicker mb-6 text-white">{t.kicker}</p>
                 <h2 className="intro-h1 heading-2 w-5/12 max-xl:w-1/2 stack:w-full stack:max-w-[36rem]">{t.heading1}</h2>
               </div>
             </div>
@@ -83,7 +90,7 @@ export function Introduction({ lang, t }: Props) {
                 <div className="w-1/2 pt-16 stack:w-full stack:max-w-[36rem] stack:pt-16 phone:pt-8">
                   <h2 className="intro-h2 heading-2">{t.heading2}</h2>
                   <div className="intro-cta2 mt-16 max-xl:mt-12 stack:mt-8">
-                    <PillButton href={`/${lang}/showroom`} tone="light">
+                    <PillButton href={`/${lang}/about`} tone="light">
                       {t.cta2}
                     </PillButton>
                   </div>
@@ -96,8 +103,8 @@ export function Introduction({ lang, t }: Props) {
               <div className="wrapper flex flex-col pt-14 stack:pt-16 phone:pt-8">
                 <h2 className="intro-h3 hero w-full uppercase">{t.heading3}</h2>
                 <div className="w-1/2 self-end pt-24 max-xl:w-5/12 max-xl:pt-10 stack:w-8/12 stack:pt-12 phone:w-full phone:pt-8">
-                  <p className="intro-p paragraph w-3/4 text-cream/85 max-xl:w-full">{t.paragraph}</p>
-                  <a href={`/${lang}/about`} className="intro-cta link mt-10 inline-block text-terracotta-light phone:mt-8">
+                  <p className="intro-p paragraph w-3/4 text-white/85 max-xl:w-full">{t.paragraph}</p>
+                  <a href={`/${lang}/about`} className="intro-cta link mt-10 inline-block text-white phone:mt-8">
                     {t.cta}
                   </a>
                 </div>
@@ -106,10 +113,10 @@ export function Introduction({ lang, t }: Props) {
 
             {/* Progress */}
             <div className="absolute bottom-14 left-20 flex items-center gap-5 max-xl:left-12 stack:bottom-9 phone:left-5 phone:gap-4">
-              <div className="relative h-px w-70 bg-cream/25 stack:w-48 phone:w-24">
-                <div className="progress-fill absolute top-0 left-0 h-full w-full origin-left scale-x-0 bg-cream" />
+              <div className="relative h-px w-70 bg-white/25 stack:w-48 phone:w-24">
+                <div className="progress-fill absolute top-0 left-0 h-full w-full origin-left scale-x-0 bg-white" />
               </div>
-              <div className="small relative h-[1em] w-[2ch] leading-none text-cream/80">
+              <div className="small relative h-[1em] w-[2ch] leading-none text-white/80">
                 <span className="progress-num-1 absolute inset-0">01</span>
                 <span className="progress-num-2 absolute inset-0">02</span>
                 <span className="progress-num-3 absolute inset-0">03</span>

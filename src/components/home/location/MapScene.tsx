@@ -80,7 +80,7 @@ export default function MapScene({ places, siteLabel, active, onActive, running,
       onPointerLeave={tilt ? () => invalidate() : undefined}
     >
       <fog attach="fog" args={[SCENE.fog.color, SCENE.fog.near, SCENE.fog.far]} />
-      <hemisphereLight args={["#fffaf2", "#cbbfae", 1.5]} />
+      <hemisphereLight args={["#ffffff", "#c0c0c0", 1.5]} />
       <Suspense fallback={null}>
         <MapRig reducedMotion={reducedMotion}>
           <MapPlane onReady={onReady} />

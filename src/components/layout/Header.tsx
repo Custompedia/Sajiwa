@@ -81,7 +81,6 @@ export function Header({ lang, nav }: Props) {
     ["about", `/${lang}/about`],
     ["materials", `/${lang}/materials`],
     ["projects", `/${lang}/projects`],
-    ["showroom", `/${lang}/showroom`],
     ["events", `/${lang}/events`],
   ] as const;
 
@@ -100,7 +99,7 @@ export function Header({ lang, nav }: Props) {
       >
         <div
           style={{ height: BAR_H, borderRadius: 28 }}
-          className="menu-card relative w-[40rem] max-w-full overflow-hidden border border-cream/12 bg-charcoal/80 text-cream shadow-[0_10px_40px_-14px_rgba(0,0,0,0.5)] backdrop-blur-md [transform:translateZ(0)]"
+          className="menu-card relative w-[40rem] max-w-full overflow-hidden border border-white/12 bg-charcoal/55 text-white shadow-[0_10px_40px_-14px_rgba(0,0,0,0.5)] backdrop-blur-xl [transform:translateZ(0)]"
         >
           {/* bar */}
           <div className="grid h-14 grid-cols-[1fr_auto_1fr] items-center pr-2 pl-6 max-md:pl-4">
@@ -117,10 +116,10 @@ export function Header({ lang, nav }: Props) {
               </span>
               <span className="max-[380px]:sr-only">{open ? nav.close : nav.menu}</span>
             </button>
-            <Link href={`/${lang}`} aria-label={nav.homeLabel} className="flex h-11 items-center px-2 text-taupe transition-colors hover:text-cream">
+            <Link href={`/${lang}`} aria-label={nav.homeLabel} className="flex h-11 items-center px-2 text-neutral-400 transition-colors hover:text-white">
               <Logogram className="h-8 w-auto max-md:h-7" />
             </Link>
-            <div className="flex h-10 items-center gap-1 justify-self-end rounded-full border border-cream/30 px-1.5 max-md:h-9">
+            <div className="flex h-10 items-center gap-1 justify-self-end rounded-full border border-white/30 px-1.5 max-md:h-9">
               {locales.map((l) => (
                 <Link
                   key={l}
@@ -132,7 +131,7 @@ export function Header({ lang, nav }: Props) {
                     router.push(switchTo(l) + window.location.hash);
                   }}
                   className={`small relative flex h-7 min-w-9 items-center justify-center rounded-full px-2 uppercase transition-colors before:absolute before:-inset-y-2 before:inset-x-0 ${
-                    l === lang ? "bg-cream text-ink focus-visible:outline-cream" : "text-cream/70 hover:text-cream"
+                    l === lang ? "bg-white text-ink focus-visible:outline-white" : "text-white/70 hover:text-white"
                   }`}
                 >
                   {l}
@@ -143,7 +142,7 @@ export function Header({ lang, nav }: Props) {
 
           {/* dropdown card content */}
           <nav id="site-menu" aria-hidden={!open} className="flex flex-col items-center justify-between px-6 pt-6 pb-8">
-            <Logotype className="menu-foot h-6 w-auto text-taupe opacity-0" />
+            <Logotype className="menu-foot h-6 w-auto text-neutral-400 opacity-0" />
             <ul className="flex flex-col items-center gap-1">
               {links.map(([key, href]) => {
                 const current = pathname === href || (key !== "home" && pathname.startsWith(href));
@@ -154,7 +153,7 @@ export function Header({ lang, nav }: Props) {
                       onClick={() => open && toggle()}
                       tabIndex={open ? 0 : -1}
                       className={`menu-item block py-1 text-center font-heading text-[2.4rem] leading-[1.15] opacity-0 transition-colors duration-300 max-md:text-[2rem] ${
-                        current ? "text-cream italic" : "text-cream/70 hover:text-cream"
+                        current ? "text-white italic" : "text-white/70 hover:text-white"
                       }`}
                     >
                       {nav[key]}
@@ -163,7 +162,7 @@ export function Header({ lang, nav }: Props) {
                 );
               })}
             </ul>
-            <p className="menu-foot small text-center text-cream/60 opacity-0">BSB City · Semarang</p>
+            <p className="menu-foot small text-center text-white/60 opacity-0">BSB City · Semarang</p>
           </nav>
         </div>
       </div>

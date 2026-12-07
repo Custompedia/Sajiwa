@@ -4,9 +4,9 @@ import type { Registration } from "@/lib/events";
 import { useNow } from "./useNow";
 
 /** The event page's panel, after Luma's: a faint translucent fill over the gradient, a 1px hairline, a 0.75rem radius. */
-const GLASS = "overflow-hidden rounded-xl border border-cream/12 bg-cream/[0.05] shadow-[0_1px_4px_rgb(0_0_0/0.15)] backdrop-blur-md";
+const GLASS = "overflow-hidden rounded-xl border border-white/12 bg-white/[0.05] shadow-[0_1px_4px_rgb(0_0_0/0.15)] backdrop-blur-md";
 /** Its slightly darker header strip with a small label. */
-const GLASS_HEAD = "border-b border-cream/10 bg-charcoal/20 px-4 py-2 text-[0.8125rem] font-medium text-cream/80";
+const GLASS_HEAD = "border-b border-white/10 bg-charcoal/20 px-4 py-2 text-[0.8125rem] font-medium text-white/80";
 
 type Link = { href: string; label: string };
 
@@ -26,7 +26,7 @@ type Props = {
   labels: {
     registration: string;
     state: Record<Registration | "live" | "past", string>;
-    note: { full: string; closed: string; pastPhotos: string; past: string };
+    note: { soon: string; full: string; closed: string; pastPhotos: string; past: string };
   };
 };
 
@@ -60,13 +60,16 @@ const ICONS = {
   open: "M5 10.5l3.5 3.5L15 6.5",
   live: "M10 4.5v11M4.5 10h11",
   closed: "M6 6l8 8M14 6l-8 8",
+  // a clock: over, or not open yet
   past: "M10 17a7 7 0 1 0 0-14 7 7 0 0 0 0 14ZM10 6.5V10l2.5 1.5",
 };
 
 /**
  * The registration panel, Luma's: where registration stands and what to do
  * next. Before the event: register (Luma, the organiser's page or WhatsApp)
- * or, when full or closed, message us; plus "Add to Google Calendar". After
+ * or, when full or closed, message us; while registration has not opened yet
+ * ("soon") there is no button, only where it will be announced; plus "Add to
+ * Google Calendar". After
  * it ends: "This event has ended", pointing to the photos or to Instagram.
  * The phase follows the visitor's clock (useNow). On phones the floating
  * buttons step aside while it passes (data-book-avoid).
@@ -76,9 +79,9 @@ export function EventRegistration({ start, end, serverNow, registration, registe
   const phase = now >= end ? "past" : now >= start ? "live" : "upcoming";
   const state = phase === "past" ? "past" : phase === "live" && registration === "open" ? "live" : registration;
   const canRegister = phase !== "past" && registration === "open";
-  const note = phase === "past" ? (hasPhotos ? labels.note.pastPhotos : labels.note.past) : registration === "full" ? labels.note.full : registration === "closed" ? labels.note.closed : undefined;
-  const icon = state === "past" ? ICONS.past : state === "live" ? ICONS.live : state === "open" ? ICONS.open : ICONS.closed;
-  const action = canRegister ? register : phase === "past" ? (hasPhotos ? undefined : follow) : ask;
+  const note = phase === "past" ? (hasPhotos ? labels.note.pastPhotos : labels.note.past) : registration === "open" ? undefined : labels.note[registration];
+  const icon = state === "past" || state === "soon" ? ICONS.past : state === "live" ? ICONS.live : state === "open" ? ICONS.open : ICONS.closed;
+  const action = canRegister ? register : phase === "past" ? (hasPhotos ? undefined : follow) : registration === "soon" ? undefined : ask;
 
   return (
     <section data-book-avoid aria-label={labels.registration} className={GLASS}>
@@ -90,14 +93,14 @@ export function EventRegistration({ start, end, serverNow, registration, registe
           </svg>
           <span className="text-[1.0625rem] leading-tight font-semibold">{labels.state[state]}</span>
         </p>
-        {note && <p className="mt-2 text-[0.875rem] leading-relaxed text-cream/80">{note}</p>}
+        {note && <p className="mt-2 text-[0.875rem] leading-relaxed text-white/80">{note}</p>}
         {action && (
           <a
             href={action.href}
             target="_blank"
             rel="noopener noreferrer"
-            className={`mt-4 flex h-10 items-center justify-center gap-2 rounded-lg px-4 text-[0.875rem] font-semibold transition-colors duration-300 focus-visible:outline-cream ${
-              action === register ? "bg-cream text-ink hover:bg-cream/85" : "border border-cream/25 bg-cream/[0.06] text-cream hover:bg-cream/12"
+            className={`mt-4 flex h-10 items-center justify-center gap-2 rounded-lg px-4 text-[0.875rem] font-semibold transition-colors duration-300 focus-visible:outline-white ${
+              action === register ? "bg-white text-ink hover:bg-white/85" : "border border-white/25 bg-white/[0.06] text-white hover:bg-white/12"
             }`}
           >
             {action.label}
@@ -109,7 +112,7 @@ export function EventRegistration({ start, end, serverNow, registration, registe
             href={calendar.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-2.5 inline-flex h-8 items-center gap-2 rounded-lg border border-cream/15 bg-cream/[0.04] px-3 text-[0.8125rem] font-medium text-cream/90 transition-colors duration-300 hover:bg-cream/12 hover:text-cream"
+            className="mt-2.5 inline-flex h-8 items-center gap-2 rounded-lg border border-white/15 bg-white/[0.04] px-3 text-[0.8125rem] font-medium text-white/90 transition-colors duration-300 hover:bg-white/12 hover:text-white"
           >
             <GoogleCalendar />
             {calendar.label}

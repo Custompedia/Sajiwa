@@ -38,7 +38,7 @@ function Chevron({ dir }: { dir: -1 | 1 }) {
   );
 }
 
-const ROUND = "grid size-12 cursor-pointer place-items-center rounded-full border border-cream/30 bg-charcoal/50 transition-colors duration-500 hover:bg-cream hover:text-ink focus-visible:outline-cream";
+const ROUND = "grid size-12 cursor-pointer place-items-center rounded-full border border-white/30 bg-charcoal/50 transition-colors duration-500 hover:bg-white hover:text-ink focus-visible:outline-white";
 
 /**
  * One photo large in a modal <dialog> over the page (product gallery, event
@@ -101,7 +101,7 @@ export function Lightbox({ ref, photos, labels, onClose, imgClassName = "max-h-[
         if (e.key === "ArrowRight") step(1);
       }}
       onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}
-      className="m-0 h-dvh max-h-none w-screen max-w-none bg-charcoal/95 p-0 text-cream backdrop:bg-charcoal/70 open:grid open:place-items-center"
+      className="m-0 h-dvh max-h-none w-screen max-w-none bg-charcoal/95 p-0 text-white backdrop:bg-charcoal/70 open:grid open:place-items-center"
     >
       {large !== null && (
         <>
@@ -109,9 +109,9 @@ export function Lightbox({ ref, photos, labels, onClose, imgClassName = "max-h-[
             sizes="100vw"
             src={photos[large].src}
             alt={photos[large].alt}
-            className={`max-w-[min(92vw,80rem)] rounded-[1.25rem] object-contain max-md:max-w-full max-md:rounded-none ${imgClassName}`}
+            className={`max-w-[min(92vw,80rem)] object-contain max-md:max-w-full ${imgClassName}`}
           />
-          <p className="small absolute top-6 left-6 text-cream/80 tabular-nums">{fillCount(labels.count, large + 1, total)}</p>
+          <p className="small absolute top-6 left-6 text-white/80 tabular-nums">{fillCount(labels.count, large + 1, total)}</p>
           <form method="dialog" className="absolute top-4 right-4">
             <button autoFocus aria-label={labels.close} className={ROUND}>
               <svg viewBox="0 0 14 14" className="size-3.5" aria-hidden>

@@ -10,14 +10,14 @@ const NODES = 10;
 const FRICTION = 0.5;
 const DAMPENING = 0.1;
 const TENSION = 0.98;
-// terracotta (brand #9F5738), faint so it reads on cream and on black alike
-const STROKE = "rgba(159, 87, 56, 0.22)";
+// mid grey, faint so it reads on white and on black alike
+const STROKE = "rgba(128, 128, 128, 0.3)";
 
 type Node = { x: number; y: number; vx: number; vy: number };
 type Thread = { spring: number; friction: number; nodes: Node[] };
 
 /**
- * Thin terracotta threads that trail the pointer on springs, like the
+ * Thin grey threads that trail the pointer on springs, like the
  * reference's cursor lines. The loop only runs while the threads are moving:
  * it stops once they settle and restarts on the next pointer move.
  */

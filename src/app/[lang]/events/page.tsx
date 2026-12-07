@@ -25,16 +25,16 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/events">):
 
 /**
  * Talks & Events, a board of announcements: hero → the event cards in
- * Upcoming / Past (cream) → photos from past gatherings (black) → where new
- * dates are announced (cream) → footer (black).
+ * Upcoming / Past (white) → photos from past gatherings (black) → where new
+ * dates are announced (white) → footer (black).
  */
 export default async function EventsPage({ params }: PageProps<"/[lang]/events">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
-  const [t, events, now] = await Promise.all([getDictionary(lang), getEvents(), renderTime()]);
+  const [t, now] = await Promise.all([getDictionary(lang), renderTime()]);
   const p = t.pages.events;
 
-  const cards: EventCard[] = events.map((e) => {
+  const cards: EventCard[] = getEvents().map((e) => {
     const copy = eventCopy(e, lang, t.events.items);
     const d = eventDates(e, lang);
     return {
@@ -50,7 +50,6 @@ export default async function EventsPage({ params }: PageProps<"/[lang]/events">
       posterPosition: e.posterPosition,
       posterAlt: copy.posterAlt,
       ...eventSpan(e),
-      sample: e.sample,
     };
   });
 

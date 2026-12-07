@@ -27,7 +27,7 @@ type Props = {
 };
 
 /** Section label over a hairline, Luma's "About Event" / "Hosted By". */
-const LABEL = "border-b border-cream/15 pb-2 text-[0.875rem] font-semibold text-cream/80";
+const LABEL = "border-b border-white/15 pb-2 text-[0.875rem] font-semibold text-white/80";
 
 function Out() {
   return (
@@ -38,7 +38,7 @@ function Out() {
 }
 
 function Tile({ children }: { children: ReactNode }) {
-  return <span className="grid size-10 shrink-0 place-items-center overflow-hidden rounded-lg border border-cream/15 bg-cream/[0.06]">{children}</span>;
+  return <span className="grid size-10 shrink-0 place-items-center overflow-hidden rounded-lg border border-white/15 bg-white/[0.06]">{children}</span>;
 }
 
 function Glyph({ d, className = "size-[1.125rem]" }: { d: string; className?: string }) {
@@ -75,8 +75,8 @@ const MAP_STYLE: CSSProperties = {
 };
 
 /**
- * One event, laid out like a Luma event page on a gradient tinted after its
- * poster: a ~56rem column, poster and hosts on the left; on the right the
+ * One event, laid out like a Luma event page on a dark ground with soft grey lights:
+ * a ~56rem column, poster and hosts on the left; on the right the
  * title, date, place, the registration panel, "About the event" as plain
  * text, and the location with a small map. Both columns scroll together. On
  * phones a single column, title first. A past event ends with its photos.
@@ -84,12 +84,12 @@ const MAP_STYLE: CSSProperties = {
 export function EventDetail({ back, tag, title, poster, date, venue, hosts, registration, about, location, gallery }: Props) {
   return (
     <>
-      <EventBackdrop poster={poster.src} />
-      <EventDetailMotion className="relative z-1 font-body text-cream">
+      <EventBackdrop />
+      <EventDetailMotion className="relative z-1 font-body text-white">
         <div className="mx-auto w-full max-w-[56rem] px-5 pt-28 pb-24 md:px-8 lg:px-0 lg:pt-32">
           <div className="flex flex-col gap-7 lg:grid lg:grid-cols-[20rem_minmax(0,1fr)] lg:items-start lg:gap-x-8 lg:gap-y-0">
             <aside className="contents lg:col-start-1 lg:row-start-1 lg:flex lg:flex-col lg:gap-7">
-              <div className="ed-poster order-2 mx-auto w-full max-w-[22rem] overflow-hidden rounded-xl shadow-[0_20px_50px_-24px_rgb(0_0_0/0.8)] lg:max-w-none">
+              <div className="ed-poster order-2 mx-auto w-full max-w-[22rem] overflow-hidden shadow-[0_20px_50px_-24px_rgb(0_0_0/0.8)] lg:max-w-none">
                 <Img
                   sizes="(max-width: 1023px) 92vw, 20rem"
                   src={poster.src}
@@ -106,17 +106,17 @@ export function EventDetail({ back, tag, title, poster, date, venue, hosts, regi
                   <ul className="mt-3 flex flex-col gap-2">
                     {hosts.items.map((h) => (
                       <li key={h.name} className="flex items-center gap-2.5">
-                        <span aria-hidden className="grid size-6 shrink-0 place-items-center rounded-full bg-cream/15 text-[0.5625rem] font-bold">
+                        <span aria-hidden className="grid size-6 shrink-0 place-items-center rounded-full bg-white/15 text-[0.5625rem] font-bold">
                           {initials(h.name)}
                         </span>
                         <span className="flex-1 text-[0.9375rem] font-semibold">{h.name}</span>
                         {h.instagram && (
-                          <a href={h.instagram} target="_blank" rel="noopener noreferrer" aria-label={`${h.name} · Instagram`} className="grid size-7 place-items-center rounded-md text-cream/80 transition-colors duration-300 hover:bg-cream/12 hover:text-cream">
+                          <a href={h.instagram} target="_blank" rel="noopener noreferrer" aria-label={`${h.name} · Instagram`} className="grid size-7 place-items-center rounded-md text-white/80 transition-colors duration-300 hover:bg-white/12 hover:text-white">
                             <Glyph d={INSTAGRAM} className="size-4" />
                           </a>
                         )}
                         {h.url && (
-                          <a href={h.url} target="_blank" rel="noopener noreferrer" aria-label={`${h.name} · ${h.url.replace(/^https?:\/\//, "")}`} className="grid size-7 place-items-center rounded-md text-cream/80 transition-colors duration-300 hover:bg-cream/12 hover:text-cream">
+                          <a href={h.url} target="_blank" rel="noopener noreferrer" aria-label={`${h.name} · ${h.url.replace(/^https?:\/\//, "")}`} className="grid size-7 place-items-center rounded-md text-white/80 transition-colors duration-300 hover:bg-white/12 hover:text-white">
                             <Out />
                           </a>
                         )}
@@ -125,29 +125,29 @@ export function EventDetail({ back, tag, title, poster, date, venue, hosts, regi
                   </ul>
                 </section>
                 <div className="flex flex-col items-start gap-3 text-[0.875rem]">
-                  <Link href={back.href} className="inline-flex items-center gap-2 text-cream/80 transition-colors duration-300 hover:text-cream">
+                  <Link href={back.href} className="inline-flex items-center gap-2 text-white/80 transition-colors duration-300 hover:text-white">
                     <svg viewBox="0 0 16 10" className="w-3.5" fill="none" aria-hidden>
                       <path d="M15.5 5H.5M5 .5.5 5 5 9.5" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
                     {back.label}
                   </Link>
-                  <span className="rounded-full border border-cream/20 px-2.5 py-0.5 text-cream/80">{tag}</span>
+                  <span className="rounded-full border border-white/20 px-2.5 py-0.5 text-white/80">{tag}</span>
                 </div>
               </div>
             </aside>
 
             <div className="contents lg:col-start-2 lg:row-start-1 lg:flex lg:flex-col lg:gap-7">
               <header className="order-1">
-                <h1 className="ed-title text-[clamp(1.75rem,6.5vw,2.125rem)] leading-[1.15] font-semibold tracking-[-0.01em] lg:text-[2.125rem]">{title}</h1>
+                <h1 className="ed-title font-heading text-[clamp(2.25rem,9vw,3rem)] leading-[1.05] font-light tracking-[-0.01em]">{title}</h1>
                 <ul className="mt-4 flex flex-col gap-3">
                   <li className="ed-rise flex items-center gap-3.5">
-                    <span className="flex w-10 shrink-0 flex-col items-center overflow-hidden rounded-lg border border-cream/15 bg-cream/[0.06]">
-                      <span className="w-full bg-cream/12 py-px text-center text-[0.5625rem] font-bold tracking-[0.08em] text-cream/90">{date.month}</span>
+                    <span className="flex w-10 shrink-0 flex-col items-center overflow-hidden rounded-lg border border-white/15 bg-white/[0.06]">
+                      <span className="w-full bg-white/12 py-px text-center text-[0.5625rem] font-bold tracking-[0.08em] text-white/90">{date.month}</span>
                       <span className="py-0.5 text-[1rem] leading-tight font-semibold tabular-nums">{date.day}</span>
                     </span>
                     <span className="leading-snug">
                       <span className="block text-[1rem] font-semibold">{date.long}</span>
-                      {date.time && <span className="block text-[0.875rem] text-cream/80">{date.time}</span>}
+                      {date.time && <span className="block text-[0.875rem] text-white/80">{date.time}</span>}
                     </span>
                   </li>
                   <li className="ed-rise flex items-center gap-3.5">
@@ -159,7 +159,7 @@ export function EventDetail({ back, tag, title, poster, date, venue, hosts, regi
                         {venue.name}
                         <Out />
                       </a>
-                      <span className="block text-[0.875rem] text-cream/80">{venue.city}</span>
+                      <span className="block text-[0.875rem] text-white/80">{venue.city}</span>
                     </span>
                   </li>
                 </ul>
@@ -171,20 +171,20 @@ export function EventDetail({ back, tag, title, poster, date, venue, hosts, regi
 
               <section className="ed-rise order-4">
                 <h2 className={LABEL}>{about.label}</h2>
-                <div className="mt-3 flex flex-col gap-3 text-[0.9375rem] leading-relaxed text-cream/90">
+                <div className="mt-3 flex flex-col gap-3 text-[0.9375rem] leading-relaxed text-white/90">
                   {about.paragraphs.map((p) => (
                     <p key={p}>{p}</p>
                   ))}
                   {about.sections.map((s) => (
                     <div key={s.title} className="mt-1.5">
-                      <h3 className="font-semibold text-cream">{s.title}</h3>
+                      <h3 className="font-semibold text-white">{s.title}</h3>
                       {s.text?.map((p) => (
                         <p key={p} className="mt-1">
                           {p}
                         </p>
                       ))}
                       {s.list && (
-                        <ul className="mt-1.5 flex list-disc flex-col gap-1 pl-5 marker:text-cream/60">
+                        <ul className="mt-1.5 flex list-disc flex-col gap-1 pl-5 marker:text-white/60">
                           {s.list.map((item) => (
                             <li key={item}>{item}</li>
                           ))}
@@ -198,21 +198,22 @@ export function EventDetail({ back, tag, title, poster, date, venue, hosts, regi
               <section className="ed-rise order-5">
                 <h2 className={LABEL}>{location}</h2>
                 <p className="mt-3 text-[1rem] font-semibold">{venue.name}</p>
-                <p className="text-[0.875rem] text-cream/80">{venue.address}</p>
+                <p className="text-[0.875rem] text-white/80">{venue.address}</p>
                 <a
                   href={venue.mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={venue.mapsLabel}
-                  className="group relative mt-3 block aspect-[2/1] overflow-hidden rounded-xl border border-cream/12 bg-cream [container-type:inline-size]"
+                  className="group relative mt-3 block aspect-[2/1] overflow-hidden border border-white/12 bg-white [container-type:inline-size]"
                 >
+                  {/* PhotoWarmup may switch `loading` to eager before this part hydrates (as in Img) */}
                   {/* eslint-disable-next-line @next/next/no-img-element -- static texture shared with the home page's map */}
-                  <img src={MAP_TEXTURE} alt="" loading="lazy" decoding="async" className="absolute aspect-square max-w-none" style={MAP_STYLE} />
+                  <img suppressHydrationWarning src={MAP_TEXTURE} alt="" loading="lazy" decoding="async" className="absolute aspect-square max-w-none" style={MAP_STYLE} />
                   <span aria-hidden className="absolute top-1/2 left-1/2 flex -translate-x-1/2 -translate-y-[calc(100%-0.375rem)] flex-col items-center">
-                    <span className="mb-1.5 rounded-full border border-taupe/50 bg-cream px-2.5 py-0.5 text-[0.6875rem] font-bold tracking-[0.12em] text-ink shadow-[0_4px_12px_-4px_rgb(0_0_0/0.35)]">{venue.name}</span>
-                    <span className="size-3 rounded-full border-2 border-cream bg-terracotta shadow-[0_0_0_6px_rgb(159_87_56/0.25)]" />
+                    <span className="mb-1.5 rounded-full border border-neutral-400/50 bg-white px-2.5 py-0.5 text-[0.6875rem] font-bold tracking-[0.12em] text-ink shadow-[0_4px_12px_-4px_rgb(0_0_0/0.35)]">{venue.name}</span>
+                    <span className="size-3 rounded-full border-2 border-white bg-charcoal shadow-[0_0_0_6px_rgb(159_87_56/0.25)]" />
                   </span>
-                  <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-md bg-charcoal/75 px-2 py-1 text-[0.75rem] font-medium text-cream backdrop-blur-sm">
+                  <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-md bg-charcoal/75 px-2 py-1 text-[0.75rem] font-medium text-white backdrop-blur-sm">
                     {venue.mapsLabel}
                     <Out />
                   </span>

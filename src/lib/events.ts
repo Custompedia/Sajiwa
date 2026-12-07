@@ -7,14 +7,15 @@ import type { Locale } from "@/i18n/config";
  * per language lives in the dictionaries under `events.items.<slug>`;
  * proper names (sessions, speakers, hosts, venue) stay here.
  *
- * Only real events go in EVENTS. Development adds the clearly labelled samples
- * from events.samples.ts through getEvents(); production builds never load them.
+ * Only real events go in EVENTS. EXAMPLE_EVENTS are placeholders for the client
+ * pitch, so the Upcoming tab has something to show; SHOW_EXAMPLE_EVENTS turns
+ * them all off.
  */
 
 export type EventType = "talk" | "workshop" | "exhibition" | "tour";
 export type EventFormat = "offline" | "online" | "hybrid";
 /** What the organiser says about registration. Whether the event is over comes from its end time. */
-export type Registration = "open" | "full" | "closed";
+export type Registration = "soon" | "open" | "full" | "closed";
 
 export type EventCopy = {
   title: string;
@@ -51,13 +52,11 @@ export type EventEntry = {
   speakers?: string[];
   hosts: { name: string; instagram?: string; url?: string }[];
   lumaUrl?: string;
-  /** Registration page outside Luma. Without either link, registration goes through WhatsApp. */
+  /** Registration page outside Luma. Without either link, an open registration goes through WhatsApp. */
   registrationUrl?: string;
   registration: Registration;
-  /** Development-only sample: badged on screen, never built for production. */
-  sample?: true;
-  /** Copy for samples, which stay out of the dictionaries. Real events use `events.items` there. */
-  copy?: Record<Locale, EventCopy>;
+  /** Placeholder for the client pitch, not a real announcement: kept out of search engines and the sitemap. */
+  example?: true;
 };
 
 const SAJIWA_MAPS = "https://www.google.com/maps/search/?api=1&query=Sajiwa+Gallery+BSB+City+Semarang";
@@ -114,15 +113,62 @@ export const EVENTS: EventEntry[] = [
   },
 ];
 
-/** Real events, plus the samples while developing. */
-export async function getEvents(): Promise<EventEntry[]> {
-  if (process.env.NODE_ENV !== "development") return EVENTS;
-  const { SAMPLE_EVENTS } = await import("./events.samples");
-  return [...EVENTS, ...SAMPLE_EVENTS];
+/** Set to false (or delete EXAMPLE_EVENTS, their `events.items` copy and their posters) before the public launch. */
+export const SHOW_EXAMPLE_EVENTS = true;
+
+/*
+ * Made-up dates with "registration opens soon", so nobody is sent to a
+ * registration page or asked to message the team about them.
+ */
+export const EXAMPLE_EVENTS: EventEntry[] = [
+  {
+    slug: "material-talk-natural-stone",
+    type: "talk",
+    startsAt: "2026-12-19T15:00:00+07:00",
+    endsAt: "2026-12-19T17:00:00+07:00",
+    timezone: "Asia/Jakarta",
+    venue: SAJIWA_VENUE,
+    poster: "/home/events/material-talk-natural-stone.webp",
+    sessions: [
+      { name: "Showroom walk", startsAt: "2026-12-19T15:00:00+07:00", endsAt: "2026-12-19T15:45:00+07:00", format: "offline" },
+      { name: "Material talk", startsAt: "2026-12-19T16:00:00+07:00", endsAt: "2026-12-19T17:00:00+07:00", format: "offline" },
+    ],
+    hosts: [SAJIWA_HOST],
+    registration: "soon",
+    example: true,
+  },
+  {
+    slug: "material-palette-workshop",
+    type: "workshop",
+    startsAt: "2027-01-23T10:00:00+07:00",
+    endsAt: "2027-01-23T13:00:00+07:00",
+    timezone: "Asia/Jakarta",
+    venue: SAJIWA_VENUE,
+    poster: "/home/events/material-palette-workshop.webp",
+    hosts: [SAJIWA_HOST],
+    registration: "soon",
+    example: true,
+  },
+  {
+    slug: "architects-open-house",
+    type: "tour",
+    startsAt: "2027-02-20T09:30:00+07:00",
+    endsAt: "2027-02-20T11:30:00+07:00",
+    timezone: "Asia/Jakarta",
+    venue: SAJIWA_VENUE,
+    poster: "/home/events/architects-open-house.webp",
+    hosts: [SAJIWA_HOST],
+    registration: "soon",
+    example: true,
+  },
+];
+
+export function getEvents(): EventEntry[] {
+  return SHOW_EXAMPLE_EVENTS ? [...EVENTS, ...EXAMPLE_EVENTS] : EVENTS;
 }
 
-export async function findEvent(slug: string) {
-  return (await getEvents()).find((e) => e.slug === slug);
+export function findEvent(slug: string) {
+  return getEvents().find((e) => e.slug === slug);
 }
 
 const ms = (iso: string) => new Date(iso).getTime();
@@ -164,9 +210,9 @@ export function eventDates(e: EventEntry, lang: Locale) {
   };
 }
 
-/** An event's text in one language: the sample's own copy, or `events.items.<slug>` in the dictionary. */
+/** An event's text in one language, from `events.items.<slug>` in the dictionary. */
 export function eventCopy(e: EventEntry, lang: Locale, items: Record<string, EventCopy>): EventCopy {
-  const copy = e.copy?.[lang] ?? items[e.slug];
+  const copy = items[e.slug];
   if (!copy) throw new Error(`Events: no copy for "${e.slug}" in ${lang}`);
   return copy;
 }

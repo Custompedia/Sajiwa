@@ -310,7 +310,7 @@ export function MaterialsListen({ src, lang, parts, labels }: Props) {
     <div
       role="group"
       aria-label={labels.listen}
-      className={`listen-bar fixed z-700 flex items-center gap-3 rounded-full border border-cream/30 bg-charcoal/55 p-1.5 pr-3 text-cream shadow-[0_18px_40px_-18px_rgb(0_0_0/0.65)] backdrop-blur-xl backdrop-brightness-75 transition-[opacity,translate] duration-500 ease-(--ease-sajiwa) max-lg:right-[calc(max(1rem,env(safe-area-inset-right))+4rem)] max-lg:bottom-[max(1rem,env(safe-area-inset-bottom))] max-lg:left-[max(1rem,env(safe-area-inset-left))] max-sm:gap-2 lg:bottom-6 lg:left-1/2 lg:w-[32rem] lg:-translate-x-1/2 ${
+      className={`listen-bar fixed z-700 flex items-center gap-3 rounded-full border border-white/30 bg-charcoal/55 p-1.5 pr-3 text-white shadow-[0_18px_40px_-18px_rgb(0_0_0/0.65)] backdrop-blur-xl backdrop-brightness-75 transition-[opacity,translate] duration-500 ease-(--ease-sajiwa) max-lg:right-[calc(max(1rem,env(safe-area-inset-right))+4rem)] max-lg:bottom-[max(1rem,env(safe-area-inset-bottom))] max-lg:left-[max(1rem,env(safe-area-inset-left))] max-sm:gap-2 lg:bottom-6 lg:left-1/2 lg:w-[32rem] lg:-translate-x-1/2 ${
         aside ? "pointer-events-none translate-y-[calc(100%+2rem)] opacity-0" : ""
       }`}
     >
@@ -320,7 +320,7 @@ export function MaterialsListen({ src, lang, parts, labels }: Props) {
         disabled={off}
         aria-label={message ?? (playing ? labels.pause : labels.play)}
         className={`grid size-11 shrink-0 place-items-center rounded-full transition-colors duration-500 ${
-          off ? "border border-cream/30 text-cream/55" : "cursor-pointer bg-cream text-ink hover:bg-terracotta hover:text-cream focus-visible:outline-cream"
+          off ? "border border-white/30 text-white/55" : "cursor-pointer bg-white text-ink hover:bg-charcoal hover:text-white focus-visible:outline-white"
         }`}
       >
         <svg viewBox="0 0 12 12" className="size-3.5" fill="currentColor" aria-hidden>
@@ -329,22 +329,22 @@ export function MaterialsListen({ src, lang, parts, labels }: Props) {
       </button>
 
       {message ? (
-        <p className="small min-w-0 flex-1 pr-3 text-[0.75rem] leading-snug text-cream/85">{message}</p>
+        <p className="small min-w-0 flex-1 pr-3 text-[0.75rem] leading-snug text-white/85">{message}</p>
       ) : (
         <>
           <div className="min-w-0 flex-1">
             <div className="flex items-baseline justify-between gap-3">
               <p className="kicker truncate text-[0.625rem] tracking-[0.18em] max-sm:hidden">{labels.listen}</p>
-              <p className="small shrink-0 text-[0.75rem] text-cream/80 tabular-nums" aria-hidden>
+              <p className="small shrink-0 text-[0.75rem] text-white/80 tabular-nums" aria-hidden>
                 {clock(elapsed)} / {length ? clock(length) : "–:––"}
               </p>
             </div>
-            <div className="relative mt-1.5 h-3.5 rounded-full has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-cream">
-              <div aria-hidden className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-cream/30" />
-              <div aria-hidden className="absolute top-1/2 left-0 h-0.5 -translate-y-1/2 rounded-full bg-cream transition-[width] duration-300" style={{ width: `${progress * 100}%` }} />
+            <div className="relative mt-1.5 h-3.5 rounded-full has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-white">
+              <div aria-hidden className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-white/30" />
+              <div aria-hidden className="absolute top-1/2 left-0 h-0.5 -translate-y-1/2 rounded-full bg-white transition-[width] duration-300" style={{ width: `${progress * 100}%` }} />
               <div
                 aria-hidden
-                className="absolute top-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cream transition-[left] duration-300"
+                className="absolute top-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white transition-[left] duration-300"
                 style={{ left: `${progress * 100}%` }}
               />
               <input
@@ -366,7 +366,7 @@ export function MaterialsListen({ src, lang, parts, labels }: Props) {
             type="button"
             onClick={nextRate}
             aria-label={labels.speed.replace("{rate}", rateText)}
-            className="relative h-8 min-w-12 shrink-0 cursor-pointer rounded-full border border-cream/30 px-2 before:absolute before:-inset-x-0.5 before:-inset-y-1.5 before:content-[''] text-[0.75rem] font-semibold tabular-nums transition-colors duration-300 hover:bg-cream hover:text-ink focus-visible:outline-cream"
+            className="relative h-8 min-w-12 shrink-0 cursor-pointer rounded-full border border-white/30 px-2 before:absolute before:-inset-x-0.5 before:-inset-y-1.5 before:content-[''] text-[0.75rem] font-semibold tabular-nums transition-colors duration-300 hover:bg-white hover:text-ink focus-visible:outline-white"
           >
             {rateText}
           </button>
@@ -380,7 +380,7 @@ export function MaterialsListen({ src, lang, parts, labels }: Props) {
                 aria-label={labels.voice}
                 aria-haspopup="menu"
                 aria-expanded={menu}
-                className="voice-toggle relative grid size-8 cursor-pointer before:absolute before:-inset-1.5 before:content-[''] place-items-center rounded-full border border-cream/30 transition-colors duration-300 hover:bg-cream hover:text-ink focus-visible:outline-cream aria-expanded:bg-cream aria-expanded:text-ink"
+                className="voice-toggle relative grid size-8 cursor-pointer before:absolute before:-inset-1.5 before:content-[''] place-items-center rounded-full border border-white/30 transition-colors duration-300 hover:bg-white hover:text-ink focus-visible:outline-white aria-expanded:bg-white aria-expanded:text-ink"
               >
                 <VoiceIcon />
               </button>
@@ -389,7 +389,7 @@ export function MaterialsListen({ src, lang, parts, labels }: Props) {
                   ref={voiceList}
                   role="menu"
                   aria-label={labels.voice}
-                  className="voice-menu absolute right-0 bottom-full mb-4 max-h-[50svh] w-72 max-w-[calc(100vw-2rem)] overflow-y-auto rounded-[1.25rem] border border-cream/30 bg-charcoal/80 p-2 text-cream shadow-[0_18px_40px_-18px_rgb(0_0_0/0.65)] backdrop-blur-xl max-lg:-right-16"
+                  className="voice-menu absolute right-0 bottom-full mb-4 max-h-[50svh] w-72 max-w-[calc(100vw-2rem)] overflow-y-auto rounded-[1.25rem] border border-white/30 bg-charcoal/80 p-2 text-white shadow-[0_18px_40px_-18px_rgb(0_0_0/0.65)] backdrop-blur-xl max-lg:-right-16"
                 >
                   {voices.slice(0, 10).map((v) => {
                     const current = v.voiceURI === voice?.voiceURI;
@@ -401,13 +401,13 @@ export function MaterialsListen({ src, lang, parts, labels }: Props) {
                           aria-checked={current}
                           autoFocus={current}
                           onClick={() => chooseVoice(v)}
-                          className="flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-left text-[0.8125rem] transition-colors hover:bg-cream/10 focus-visible:bg-cream/10 focus-visible:outline-none"
+                          className="flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-left text-[0.8125rem] transition-colors hover:bg-white/10 focus-visible:bg-white/10 focus-visible:outline-none"
                         >
-                          <svg viewBox="0 0 12 12" className={`size-3 shrink-0 text-terracotta-light ${current ? "" : "invisible"}`} fill="none" aria-hidden>
+                          <svg viewBox="0 0 12 12" className={`size-3 shrink-0 text-white ${current ? "" : "invisible"}`} fill="none" aria-hidden>
                             <path d="M1.5 6.5l3 3 6-7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                           </svg>
                           <span className="min-w-0 flex-1 truncate">{v.name}</span>
-                          <span className="shrink-0 text-[0.6875rem] text-cream/60">{v.lang}</span>
+                          <span className="shrink-0 text-[0.6875rem] text-white/60">{v.lang}</span>
                         </button>
                       </li>
                     );

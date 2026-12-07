@@ -8,8 +8,7 @@
     "about": "Tentang",
     "materials": "Brand & Material",
     "projects": "Proyek",
-    "showroom": "Showroom",
-    "events": "Talks & Events",
+    "events": "Events & Activity",
     "menu": "Menu",
     "close": "Tutup",
     "homeLabel": "Beranda Sajiwa"
@@ -28,9 +27,6 @@
     "cta2": "Jelajahi gedung"
   },
   "brandList": {
-    "kicker": "Brand Kami",
-    "heading": "Rumah kurasi para *pembuat*",
-    "description": "Setiap brand di sini dipilih langsung oleh tim kami dari tampilan materialnya, rasanya, dan caranya menua, lalu dihadirkan di galeri kami di BSB City, tempat setiap permukaan bisa dilihat dan disentuh.",
     "message": "Halo Sajiwa, saya ingin meminta e-katalog.",
     "onDisplay": "Dipajang di SAJIWA",
     "itemCta": "Minta e-katalog",
@@ -44,38 +40,20 @@
         "name": "Astral",
         "category": "Sistem aluminium",
         "origin": "Brand dari Allure Industries",
-        "about": "Sistem jendela, pintu, dan fasad aluminium, dari seri Pacifica yang terinspirasi jendela Eropa hingga seri Sierra yang terinspirasi desain Jepang. Setiap sistem diuji dengan standar ASTM untuk kedap air dan kedap udara.",
+        "about": "Astral membuat sistem jendela, pintu, dan fasad aluminium, dari pintu geser ramping hingga pergola dan louver. Rangkanya memakai aluminium alloy AA 6063 dengan finishing powder coating. Seri Pacifica terinspirasi jendela Eropa, sedangkan seri Sierra terinspirasi desain Jepang. Lumine adalah pintu geser dengan rangka 39 mm dan daun pintu hingga 2 × 3 m. Magnifica adalah jendela yang bisa dibuka ke samping maupun ke atas. Katalognya mencantumkan uji ASTM untuk beban angin hingga 1.600 Pa, kedap air, dan kedap udara, lebih dari 50.000 siklus buka-tutup, serta peredaman suara 25 sampai 30 dB.",
         "collections": "Luce, Lumine, Pacifica, Sierra, Ashta, Magnifica, Upfold, Upslide, Venti"
       },
       {
         "name": "Primestone",
         "category": "Batu alam & translusen",
-        "about": "Lembaran batu alam asli setipis 1 sampai 3 mm, ringan dan lentur untuk dinding dalam maupun luar ruangan, dengan ukuran hingga 150 × 300 cm. Batu translusennya menyala saat diberi cahaya dari belakang.",
+        "about": "Primestone membuat lembaran veneer dari batu alam asli, setipis 1 sampai 3 mm. Beratnya sekitar 1,5 sampai 2 kg per meter persegi dan lentur, sehingga bisa dipasang di tempat yang tidak memungkinkan untuk pelapis batu biasa, pada dinding dalam maupun luar bangunan. Lembarannya tersedia dalam ukuran 61 × 122 cm dan 122 × 244 cm, dan sebagian batu juga 150 × 300 cm. Setiap lembar membawa permukaan tak rata dan perbedaan warna dari batu asalnya. Batu translusennya menyala saat diberi cahaya dari belakang. Katalognya menyebut lembaran ini tahan retak, tahan air, dan cepat dipasang.",
         "more": "16 batu alam dan 4 batu translusen di e-katalog"
-      },
-      {
-        "name": "Titanium Rejuvenate",
-        "category": "Sintered stone",
-        "origin": "Dibuat di Sidoarjo, Jawa Timur",
-        "about": "Seri Nu Vogue dari Titanium Lamina Granite: sintered stone setebal 8 mm, dalam slab hingga 120 × 300 cm, glossy atau matt, dengan urat yang menyambung dari satu slab ke slab berikutnya.",
-        "more": "Motif lainnya di e-katalog"
-      },
-      {
-        "name": "Madana",
-        "category": "Tegel semen & terrazzo",
-        "origin": "Surabaya",
-        "about": "Tegel semen yang sepenuhnya dibuat dengan tangan, diwarnai pigmen dari Jerman dengan lapisan warna minimal 2 mm, di atas ukuran dasar 20 × 20 cm. Namanya dari bahasa Sanskerta yang berarti 'hasil dari tanah'. Madana juga membuat terrazzo.",
-        "more": "Semua motif dan warna di e-katalog",
-        "catalogues": [
-          "Tegel semen",
-          "Terrazzo"
-        ]
       },
       {
         "name": "Smartwood",
         "category": "Kayu",
         "origin": "Semarang",
-        "about": "Panel pintu berlapis veneer oak dan jati atau kayu solid, dengan finishing natural berbasis air dan handle pesanan, untuk rumah dan usaha dari Semarang hingga Bali. Pintu ukir di pintu masuk SAJIWA adalah buatan mereka.",
+        "about": "Smartwood membuat panel pintu, pintu pivot, dan roster kayu di Semarang. Sebagian besar panelnya berlapis veneer oak atau jati, sebagian lagi kayu solid. Finishingnya kebanyakan natural berbasis air, dengan pilihan lain hitam charcoal berbasis minyak dan cat duco. Handle dibuat sesuai pesanan, dan pintunya bisa dipasangi smart lock, engsel tanam, atau sistem pivot. Portofolionya mencakup rumah, kantor, restoran, dan klinik gigi di Semarang, Solo, Kudus, Salatiga, Pekalongan, Jakarta, dan Bali. Pintu oak berukir di pintu masuk SAJIWA adalah buatan mereka.",
         "collections": "Panel pintu, pintu pivot, roster kayu",
         "catalogues": [
           "Portofolio"
@@ -85,55 +63,17 @@
         "name": "SKAYU",
         "category": "Produk komposit kayu",
         "origin": "SKAYU International",
-        "about": "Perusahaan di balik Wepece, komposit kayu-plastik yang kami hadirkan untuk decking, cladding, dan louver."
-      },
-      {
-        "name": "Wepece",
-        "category": "Komposit kayu-plastik (WPC)",
-        "origin": "Dari SKAYU International, berlisensi Inggris",
-        "about": "Komposit kayu-plastik dari 55% kayu oak, 35% HDPE, dan 10% R-Shield, lapisan atas yang menolak air dan menjaga warna agar tidak pudar oleh matahari. Untuk decking, cladding, dan louver."
-      },
-      {
-        "name": "Panelku",
-        "category": "Panel dinding, plafon & akustik",
-        "origin": "Panel dinding Korea, Jakarta dan Seoul",
-        "about": "Panel ringan, tahan air, dan tahan rayap untuk dinding dan plafon.",
-        "collections": "Panel akustik, WPC sheet, panel dinding, plafon WPC"
-      },
-      {
-        "name": "Timberlab",
-        "category": "Struktur kayu glulam",
-        "about": "Struktur kayu laminasi (glulam) dari Keruing, kayu keras padat dari Kalimantan, bersertifikat GL20 dari Glued Laminated Timber Association of Australia. Timberlab merancang, menghitung, dan membangunnya, dengan balok hingga 16 m.",
-        "catalogues": [
-          "Profil perusahaan"
-        ]
+        "about": "SKAYU International adalah perusahaan Jakarta di balik Wepece, komposit kayu-plastik untuk decking, cladding, dan louver. Materialnya ditawarkan dalam dua tipe. Solid berisi material yang sama dari lapisan luar sampai ke dalam. Solid+ menambahkan R-Shield, lapisan yang menolak air, menahan noda, dan menjaga warna dari sinar matahari. Wepece berlisensi Inggris."
       },
       {
         "name": "Daalderop",
         "category": "Pemanas air",
         "origin": "Belanda, sejak 1880",
-        "about": "Pemanas air buatan Belanda dengan tabung tembaga murni 99,9%, dalam enam kapasitas dari 15 hingga 150 liter, memanaskan air hingga 85 °C.",
+        "about": "Daalderop membuat pemanas air di Belanda sejak 1880, semuanya dengan tabung tembaga murni 99,9%. Tabungnya dilas TIG dengan satu sambungan, dibalut insulasi polyurethane bebas CFC setebal hingga 11,8 cm, dan dilindungi selubung baja berlapis anti karat. Elemen pemanas keramiknya berada kering di dalam selongsong tembaga, jadi tidak pernah menyentuh air. Thermostat menjaga suhu air antara 65 dan 85 °C, dan thermal cut-out memutus listrik sebelum terjadi panas berlebih. Ada enam kapasitas dari 15 hingga 150 liter. Unit 50 liter cukup untuk kira-kira satu bathtub dan satu shower, atau tiga shower. Di Indonesia, Daalderop didistribusikan PT Perwirabhakti Sentrasejahtera sejak 1993.",
         "collections": "15, 30, 50, 80, 120, dan 150 liter",
         "catalogues": [
           "Brand & produk",
           "Kapasitas & spesifikasi"
-        ]
-      },
-      {
-        "name": "Puffin",
-        "category": "Cat dekoratif",
-        "origin": "Jakarta",
-        "about": "Cat dekoratif untuk dinding dan plafon dalam tiga keluarga: tekstur batu dan pasir, topcoat stucco dengan efek marmer, pearl, dan travertine, serta finishing motif kayu."
-      },
-      {
-        "name": "Forise Living",
-        "category": "Kitchen & partisi aluminium",
-        "origin": "Brand dari Allure Industries",
-        "about": "Kitchen, lemari, pintu, dan partisi aluminium, dari kitchen full aluminium Astoria hingga pintu berbingkai ramping Saraya dan Taxo, dengan finishing seperti Nebula Coffee dan Porcelain Black.",
-        "collections": "Kitchen Astoria dan Sierra; pintu Duae, Ploum, Taxo, dan Saraya; partisi Scarpa, Hori, Deco, dan Vero",
-        "catalogues": [
-          "Kitchen & interior",
-          "Pintu & partisi"
         ]
       }
     ]
@@ -203,7 +143,7 @@
     "unsaveCard": "Hapus {product} dari moodboard Anda",
     "related": "Lainnya di {family}",
     "relatedMixed": "Lainnya dari *showroom*",
-    "back": "Kembali ke katalog",
+    "back": "Semua brand & material",
     "items": [
       {
         "name": "Lembaran batu berurat karat",
@@ -1028,7 +968,7 @@
   },
   "values": {
     "tag": "Nilai Brand",
-    "imageAlts": ["Ruang rapat di Sajiwa", "Papan nama Sajiwa di dinding batu slate"],
+    "imageAlts": ["Gedung SAJIWA dilihat dari depan, dengan namanya di fasad"],
     "huge": "Curated",
     "description": "Kualitas pilihan, pendampingan yang jujur, dan satu visi bersama setiap arsitek, desainer, dan pemilik rumah yang bekerja dengan kami.",
     "cta": "Cerita kami",
@@ -1067,6 +1007,74 @@
   },
   "events": {
     "items": {
+      "material-talk-natural-stone": {
+        "title": "Material Talk: Membaca Batu Alam",
+        "summary": "Satu sore tentang batu alam di SAJIWA: menyusuri galeri batu, lalu talk tentang memilih, menentukan finishing, dan merawatnya.",
+        "about": [
+          "Setiap lembar batu alam berbeda, dan di situlah daya tarik sekaligus kesulitannya. Material Talk ini dibuka dengan menyusuri galeri batu, tempat slab bisa dilihat dalam ukuran penuh dan cahaya yang sebenarnya.",
+          "Talk setelahnya, dibawakan tim SAJIWA, membahas cara membaca urat dan variasi warna, finishing yang cocok untuk lantai, dinding, dan area basah, serta perawatan agar batu tetap baik di iklim tropis. Ada waktu tanya jawab di akhir."
+        ],
+        "posterAlt": "Poster Material Talk: Reading Natural Stone, Sabtu 19 Desember 2026, 15.00–17.00 WIB di SAJIWA, dengan foto hitam-putih slab batu berurat",
+        "sections": [
+          {
+            "title": "Untuk siapa",
+            "text": ["Arsitek, desainer interior, kontraktor, dan pemilik rumah yang sedang memilih batu untuk proyeknya."]
+          },
+          {
+            "title": "Info praktis",
+            "list": [
+              "Lokasi: SAJIWA, BSB City, Semarang.",
+              "Gratis, tempat terbatas.",
+              "Pendaftaran segera dibuka dan diumumkan di Instagram, @bysajiwa."
+            ]
+          }
+        ]
+      },
+      "material-palette-workshop": {
+        "title": "Workshop: Menyusun Palet Material",
+        "summary": "Satu pagi praktik di SAJIWA: menyusun palet material untuk satu ruangan dari sampel asli batu, kayu, logam, dan kaca.",
+        "about": [
+          "Sebuah material terlihat berbeda saat diletakkan di samping material lain. Di workshop ini Anda menyusun palet untuk satu ruangan dari proyek Anda sendiri, memakai sampel asli dari perpustakaan material SAJIWA, bukan gambar di layar.",
+          "Tim SAJIWA memandu pagi ini dalam tiga langkah: menentukan suasana ruangan, memadukan dan membandingkan sampel berdampingan di cahaya alami, lalu mencatat setiap pilihan agar bisa dibawa ke arsitek atau kontraktor Anda."
+        ],
+        "posterAlt": "Poster Workshop: Composing a Material Palette, Sabtu 23 Januari 2027, 10.00–13.00 WIB di SAJIWA, dengan foto hitam-putih sampel material yang ditata di atas meja",
+        "sections": [
+          {
+            "title": "Yang perlu dibawa",
+            "list": [
+              "Denah atau foto ruangan yang sedang Anda kerjakan.",
+              "Gambar referensi, kalau sudah ada."
+            ]
+          },
+          {
+            "title": "Info praktis",
+            "list": [
+              "Lokasi: SAJIWA, BSB City, Semarang.",
+              "Kelompok kecil, supaya semua peserta leluasa di meja sampel.",
+              "Pendaftaran segera dibuka dan diumumkan di Instagram, @bysajiwa."
+            ]
+          }
+        ]
+      },
+      "architects-open-house": {
+        "title": "Open House: Pagi untuk Arsitek",
+        "summary": "Pagi berpemandu menyusuri bangunan SAJIWA untuk arsitek dan desainer: ruang-ruangnya, material yang dipajang, dan cara showroom ini mendukung sebuah proyek.",
+        "about": [
+          "SAJIWA membuka bangunannya selama satu pagi untuk arsitek dan desainer interior. Tim SAJIWA memandu perjalanan dari pintu masuk ke atrium, galeri batu, dan perpustakaan material, sambil menjelaskan bagaimana tiap ruang dibangun dan material apa yang dipakai di mana.",
+          "Pagi ditutup dengan kopi dan obrolan terbuka tentang mengajak klien ke showroom, meminjam sampel, dan bekerja sama dengan tim kami untuk spesifikasi."
+        ],
+        "posterAlt": "Poster Open House: A Morning for Architects, Sabtu 20 Februari 2027, 09.30–11.30 WIB di SAJIWA, dengan foto hitam-putih tangga dalam cahaya siang",
+        "sections": [
+          {
+            "title": "Info praktis",
+            "list": [
+              "Lokasi: SAJIWA, BSB City, Semarang.",
+              "Untuk arsitek, desainer interior, dan mahasiswa kedua bidang itu.",
+              "Pendaftaran segera dibuka dan diumumkan di Instagram, @bysajiwa."
+            ]
+          }
+        ]
+      },
       "grand-opening-sajiwa": {
         "title": "Grand Opening SAJIWA",
         "summary": "Pembukaan SAJIWA di BSB City, Semarang: tur khusus keliling bangunan, lalu talkshow.",
@@ -1130,12 +1138,6 @@
     "label": "Jadwalkan Kunjungan",
     "message": "Halo Sajiwa, saya ingin menjadwalkan kunjungan ke showroom."
   },
-  "location": {
-    "kicker": "Lokasi",
-    "heading": "BSB City",
-    "description": "Di jantung BSB City, Semarang, Sajiwa hadir sebagai destinasi material bangunan terkurasi: galeri tempat arsitek, desainer, dan pemilik rumah mengeksplorasi material dalam konteks nyata.",
-    "cta": "Petunjuk arah"
-  },
   "around": {
     "kicker": "Sekitar Sajiwa",
     "siteLabel": "Sajiwa Gallery",
@@ -1143,19 +1145,13 @@
     "description": "Sajiwa Gallery berada di Jalan Puri Arga Golf, BSB City, Semarang - tepat di seberang SPBU Pertamina BSB Barat, dengan Wisma BCA BSB di seberang jalan utama. Mudah ditemukan, mudah disinggahi di sela agenda Anda.",
     "directions": "Petunjuk arah"
   },
-  "materialsFeature": {
-    "kicker": "Material Terkurasi",
-    "heading": "Material",
-    "description": "Batu, kayu, aluminium, dan ubin, masing-masing dipilih karena tampilannya, rasanya, dan caranya menua. Lihat dalam skala nyata, di bawah cahaya asli.",
-    "cta": "Jelajahi material"
-  },
   "materialOptions": {
     "bigTitle": "Material",
     "stat": {
-      "value": "12",
+      "value": "5",
       "label": "brand terkurasi"
     },
-    "cta": "Lihat katalog",
+    "cta": "Jelajahi brand",
     "items": [
       {
         "name": "Batu & Granit",
@@ -1179,12 +1175,6 @@
       }
     ]
   },
-  "projectsFeature": {
-    "kicker": "Proyek",
-    "heading": "Proyek",
-    "description": "Hunian, toko, kantor, dan ruang hospitality, diselesaikan dengan brand yang dipajang di SAJIWA.",
-    "cta": "Lihat proyek"
-  },
   "projectOptions": {
     "bigTitle": "Proyek",
     "stat": {
@@ -1192,58 +1182,6 @@
     },
     "cta": "Semua proyek",
     "itemCta": "Lihat proyek"
-  },
-  "showroomFeature": {
-    "kicker": "Showroom",
-    "heading": "Showroom",
-    "description": "Lebih dari sekadar showroom: ruang untuk mengeksplorasi material, mencoba cara kerjanya, dan berdiskusi bersama tim kami untuk proyek Anda.",
-    "cta": "Kunjungi showroom"
-  },
-  "showroomOptions": {
-    "bigTitle": "Showroom",
-    "stat": {
-      "value": "5",
-      "label": "ruang untuk dijelajahi"
-    },
-    "cta": "Jadwalkan kunjungan",
-    "items": [
-      {
-        "name": "Pintu Masuk",
-        "text": "Sambutan tenang dalam batu dan kaca, dibingkai tanaman tropis."
-      },
-      {
-        "name": "Atrium",
-        "text": "Jantung Sajiwa: tangga lebar yang naik menuju pohon hidup di dalam ruang kaca bundar."
-      },
-      {
-        "name": "Galeri Batu",
-        "text": "Slab book-matched yang disorot layaknya karya seni, agar setiap urat terbaca."
-      },
-      {
-        "name": "Perpustakaan Material",
-        "text": "Panel, sampel, dan finishing yang siap dipadukan dan dibandingkan."
-      },
-      {
-        "name": "Ruang Meeting",
-        "text": "Ruang berlapis kayu dengan meja panjang berlapis batu merah, untuk meninjau gambar dan memfinalkan material board Anda."
-      }
-    ]
-  },
-  "services": {
-    "kicker": "Dari eksplorasi hingga realisasi",
-    "heading": "Tempat material menemukan tujuannya",
-    "imageAlt": "Meja konsultasi di Sajiwa, dengan deretan sampel finishing di bawah cahaya kisi-kisi",
-    "description": "Sajiwa mendukung setiap tahapan pemilihan dan pengaplikasian material.",
-    "items": [
-      "Konsultasi Material Terkurasi",
-      "Eksplorasi Material",
-      "Kurasi & Pairing Material",
-      "Pengembangan Material Board",
-      "Pendampingan Teknis Material",
-      "Pengadaan Material & Dukungan Proyek",
-      "Instalasi, Aplikasi & Layanan Purna Jual"
-    ],
-    "cta": "Jadwalkan kunjungan"
   },
   "pages": {
     "about": {
@@ -1254,8 +1192,7 @@
       "hero": {
         "kicker": "Tentang Sajiwa",
         "title": "Tentang",
-        "description": "Showroom material bangunan terkurasi di BSB City, Semarang, didirikan oleh tiga orang dari industri material bangunan.",
-        "cta": "Kunjungi showroom"
+        "description": "Showroom material bangunan terkurasi di BSB City, Semarang, didirikan oleh tiga orang dari industri material bangunan."
       },
       "background": {
         "kicker": "Kisah kami",
@@ -1266,71 +1203,16 @@
           "Setiap proyek kami dampingi langsung, dari diskusi pertama dan konsultasi mendalam sampai pemasangan yang rapi."
         ],
         "imageAlts": [
-          "Sampel batu dan logam bertekstur yang dipajang miring di rak berlampu",
-          "Lantai terrazzo bermotif oker dan abu-abu"
+          "Huruf perunggu Sajiwa di dinding batu berurat di pintu masuk",
+          "Lembaran batu setinggi ruang yang dipajang di galeri batu"
         ]
       },
       "name": {
         "kicker": "Di balik nama",
-        "gloss": [
-          "Satu",
-          "hati"
-        ],
+        "gloss": ["Satu", "hati"],
         "meaning": "Sajiwa berarti satu hati.",
         "title": "Awal *Mula*",
-        "text": "Sajiwa lahir dari kolaborasi tiga orang dengan keahlian berbeda di bidang material bangunan. Dipertemukan oleh kecintaan pada rumah yang indah dan dibangun dengan baik, serta pada desain yang inovatif, mereka ingin menghadirkan lebih dari sekadar toko: sebuah merek yang mengangkat seni membangun dan mendesain di Indonesia, dan menjadi ikon tepercaya di Semarang yang mewujudkan setiap gagasan menjadi proyek yang sempurna.",
-        "imageAlt": "Sudut konsultasi yang tenang di showroom: meja kayu, bangku, dan rak batu merah"
-      },
-      "concept": {
-        "kicker": "Konsep kami",
-        "title": "Konsep *Kami*",
-        "intro": "Enam prinsip di balik setiap material yang kami pilih dan setiap proyek yang kami dampingi.",
-        "more": "Selengkapnya",
-        "less": "Tutup",
-        "pillars": [
-          {
-            "title": "Kurasi Sempurna",
-            "points": [
-              "Pilihan material bangunan dan produk dekorasi premium berkualitas tinggi, diseleksi satu per satu.",
-              "Pemasangan dikerjakan dengan ketelitian yang sama, agar desain berpindah ke kenyataan dengan mulus."
-            ]
-          },
-          {
-            "title": "Desain Inovatif",
-            "points": [
-              "Tren desain modern berpadu dengan estetika yang tak lekang waktu, untuk menonjolkan keindahan rumah dan ruang.",
-              "Material dan teknik terkini yang mewujudkan ide desain yang canggih."
-            ]
-          },
-          {
-            "title": "Keahlian Tepercaya",
-            "points": [
-              "Pendampingan profesional lewat diskusi yang mendetail, agar Anda memilih material yang tepat.",
-              "Rekomendasi yang didukung pengalaman bertahun-tahun dan pemahaman mendalam tentang industri."
-            ]
-          },
-          {
-            "title": "Kolaborasi Satu Hati",
-            "points": [
-              "Percakapan yang bermakna dengan klien, desainer, dan arsitek, menuju satu visi untuk setiap proyek.",
-              "Suasana kerja sama yang menghasilkan yang terbaik bagi setiap proyek yang unik."
-            ]
-          },
-          {
-            "title": "Ikon Semarang",
-            "points": [
-              "Cita-cita menjadikan Sajiwa landmark di Semarang, dikenal lewat kehadiran arsitekturnya dan pilihan produknya yang terkurasi.",
-              "Koleksi yang terus diperbarui agar selalu terdepan di dunia bangunan dan desain."
-            ]
-          },
-          {
-            "title": "Layanan Menyeluruh",
-            "points": [
-              "Satu layanan dari awal hingga akhir: diskusi, gambar kerja, pemasangan, sampai layanan purnajual.",
-              "Komunikasi yang jelas dan pendampingan di setiap tahap proyek."
-            ]
-          }
-        ]
+        "text": "Sajiwa berarti satu hati. Dipertemukan oleh kecintaan pada rumah yang indah dan dibangun dengan baik, serta pada desain yang inovatif, para pendirinya ingin menghadirkan lebih dari sekadar toko: sebuah merek yang mengangkat seni membangun dan mendesain di Indonesia."
       },
       "mark": {
         "kicker": "Identitas merek",
@@ -1343,23 +1225,14 @@
           "label": "Logotype",
           "letter": "Huruf A yang melengkung",
           "text": "Sederhana dan modern, dengan sentuhan halus warisan budaya Indonesia. Huruf A yang melengkung adalah jembatan: ikatan yang kami bangun dengan setiap klien."
-        },
-        "imageAlt": "Nama Sajiwa di bawah bidang batu gedung yang miring"
+        }
       },
       "building": {
         "kicker": "Gedung kami",
         "title": "Ikon *Semarang*",
         "statement": "Kami ingin Sajiwa menjadi landmark di Semarang, dikenal lewat kehadiran arsitekturnya dan material yang dihadirkannya.",
         "text": "Volume berlapis batu menjorok di atas taman di BSB City; di dalamnya, setiap ruang memperlihatkan material di tempatnya. Koleksinya terus berganti, agar selalu terdepan di dunia bangunan dan desain.",
-        "imageAlts": [
-          "Fasad showroom Sajiwa di BSB City, Semarang, di balik tamannya yang rimbun",
-          "Tangga masuk berlampu di bawah balok kayu gelap saat senja",
-          "Sisi gedung, volume batunya di atas pohon kamboja yang berbunga",
-          "Anak tangga kayu di antara dinding berlapis batu menuju showroom",
-          "Atrium kaca bundar dengan pohon di tengahnya",
-          "Tangga dari lantai terrazzo menuju atrium",
-          "Dinding pintu dan panel kayu setinggi plafon, masing-masing disorot dari atas"
-        ]
+        "imageAlts": ["Fasad showroom Sajiwa di BSB City, Semarang, di balik tamannya yang rimbun", "Tangga masuk berlampu di bawah balok kayu gelap saat senja", "Sisi gedung, volume batunya di atas pohon kamboja yang berbunga", "Anak tangga kayu di antara dinding berlapis batu menuju showroom", "Atrium kaca bundar dengan pohon di tengahnya", "Tangga dari lantai terrazzo menuju atrium", "Dinding pintu dan panel kayu setinggi plafon, masing-masing disorot dari atas"]
       },
       "purpose": {
         "kicker": "Yang kami lakukan",
@@ -1386,37 +1259,36 @@
       "audience": {
         "kicker": "Dengan siapa kami bekerja",
         "title": "Rekan *Kerja* Kami",
-        "intro": "Dari sketsa pertama sampai ruang yang selesai: orang-orang yang membangun bersama kami, dan apa yang kami berikan untuk masing-masing.",
-        "items": [
+        "intro": "Dari sketsa pertama sampai ruang yang selesai: orang-orang yang membangun bersama kami, dan apa yang kami berikan untuk masing-masing.",        "items": [
           {
             "name": "Arsitek",
             "text": "Material yang bisa dispesifikasikan dengan yakin, dengan pendampingan teknis dan gambar kerja bila desain membutuhkannya.",
-            "imageAlt": "Anak tangga abu-abu di antara tiang kayu gelap di pintu masuk showroom"
+            "alt": "Galeri batu: lembaran batu bercorak dan panel sintered berdiri berjajar di bawah lampu sorot"
           },
           {
             "name": "Desainer interior",
             "text": "Perpustakaan finishing, tekstur, dan warna yang terkurasi untuk dibandingkan berdampingan, di bawah cahaya nyata.",
-            "imageAlt": "Dinding profil ramping dengan finishing serat kayu, metalik, dan warna"
+            "alt": "Pelat contoh finishing kayu, batu, dan warna polos, berdiri berjajar di meja pajang"
           },
           {
             "name": "Pemilik proyek",
             "text": "Satu mitra dari diskusi pertama sampai pemasangan dan layanan purnajual.",
-            "imageAlt": "Ruang rapat dengan meja batu panjang dan dinding kayu"
+            "alt": "Ruang rapat berdinding panel kayu, dengan meja panjang berpermukaan batu dan kursi hitam"
           },
           {
             "name": "Developer",
             "text": "Material terkurasi untuk proyek hunian dan komersial, dengan konsultasi di setiap tahap.",
-            "imageAlt": "Gedung Sajiwa di BSB City, Semarang"
+            "alt": "Gedung SAJIWA dari jalan: massa berlapis batu di atas dasar yang ditanami"
           },
           {
             "name": "Pemilik rumah",
             "text": "Bantuan memilih material untuk rumah Anda, dan kesempatan melihatnya terpasang sebelum memutuskan.",
-            "imageAlt": "Rak kayu di bawah lampu di ruang kayu"
+            "alt": "Ruang makan di showroom: meja kayu, kursi krem, dan kabinet gelap"
           },
           {
             "name": "Kontraktor",
             "text": "Pendampingan yang jelas dari gambar kerja sampai pemasangan, agar setiap material terpasang sesuai rencana.",
-            "imageAlt": "Panel besar bermotif batu tergantung berjajar di rak tinggi"
+            "alt": "Decking komposit abu-abu pada tangga, di antara tiang kayu dan dinding berlapis batu"
           }
         ]
       },
@@ -1424,73 +1296,32 @@
         "kicker": "Satu hati",
         "quote": "Sajiwa berarti satu hati: pendiri, tim, dan klien bekerja menuju satu visi untuk setiap ruang.",
         "next": "Bab berikutnya",
-        "nextImageAlt": "Lempengan marmer yang dipajang di galeri batu",
-        "visit": "Kunjungi showroom"
+        "nextImageAlt": "Sampel batu dan logam bertekstur yang dipajang miring di rak berlampu"
       }
     },
     "materials": {
       "meta": {
         "title": "Brand & Material - SAJIWA",
-        "description": "Batu, kayu, aluminium, terrazzo, serta perlengkapan kamar mandi dan air yang dipajang di showroom SAJIWA, Semarang. Setiap material punya halamannya sendiri, lengkap dengan brand yang kami bawa dan e-katalognya."
+        "description": "Brand yang dibawa SAJIWA di showroom Semarang: batu, kayu, aluminium, terrazzo, pemanas air, dan finishing dinding. Setiap brand punya halamannya sendiri, dengan material dan e-katalognya."
       },
-      "hero": {
-        "kicker": "Katalog",
-        "title": "Brand & Material",
-        "description": "Semua yang dipajang di showroom kami, menurut material dan brand. Buka satu untuk melihatnya lebih dekat, atau minta e-katalog sebuah brand.",
-        "cta": "Lihat katalog"
-      },
-      "opening": {
-        "kicker": "Di showroom",
-        "title": "Dilihat, *disentuh*, lalu dipilih",
-        "text": "Batu, kayu, aluminium, terrazzo, perlengkapan kamar mandi, dan finishing dinding dari para pembuat yang kami bawa, setiap material tampil dalam ukuran sebenarnya di galeri kami di BSB City, Semarang.",
-        "ledger": {
-          "families": "Kelompok material",
-          "brands": "Brand yang kami bawa",
-          "pieces": "Material yang dipajang"
-        }
-      },
-      "families": {
-        "brands": "{n} brand",
-        "brandsOne": "1 brand",
-        "pieces": "{n} material",
-        "piecesOne": "1 material",
-        "view": "Lihat materialnya",
-        "lines": [
-          "Lembaran batu berurat tegas, berdiri tegak dan disorot setinggi aslinya di galeri batu.",
-          "Panel berlubang, dinding media, dan pintu setinggi plafon, semuanya dalam kayu yang hangat.",
-          "Jendela, pintu, dan partisi kaca berbingkai hitam yang bisa Anda buka dan tutup sendiri.",
-          "Terrazzo yang dipoles di bawah kaki, dari lantai bergambar di atrium hingga lantai gelap bertatah.",
-          "Pemanas air dan keran berdiri, berdampingan agar bisa dibandingkan sebelum Anda memilih.",
-          "Finishing bertekstur di dinding galeri kami sendiri, berdampingan dengan panel dinding dan cat dari brand yang kami bawa."
-        ]
-      },
-      "catalogue": {
-        "kicker": "Katalog",
-        "title": "Setiap material yang *dipajang*",
-        "text": "Setiap material di bawah ini berdiri di showroom kami. Buka satu untuk detail dan kisahnya, atau simpan ke moodboard lalu kirimkan daftarnya kepada kami.",
-        "filters": "Saring katalog",
-        "toggle": "Filter",
-        "open": "Saring & cari",
-        "close": "Tutup filter",
-        "active": "{n} aktif",
-        "apply": "Lihat {n} material",
-        "applyOne": "Lihat 1 material",
+      "title": "Brand & *Material*",
+      "text": "Para pembuat yang kami bawa, satu per satu. Buka sebuah brand untuk melihat materialnya, produknya di showroom kami, dan e-katalognya.",
+      "rail": "Brand",
+      "facts": {
         "material": "Material",
-        "brand": "Brand",
-        "all": "Semua",
-        "search": "Cari nama atau brand",
-        "clear": "Hapus pencarian",
-        "shown": "{n} dari {total} material",
-        "reset": "Atur ulang",
-        "empty": "Tidak ada material yang cocok dengan “{q}”.",
-        "emptyText": "Coba nama lain, atau atur ulang filter untuk melihat semua material."
+        "origin": "Asal",
+        "range": "Seri",
+        "onDisplay": "Dipajang"
       },
+      "view": "Lihat brand",
       "closing": {
-        "kicker": "Kunjungan & e-katalog",
-        "title": "Setiap sampel, siap untuk Anda",
-        "text": "Ceritakan brand, material, atau ruang yang sedang Anda kerjakan. Kami kirimkan e-katalog yang sesuai melalui WhatsApp dan menyiapkan sampel yang tepat sebelum Anda datang.",
-        "cta": "Minta via WhatsApp",
-        "secondary": "Jadwalkan kunjungan"
+        "title": "Ceritakan yang sedang Anda kerjakan",
+        "text": "Kami kirimkan e-katalog yang sesuai melalui WhatsApp dan menyiapkan sampel yang tepat sebelum Anda datang.",
+        "cta": "Tanya via WhatsApp"
+      },
+      "detail": {
+        "breadcrumb": "Breadcrumb",
+        "back": "Semua brand"
       }
     },
     "projects": {
@@ -1545,107 +1376,14 @@
         "moreMixed": "Proyek *lainnya*"
       }
     },
-    "showroom": {
-      "meta": {
-        "title": "Showroom - SAJIWA",
-        "description": "Tur showroom SAJIWA di BSB City, Semarang, ruang demi ruang: kedatangan, atrium, galeri batu, ruang kayu, dan lounge. Kunjungan dengan janji temu."
-      },
-      "hero": {
-        "kicker": "BSB City, Semarang",
-        "title": "Showroom",
-        "description": "Galeri material di Semarang. Telusuri atrium, sentuh batunya, dan duduk bersama tim kami untuk membentuk proyek Anda."
-      },
-      "opening": {
-        "kicker": "Tempatnya",
-        "title": "Galeri yang Anda *telusuri*",
-        "text": "SAJIWA bukan lantai toko. Batu, kayu, terrazzo, dan perlengkapan ditata di dalam ruang seperti kelak di rumah, sehingga Anda melihatnya dalam ukuran asli dan di bawah cahaya alami. Kunjungan dengan janji temu, dan seorang konsultan menemani Anda menyusuri setiap ruang.",
-        "route": "Rutenya, ruang demi ruang"
-      },
-      "rooms": {
-        "route": "Rute kunjungan",
-        "inRoom": "Di ruang ini",
-        "items": [
-          {
-            "name": "Kedatangan",
-            "text": "Dari jalan, tangga lebar naik di bawah pergola kayu menuju pintu masuk. Di balik kaca, nama SAJIWA berdiri di dinding batu hitam berurat emas.",
-            "alts": [
-              "Gedung SAJIWA dilihat dari jalan: massa berlipat berlapis batu abu-abu di atas taman",
-              "Tangga masuk di bawah pergola kayu, anak tangga abu-abu di antara tiang gelap",
-              "Nama SAJIWA di dinding batu hitam berurat emas, di samping kaca tinggi dan taman"
-            ]
-          },
-          {
-            "name": "Atrium",
-            "text": "Satu gambar terrazzo menutupi seluruh lantai, dan tangga lebar naik menuju pohon di dalam taman kaca bundar. Di sepanjang dinding berdiri pintu, kayu, dan finishing yang bisa Anda buka, sentuh, dan bandingkan.",
-            "alts": [
-              "Atrium: lantai terrazzo bergambar di depan dinding panel kayu dan profil berwarna",
-              "Pohon di dalam taman kaca bundar di samping deretan pintu kayu setinggi plafon",
-              "Memandang ke bawah atrium dari puncak tangga, di bawah balok plafon bernuansa karat",
-              "Gambar terrazzo dari dekat, kuning, abu-abu, hitam, dan putih, dipoles mengilap",
-              "Profil berwarna di rak terbuka, di samping dinding batu slate dan kaca tinggi menuju taman",
-              "Deretan pintu interior, dari kaca bergaris hingga hitam polos, di tepi lantai terrazzo"
-            ]
-          },
-          {
-            "name": "Galeri Batu",
-            "text": "Batu alam berdiri tegak dalam lembaran utuh, berdampingan, sehingga setiap motif terbaca seperti kelak di dinding. Lembaran veneer batu tipis tersusun di rak berlampu di sampingnya, siap dibandingkan.",
-            "alts": [
-              "Panel batu besar berdiri di rak tinggi, yang terdepan berwarna krem dengan urat karat dan cokelat",
-              "Slab batu abu-abu kecokelatan setinggi ruang dengan pita gelap seperti gelombang",
-              "Lembaran batu setinggi ruang dalam warna karat, emas, dan abu-abu, berdiri berdampingan",
-              "Lembaran batu tipis yang dipasang miring di rak berlampu",
-              "Galeri batu: bangku kayu utuh, slab yang berdiri tegak, dan dinding hidup di ujungnya"
-            ]
-          },
-          {
-            "name": "Ruang Kayu",
-            "text": "Dinding panjang berisi pintu dan panel kayu setinggi plafon, masing-masing disorot dari atas agar seratnya terlihat sepanjang permukaan. Dinding ini berada di samping ruang kaca pohon atrium, sehingga kayunya terlihat di bawah cahaya alami maupun lampu hangat.",
-            "alts": [
-              "Dinding panel kayu setinggi plafon di samping ruang kaca bundar pohon atrium",
-              "Pintu kayu setinggi plafon di bawah lampu sorot, salah satunya berpanel kaca sempit, di samping taman",
-              "Deretan pintu kayu setinggi plafon dengan gagang perunggu"
-            ]
-          },
-          {
-            "name": "Lounge",
-            "text": "Di sini kunjungan melambat: meja konter kayu, meja di samping ruang berdinding kaca, dan dinding hidup dari pakis dan lumut. Di dalam ruang berdinding kaca, sofa kulit menghadap dinding media kayu yang dibingkai panel kayu berlubang. Duduk bersama konsultan, jajarkan sampel, lalu putuskan.",
-            "alts": [
-              "Lounge berdinding kaca dengan bingkai hitam ramping: sofa kulit, kursi hijau, dan pouf biru",
-              "Rak kayu terbuka yang dibingkai panel kayu berlubang",
-              "Meja konter kayu dengan vas tanah liat dan ranting berbunga",
-              "Dinding hidup dari pakis dan lumut di atas tangga kayu",
-              "Meja kayu di samping partisi kaca berbingkai hitam"
-            ]
-          }
-        ]
-      },
-      "visit": {
-        "kicker": "Kunjungi showroom",
-        "title": "Rencanakan *kunjungan* Anda",
-        "address": {
-          "label": "Alamat",
-          "value": "Jalan Puri Arga Golf, BSB City, Semarang",
-          "note": "Di seberang SPBU Pertamina BSB Barat"
-        },
-        "opening": {
-          "label": "Jam kunjungan",
-          "value": "Dengan janji temu",
-          "note": "Seorang konsultan menemani Anda sepanjang kunjungan."
-        },
-        "whatsapp": {
-          "label": "WhatsApp",
-          "note": "Kirim pesan dan kami atur waktunya."
-        }
-      }
-    },
     "events": {
       "meta": {
-        "title": "Talks & Events - SAJIWA",
+        "title": "Events & Activity - SAJIWA",
         "description": "Talk, tur, dan pertemuan di showroom SAJIWA, BSB City, Semarang: jadwal mendatang dan foto dari acara sebelumnya."
       },
       "hero": {
         "kicker": "Agenda",
-        "title": "Talks & Events",
+        "title": "Events & Activity",
         "description": "Talk, tur, dan pertemuan di Sajiwa, tempat arsitek, desainer, dan pemilik rumah bertemu lewat material."
       },
       "board": {
@@ -1670,7 +1408,6 @@
         },
         "live": "Sedang berlangsung",
         "ended": "Selesai",
-        "sample": "Contoh",
         "empty": "Belum ada acara *mendatang*",
         "emptyNote": "Jadwal baru diumumkan lebih dulu di Instagram.",
         "follow": "Ikuti @bysajiwa"
@@ -1692,6 +1429,7 @@
         "hostedBy": "Diselenggarakan oleh",
         "registration": "Pendaftaran",
         "state": {
+          "soon": "Pendaftaran segera dibuka",
           "open": "Pendaftaran dibuka",
           "full": "Acara ini sudah penuh",
           "closed": "Pendaftaran ditutup",
@@ -1699,6 +1437,7 @@
           "past": "Acara ini sudah selesai"
         },
         "note": {
+          "soon": "Tautan pendaftaran akan diumumkan di Instagram, @bysajiwa.",
           "full": "Semua tempat sudah terisi. Kirim pesan untuk dikabari jadwal berikutnya.",
           "closed": "Pendaftaran sudah ditutup. Kirim pesan untuk dikabari jadwal berikutnya.",
           "pastPhotos": "Foto-foto hari itu ada di bawah.",

@@ -31,7 +31,7 @@ type Props = {
  * The piece's actions, centred under the article, in order of weight: save
  * to the moodboard (the one filled button, black), ask on WhatsApp
  * (outlined), then a sample request and a visit as links. Saving answers at
- * once: the button turns terracotta, a status line confirms it with the new
+ * once: the button turns to an outline, a status line confirms it with the new
  * total and a link to the moodboard, and the floating moodboard button
  * updates through the shared store.
  */
@@ -52,8 +52,8 @@ export function ProductActions({ slug, labels, moodboardHref, ask, more }: Props
             setTouched(true);
           }}
           aria-pressed={saved}
-          className={`btn cursor-pointer justify-between gap-6 border-transparent pr-5 pl-6 text-cream focus-visible:outline-charcoal ${
-            saved ? "bg-terracotta hover:bg-charcoal" : "bg-charcoal hover:bg-terracotta"
+          className={`btn cursor-pointer justify-between gap-6 pr-5 pl-6 focus-visible:outline-charcoal ${
+            saved ? "btn-dark" : "border-charcoal bg-charcoal text-white hover:bg-white hover:text-ink"
           }`}
         >
           {saved ? labels.saved : labels.save}
@@ -73,7 +73,7 @@ export function ProductActions({ slug, labels, moodboardHref, ask, more }: Props
           (saved ? (
             <>
               {labels.savedStatus.replace("{count}", count)}{" "}
-              <Link href={moodboardHref} className="whitespace-nowrap text-terracotta underline underline-offset-4 transition-colors hover:text-ink">
+              <Link href={moodboardHref} className="whitespace-nowrap text-ink underline underline-offset-4">
                 {labels.viewMoodboard}
               </Link>
             </>
@@ -84,7 +84,7 @@ export function ProductActions({ slug, labels, moodboardHref, ask, more }: Props
 
       <div className="mt-4 flex flex-wrap justify-center gap-x-10 gap-y-6 max-md:mt-3">
         {more.map((m) => (
-          <a key={m.label} href={m.href} target="_blank" rel="noopener noreferrer" className="link text-terracotta">
+          <a key={m.label} href={m.href} target="_blank" rel="noopener noreferrer" className="link text-ink">
             {m.label}
           </a>
         ))}

@@ -55,9 +55,12 @@ export const IntroductionMotion = scoped(() => {
     tl.fromTo(".intro-curtain", { xPercent: -4, yPercent: 2 }, { xPercent: 4, yPercent: -2, ease: "none", duration: 1 }, 0)
       .fromTo(".progress-fill", { scaleX: 0 }, { scaleX: 1, ease: "none", duration: 1 }, 0)
       .to(".morph-wrapper", { scale: 1, filter: "blur(0px)", opacity: 1, duration: 0.1 }, 0)
+      // between the fade-in and the blur-out the frames carry no filter: even blur(0px) costs an offscreen pass per frame
+      .set(".morph-wrapper", { filter: "none" }, 0.1)
       .to("#frame1Clip path", { morphSVG: FRAME1.b, ease: "none", duration: 0.33 }, 0.15)
       .to("#frame2Clip path", { morphSVG: FRAME2.b, ease: "none", duration: 0.33 }, 0.15)
       .to([".frame1-b", ".frame2-b"], { opacity: 1, duration: 0.33 }, 0.15)
+      .set(".morph-wrapper", { filter: "blur(0px)" }, 0.68)
       .to(".morph-wrapper", { scale: 1.1, filter: "blur(4px)", opacity: 0, duration: 0.1 }, 0.68)
       .to(".progress-num-1", { y: "-1rem", opacity: 0, filter: "blur(4px)", duration: 0.14 }, 0.33)
       .to(".progress-num-2", { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.14 }, 0.33)

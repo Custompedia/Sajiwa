@@ -95,7 +95,7 @@ export function MoodboardBoard({ t, products, suggested, labels, catalogue }: Pr
 
   return (
     <div ref={scope}>
-      <section className="bg-cream pt-40 pb-16 text-center text-ink max-lg:pt-36 max-md:pt-28 max-md:pb-10">
+      <section className="bg-white pt-40 pb-16 text-center text-ink max-lg:pt-36 max-md:pt-28 max-md:pb-10">
         <div className="wrapper flex flex-col items-center">
           {/* keyed: the reveal splits the heading into lines, so a new title needs a fresh element */}
           <h1 key={empty ? "empty" : "list"} className="mb-title heading-1 max-w-[14ch] text-balance">
@@ -111,7 +111,7 @@ export function MoodboardBoard({ t, products, suggested, labels, catalogue }: Pr
                 href={whatsappHref(moodboardMessage(t, pieces))}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn cursor-pointer justify-between gap-6 border-transparent bg-charcoal text-cream hover:bg-terracotta focus-visible:outline-charcoal max-md:h-auto max-md:min-h-12 max-md:w-full max-md:py-3.5 max-md:text-left max-md:whitespace-normal max-md:tracking-[0.16em]"
+                className="btn cursor-pointer justify-between gap-6 border-charcoal bg-charcoal text-white hover:bg-white hover:text-ink focus-visible:outline-charcoal max-md:h-auto max-md:min-h-12 max-md:w-full max-md:py-3.5 max-md:text-left max-md:whitespace-normal max-md:tracking-[0.16em]"
               >
                 {t.send}
                 <svg viewBox="0 0 25 10" fill="none" aria-hidden>
@@ -126,7 +126,7 @@ export function MoodboardBoard({ t, products, suggested, labels, catalogue }: Pr
                   setConfirm(false);
                   setRemoved(null);
                 }}
-                className="link cursor-pointer text-taupe-dark hover:text-terracotta"
+                className="link cursor-pointer text-neutral-600 hover:text-ink"
               >
                 {confirm ? t.clearConfirm : t.clear}
               </button>
@@ -135,12 +135,12 @@ export function MoodboardBoard({ t, products, suggested, labels, catalogue }: Pr
         </div>
       </section>
 
-      <section className="bg-cream pb-36 text-ink max-lg:pb-28 max-md:pb-24">
+      <section className="bg-white pb-36 text-ink max-lg:pb-28 max-md:pb-24">
         <div className="wrapper">
           {!ready ? (
             <div aria-hidden className="flex min-h-[60svh] justify-center gap-x-10 max-lg:gap-x-10">
               {[0, 1, 2].map((i) => (
-                <div key={i} className={`${card} aspect-[4/5] self-start rounded-[1.25rem] bg-cream-dark/60 max-lg:last:hidden max-md:[&:not(:first-child)]:hidden`} />
+                <div key={i} className={`${card} aspect-[4/5] self-start bg-neutral-100/60 max-lg:last:hidden max-md:[&:not(:first-child)]:hidden`} />
               ))}
             </div>
           ) : (
@@ -178,7 +178,7 @@ export function MoodboardBoard({ t, products, suggested, labels, catalogue }: Pr
                             });
                           }}
                           aria-label={fill(t.remove, p.name)}
-                          className="grid size-11 cursor-pointer place-items-center rounded-full border border-cream/30 bg-charcoal/45 text-cream backdrop-blur-md transition-colors duration-500 hover:bg-terracotta focus-visible:outline-cream"
+                          className="grid size-11 cursor-pointer place-items-center rounded-full border border-white/30 bg-charcoal/45 text-white backdrop-blur-md transition-colors duration-500 hover:bg-charcoal focus-visible:outline-white"
                         >
                           <Cross />
                         </button>
@@ -194,7 +194,7 @@ export function MoodboardBoard({ t, products, suggested, labels, catalogue }: Pr
                   {t.browse}
                 </PillButton>
               ) : (
-                <Link href={catalogue} className="link text-terracotta">
+                <Link href={catalogue} className="link text-ink">
                   {t.add}
                 </Link>
               )}
@@ -205,7 +205,7 @@ export function MoodboardBoard({ t, products, suggested, labels, catalogue }: Pr
 
       <div
         role="status"
-        className={`fixed left-1/2 z-800 flex -translate-x-1/2 items-center gap-6 rounded-full bg-charcoal py-2.5 pr-2.5 pl-6 text-cream shadow-[0_14px_40px_-16px_rgb(0_0_0/0.6)] transition-[opacity,translate] duration-500 ease-(--ease-sajiwa) bottom-8 max-lg:bottom-[calc(max(1rem,env(safe-area-inset-bottom))+3.75rem)] max-md:max-w-[calc(100vw-2rem)] ${
+        className={`fixed left-1/2 z-800 flex -translate-x-1/2 items-center gap-6 rounded-full bg-charcoal py-2.5 pr-2.5 pl-6 text-white shadow-[0_14px_40px_-16px_rgb(0_0_0/0.6)] transition-[opacity,translate] duration-500 ease-(--ease-sajiwa) bottom-8 max-lg:bottom-[calc(max(1rem,env(safe-area-inset-bottom))+3.75rem)] max-md:max-w-[calc(100vw-2rem)] ${
           removed ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"
         }`}
       >
@@ -219,7 +219,7 @@ export function MoodboardBoard({ t, products, suggested, labels, catalogue }: Pr
                 toggle(removed.slug);
                 setRemoved(null);
               }}
-              className="kicker relative shrink-0 cursor-pointer rounded-full border border-cream/40 px-4 py-2 before:absolute before:inset-x-0 before:-inset-y-1.5 before:content-[''] text-[0.6875rem] transition-colors hover:bg-cream hover:text-ink focus-visible:outline-cream"
+              className="kicker relative shrink-0 cursor-pointer rounded-full border border-white/40 px-4 py-2 before:absolute before:inset-x-0 before:-inset-y-1.5 before:content-[''] text-[0.6875rem] transition-colors hover:bg-white hover:text-ink focus-visible:outline-white"
             >
               {t.undo}
             </button>

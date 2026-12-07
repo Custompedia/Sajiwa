@@ -1,6 +1,5 @@
 import type { ComponentProps } from "react";
 import Link from "next/link";
-import { BrandLogo } from "@/components/brand/BrandLogo";
 import { MaterialsListen } from "./MaterialsListen";
 import { ProductActions } from "./ProductActions";
 import { ProductGallery, type Photo } from "./ProductGallery";
@@ -13,8 +12,8 @@ type Props = {
   photos: Photo[];
   galleryLabels: ComponentProps<typeof ProductGallery>["labels"];
   name: string;
-  /** Catalogue › material › brand, small above the title. */
-  breadcrumb: { label: string; items: Action[] };
+  /** Brands & Materials › material › brand, small above the title; the material is not a link. */
+  breadcrumb: { label: string; items: { href?: string; label: string }[] };
   /** The short description, opening the article. */
   lede: string;
   /** The full text, one string per paragraph; the lede stands alone without it. */
@@ -23,7 +22,7 @@ type Props = {
   specs: { label: string; value: string }[];
   /** Shown while the piece has no specifications. */
   onRequest: string;
-  /** The brand behind the piece, when known: logo, its facts, its row on Brands & Materials, its e-catalogues. */
+  /** The brand behind the piece, when known: logo, its facts, its own page, its e-catalogues. */
   maker?: {
     id: string;
     name: string;
@@ -50,7 +49,7 @@ function Name({ text }: { text: string }) {
 
 /**
  * One piece, as it opens from the catalogue or from its NFC tag or QR code
- * (deck slides 11, 25–26), set as an article on one cream surface: a quiet
+ * (deck slides 11, 25–26), set as an article on one white surface: a quiet
  * breadcrumb and the centred title, the photos full width (swipe or
  * thumbnails, tap to view large), then the text in one centred reading
  * column: the short description, the full story, the specifications that
@@ -63,16 +62,20 @@ export function MaterialsProduct({ photos, galleryLabels, name, breadcrumb, lede
   const body = story?.length ? story : [];
   return (
     <>
-      <ProductCoverMotion id="Cover" className="bg-cream pt-36 text-ink max-lg:pt-32 max-md:pt-24">
+      <ProductCoverMotion id="Cover" className="bg-white pt-36 text-ink max-lg:pt-32 max-md:pt-24">
         <div className="wrapper flex flex-col items-center text-center">
           <nav aria-label={breadcrumb.label}>
-            <ol className="small flex flex-wrap items-baseline justify-center gap-x-2 gap-y-1 uppercase text-taupe-dark max-md:text-[0.6875rem]">
+            <ol className="small flex flex-wrap items-baseline justify-center gap-x-2 gap-y-1 uppercase text-neutral-600 max-md:text-[0.6875rem]">
               {breadcrumb.items.map((b, i) => (
-                <li key={b.href} className="flex items-baseline gap-x-2">
+                <li key={b.label} className="flex items-baseline gap-x-2">
                   {i > 0 && <span aria-hidden>/</span>}
-                  <Link href={b.href} className="transition-colors duration-500 hover:text-terracotta">
-                    {b.label}
-                  </Link>
+                  {b.href ? (
+                    <Link href={b.href} className="transition-colors duration-500 hover:text-ink">
+                      {b.label}
+                    </Link>
+                  ) : (
+                    b.label
+                  )}
                 </li>
               ))}
             </ol>
@@ -88,16 +91,16 @@ export function MaterialsProduct({ photos, galleryLabels, name, breadcrumb, lede
           <ProductGallery
             photos={photos}
             labels={galleryLabels}
-            className="pv-frame aspect-[3/2] max-h-[80svh] w-full rounded-[1.5rem] max-lg:aspect-[4/3] max-md:aspect-[4/5] max-md:max-h-[72svh] max-md:rounded-2xl"
+            className="pv-frame aspect-[3/2] max-h-[80svh] w-full max-lg:aspect-[4/3] max-md:aspect-[4/5] max-md:max-h-[72svh]"
           />
         </div>
       </ProductCoverMotion>
 
-      <ProductStoryMotion id="About" className="bg-cream pt-16 pb-32 text-ink max-md:pt-10 max-md:pb-24">
+      <ProductStoryMotion id="About" className="bg-white pt-16 pb-32 text-ink max-md:pt-10 max-md:pb-24">
         <div className="mx-auto w-full max-w-[40rem] px-5">
           <p
             data-read="1"
-            className="ps-lede font-heading text-[1.75rem] leading-[1.38] font-light text-ink transition-colors duration-500 max-md:text-[1.4375rem] max-md:leading-[1.4]"
+            className="ps-lede text-[1.1875rem] leading-[1.7] text-ink transition-colors duration-500 max-md:text-[1.0625rem]"
           >
             {lede}
           </p>
@@ -116,10 +119,10 @@ export function MaterialsProduct({ photos, galleryLabels, name, breadcrumb, lede
           )}
 
           {specs.length ? (
-            <dl className="mt-14 border-t border-taupe/30 max-md:mt-10">
+            <dl className="mt-14 border-t border-neutral-400/30 max-md:mt-10">
               {specs.map((r) => (
-                <div key={r.label} className="ps-row flex items-baseline justify-between gap-8 border-b border-taupe/30 py-3.5 last:border-b-0">
-                  <dt className="small shrink-0 uppercase text-taupe-dark">{r.label}</dt>
+                <div key={r.label} className="ps-row flex items-baseline justify-between gap-8 border-b border-neutral-400/30 py-3.5 last:border-b-0">
+                  <dt className="small shrink-0 uppercase text-neutral-600">{r.label}</dt>
                   <dd className="paragraph text-right text-ink/85">{r.value}</dd>
                 </div>
               ))}
@@ -129,27 +132,27 @@ export function MaterialsProduct({ photos, galleryLabels, name, breadcrumb, lede
           )}
 
           {maker && (
-            <section aria-label={maker.label} className="ps-row mt-14 border-t border-taupe/30 pt-10 max-md:mt-10 max-md:pt-8">
-              <p className="small uppercase text-taupe-dark">{maker.label}</p>
-              <BrandLogo id={maker.id} name={maker.name} className="mt-5 text-ink [--logo:2.5rem]" />
-              {maker.origin && <p className="small mt-4 text-taupe-dark">{maker.origin}</p>}
+            <section aria-label={maker.label} className="ps-row mt-14 border-t border-neutral-400/30 pt-10 max-md:mt-10 max-md:pt-8">
+              <p className="small uppercase text-neutral-600">{maker.label}</p>
+              <p className="mt-4 font-heading text-[1.75rem] leading-[1.15] font-light">{maker.name}</p>
+              {maker.origin && <p className="small mt-4 text-neutral-600">{maker.origin}</p>}
               <p className="paragraph mt-3 text-ink/80">{maker.about}</p>
               <div className="mt-6 flex flex-wrap items-baseline gap-x-8 gap-y-3">
-                <Link href={maker.more.href} className="link text-terracotta">
+                <Link href={maker.more.href} className="link text-ink">
                   {maker.more.label}
                 </Link>
                 {maker.catalogues.map((c) => (
                   <a key={c.href} href={c.href} download className="link text-ink/80">
                     <span className="sr-only">{maker.name}: </span>
                     {c.label}
-                    <span className="small ml-2 text-taupe-dark">PDF</span>
+                    <span className="small ml-2 text-neutral-600">PDF</span>
                   </a>
                 ))}
               </div>
             </section>
           )}
 
-          <div data-book-avoid className="ps-actions mt-14 border-t border-taupe/30 pt-12 max-md:mt-10 max-md:pt-9">
+          <div data-book-avoid className="ps-actions mt-14 border-t border-neutral-400/30 pt-12 max-md:mt-10 max-md:pt-9">
             <ProductActions {...actions} />
           </div>
         </div>

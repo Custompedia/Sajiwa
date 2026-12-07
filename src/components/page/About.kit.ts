@@ -1,7 +1,6 @@
 import { CustomEase } from "gsap/CustomEase";
 import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
 import { gsap, SplitText } from "@/lib/gsap";
-import { FRAME_BIG, FRAME_SMALL, FRAME_WIDE } from "./About.frames";
 
 /*
  * The About page's own motion vocabulary (the home page's signature effects
@@ -71,19 +70,5 @@ export function drift(frames: HTMLElement[], trigger: Element) {
     const d = Number(f.dataset.depth ?? 0);
     if (!d) return;
     gsap.fromTo(f, { y: `${-d}rem` }, { y: `${d}rem`, ease: "none", scrollTrigger: { trigger, start: "top bottom", end: "bottom top", scrub: true } });
-  });
-}
-
-const SHAPES = { big: FRAME_BIG, small: FRAME_SMALL, wide: FRAME_WIDE };
-
-/**
- * Frames marked data-lean="big|small|wide" tilt from their resting shape (a) to
- * their leaning one (b) while they cross the screen, so a framed photo keeps
- * moving after it has settled.
- */
-export function lean(root: HTMLElement) {
-  root.querySelectorAll<HTMLElement>("[data-lean]").forEach((f) => {
-    const shape = SHAPES[f.dataset.lean as keyof typeof SHAPES];
-    gsap.fromTo(f, { clipPath: shape.a }, { clipPath: shape.b, ease: "none", scrollTrigger: { trigger: f, start: "top bottom", end: "bottom top", scrub: true } });
   });
 }

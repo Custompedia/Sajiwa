@@ -23,7 +23,7 @@ export function WhatsAppButton({ label, message }: { label: string; message: str
       target="_blank"
       rel="noopener noreferrer"
       aria-label={label}
-      className={`group fixed z-700 flex items-center border border-cream/40 bg-terracotta text-cream shadow-[0_10px_30px_-12px_rgb(0_0_0/0.55)] transition-[background-color,padding,translate,opacity] duration-500 ease-(--ease-sajiwa) hover:bg-charcoal focus-visible:outline-charcoal focus-visible:ring-6 focus-visible:ring-cream max-lg:right-[max(1rem,env(safe-area-inset-right))] max-lg:bottom-[max(1rem,env(safe-area-inset-bottom))] max-lg:h-12 max-lg:gap-2.5 max-lg:rounded-full max-lg:pr-5 max-lg:pl-4 max-md:h-11 max-lg:listening:size-[3.625rem] max-lg:listening:justify-center max-lg:listening:p-0 lg:top-1/2 lg:right-0 lg:-translate-y-1/2 lg:flex-col lg:gap-4 lg:rounded-l-md lg:px-3 lg:pt-4 lg:pb-5 lg:hover:pr-4 ${
+      className={`group fixed z-700 flex items-center border border-white/40 bg-charcoal text-white shadow-[0_10px_30px_-12px_rgb(0_0_0/0.55)] transition-[background-color,color,padding,translate,opacity] duration-500 ease-(--ease-sajiwa) hover:bg-white hover:text-ink focus-visible:outline-charcoal focus-visible:ring-6 focus-visible:ring-white max-lg:right-[max(1rem,env(safe-area-inset-right))] max-lg:bottom-[max(1rem,env(safe-area-inset-bottom))] max-lg:h-12 max-lg:gap-2.5 max-lg:rounded-full max-lg:pr-5 max-lg:pl-4 max-md:h-11 max-lg:listening:size-[3.625rem] max-lg:listening:justify-center max-lg:listening:p-0 lg:top-1/2 lg:right-0 lg:-translate-y-1/2 lg:flex-col lg:gap-4 lg:rounded-l-md lg:px-3 lg:pt-4 lg:pb-5 lg:hover:pr-4 ${
         aside ? "pointer-events-none translate-x-[calc(100%+1.5rem)] opacity-0" : ""
       }`}
     >

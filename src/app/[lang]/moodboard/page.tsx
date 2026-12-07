@@ -5,7 +5,7 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { pageMetadata } from "@/lib/site";
 import { PRODUCTS } from "@/lib/products";
 import { PageShell } from "@/components/page/PageShell";
-import { materialsCardData } from "@/components/page/MaterialsCard";
+import { productCardData } from "@/components/page/ProductCard";
 import { MoodboardBoard } from "@/components/moodboard/MoodboardBoard";
 
 /** One piece from each of three materials, offered when the moodboard is empty. */
@@ -34,7 +34,7 @@ export default async function MoodboardPage({ params }: PageProps<"/[lang]/moodb
     <PageShell lang={lang} t={t}>
       <MoodboardBoard
         t={t.moodboard}
-        products={PRODUCTS.map((p, i) => ({ ...materialsCardData(t, lang, i), slug: p.slug }))}
+        products={PRODUCTS.map((p, i) => (productCardData(t, lang, i)))}
         suggested={SUGGESTED}
         labels={{ count: pr.count, countOne: pr.countOne, save: pr.saveCard, unsave: pr.unsaveCard }}
         catalogue={`/${lang}/materials`}

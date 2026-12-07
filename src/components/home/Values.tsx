@@ -1,7 +1,8 @@
-import { PillButton } from "@/components/ui/PillButton";
+import Link from "next/link";
 import { Img } from "@/components/ui/Img";
-import { FRAME_BIG, FRAME_WIDE } from "@/components/page/About.frames";
+import { Kicker } from "@/components/page/About.parts";
 import { ValuesMotion } from "./Values.motion";
+import { fitTitle } from "@/components/page/BrandsList";
 
 type Props = {
   lang: string;
@@ -13,63 +14,53 @@ type Props = {
     cta: string;
     items: { title: string; text: string }[];
   };
-  /** Where the CTA goes (default: About page). */
-  ctaHref?: string;
 };
 
 /**
- * Port of the reference "Roots": a giant word whose letters fly in from the
- * right on a line of its own, then the statement beside two photos in the
- * slanted SAJIWA frames (shared with the About page). Nothing overlaps the
- * word; the frames open one after the other and drift apart on scroll.
+ * The brand values in the Brands & Materials composition, on black: the word
+ * set very large in the serif as the only display type, then a narrow column
+ * of small sans text (the statement, the link to About, the values with bold
+ * names) beside one photo of the building from the front. The word's letters
+ * fly in from the right; the column rises and the photo settles.
  */
-export function Values({ lang, t, ctaHref }: Props) {
+export function Values({ lang, t }: Props) {
   return (
-    <ValuesMotion id="Values" className="relative overflow-x-clip bg-terracotta pt-32 pb-24 text-cream max-lg:pt-24 max-md:pb-16">
-      <div className="roots-stage relative">
-        <div className="roots-kicker wrapper relative flex">
-          <div className="w-1/12 max-lg:hidden" />
-          <p className="kicker">{t.tag}</p>
-        </div>
-
-        <h2
-          className="roots-huge pointer-events-none relative mt-12 overflow-x-clip px-[4vw] text-center font-heading leading-[0.9] font-light whitespace-nowrap uppercase max-lg:mt-8"
-          style={{ fontSize: "min(20rem, 16.5vw)" }}
-        >
-          {t.huge}
-        </h2>
-
-        <div className="wrapper mt-6 flex items-center justify-between gap-16 max-lg:mt-10 max-lg:flex-col max-lg:items-stretch max-lg:gap-14">
-          <div className="w-[38%] max-xl:w-[42%] max-lg:w-full max-lg:max-w-[36rem]">
-            <p className="roots-statement heading-3 leading-[1.2]">{t.description}</p>
-            <div className="roots-cta mt-9">
-              <PillButton href={ctaHref ?? `/${lang}/about`} tone="light">
-                {t.cta}
-              </PillButton>
-            </div>
+    <ValuesMotion id="Values" className="overflow-x-clip bg-charcoal bg-[url(/home/intro/vein.webp)] bg-cover bg-center pt-32 pb-36 text-white max-lg:pt-24 max-lg:pb-28 max-md:pt-16 max-md:pb-20">
+      <div className="wrapper">
+        <div className="mx-auto max-w-[80rem] lg:px-16">
+          <div className="flex flex-col items-center [container-type:inline-size]">
+            <Kicker className="text-neutral-400">{t.tag}</Kicker>
+            <h2
+              style={{ fontSize: fitTitle(t.huge.length) }}
+              className="vl-huge mt-10 text-center font-heading leading-[0.95] font-normal tracking-[-0.01em] whitespace-nowrap uppercase max-md:mt-6"
+            >
+              {t.huge}
+            </h2>
           </div>
 
-          <div className="flex w-[54%] items-start justify-between gap-[4%] max-lg:w-full max-lg:max-w-[40rem] max-lg:self-end">
-            <div className="roots-frame mt-[10%] aspect-[600/460] w-[60%]" data-depth="-1.5" style={{ clipPath: FRAME_WIDE.a }}>
-              <Img sizes="(max-width: 1024px) 60vw, 32vw" src="/home/values/meeting.webp" alt={t.imageAlts[0]} loading="lazy" className="roots-img h-full w-full object-cover" />
+          <div className="mt-20 flex items-start gap-x-20 gap-y-10 max-lg:mt-14 max-lg:flex-col max-md:mt-10">
+            <div className="vl-rise w-[21rem] shrink-0 max-lg:w-full max-lg:max-w-[28rem]">
+              <p className="text-[0.9375rem] leading-[1.65] text-white/80">{t.description}</p>
+              <p className="mt-5">
+                <Link href={`/${lang}/about`} className="link text-white">
+                  {t.cta}
+                </Link>
+              </p>
+              <dl className="mt-10 grid grid-cols-2 gap-x-8 gap-y-5 max-md:mt-8">
+                {t.items.map((v) => (
+                  <div key={v.title}>
+                    <dt className="text-[0.875rem] leading-[1.4] font-semibold">{v.title}</dt>
+                    <dd className="mt-1 text-[0.875rem] leading-[1.45] text-white/70">{v.text}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
-            <div className="roots-frame aspect-[3/4] w-[36%]" data-depth="1.5" style={{ clipPath: FRAME_BIG.a }}>
-              <Img sizes="(max-width: 1024px) 36vw, 20vw" src="/home/values/sign-wall.webp" alt={t.imageAlts[1]} loading="lazy" className="roots-img h-full w-full object-cover object-[45%_38%]" />
+
+            <div className="aspect-[3/2] min-w-0 flex-1 overflow-hidden bg-white/5 max-lg:w-full max-lg:flex-none">
+              <Img sizes="(max-width: 1023px) 92vw, 52vw" src="/home/about/facade-grown.webp" alt={t.imageAlts[0]} loading="lazy" className="vl-img h-full w-full object-cover" />
             </div>
           </div>
         </div>
-      </div>
-
-      <div className="wrapper relative z-4 mt-16 max-lg:mt-14">
-        <ul className="roots-list grid grid-cols-5 gap-8 border-t border-cream/25 pt-8 max-xl:grid-cols-3 max-md:grid-cols-1 max-md:gap-6">
-          {t.items.map((v, i) => (
-            <li key={v.title} className="roots-item">
-              <span className="small">0{i + 1}</span>
-              <h3 className="detail mt-3">{v.title}</h3>
-              <p className="paragraph mt-2 text-sm">{v.text}</p>
-            </li>
-          ))}
-        </ul>
       </div>
     </ValuesMotion>
   );

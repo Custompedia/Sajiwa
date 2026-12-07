@@ -112,7 +112,7 @@ export function EventCollage({
                 type="button"
                 onClick={() => lightbox.current?.open(i)}
                 aria-label={fill(labels.enlarge, i + 1, total)}
-                className={`ec-clip group pointer-events-auto block motion-safe:[clip-path:inset(0)] h-full w-full cursor-zoom-in overflow-hidden bg-charcoal/40 focus-visible:outline-offset-2 ${inColumn ? "rounded-lg" : "rounded-[0.875rem] lg:rounded-[1.125rem]"}`}
+                className="ec-clip group pointer-events-auto block motion-safe:[clip-path:inset(0)] h-full w-full cursor-zoom-in overflow-hidden bg-charcoal/40 focus-visible:outline-offset-2"
               >
                 <Img
                   sizes="(max-width: 1023px) 50vw, 22vw"

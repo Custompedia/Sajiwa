@@ -135,7 +135,7 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
             name: b.name,
             category: b.category,
             line: lines[b.id],
-            link: { href: `/${lang}/materials#brand-${b.id}`, label: d.brandLink.replace("{brand}", b.name) },
+            link: { href: `/${lang}/brands/${b.id}`, label: d.brandLink.replace("{brand}", b.name) },
           })),
           used: used?.length ? { label: d.used, items: used } : undefined,
         }}

@@ -49,7 +49,7 @@ export type Project = {
   videoBeside?: number;
 };
 
-export const BRAND = { astral: 0, primestone: 1, smartwood: 4, skayu: 5, daalderop: 9 } as const;
+export const BRAND = { astral: 0, primestone: 1, smartwood: 2, skayu: 3, daalderop: 4 } as const;
 
 /** Photos 1..count of a project, with object-positions for the ones a crop would cut badly. */
 const shots = (slug: string, count: number, positions: Record<number, string> = {}): ProjectPhoto[] =>

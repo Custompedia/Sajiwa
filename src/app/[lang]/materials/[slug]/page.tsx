@@ -4,13 +4,12 @@ import { hasLocale, type Locale } from "@/i18n/config";
 import { getDictionary, type Dictionary } from "@/i18n/dictionaries";
 import { SITE_URL, pageMetadata } from "@/lib/site";
 import { whatsappHref } from "@/lib/contact";
-import { FAMILY_IDS, PRODUCTS, brandId, productIndex } from "@/lib/products";
-import { catalogueLinks, type BrandCopy } from "@/lib/brands";
+import { PRODUCTS, brandId, productIndex } from "@/lib/products";
+import { aboutLead, catalogueLinks, type BrandCopy } from "@/lib/brands";
 import { PageShell } from "@/components/page/PageShell";
 import { MaterialsProduct } from "@/components/page/MaterialsProduct";
 import { MaterialsRelated } from "@/components/page/MaterialsRelated";
-import { materialsCardData } from "@/components/page/MaterialsCard";
-import type { ProductCardData } from "@/components/page/ProductCard";
+import { productCardData, type ProductCardData } from "@/components/page/ProductCard";
 
 const SPEC_KEYS = ["finish", "size", "variants", "technical"] as const;
 
@@ -114,7 +113,7 @@ function related(t: Dictionary, lang: Locale, index: number) {
   const maker = brand === undefined ? [] : after.filter((i) => PRODUCTS[i].brand === brand && !material.includes(i)).slice(0, 3);
   const picked = [...material, ...maker];
   const rest = after.filter((i) => !picked.includes(i)).slice(0, Math.max(0, 3 - picked.length));
-  const cards: ProductCardData[] = [...picked, ...rest].map((i) => ({ ...materialsCardData(t, lang, i), slug: PRODUCTS[i].slug }));
+  const cards: ProductCardData[] = [...picked, ...rest].map((i) => (productCardData(t, lang, i)));
   return { cards, sameFamily: maker.length + rest.length === 0 };
 }
 
@@ -144,8 +143,8 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/materia
           label: pr.breadcrumb,
           items: [
             { href: catalogue, label: t.nav.materials },
-            { href: `${catalogue}#${FAMILY_IDS[family]}`, label: familyName },
-            ...(brandName ? [{ href: `${catalogue}#${brandId(brandName)}`, label: brandName }] : []),
+            { label: familyName },
+            ...(brandName ? [{ href: `/${lang}/brands/${brandId(brandName)}`, label: brandName }] : []),
           ],
         }}
         lede={copy.text}
@@ -157,9 +156,9 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/materia
             id: brandId(maker.name),
             name: maker.name,
             origin: maker.origin,
-            about: maker.about,
+            about: aboutLead(maker.about, 2),
             label: pr.brandLabel,
-            more: { href: `${catalogue}#brand-${brandId(maker.name)}`, label: pr.brandMore.replace("{brand}", maker.name) },
+            more: { href: `/${lang}/brands/${brandId(maker.name)}`, label: pr.brandMore.replace("{brand}", maker.name) },
             catalogues: catalogueLinks(brandId(maker.name), maker.catalogues).map((c) => ({
               href: c.href,
               label: c.label ? `${t.brandList.download} · ${c.label}` : t.brandList.download,

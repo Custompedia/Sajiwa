@@ -24,7 +24,6 @@ export type EventCard = {
   posterAlt: string;
   start: number;
   end: number;
-  sample?: boolean;
 };
 
 type Labels = {
@@ -37,7 +36,6 @@ type Labels = {
   type: Record<EventType, string>;
   live: string;
   ended: string;
-  sample: string;
   empty: string;
   emptyNote: string;
   follow: string;
@@ -62,7 +60,7 @@ function Card({ e, labels, ended, live }: { e: EventCard; labels: Labels; ended:
   return (
     <li className="eb-card w-full max-w-[24rem] md:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)] xl:w-[calc((100%-6rem)/4)]">
       <Link href={e.href} className="group block focus-visible:outline-offset-8">
-        <span className="relative block aspect-[4/5] overflow-hidden rounded-[1rem] bg-cream-dark shadow-[0_20px_40px_-28px_rgb(0_0_0/0.55)] transition-shadow duration-700 group-hover:shadow-[0_28px_50px_-26px_rgb(0_0_0/0.6)]">
+        <span className="relative block aspect-[4/5] overflow-hidden bg-neutral-100 shadow-[0_20px_40px_-28px_rgb(0_0_0/0.55)] transition-shadow duration-700 group-hover:shadow-[0_28px_50px_-26px_rgb(0_0_0/0.6)]">
           <Img
             sizes="(max-width: 767px) 92vw, (max-width: 1023px) 46vw, (max-width: 1279px) 30vw, 22vw"
             src={e.poster}
@@ -72,28 +70,23 @@ function Card({ e, labels, ended, live }: { e: EventCard; labels: Labels; ended:
           />
           {/* the calendar tile, the same one the event page opens with */}
           {/* frosted glass date tile, like the other chips on the poster */}
-          <span className="absolute top-3 left-3 flex w-12 flex-col items-center overflow-hidden rounded-lg border border-cream/30 bg-charcoal/45 text-cream shadow-[0_8px_20px_-10px_rgb(0_0_0/0.5)] backdrop-blur-md">
-            <span className="w-full border-b border-cream/20 bg-charcoal/35 py-0.5 text-center text-[0.5625rem] font-semibold tracking-[0.16em] uppercase">{e.month}</span>
+          <span className="absolute top-3 left-3 flex w-12 flex-col items-center overflow-hidden rounded-lg border border-white/30 bg-charcoal/45 text-white shadow-[0_8px_20px_-10px_rgb(0_0_0/0.5)] backdrop-blur-md">
+            <span className="w-full border-b border-white/20 bg-charcoal/35 py-0.5 text-center text-[0.5625rem] font-semibold tracking-[0.16em] uppercase">{e.month}</span>
             <span className="py-1 font-heading text-[1.375rem] leading-none tabular-nums">{e.day}</span>
           </span>
-          {e.sample && (
-            <span className="absolute top-3 right-3 rounded-full border border-cream/50 bg-charcoal/65 px-2.5 py-0.5 text-[0.625rem] font-semibold tracking-[0.16em] text-cream uppercase backdrop-blur-md">
-              {labels.sample}
-            </span>
-          )}
           {live && (
-            <span className="absolute bottom-3 left-3 flex items-center gap-2 rounded-full bg-charcoal/65 px-2.5 py-0.5 text-[0.625rem] font-semibold tracking-[0.16em] text-cream uppercase backdrop-blur-md">
-              <span className="size-1.5 animate-pulse rounded-full bg-terracotta-light" />
+            <span className="absolute bottom-3 left-3 flex items-center gap-2 rounded-full bg-charcoal/65 px-2.5 py-0.5 text-[0.625rem] font-semibold tracking-[0.16em] text-white uppercase backdrop-blur-md">
+              <span className="size-1.5 animate-pulse rounded-full bg-white" />
               {labels.live}
             </span>
           )}
         </span>
         <span className="mt-4 block">
-          <span className="block text-[0.6875rem] tracking-[0.12em] text-taupe-dark uppercase">
+          <span className="block text-[0.6875rem] tracking-[0.12em] text-neutral-600 uppercase">
             {labels.type[e.type]}
             {ended && ` · ${labels.ended}`}
           </span>
-          <span className="mt-1.5 block font-heading text-[1.375rem] leading-[1.12] transition-colors duration-500 group-hover:text-terracotta xl:text-[1.3125rem]">{e.title}</span>
+          <span className="mt-1.5 block font-heading text-[1.375rem] leading-[1.12] xl:text-[1.3125rem]">{e.title}</span>
           <span className="mt-3 flex flex-col gap-1 text-[0.8125rem] leading-snug text-ink/75">
             <span className="flex gap-2.5">
               <Icon d={CLOCK} />
@@ -182,11 +175,11 @@ export function EventsBoard({ events, serverNow, labels, instagram }: { events: 
       aria-controls="events-panel"
       onClick={() => select(v)}
       className={`relative z-1 flex h-9 cursor-pointer items-center gap-2 rounded-full px-4.5 text-[0.6875rem] font-semibold tracking-[0.18em] uppercase transition-colors duration-500 ${
-        view === v ? "text-cream" : "text-ink/70 hover:text-ink"
+        view === v ? "text-white" : "text-ink/70 hover:text-ink"
       }`}
     >
       {label}
-      <span className={`grid h-4.5 min-w-4.5 place-items-center rounded-full px-1.5 text-[0.625rem] tracking-normal tabular-nums transition-colors duration-500 ${view === v ? "bg-cream/20" : "bg-ink/8"}`}>
+      <span className={`grid h-4.5 min-w-4.5 place-items-center rounded-full px-1.5 text-[0.625rem] tracking-normal tabular-nums transition-colors duration-500 ${view === v ? "bg-white/20" : "bg-ink/8"}`}>
         {count}
       </span>
     </button>
@@ -195,7 +188,7 @@ export function EventsBoard({ events, serverNow, labels, instagram }: { events: 
   return (
     <div ref={scope}>
       <div className="flex flex-col items-center gap-4">
-        <div role="tablist" aria-label={labels.views} className="relative inline-flex rounded-full border border-taupe/40 p-1">
+        <div role="tablist" aria-label={labels.views} className="relative inline-flex rounded-full border border-neutral-400/40 p-1">
           <span ref={pill} aria-hidden className="absolute top-1 left-0 h-9 rounded-full bg-ink transition-[transform,width] duration-600 ease-(--ease-sajiwa)" />
           {tab("upcoming", labels.upcoming, upcoming.length)}
           {tab("past", labels.past, past.length)}
@@ -210,7 +203,7 @@ export function EventsBoard({ events, serverNow, labels, instagram }: { events: 
                 aria-pressed={type === t}
                 onClick={() => setType(t)}
                 className={`h-8 cursor-pointer rounded-full border px-3.5 text-[0.75rem] transition-colors duration-500 ${
-                  type === t ? "border-terracotta bg-terracotta text-cream" : "border-taupe/40 text-ink/75 hover:border-ink hover:text-ink"
+                  type === t ? "border-ink bg-charcoal text-white" : "border-neutral-400/40 text-ink/75 hover:border-ink hover:text-ink"
                 }`}
               >
                 {t === "all" ? labels.all : labels.types[t]}
@@ -228,7 +221,7 @@ export function EventsBoard({ events, serverNow, labels, instagram }: { events: 
             ))}
           </ul>
         ) : (
-          <div className="eb-empty mx-auto flex max-w-xl flex-col items-center rounded-[1.5rem] border border-taupe/30 px-8 py-14 text-center max-md:px-6 max-md:py-12">
+          <div className="eb-empty mx-auto flex max-w-xl flex-col items-center rounded-[1.5rem] border border-neutral-400/30 px-8 py-14 text-center max-md:px-6 max-md:py-12">
             <p className="font-heading text-[clamp(1.75rem,2.6vw,2.5rem)] leading-[1.1] font-light">
               <Mixed text={labels.empty} />
             </p>

@@ -35,9 +35,8 @@ const LAYOUTS: Partial<Record<number, ChapterLayout>> = {
 
 /**
  * Projects, brand by brand: hero → the opening and the index of brands
- * (cream) → one chapter per brand, black and cream in turn, the compact
- * ledger on terracotta → start your project (on the surface the last chapter
- * is not) → footer (black).
+ * (black) → one chapter per brand, white and black in turn (five, so the
+ * last is white) → footer (black).
  */
 export default async function ProjectsPage({ params }: PageProps<"/[lang]/projects">) {
   const { lang } = await params;
@@ -58,7 +57,7 @@ export default async function ProjectsPage({ params }: PageProps<"/[lang]/projec
       name,
       category,
       line: brandLines[id],
-      href: `/${lang}/materials#brand-${id}`,
+      href: `/${lang}/brands/${id}`,
       count: count(projects.length),
       layout: LAYOUTS[b] ?? "feature",
       projects: projects.map((project) => ({

@@ -29,7 +29,8 @@ type Props = Omit<ImgHTMLAttributes<HTMLImageElement>, "src"> & {
 export function Img({ src, sizes = "100vw", alt = "", loading = "lazy", decoding = "async", ...rest }: Props) {
   const srcSet = srcSetFor(src);
   return (
+    // PhotoWarmup may switch `loading` to eager before a late-streamed part of the page hydrates: not a mismatch to report
     // eslint-disable-next-line @next/next/no-img-element -- static responsive variants, see scripts/image-variants.mjs
-    <img src={src} srcSet={srcSet} sizes={srcSet ? sizes : undefined} alt={alt} loading={loading} decoding={decoding} {...rest} />
+    <img suppressHydrationWarning src={src} srcSet={srcSet} sizes={srcSet ? sizes : undefined} alt={alt} loading={loading} decoding={decoding} {...rest} />
   );
 }

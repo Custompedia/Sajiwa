@@ -73,7 +73,7 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
    * the catalogue opened halfway down (often at the very bottom) too. Runs
    * before paint, and stops Lenis mid-glide, so the old position never shows.
    * Back/Forward keep the browser's restored position; a link to an anchor
-   * (/materials#brands) keeps its target. Both are read from the navigation
+   * (/projects#brand-astral) keeps its target. Both are read from the navigation
    * itself (the clicked link, the popstate that landed here), not from flags
    * that could outlive it: a Back between two anchors of one page used to
    * leave such a flag set, and the next product opened at the bottom.

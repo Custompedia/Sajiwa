@@ -21,7 +21,7 @@ type Props = {
  */
 export function PageHero({ image, position, kicker, title, description, cta, shade = 0.4 }: Props) {
   return (
-    <PageHeroMotion className="relative h-svh min-h-[40rem] overflow-hidden bg-charcoal text-cream">
+    <PageHeroMotion className="relative h-svh min-h-[40rem] overflow-hidden bg-charcoal text-white">
       <div className="ph-media absolute inset-0">
         <Img
           sizes="100vw"
@@ -35,13 +35,13 @@ export function PageHero({ image, position, kicker, title, description, cta, sha
       <div className="absolute inset-0 bg-charcoal" style={{ opacity: shade }} />
 
       <div className="ph-content invisible wrapper relative z-1 flex h-full flex-col justify-end pb-16 max-lg:pb-24 max-md:pb-22">
-        {kicker && <p className="ph-kicker kicker mb-6 text-cream/80">{kicker}</p>}
-        <h1 className="ph-title hero max-w-[14ch] text-[length:clamp(3rem,10vw,11rem)] text-cream uppercase max-md:text-[length:clamp(2.75rem,13vw,3.75rem)]">
+        {kicker && <p className="ph-kicker kicker mb-6 text-white/80">{kicker}</p>}
+        <h1 className="ph-title hero max-w-[14ch] text-[length:clamp(3rem,10vw,11rem)] text-white uppercase max-md:text-[length:clamp(2.75rem,13vw,3.75rem)]">
           {title}
         </h1>
         {(description || cta) && (
-          <div className="mt-10 flex items-end justify-between gap-10 border-t border-cream/25 pt-8 max-md:mt-8 max-md:flex-col max-md:items-start max-md:gap-6">
-            {description && <p className="ph-fade paragraph max-w-xl text-cream/85">{description}</p>}
+          <div className="mt-10 flex items-end justify-between gap-10 border-t border-white/25 pt-8 max-md:mt-8 max-md:flex-col max-md:items-start max-md:gap-6">
+            {description && <p className="ph-fade paragraph max-w-xl text-white/85">{description}</p>}
             {cta && (
               <div className="ph-fade shrink-0">
                 <PillButton href={cta.href} tone="light" external={cta.external}>

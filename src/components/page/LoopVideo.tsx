@@ -94,7 +94,7 @@ export function LoopVideo({ loop, trigger, labels, className = "" }: Props) {
           type="button"
           onClick={toggle}
           aria-label={paused ? labels.play : labels.pause}
-          className="absolute bottom-4 left-4 z-1 grid size-11 cursor-pointer place-items-center rounded-full border border-cream/30 bg-charcoal/45 text-cream backdrop-blur-md transition-colors duration-500 hover:bg-cream hover:text-ink focus-visible:outline-cream"
+          className="absolute bottom-4 left-4 z-1 grid size-11 cursor-pointer place-items-center rounded-full border border-white/30 bg-charcoal/45 text-white backdrop-blur-md transition-colors duration-500 hover:bg-white hover:text-ink focus-visible:outline-white"
         >
           {paused ? (
             <svg viewBox="0 0 12 14" className="ml-0.5 h-3.5 w-3" aria-hidden>

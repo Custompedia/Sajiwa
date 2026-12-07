@@ -23,7 +23,7 @@ export const SITE_ICONS: Metadata["icons"] = {
 export const OG_IMAGE = { url: "/og.jpg", width: 1200, height: 630, alt: "SAJIWA showroom, BSB City Semarang" };
 
 /** Inner pages, as path segments after the locale ("" is the home page). */
-export const PAGES = ["", "about", "materials", "projects", "showroom", "events"] as const;
+export const PAGES = ["", "about", "materials", "projects", "events"] as const;
 
 const OG_LOCALE: Record<Locale, string> = { en: "en_US", id: "id_ID" };
 
@@ -41,7 +41,7 @@ export function languageAlternates(page: string) {
 /** Pages outside the sitemap: private to the visitor (the moodboard lives in their browser). */
 type UnlistedPage = "moodboard";
 
-type Page = (typeof PAGES)[number] | `materials/${string}` | `events/${string}` | `projects/${string}` | UnlistedPage;
+type Page = (typeof PAGES)[number] | `brands/${string}` | `materials/${string}` | `events/${string}` | `projects/${string}` | UnlistedPage;
 type ShareImage = { url: string; width?: number; height?: number; alt: string };
 
 /**

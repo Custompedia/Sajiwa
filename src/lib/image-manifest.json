@@ -10,6 +10,17 @@
     ],
     "c": "#4f4c50"
   },
+  "/home/about/arrival-facade.webp": {
+    "w": 1800,
+    "h": 1063,
+    "v": [
+      320,
+      640,
+      1080,
+      1600
+    ],
+    "c": "#77839a"
+  },
   "/home/about/atrium-empty.webp": {
     "w": 2000,
     "h": 1295,
@@ -70,51 +81,6 @@
     ],
     "c": "#857d6d"
   },
-  "/home/about/terrazzo.webp": {
-    "w": 1200,
-    "h": 1200,
-    "v": [
-      320,
-      640
-    ],
-    "c": "#c39564"
-  },
-  "/home/brands/astral.webp": {
-    "w": 1080,
-    "h": 1350,
-    "v": [
-      320,
-      640
-    ],
-    "c": "#889797"
-  },
-  "/home/brands/primestone.webp": {
-    "w": 673,
-    "h": 841,
-    "v": [
-      320
-    ],
-    "c": "#564e39"
-  },
-  "/home/brands/smartwood.webp": {
-    "w": 1400,
-    "h": 1750,
-    "v": [
-      320,
-      640,
-      1080
-    ],
-    "c": "#7c563a"
-  },
-  "/home/brands/titanium-rejuvenate.webp": {
-    "w": 850,
-    "h": 1062,
-    "v": [
-      320,
-      640
-    ],
-    "c": "#565149"
-  },
   "/home/dim/atrium-stairs.webp": {
     "w": 2000,
     "h": 1333,
@@ -125,17 +91,6 @@
       1600
     ],
     "c": "#85705a"
-  },
-  "/home/dim/entrance.webp": {
-    "w": 2000,
-    "h": 1333,
-    "v": [
-      320,
-      640,
-      1080,
-      1600
-    ],
-    "c": "#88806f"
   },
   "/home/dim/experience-corridor.webp": {
     "w": 2000,
@@ -159,17 +114,6 @@
     ],
     "c": "#87674c"
   },
-  "/home/dim/meeting-room.webp": {
-    "w": 2000,
-    "h": 1333,
-    "v": [
-      320,
-      640,
-      1080,
-      1600
-    ],
-    "c": "#765c49"
-  },
   "/home/dim/stone-gallery.webp": {
     "w": 2000,
     "h": 1333,
@@ -180,6 +124,15 @@
       1600
     ],
     "c": "#7b6b5b"
+  },
+  "/home/events/architects-open-house.webp": {
+    "w": 1080,
+    "h": 1350,
+    "v": [
+      320,
+      640
+    ],
+    "c": "#3b3b3b"
   },
   "/home/events/arsitektour-sajiwa-1.webp": {
     "w": 2000,
@@ -319,6 +272,24 @@
     "v": [],
     "c": "#af633c"
   },
+  "/home/events/material-palette-workshop.webp": {
+    "w": 1080,
+    "h": 1350,
+    "v": [
+      320,
+      640
+    ],
+    "c": "#2e2e2e"
+  },
+  "/home/events/material-talk-natural-stone.webp": {
+    "w": 1080,
+    "h": 1350,
+    "v": [
+      320,
+      640
+    ],
+    "c": "#1c1c1c"
+  },
   "/home/footer-dusk.webp": {
     "w": 1920,
     "h": 1080,
@@ -329,6 +300,61 @@
       1600
     ],
     "c": "#4c484b"
+  },
+  "/home/grounds/astral.webp": {
+    "w": 1920,
+    "h": 1080,
+    "v": [
+      320,
+      640,
+      1080,
+      1600
+    ],
+    "c": "#f2f1ee"
+  },
+  "/home/grounds/daalderop.webp": {
+    "w": 1920,
+    "h": 1080,
+    "v": [
+      320,
+      640,
+      1080,
+      1600
+    ],
+    "c": "#ecd6cc"
+  },
+  "/home/grounds/primestone.webp": {
+    "w": 1920,
+    "h": 1080,
+    "v": [
+      320,
+      640,
+      1080,
+      1600
+    ],
+    "c": "#4c3d2a"
+  },
+  "/home/grounds/skayu.webp": {
+    "w": 1920,
+    "h": 1080,
+    "v": [
+      320,
+      640,
+      1080,
+      1600
+    ],
+    "c": "#151513"
+  },
+  "/home/grounds/smartwood.webp": {
+    "w": 1920,
+    "h": 1080,
+    "v": [
+      320,
+      640,
+      1080,
+      1600
+    ],
+    "c": "#e4d5c7"
   },
   "/home/hero-poster-m.jpg": {
     "w": 720,
@@ -360,6 +386,15 @@
     ],
     "c": "#838793"
   },
+  "/home/intro/atrium-stairs.webp": {
+    "w": 1200,
+    "h": 1600,
+    "v": [
+      320,
+      640
+    ],
+    "c": "#7c654c"
+  },
   "/home/intro/curtain-baked.webp": {
     "w": 1920,
     "h": 1080,
@@ -371,6 +406,15 @@
     ],
     "c": "#464646"
   },
+  "/home/intro/entrance.webp": {
+    "w": 1200,
+    "h": 1600,
+    "v": [
+      320,
+      640
+    ],
+    "c": "#826e5a"
+  },
   "/home/intro/facade-sign.webp": {
     "w": 1600,
     "h": 1067,
@@ -381,52 +425,47 @@
     ],
     "c": "#8c92a2"
   },
-  "/home/intro/lobby.webp": {
-    "w": 1600,
-    "h": 1067,
+  "/home/intro/marquina.webp": {
+    "w": 1920,
+    "h": 1080,
     "v": [
       320,
       640,
-      1080
+      1080,
+      1600
     ],
-    "c": "#736a61"
+    "c": "#171717"
   },
-  "/home/intro/louver-stair.webp": {
-    "w": 1067,
-    "h": 1600,
-    "v": [
-      320,
-      640
-    ],
-    "c": "#807d6b"
-  },
-  "/home/intro/sign.webp": {
-    "w": 981,
-    "h": 1400,
-    "v": [
-      320,
-      640
-    ],
-    "c": "#706049"
-  },
-  "/home/intro/stairs.webp": {
-    "w": 1600,
-    "h": 1067,
+  "/home/intro/shade.webp": {
+    "w": 1920,
+    "h": 1080,
     "v": [
       320,
       640,
-      1080
+      1080,
+      1600
     ],
-    "c": "#5f544c"
+    "c": "#373737"
   },
-  "/home/intro/stone-door.webp": {
-    "w": 1067,
-    "h": 1600,
+  "/home/intro/smoke.webp": {
+    "w": 1920,
+    "h": 1080,
+    "v": [
+      320,
+      640,
+      1080,
+      1600
+    ],
+    "c": "#181818"
+  },
+  "/home/intro/stone-gallery.webp": {
+    "w": 1200,
+    "h": 1200,
     "v": [
       320,
       640
     ],
-    "c": "#464936"
+    "c": "#86725e"
   },
   "/home/intro/terrazzo-floor.webp": {
     "w": 1367,
@@ -438,25 +477,16 @@
     ],
     "c": "#b0905e"
   },
-  "/home/materials/catalogue-hero.webp": {
-    "w": 2000,
-    "h": 1125,
+  "/home/intro/vein.webp": {
+    "w": 1920,
+    "h": 1080,
     "v": [
       320,
       640,
       1080,
       1600
     ],
-    "c": "#816548"
-  },
-  "/home/materials/faucet.webp": {
-    "w": 953,
-    "h": 1400,
-    "v": [
-      320,
-      640
-    ],
-    "c": "#a4aca0"
+    "c": "#181818"
   },
   "/home/materials/gallery/aluminium-window-system-2.webp": {
     "w": 2000,
@@ -1043,25 +1073,6 @@
       640
     ],
     "c": "#777366"
-  },
-  "/home/materials/samples.webp": {
-    "w": 933,
-    "h": 1400,
-    "v": [
-      320,
-      640
-    ],
-    "c": "#6d472a"
-  },
-  "/home/materials/terrazzo-wall.webp": {
-    "w": 1600,
-    "h": 1053,
-    "v": [
-      320,
-      640,
-      1080
-    ],
-    "c": "#896c52"
   },
   "/home/materials/terrazzo.webp": {
     "w": 1600,
@@ -3029,71 +3040,6 @@
     ],
     "c": "#979185"
   },
-  "/home/services/consultation.webp": {
-    "w": 1650,
-    "h": 2000,
-    "v": [
-      320,
-      640,
-      1080
-    ],
-    "c": "#574d49"
-  },
-  "/home/showroom/arrival-facade.webp": {
-    "w": 1800,
-    "h": 1063,
-    "v": [
-      320,
-      640,
-      1080,
-      1600
-    ],
-    "c": "#77839a"
-  },
-  "/home/showroom/atrium-court.webp": {
-    "w": 2000,
-    "h": 1333,
-    "v": [
-      320,
-      640,
-      1080,
-      1600
-    ],
-    "c": "#6c6355"
-  },
-  "/home/showroom/atrium-descent.webp": {
-    "w": 1800,
-    "h": 1012,
-    "v": [
-      320,
-      640,
-      1080,
-      1600
-    ],
-    "c": "#725e4b"
-  },
-  "/home/showroom/atrium-doors.webp": {
-    "w": 1800,
-    "h": 1235,
-    "v": [
-      320,
-      640,
-      1080,
-      1600
-    ],
-    "c": "#5a5f5d"
-  },
-  "/home/showroom/atrium-profiles.webp": {
-    "w": 1800,
-    "h": 1012,
-    "v": [
-      320,
-      640,
-      1080,
-      1600
-    ],
-    "c": "#7a7461"
-  },
   "/home/showroom/atrium-tree.webp": {
     "w": 1300,
     "h": 732,
@@ -3115,28 +3061,6 @@
     ],
     "c": "#74604e"
   },
-  "/home/showroom/lounge-counter.webp": {
-    "w": 1800,
-    "h": 1012,
-    "v": [
-      320,
-      640,
-      1080,
-      1600
-    ],
-    "c": "#897463"
-  },
-  "/home/showroom/lounge-fern.webp": {
-    "w": 1800,
-    "h": 1012,
-    "v": [
-      320,
-      640,
-      1080,
-      1600
-    ],
-    "c": "#83765a"
-  },
   "/home/showroom/lounge-table.webp": {
     "w": 1800,
     "h": 1012,
@@ -3147,17 +3071,6 @@
       1600
     ],
     "c": "#786250"
-  },
-  "/home/showroom/meeting-table.webp": {
-    "w": 2000,
-    "h": 1333,
-    "v": [
-      320,
-      640,
-      1080,
-      1600
-    ],
-    "c": "#746864"
   },
   "/home/showroom/products/astral-window.webp": {
     "w": 1162,
@@ -3361,15 +3274,6 @@
     ],
     "c": "#725f4d"
   },
-  "/home/showroom/products/oak-doors.webp": {
-    "w": 1200,
-    "h": 1500,
-    "v": [
-      320,
-      640
-    ],
-    "c": "#a56d32"
-  },
   "/home/showroom/products/perforated-timber-wall-panel.webp": {
     "w": 1333,
     "h": 2000,
@@ -3517,17 +3421,6 @@
     ],
     "c": "#99806b"
   },
-  "/home/showroom/stone-bench.webp": {
-    "w": 1800,
-    "h": 1012,
-    "v": [
-      320,
-      640,
-      1080,
-      1600
-    ],
-    "c": "#938673"
-  },
   "/home/showroom/stone-slabs.webp": {
     "w": 1800,
     "h": 1012,
@@ -3538,17 +3431,6 @@
       1600
     ],
     "c": "#968a7a"
-  },
-  "/home/showroom/wood-court.webp": {
-    "w": 2000,
-    "h": 1333,
-    "v": [
-      320,
-      640,
-      1080,
-      1600
-    ],
-    "c": "#625e57"
   },
   "/home/showroom/wood-doors.webp": {
     "w": 2000,
@@ -3561,28 +3443,6 @@
     ],
     "c": "#5a4e44"
   },
-  "/home/showroom/wood-shelf.webp": {
-    "w": 1800,
-    "h": 1012,
-    "v": [
-      320,
-      640,
-      1080,
-      1600
-    ],
-    "c": "#777a78"
-  },
-  "/home/values/exterior-side.webp": {
-    "w": 1800,
-    "h": 1200,
-    "v": [
-      320,
-      640,
-      1080,
-      1600
-    ],
-    "c": "#7d8287"
-  },
   "/home/values/meeting.webp": {
     "w": 1800,
     "h": 1200,
@@ -3593,16 +3453,6 @@
       1600
     ],
     "c": "#6a4f37"
-  },
-  "/home/values/sign-wall.webp": {
-    "w": 1600,
-    "h": 2283,
-    "v": [
-      320,
-      640,
-      1080
-    ],
-    "c": "#706049"
   },
   "/home/walkthrough/arrival.webp": {
     "w": 2000,

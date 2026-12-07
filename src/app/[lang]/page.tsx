@@ -7,11 +7,9 @@ import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { MoodboardButton } from "@/components/moodboard/MoodboardButton";
 import { Hero } from "@/components/home/Hero";
 import { Introduction } from "@/components/home/Introduction";
-import { FeatureSection } from "@/components/home/FeatureSection";
 import { OptionsSection } from "@/components/home/OptionsSection";
 import { Values } from "@/components/home/Values";
 import { Walkthrough } from "@/components/home/Walkthrough";
-import { Services } from "@/components/home/Services";
 import { LocationMap } from "@/components/home/location/LocationMap";
 import { INSTAGRAM_URL, MAPS_URL, PHONE_E164 } from "@/lib/contact";
 import { OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site";
@@ -31,9 +29,9 @@ const HERO_VIDEO_MOBILE = [
 ];
 
 /*
- * Section order follows the reference homepage:
- * Hero → Introduction → Location → Around (map) → Residences → Options →
- * Business → Options → Roots → Amenities → Options → Horizontal → Installment → Footer
+ * Hero → Introduction (black) → Around Sajiwa, the map (white) → Materials (black) →
+ * Projects (white) → Values (black) → Walkthrough (white) → Footer (black). One idea per
+ * section and one photo at a time: the client found photos stacked on background photos tiring.
  */
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
@@ -43,16 +41,9 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   const materialImages = [
     "/home/dim/stone-gallery.webp",
     "/home/materials/panels.webp",
-    "/home/dim/experience-corridor.webp",
+    "/home/showroom/products/black-framed-glass-partition.webp",
     "/home/materials/terrazzo.webp",
     "/home/dim/material-library.webp",
-  ];
-  const showroomImages = [
-    "/home/dim/entrance.webp",
-    "/home/showroom/atrium-court.webp",
-    "/home/dim/stone-gallery.webp",
-    "/home/dim/material-library.webp",
-    "/home/showroom/meeting-table.webp",
   ];
 
   // Structured data for search engines and maps: who and where the showroom is.
@@ -94,16 +85,6 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         />
         <Introduction lang={lang} t={t.intro} />
 
-        <FeatureSection
-          id="LocationIntro"
-          background="/home/values/exterior-side.webp"
-          card="/home/hero/building.webp"
-          kicker={t.location.kicker}
-          heading={t.location.heading}
-          description={t.location.description}
-          cta={{ href: MAPS_URL, label: t.location.cta }}
-        />
-
         <LocationMap
           kicker={t.around.kicker}
           siteLabel={t.around.siteLabel}
@@ -120,36 +101,17 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           ]}
         />
 
-        <FeatureSection
-          id="Materials"
-          background="/home/dim/stone-gallery.webp"
-          card="/home/materials/terrazzo-wall.webp"
-          kicker={t.materialsFeature.kicker}
-          heading={t.materialsFeature.heading}
-          description={t.materialsFeature.description}
-          cta={{ href: `/${lang}/materials`, label: t.materialsFeature.cta }}
-          flip
-        />
         <OptionsSection
           id="MaterialOptions"
+          tone="dark"
           items={t.materialOptions.items.map((it, i) => ({ ...it, image: materialImages[i] }))}
-          bigTitle={t.materialOptions.bigTitle}
+          title={t.materialOptions.bigTitle}
           stat={t.materialOptions.stat}
           cta={{ href: `/${lang}/materials`, label: t.materialOptions.cta }}
         />
 
-        <FeatureSection
-          id="Projects"
-          background="/home/projects/sun-seeker-house/1.webp"
-          card="/home/projects/padma-piazza/1.webp"
-          kicker={t.projectsFeature.kicker}
-          heading={t.projectsFeature.heading}
-          description={t.projectsFeature.description}
-          cta={{ href: `/${lang}/projects`, label: t.projectsFeature.cta }}
-        />
         <OptionsSection
           id="ProjectOptions"
-          tone="dark"
           items={PROJECTS.filter((p) => p.featured).map((p) => {
             const copy = (t.projects.items as Record<string, { name: string; scope: string }>)[p.slug];
             return {
@@ -159,7 +121,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               href: `/${lang}/projects/${p.slug}`,
             };
           })}
-          bigTitle={t.projectOptions.bigTitle}
+          title={t.projectOptions.bigTitle}
           stat={{ value: String(PROJECTS.length), label: t.projectOptions.stat.label }}
           cta={{ href: `/${lang}/projects`, label: t.projectOptions.cta }}
           itemCta={t.projectOptions.itemCta}
@@ -167,27 +129,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
         <Values lang={lang} t={t.values} />
 
-        <FeatureSection
-          id="Showroom"
-          background="/home/dim/atrium-stairs.webp"
-          backgroundClassName="object-[40%_50%] max-md:top-1/2"
-          card="/home/showroom/consult-corner.webp"
-          kicker={t.showroomFeature.kicker}
-          heading={t.showroomFeature.heading}
-          description={t.showroomFeature.description}
-          cta={{ href: `/${lang}/showroom`, label: t.showroomFeature.cta }}
-          flip
-        />
-        <OptionsSection
-          id="ShowroomOptions"
-          items={t.showroomOptions.items.map((it, i) => ({ ...it, image: showroomImages[i] }))}
-          bigTitle={t.showroomOptions.bigTitle}
-          stat={t.showroomOptions.stat}
-          cta={{ href: `https://wa.me/6282260393160`, label: t.showroomOptions.cta, external: true }}
-        />
-
         <Walkthrough t={t.walkthrough} />
-        <Services t={t.services} waMessage={t.whatsapp.message} />
       </main>
       <Footer lang={lang} nav={t.nav} t={t.footer} waMessage={t.whatsapp.message} bookLabel={t.whatsapp.label} />
       <WhatsAppButton label={t.whatsapp.label} message={t.whatsapp.message} />

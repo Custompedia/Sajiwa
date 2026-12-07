@@ -21,6 +21,9 @@ type HeroProps = {
   loadingLabel: string;
 };
 
+// The film opens on blank paper of this colour (baked into the video), so the loader and the frame behind it match it, not the page's white.
+const PAPER = "bg-[#f4eee6]";
+
 /**
  * Port of the reference hero, 1:1 in rhythm:
  * 1. Full-screen loader, fake 0→100% counter (2 s, power1.inOut), scrolling locked.
@@ -153,7 +156,7 @@ export function Hero({ src, mobileSrc, poster, mobilePoster, title, loadingLabel
   );
 
   return (
-    <div ref={scope} className="relative h-svh overflow-hidden bg-cream">
+    <div ref={scope} className={`relative h-svh overflow-hidden ${PAPER}`}>
       {/* No poster on purpose: the film starts on blank cream paper, like the reference.
           Anchored low so the building's base never gets cropped on wide screens. */}
       <video
@@ -169,16 +172,16 @@ export function Hero({ src, mobileSrc, poster, mobilePoster, title, loadingLabel
       <div className="hero-shade pointer-events-none absolute inset-0 bg-linear-to-t from-charcoal/70 via-charcoal/30 via-45% to-charcoal/15 opacity-0" />
 
       {loading && (
-        <div className="loader fixed inset-0 z-1000 flex flex-col items-center justify-center gap-8 bg-cream text-terracotta">
+        <div className={`loader fixed inset-0 z-1000 flex flex-col items-center justify-center gap-8 ${PAPER} text-ink`}>
           <LoaderMark ref={loaderMark} label={loadingLabel} />
-          <p ref={loaderPercent} className="font-heading text-[1.75rem] leading-none tabular-nums text-taupe-dark">
+          <p ref={loaderPercent} className="font-heading text-[1.75rem] leading-none tabular-nums text-neutral-600">
             0%
           </p>
         </div>
       )}
 
       <div ref={titleWrap} className="absolute inset-0 flex items-end justify-center py-20 opacity-0 max-md:pt-10 max-md:pb-20">
-        <h1 ref={titleRef} className="wrapper text-cream">
+        <h1 ref={titleRef} className="wrapper text-white">
           <span className="sr-only">{title}</span>
           {/* Content width, capped so short landscape screens keep most of the building in view. */}
           <Logotype aria-hidden title="" className="mx-auto block h-auto max-h-[42svh] w-full overflow-visible" />

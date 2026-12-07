@@ -50,7 +50,7 @@ export function ProductGallery({ photos, labels, className = "" }: Props) {
   };
 
   return (
-    <div className={`relative overflow-hidden bg-cream-dark ${className}`}>
+    <div className={`relative overflow-hidden bg-neutral-100 ${className}`}>
       <ul
         ref={track}
         aria-label={labels.list}
@@ -59,7 +59,7 @@ export function ProductGallery({ photos, labels, className = "" }: Props) {
       >
         {photos.map((p, i) => (
           <li key={p.src} className="h-full w-full shrink-0 snap-start overflow-hidden">
-            <button type="button" onClick={() => lightbox.current?.open(i)} aria-label={fill(labels.enlarge, i + 1, total)} className="block h-full w-full cursor-zoom-in focus-visible:-outline-offset-4 focus-visible:outline-cream">
+            <button type="button" onClick={() => lightbox.current?.open(i)} aria-label={fill(labels.enlarge, i + 1, total)} className="block h-full w-full cursor-zoom-in focus-visible:-outline-offset-4 focus-visible:outline-white">
               <Img
                 sizes="(max-width: 1279px) 100vw, 90vw"
                 src={p.src}
@@ -76,7 +76,7 @@ export function ProductGallery({ photos, labels, className = "" }: Props) {
 
       {many && (
         <>
-          <p className="small pointer-events-none absolute top-4 right-4 rounded-full bg-charcoal/45 px-3 py-1.5 text-cream tabular-nums backdrop-blur-md lg:top-5 lg:right-5">
+          <p className="small pointer-events-none absolute top-4 right-4 rounded-full bg-charcoal/45 px-3 py-1.5 text-white tabular-nums backdrop-blur-md lg:top-5 lg:right-5">
             <span aria-hidden>
               {current + 1} / {total}
             </span>
@@ -92,8 +92,8 @@ export function ProductGallery({ photos, labels, className = "" }: Props) {
                 onClick={() => goTo(i)}
                 aria-label={fill(labels.count, i + 1, total)}
                 aria-current={i === current}
-                className={`size-16 cursor-pointer overflow-hidden rounded-xl border-2 transition-[border-color,opacity] duration-500 focus-visible:outline-cream ${
-                  i === current ? "border-cream" : "border-transparent opacity-70 hover:opacity-100"
+                className={`size-16 cursor-pointer overflow-hidden border-2 transition-[border-color,opacity] duration-500 focus-visible:outline-white ${
+                  i === current ? "border-white" : "border-transparent opacity-70 hover:opacity-100"
                 }`}
               >
                 <Img sizes="64px" src={p.src} alt="" className="h-full w-full object-cover" style={p.position ? { objectPosition: p.position } : undefined} />

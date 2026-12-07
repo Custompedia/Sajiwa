@@ -22,9 +22,9 @@ type Props = {
 export function MaterialsRelated({ title, products, saveLabels, back }: Props) {
   const label = (s: string, name: string) => s.replace("{product}", name);
   return (
-    <MaterialsRelatedMotion className="bg-cream pb-36 text-ink max-lg:pb-28 max-md:pb-20">
+    <MaterialsRelatedMotion className="bg-white pb-36 text-ink max-lg:pb-28 max-md:pb-20">
       <div className="wrapper">
-        <div className="border-t border-taupe/30 pt-24 text-center max-md:pt-14">
+        <div className="border-t border-neutral-400/30 pt-24 text-center max-md:pt-14">
           <h2 className="rl-title heading-2 font-light">
             <Mixed text={title} />
           </h2>
@@ -41,7 +41,7 @@ export function MaterialsRelated({ title, products, saveLabels, back }: Props) {
           ))}
         </ul>
         <div className="mt-16 text-center max-md:mt-12">
-          <Link href={back.href} className="link text-terracotta">
+          <Link href={back.href} className="link text-ink">
             {back.label}
           </Link>
         </div>

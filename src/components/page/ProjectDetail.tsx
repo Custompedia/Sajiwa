@@ -2,7 +2,6 @@ import type { CSSProperties } from "react";
 import Link from "next/link";
 import { Img } from "@/components/ui/Img";
 import type { Loop } from "@/lib/projects";
-import { BrandMark } from "./BrandMark";
 import { LoopVideo } from "./LoopVideo";
 import { PhotoButton, ProjectPhotos } from "./ProjectPhotos";
 import { ProductCoverMotion, ProductStoryMotion } from "./MaterialsProduct.motion";
@@ -78,7 +77,7 @@ const rowSizes = (share: number, sum: number, stack: boolean) =>
   `(max-width: 767px) ${stack ? 92 : Math.ceil(share * 92)}vw, calc(min(76rem, 92vw, ${Math.round(82 * sum)}vh) * ${share.toFixed(3)})`;
 
 /**
- * One finished project as an article on one cream surface, like the product
+ * One finished project as an article on one white surface, like the product
  * pages: the brand and the centred title, then the cover large (two
  * portraits side by side when the cover is upright; the loop beside the first
  * upright photo when the project has one), the description and the facts in
@@ -101,7 +100,7 @@ export function ProjectDetail({ breadcrumb, name, meta, photos, labels, video, l
 
   // a frame hidden on phones stays lazy, which a display: none image never fetches; eager would download it anyway
   const frame = (i: number, className: string, sizes: string, loading: "eager" | "lazy" = "eager") => (
-    <div className={`pv-frame relative overflow-hidden rounded-[1.5rem] bg-cream-dark max-md:rounded-2xl ${className}`}>
+    <div className={`pv-frame relative overflow-hidden bg-neutral-100 ${className}`}>
       <PhotoButton index={i} className="h-full w-full">
         <Img
           sizes={sizes}
@@ -118,14 +117,14 @@ export function ProjectDetail({ breadcrumb, name, meta, photos, labels, video, l
 
   return (
     <ProjectPhotos photos={photos} labels={labels}>
-      <ProductCoverMotion id="Cover" className="bg-cream pt-36 text-ink max-lg:pt-32 max-md:pt-24">
+      <ProductCoverMotion id="Cover" className="bg-white pt-36 text-ink max-lg:pt-32 max-md:pt-24">
         <div className="wrapper flex flex-col items-center text-center">
           <nav aria-label={breadcrumb.label}>
-            <ol className="small flex flex-wrap items-baseline justify-center gap-x-2 gap-y-1 uppercase text-taupe-dark max-md:text-[0.6875rem]">
+            <ol className="small flex flex-wrap items-baseline justify-center gap-x-2 gap-y-1 uppercase text-neutral-600 max-md:text-[0.6875rem]">
               {breadcrumb.items.map((b, i) => (
                 <li key={b.href} className="flex items-baseline gap-x-2">
                   {i > 0 && <span aria-hidden>/</span>}
-                  <Link href={b.href} className="transition-colors duration-500 hover:text-terracotta">
+                  <Link href={b.href} className="transition-colors duration-500 hover:text-ink">
                     {b.label}
                   </Link>
                 </li>
@@ -135,12 +134,12 @@ export function ProjectDetail({ breadcrumb, name, meta, photos, labels, video, l
           <h1 className="pv-title mt-7 max-w-[18ch] font-heading text-[length:clamp(3rem,6vw,6.25rem)] leading-[1] font-light tracking-[-0.02em] text-balance max-md:mt-5 max-md:text-[length:min(2.875rem,11.5vw)]">
             {name}
           </h1>
-          <p className="small mt-6 uppercase text-taupe-dark max-md:mt-4">{meta}</p>
+          <p className="small mt-6 uppercase text-neutral-600 max-md:mt-4">{meta}</p>
         </div>
         <div className="wrapper mt-14 max-md:mt-9">
           {video ? (
             <div className={`mx-auto grid gap-5 ${beside < 0 ? "max-w-[calc(82svh*0.8)]" : "max-w-[calc(82svh*1.6)] grid-cols-2 max-md:max-w-none max-md:grid-cols-1"}`}>
-              <div className="pv-frame relative aspect-[4/5] overflow-hidden rounded-[1.5rem] bg-cream-dark max-md:rounded-2xl">
+              <div className="pv-frame relative aspect-[4/5] overflow-hidden bg-neutral-100">
                 <LoopVideo loop={video.loop} trigger="view" labels={video.labels} />
               </div>
               {beside >= 0 && frame(beside, "aspect-[4/5] max-md:hidden", PORTRAIT_PAIR, "lazy")}
@@ -158,13 +157,13 @@ export function ProjectDetail({ breadcrumb, name, meta, photos, labels, video, l
         </div>
       </ProductCoverMotion>
 
-      <ProductStoryMotion id="About" className="bg-cream pt-20 pb-28 text-ink max-md:pt-12 max-md:pb-20">
+      <ProductStoryMotion id="About" className="bg-white pt-20 pb-28 text-ink max-md:pt-12 max-md:pb-20">
         <div className="mx-auto w-full max-w-[40rem] px-5">
-          <p className="ps-lede font-heading text-[1.75rem] leading-[1.38] font-light max-md:text-[1.4375rem] max-md:leading-[1.4]">{lede}</p>
-          <dl className="mt-14 border-t border-taupe/30 max-md:mt-10">
+          <p className="ps-lede text-[1.1875rem] leading-[1.7] text-ink/85 max-md:text-[1.0625rem]">{lede}</p>
+          <dl className="mt-14 border-t border-neutral-400/30 max-md:mt-10">
             {facts.map((f) => (
-              <div key={f.label} className="ps-row flex items-baseline justify-between gap-8 border-b border-taupe/30 py-3.5">
-                <dt className="small shrink-0 uppercase text-taupe-dark">{f.label}</dt>
+              <div key={f.label} className="ps-row flex items-baseline justify-between gap-8 border-b border-neutral-400/30 py-3.5">
+                <dt className="small shrink-0 uppercase text-neutral-600">{f.label}</dt>
                 <dd className="paragraph text-right text-ink/85">{f.value}</dd>
               </div>
             ))}
@@ -174,9 +173,9 @@ export function ProjectDetail({ breadcrumb, name, meta, photos, labels, video, l
 
       {rest.length > 0 && (
         // a diptych cover with nothing after it leaves the gallery to phones, where the cover is one photo
-        <ProjectGalleryMotion id="Photos" className={`bg-cream pb-32 text-ink max-md:pb-20 ${rows.length ? "" : "md:hidden"}`}>
+        <ProjectGalleryMotion id="Photos" className={`bg-white pb-32 text-ink max-md:pb-20 ${rows.length ? "" : "md:hidden"}`}>
           <div className="wrapper">
-            <p className="pd-label small flex items-baseline justify-between gap-6 border-b border-taupe/30 pb-4 uppercase text-taupe-dark lg:mx-auto lg:max-w-[76rem]">
+            <p className="pd-label small flex items-baseline justify-between gap-6 border-b border-neutral-400/30 pb-4 uppercase text-neutral-600 lg:mx-auto lg:max-w-[76rem]">
               {labels.photos}
               <span className="tabular-nums">{pad(total)}</span>
             </p>
@@ -195,7 +194,7 @@ export function ProjectDetail({ breadcrumb, name, meta, photos, labels, video, l
                         key={r.index}
                         // grow in proportion to the ratio, scaled up: grow factors summing under 1 would leave the row part empty
                         style={{ "--r": r.photo.ratio, "--grow": r.photo.ratio * 100 } as CSSProperties}
-                        className={`relative aspect-[var(--r)] min-w-0 flex-[var(--grow)_1_0%] overflow-hidden rounded-[1.25rem] bg-cream-dark max-md:rounded-xl ${stack ? "max-md:flex-none" : ""}`}
+                        className={`relative aspect-[var(--r)] min-w-0 flex-[var(--grow)_1_0%] overflow-hidden bg-neutral-100 ${stack ? "max-md:flex-none" : ""}`}
                       >
                         <PhotoButton index={r.index} className="h-full w-full">
                           <Img
@@ -215,19 +214,19 @@ export function ProjectDetail({ breadcrumb, name, meta, photos, labels, video, l
         </ProjectGalleryMotion>
       )}
 
-      <ProjectBrandMotion id="Brand" className="bg-cream pb-32 text-ink max-md:pb-20">
+      <ProjectBrandMotion id="Brand" className="bg-white pb-32 text-ink max-md:pb-20">
         <div className="wrapper">
-          <div className="border-t border-taupe/30 pt-24 max-md:pt-14 lg:mx-auto lg:max-w-[76rem]">
-            <p className="ab-kicker kicker text-center text-terracotta">{brand.kicker}</p>
+          <div className="border-t border-neutral-400/30 pt-24 max-md:pt-14 lg:mx-auto lg:max-w-[76rem]">
+            <p className="ab-kicker kicker text-center text-ink">{brand.kicker}</p>
             <ul className={`mt-12 grid gap-x-16 gap-y-16 max-md:mt-9 ${brand.items.length > 1 ? "lg:grid-cols-2" : "mx-auto max-w-[44rem] text-center"}`}>
               {brand.items.map((b) => (
                 <li key={b.name} className="pd-brand">
                   <h2 className="pd-brand-name heading-2 font-light">
-                    <BrandMark name={b.name} />
+                    {b.name}
                   </h2>
-                  <p className="small mt-4 uppercase text-taupe-dark">{b.category}</p>
-                  <p className="pd-fade mt-6 font-heading text-[clamp(1.25rem,1.6vw,1.5rem)] leading-[1.45] font-light text-ink/80">{b.line}</p>
-                  <Link href={b.link.href} className="pd-fade link mt-8 inline-block text-terracotta">
+                  <p className="small mt-4 uppercase text-neutral-600">{b.category}</p>
+                  <p className="pd-fade mt-6 text-[1.0625rem] leading-[1.65] text-ink/80">{b.line}</p>
+                  <Link href={b.link.href} className="pd-fade link mt-8 inline-block text-ink">
                     {b.link.label}
                   </Link>
                 </li>
@@ -235,18 +234,18 @@ export function ProjectDetail({ breadcrumb, name, meta, photos, labels, video, l
             </ul>
             {brand.used && (
               <div className="pd-fade mx-auto mt-16 max-w-[44rem] text-center max-md:mt-12">
-                <p className="small uppercase text-taupe-dark">{brand.used.label}</p>
+                <p className="small uppercase text-neutral-600">{brand.used.label}</p>
                 <ul className="mt-4 flex flex-wrap justify-center gap-2.5">
                   {brand.used.items.map((p) => (
                     <li key={p.href}>
                       <Link
                         href={p.href}
-                        className="group/piece flex items-center gap-3 rounded-full border border-taupe/40 py-1 pr-5 pl-1 transition-colors duration-500 hover:border-ink/50"
+                        className="group/piece flex items-center gap-3 rounded-full border border-neutral-400/40 py-1 pr-5 pl-1 transition-colors duration-500 hover:border-ink/50"
                       >
-                        <span className="size-10 shrink-0 overflow-hidden rounded-full bg-cream-dark">
+                        <span className="size-10 shrink-0 overflow-hidden rounded-full bg-neutral-100">
                           <Img sizes="40px" src={p.src} alt="" style={p.position ? { objectPosition: p.position } : undefined} className="h-full w-full object-cover" />
                         </span>
-                        <span className="small text-ink/80 transition-colors group-hover/piece:text-terracotta">{p.name}</span>
+                        <span className="small text-ink/80 transition-colors group-hover/piece:text-ink">{p.name}</span>
                       </Link>
                     </li>
                   ))}

@@ -1,51 +1,93 @@
 "use client";
 
-import { gsap, prefersReducedMotion } from "@/lib/gsap";
+import { gsap, ScrollTrigger, prefersReducedMotion } from "@/lib/gsap";
 import { scoped } from "@/components/motion/scoped";
-import { kickerIn, linesIn, READ } from "./About.kit";
+import { kickerIn, linesIn, READ, settleIn } from "./About.kit";
 
-/** How far each mosaic column drifts across the section's pass, in rem (from, to). */
-const DRIFT: [number, number][] = [
-  [1.5, -1.5],
-  [3.5, -3],
-  [6, -4.5],
-];
-
-const ROUND = "round 1.25rem";
+const arrive = { opacity: 0, y: "1.25rem", duration: 1, ease: READ };
+const draw = { scaleX: 0, duration: 1.2, ease: READ };
 
 /**
- * Header lines rise in. Each card opens out of a smaller inset as it enters
- * (a beat after the card to its left) while its photo settles from a zoom and
- * its text rises. From 1280px (the mosaic) the three columns drift at
- * different speeds while the section scrolls past. One tween per target and
- * property.
+ * The title rises line by line and the audiences arrive under their drawn
+ * hairlines. From 1280px one audience is in focus at a time: the last row to
+ * cross 55% of the screen, or the one under the mouse or keyboard focus while there
+ * is one. Focus is only a data-state attribute on the rows and data-on on the
+ * frame's photos; the markup's CSS transitions do the rest.
  */
 export const AboutAudienceMotion = scoped((root) => {
   if (prefersReducedMotion()) return;
-  kickerIn(root);
-  linesIn(root.querySelector(".au-title"), { delay: 0.3 });
-  linesIn(root.querySelector(".au-intro"), { delay: 0.5 });
+  const all = (selector: string) => gsap.utils.toArray<HTMLElement>(selector, root);
 
-  const grid = root.querySelector<HTMLElement>(".au-grid")!;
-  const cards = gsap.utils.toArray<HTMLElement>(".au-card", root);
-  const perRow = Math.max(1, Math.round(grid.clientWidth / cards[0].offsetWidth));
-  cards.forEach((card, i) => {
-    const delay = (i % Math.min(perRow, 3)) * 0.15;
-    const scrollTrigger = { trigger: card, start: "top 90%" };
-    gsap.fromTo(
-      card,
-      { clipPath: `inset(9% 7% 9% 7% ${ROUND})` },
-      { clipPath: `inset(0% 0% 0% 0% ${ROUND})`, duration: 1.4, delay, ease: READ, scrollTrigger },
-    );
-    gsap.from(card.querySelector(".au-media"), { scale: 1.18, duration: 1.9, delay, ease: "power2.out", scrollTrigger });
-    gsap.from(card.querySelector(".au-copy"), { opacity: 0, y: "1.5rem", duration: 1, delay: delay + 0.45, ease: READ, scrollTrigger });
-  });
+  kickerIn(root);
+  linesIn(root.querySelector(".aa-title"), { delay: 0.15 });
+  linesIn(root.querySelector(".aa-intro"), { delay: 0.3, start: "top 90%" });
+
+  const list = root.querySelector<HTMLElement>(".aa-list")!;
+  const rows = all(".aa-row");
+  const rules = all(".aa-rule");
+  const photos = all(".aa-photo");
+  const count = root.querySelector(".aa-count")!;
 
   const mm = gsap.matchMedia();
   mm.add("(min-width: 1280px)", () => {
-    cards.forEach((card) => {
-      const [from, to] = DRIFT[Number(card.dataset.col)];
-      gsap.fromTo(card, { y: `${from}rem` }, { y: `${to}rem`, ease: "none", scrollTrigger: { trigger: grid, start: "top bottom", end: "bottom top", scrub: true } });
+    const at = { scrollTrigger: { trigger: list, start: "top 85%" }, stagger: 0.08 };
+    gsap.from(rows, { ...arrive, ...at });
+    gsap.from(rules, { ...draw, ...at });
+    settleIn(all(".aa-frame"), { trigger: list, start: "top 85%" });
+
+    let scrolled = 0;
+    let pointed = -1;
+    const show = () => {
+      const k = pointed < 0 ? scrolled : pointed;
+      rows.forEach((row, i) => (row.dataset.state = i === k ? "on" : "off"));
+      photos.forEach((photo, i) => photo.toggleAttribute("data-on", i === k));
+      count.textContent = String(k + 1).padStart(2, "0");
+    };
+    const rowOf = (target: EventTarget | null) => rows.indexOf((target as Element | null)?.closest<HTMLElement>(".aa-row") as HTMLElement);
+    const onOver = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      pointed = rowOf(e.target);
+      show();
+    };
+    const onFocus = (e: FocusEvent) => {
+      pointed = rowOf(e.target);
+      show();
+    };
+    const release = () => {
+      pointed = -1;
+      show();
+    };
+
+    // the last row whose top has passed 55% of the screen; jumps (anchor links, fast flings) land on the right one
+    const pick = () => {
+      const line = innerHeight * 0.55;
+      const k = Math.max(0, rows.findLastIndex((row) => row.getBoundingClientRect().top <= line));
+      if (k === scrolled) return;
+      scrolled = k;
+      show();
+    };
+    ScrollTrigger.create({ trigger: list, start: "top bottom", end: "bottom top", onUpdate: pick, onRefresh: pick });
+    list.addEventListener("pointerover", onOver);
+    list.addEventListener("pointerleave", release);
+    list.addEventListener("focusin", onFocus);
+    list.addEventListener("focusout", release);
+    show();
+
+    return () => {
+      list.removeEventListener("pointerover", onOver);
+      list.removeEventListener("pointerleave", release);
+      list.removeEventListener("focusin", onFocus);
+      list.removeEventListener("focusout", release);
+      rows.forEach((row) => delete row.dataset.state);
+      photos.forEach((photo, i) => photo.toggleAttribute("data-on", i === 0));
+      count.textContent = "01";
+    };
+  });
+  mm.add("(max-width: 1279.98px)", () => {
+    rows.forEach((row, i) => {
+      const at = { scrollTrigger: { trigger: row, start: "top 90%" } };
+      gsap.from(row, { ...arrive, ...at });
+      gsap.from(rules[i], { ...draw, ...at });
     });
   });
   return () => mm.revert();

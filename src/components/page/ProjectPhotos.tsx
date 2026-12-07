@@ -29,7 +29,7 @@ export function ProjectPhotos({ photos, labels, children }: { photos: LightboxPh
 export function PhotoButton({ index, className = "", children }: { index: number; className?: string; children: ReactNode }) {
   const { open, label } = useContext(PhotosContext);
   return (
-    <button type="button" onClick={() => open(index)} aria-label={label(index)} className={`block cursor-zoom-in focus-visible:-outline-offset-4 focus-visible:outline-cream ${className}`}>
+    <button type="button" onClick={() => open(index)} aria-label={label(index)} className={`block cursor-zoom-in focus-visible:-outline-offset-4 focus-visible:outline-white ${className}`}>
       {children}
     </button>
   );

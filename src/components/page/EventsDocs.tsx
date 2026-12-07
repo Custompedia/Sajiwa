@@ -14,10 +14,10 @@ type Props = {
 /** Past gatherings on black: centred title, the collage, and the event the photos are from. */
 export function EventsDocs({ kicker, title, source, ...collage }: Props) {
   return (
-    <EventsDocsMotion id="documentation" className="relative overflow-x-clip bg-charcoal pt-36 pb-32 text-cream max-lg:pt-28 max-lg:pb-24 max-md:pt-20 max-md:pb-20">
+    <EventsDocsMotion id="documentation" className="relative overflow-x-clip bg-charcoal pt-36 pb-32 text-white max-lg:pt-28 max-lg:pb-24 max-md:pt-20 max-md:pb-20">
       <div className="wrapper">
         <div className="flex flex-col items-center text-center">
-          <Kicker className="text-terracotta-light">{kicker}</Kicker>
+          <Kicker className="text-white">{kicker}</Kicker>
           <h2 className="ed-title heading-1 mt-6 text-[length:min(7rem,7.4vw)] leading-[0.98] max-lg:text-[length:min(5.25rem,11vw)] max-md:text-[length:min(3.25rem,12vw)]">
             <Mixed text={title} />
           </h2>
@@ -26,7 +26,7 @@ export function EventsDocs({ kicker, title, source, ...collage }: Props) {
           <EventCollage {...collage} />
         </div>
         <p className="ed-source mt-14 text-center max-md:mt-10">
-          <Link href={source.href} className="link text-cream/85 hover:text-cream">
+          <Link href={source.href} className="link text-white/85 hover:text-white">
             {source.label}
           </Link>
         </p>
