@@ -36,10 +36,11 @@
  * Black sections are never flat: each carries a dark stone or shadow ground
  * from public/home/intro, varied so neighbours never match: leaf shadows
  * (shade.webp: home Introduction, About audience), veined stone (vein.webp:
- * home Values), polished black marble with smoky veins (smoke.webp: home
- * Materials, About story) or with thin crisp veins (marquina.webp: Projects
+ * home Values), dark grey stone with fine parallel veins (pietra.webp: home
+ * Brands & Materials), polished black marble with smoky veins (smoke.webp:
+ * About story) or with thin crisp veins (marquina.webp: Projects
  * opening and chapters), or a
- * soft CSS spotlight (About mark, 404). The stone grounds were generated
+ * soft CSS spotlight (About mark, home Events, 404). The stone grounds were generated
  * with Codex (originals in assets-src/fullres), lifted to the site's black
  * and faded at top and bottom so sections join cleanly; all are small
  * greyscale files, no live blend modes.

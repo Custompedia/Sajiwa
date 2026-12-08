@@ -14,6 +14,11 @@ import { LocationMap } from "@/components/home/location/LocationMap";
 import { INSTAGRAM_URL, MAPS_URL, PHONE_E164 } from "@/lib/contact";
 import { OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site";
 import { PROJECTS } from "@/lib/projects";
+import { BRAND_ASSETS, aboutLead } from "@/lib/brands";
+import { brandId } from "@/lib/products";
+import { eventCards } from "@/lib/events";
+import { renderTime } from "@/lib/now";
+import { EventsPreview } from "@/components/home/EventsPreview";
 
 /*
  * Hero intro video (sketch → white model → real facade), 15.6 s, built from the
@@ -29,22 +34,22 @@ const HERO_VIDEO_MOBILE = [
 ];
 
 /*
- * Hero → Introduction (black) → Around Sajiwa, the map (white) → Materials (black) →
- * Projects (white) → Values (black) → Walkthrough (white) → Footer (black). One idea per
- * section and one photo at a time: the client found photos stacked on background photos tiring.
+ * A summary of the whole site, black and white in turn: Hero → Introduction (black) →
+ * Around Sajiwa, the map (white) → Values (black) → Walkthrough (white) → Brands &
+ * Materials (black) → Projects (white) → Events & Activity (black) → Footer (black). One
+ * idea per section and one photo at a time: the client found photos stacked on background
+ * photos tiring.
  */
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
-  const t = await getDictionary(lang);
+  const [t, now] = await Promise.all([getDictionary(lang), renderTime()]);
+  const ev = t.pages.events;
 
-  const materialImages = [
-    "/home/dim/stone-gallery.webp",
-    "/home/materials/panels.webp",
-    "/home/showroom/products/black-framed-glass-partition.webp",
-    "/home/materials/terrazzo.webp",
-    "/home/dim/material-library.webp",
-  ];
+  const brands = t.brandList.items.map((b) => {
+    const id = brandId(b.name);
+    return { name: b.name, text: aboutLead(b.about), image: BRAND_ASSETS[id].photo!.src, href: `/${lang}/brands/${id}` };
+  });
 
   // Structured data for search engines and maps: who and where the showroom is.
   const jsonLd = {
@@ -101,17 +106,23 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           ]}
         />
 
+        <Values lang={lang} t={t.values} />
+
+        <Walkthrough t={t.walkthrough} />
+
         <OptionsSection
           id="MaterialOptions"
           tone="dark"
-          items={t.materialOptions.items.map((it, i) => ({ ...it, image: materialImages[i] }))}
+          items={brands}
           title={t.materialOptions.bigTitle}
-          stat={t.materialOptions.stat}
+          stat={{ value: String(brands.length), label: t.materialOptions.stat.label }}
           cta={{ href: `/${lang}/materials`, label: t.materialOptions.cta }}
+          itemCta={t.materialOptions.itemCta}
         />
 
         <OptionsSection
           id="ProjectOptions"
+          mediaSide="left"
           items={PROJECTS.filter((p) => p.featured).map((p) => {
             const copy = (t.projects.items as Record<string, { name: string; scope: string }>)[p.slug];
             return {
@@ -127,9 +138,22 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           itemCta={t.projectOptions.itemCta}
         />
 
-        <Values lang={lang} t={t.values} />
-
-        <Walkthrough t={t.walkthrough} />
+        <EventsPreview
+          events={eventCards(lang, t.events.items)}
+          serverNow={now}
+          href={`/${lang}/events`}
+          labels={{
+            kicker: t.nav.events,
+            upcomingTitle: ev.board.title,
+            pastTitle: ev.docs.title,
+            description: ev.hero.description,
+            all: ev.detail.back,
+            upcoming: ev.board.upcoming,
+            past: ev.board.past,
+            ended: ev.board.ended,
+            type: ev.board.type,
+          }}
+        />
       </main>
       <Footer lang={lang} nav={t.nav} t={t.footer} waMessage={t.whatsapp.message} bookLabel={t.whatsapp.label} />
       <WhatsAppButton label={t.whatsapp.label} message={t.whatsapp.message} />

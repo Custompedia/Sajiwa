@@ -216,3 +216,43 @@ export function eventCopy(e: EventEntry, lang: Locale, items: Record<string, Eve
   if (!copy) throw new Error(`Events: no copy for "${e.slug}" in ${lang}`);
   return copy;
 }
+
+/** An event as the announcement cards show it, in one language. */
+export type EventCard = {
+  slug: string;
+  href: string;
+  type: EventType;
+  title: string;
+  month: string;
+  day: string;
+  /** "Fri, 23 Oct 2026 · 13:30–18:00 WIB" */
+  when: string;
+  place: string;
+  poster: string;
+  posterPosition?: string;
+  posterAlt: string;
+  start: number;
+  end: number;
+};
+
+/** Every shown event as a card, in the order of getEvents(); the client sorts them by its own clock. */
+export function eventCards(lang: Locale, items: Record<string, EventCopy>): EventCard[] {
+  return getEvents().map((e) => {
+    const copy = eventCopy(e, lang, items);
+    const d = eventDates(e, lang);
+    return {
+      slug: e.slug,
+      href: `/${lang}/events/${e.slug}`,
+      type: e.type,
+      title: copy.title,
+      month: d.month,
+      day: d.day,
+      when: d.time ? `${d.short} · ${d.time}` : d.short,
+      place: `${e.venue.name}, ${e.venue.city}`,
+      poster: e.poster,
+      posterPosition: e.posterPosition,
+      posterAlt: copy.posterAlt,
+      ...eventSpan(e),
+    };
+  });
+}

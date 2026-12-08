@@ -968,7 +968,7 @@
   },
   "values": {
     "tag": "Brand Values",
-    "imageAlts": ["The SAJIWA building seen from the front, its name on the facade"],
+    "imageAlts": ["The SAJIWA building seen from the front, its name on the facade", "The SAJIWA name in brass on the marble wall at the entrance"],
     "huge": "Curated",
     "description": "Handpicked quality, honest guidance and one shared vision with every architect, designer and homeowner we work with.",
     "cta": "Our story",
@@ -1146,34 +1146,12 @@
     "directions": "Get directions"
   },
   "materialOptions": {
-    "bigTitle": "Materials",
+    "bigTitle": "Brands & Materials",
     "stat": {
-      "value": "5",
       "label": "curated brands"
     },
     "cta": "Explore brands",
-    "items": [
-      {
-        "name": "Stone & Granite",
-        "text": "Large-format slabs with bold veining, book-matched and lit at full height in the stone gallery."
-      },
-      {
-        "name": "Wood",
-        "text": "Warm grain in engineered and composite wood, for façades, ceilings and decking."
-      },
-      {
-        "name": "Aluminium",
-        "text": "Black-framed aluminium windows, doors and glass partitions you can open and close yourself."
-      },
-      {
-        "name": "Tiles & Terrazzo",
-        "text": "Artisan surfaces with depth and texture, made to be lived on."
-      },
-      {
-        "name": "Material Library",
-        "text": "Samples, finishes and boards to compare side by side with our team."
-      }
-    ]
+    "itemCta": "View brand"
   },
   "projectOptions": {
     "bigTitle": "Projects",

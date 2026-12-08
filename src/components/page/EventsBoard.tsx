@@ -5,26 +5,9 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { Img } from "@/components/ui/Img";
 import { PillButton } from "@/components/ui/PillButton";
 import { gsap, prefersReducedMotion, useGSAP } from "@/lib/gsap";
-import type { EventType } from "@/lib/events";
+import type { EventCard, EventType } from "@/lib/events";
 import { Mixed } from "./About.parts";
 import { useNow } from "./useNow";
-
-export type EventCard = {
-  slug: string;
-  href: string;
-  type: EventType;
-  title: string;
-  month: string;
-  day: string;
-  /** "Fri, 23 Oct 2026 · 13:30–18:00 WIB" */
-  when: string;
-  place: string;
-  poster: string;
-  posterPosition?: string;
-  posterAlt: string;
-  start: number;
-  end: number;
-};
 
 type Labels = {
   views: string;

@@ -60,7 +60,8 @@ export default async function BrandPage({ params }: PageProps<"/[lang]/brands/[b
         about={copy.about}
         photos={[
           ...(BRAND_ASSETS[id].photo ? [{ ...BRAND_ASSETS[id].photo!, alt: copy.name }] : []),
-          ...pieces.map((piece) => ({ src: piece.image, alt: piece.alt, position: piece.position })),
+          // the brand's photo is often one of its pieces' covers: show that photo once
+          ...pieces.filter((piece) => piece.image !== BRAND_ASSETS[id].photo?.src).map((piece) => ({ src: piece.image, alt: piece.alt, position: piece.position })),
         ]}
         galleryLabels={{ list: t.products.galleryLabel.replace("{product}", copy.name), count: t.products.gallery, enlarge: t.products.enlarge, close: t.products.close, prev: t.products.prev, next: t.products.next }}
         breadcrumb={{ label: p.detail.breadcrumb, list: { href: `/${lang}/materials`, label: t.nav.materials } }}

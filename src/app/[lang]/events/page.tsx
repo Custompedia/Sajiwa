@@ -4,12 +4,11 @@ import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { pageMetadata } from "@/lib/site";
 import { INSTAGRAM_URL, whatsappHref } from "@/lib/contact";
-import { EVENTS, eventCopy, eventDates, eventSpan, getEvents, splitEvents } from "@/lib/events";
+import { EVENTS, eventCards, eventCopy, eventDates, splitEvents } from "@/lib/events";
 import { renderTime } from "@/lib/now";
 import { PageShell } from "@/components/page/PageShell";
 import { PageHero } from "@/components/page/PageHero";
 import { EventsAnnouncements } from "@/components/page/EventsAnnouncements";
-import type { EventCard } from "@/components/page/EventsBoard";
 import { EventsDocs } from "@/components/page/EventsDocs";
 import { EventsFollow } from "@/components/page/EventsFollow";
 
@@ -34,24 +33,7 @@ export default async function EventsPage({ params }: PageProps<"/[lang]/events">
   const [t, now] = await Promise.all([getDictionary(lang), renderTime()]);
   const p = t.pages.events;
 
-  const cards: EventCard[] = getEvents().map((e) => {
-    const copy = eventCopy(e, lang, t.events.items);
-    const d = eventDates(e, lang);
-    return {
-      slug: e.slug,
-      href: `/${lang}/events/${e.slug}`,
-      type: e.type,
-      title: copy.title,
-      month: d.month,
-      day: d.day,
-      when: d.time ? `${d.short} · ${d.time}` : d.short,
-      place: `${e.venue.name}, ${e.venue.city}`,
-      poster: e.poster,
-      posterPosition: e.posterPosition,
-      posterAlt: copy.posterAlt,
-      ...eventSpan(e),
-    };
-  });
+  const cards = eventCards(lang, t.events.items);
 
   // photos from the real past events, most recent first
   const documented = splitEvents(EVENTS, now).past.filter((e) => e.gallery?.length);

@@ -968,7 +968,7 @@
   },
   "values": {
     "tag": "Nilai Brand",
-    "imageAlts": ["Gedung SAJIWA dilihat dari depan, dengan namanya di fasad"],
+    "imageAlts": ["Gedung SAJIWA dilihat dari depan, dengan namanya di fasad", "Nama SAJIWA dari kuningan di dinding marmer pintu masuk"],
     "huge": "Curated",
     "description": "Kualitas pilihan, pendampingan yang jujur, dan satu visi bersama setiap arsitek, desainer, dan pemilik rumah yang bekerja dengan kami.",
     "cta": "Cerita kami",
@@ -1146,34 +1146,12 @@
     "directions": "Petunjuk arah"
   },
   "materialOptions": {
-    "bigTitle": "Material",
+    "bigTitle": "Brand & Material",
     "stat": {
-      "value": "5",
       "label": "brand terkurasi"
     },
     "cta": "Jelajahi brand",
-    "items": [
-      {
-        "name": "Batu & Granit",
-        "text": "Slab besar dengan urat yang tegas, dipasang book-matched dan disorot setinggi aslinya di galeri batu."
-      },
-      {
-        "name": "Kayu",
-        "text": "Serat hangat dalam kayu engineered dan komposit, untuk fasad, plafon, dan decking."
-      },
-      {
-        "name": "Aluminium",
-        "text": "Jendela, pintu, dan partisi kaca aluminium berbingkai hitam yang bisa Anda coba buka-tutup sendiri."
-      },
-      {
-        "name": "Ubin & Terrazzo",
-        "text": "Permukaan artisan dengan kedalaman dan tekstur, dibuat untuk dihuni."
-      },
-      {
-        "name": "Perpustakaan Material",
-        "text": "Sampel, finishing, dan board untuk dibandingkan bersama tim kami."
-      }
-    ]
+    "itemCta": "Lihat brand"
   },
   "projectOptions": {
     "bigTitle": "Proyek",

@@ -21,20 +21,24 @@ type Props = {
   itemCta?: string;
   /** white panel (default) or black panel */
   tone?: "light" | "dark";
+  /** Desktop side of the photo; on small screens it always follows the list. */
+  mediaSide?: "left" | "right";
 };
 
 /**
  * Port of the reference "…Options" sections: the section's name as a small
- * kicker over a list of choices on the left (the picked name rolls into
- * italic), a large photo on the right that wipes to the selected option,
+ * kicker over a list of choices (the picked name rolls into italic), a large
+ * photo beside it that wipes to the selected option,
  * frosted round prev/next buttons, and a stat. Nothing is written on the photo.
  */
-export function OptionsSection({ id, items, title, stat, cta, itemCta, tone = "light" }: Props) {
+export function OptionsSection({ id, items, title, stat, cta, itemCta, tone = "light", mediaSide = "right" }: Props) {
   const scope = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
   /** Hover marker (the reference's thin line left of the hovered row): sits on a row, fades out in place on leave. */
   const [marker, setMarker] = useState<{ top: number; height: number; on: boolean } | null>(null);
   const dark = tone === "dark";
+  // photos wipe in from the screen's outer edge, whichever side they sit on
+  const hidden = mediaSide === "left" ? "inset(0% 100% 0% 0%)" : "inset(0% 0% 0% 100%)";
 
   const { contextSafe } = useGSAP(
     (context) =>
@@ -45,7 +49,7 @@ export function OptionsSection({ id, items, title, stat, cta, itemCta, tone = "l
           if (prefersReducedMotion()) return;
           const tl = gsap.timeline({ scrollTrigger: { trigger: scope.current, start: "top 65%" } });
           tl.fromTo(".opt-panel", { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.2, ease: "power2.inOut" }, 0)
-            .fromTo(".opt-media", { clipPath: "inset(0% 0% 0% 100%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.4, ease: "power2.inOut" }, 0.1)
+            .fromTo(".opt-media", { clipPath: hidden }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.4, ease: "power2.inOut" }, 0.1)
             .from(".opt-head, .opt-item", { opacity: 0, y: "1.5rem", duration: 0.8, stagger: 0.07, ease: "power2.out" }, 0.6)
             .from(".opt-foot", { opacity: 0, y: "1rem", duration: 0.8, ease: "power2.out" }, 0.9);
         }),
@@ -79,7 +83,7 @@ export function OptionsSection({ id, items, title, stat, cta, itemCta, tone = "l
     const layer = `[data-opt="${next}"]`;
     wipe.current = gsap.fromTo(
       layer,
-      { clipPath: "inset(0% 0% 0% 100%)" },
+      { clipPath: hidden },
       {
         clipPath: "inset(0% 0% 0% 0%)",
         duration: 1,
@@ -95,8 +99,8 @@ export function OptionsSection({ id, items, title, stat, cta, itemCta, tone = "l
   })();
 
   return (
-    <section ref={scope} id={id} className={`relative ${dark ? "bg-charcoal bg-[url(/home/intro/smoke.webp)] bg-cover bg-center text-white" : "bg-white text-ink"}`}>
-      <div className="flex min-h-screen items-stretch max-lg:flex-col">
+    <section ref={scope} id={id} className={`relative ${dark ? "bg-charcoal bg-[url(/home/intro/pietra.webp)] bg-cover bg-center text-white" : "bg-white text-ink"}`}>
+      <div className={`flex min-h-screen items-stretch max-lg:flex-col ${mediaSide === "left" ? "lg:flex-row-reverse" : ""}`}>
         {/* list panel */}
         <div className="opt-panel flex w-[42%] flex-col justify-between px-20 pt-36 pb-16 max-xl:px-12 max-lg:w-full max-lg:pt-28 max-md:px-5">
           <div>
@@ -150,14 +154,23 @@ export function OptionsSection({ id, items, title, stat, cta, itemCta, tone = "l
             </ul>
           </div>
 
-          <div className="opt-text mt-10">
-            <p className={`paragraph max-w-sm ${dark ? "text-white/70" : "text-ink/65"}`}>{items[active].text}</p>
-            {items[active].href && itemCta && (
-              <Link href={items[active].href} className={`link mt-6 inline-block ${dark ? "text-white" : "text-ink"}`}>
-                <span className="sr-only">{items[active].name}: </span>
-                {itemCta}
-              </Link>
-            )}
+          {/*
+            Every option's text sits in the same grid cell and only the picked one is visible, so the
+            panel keeps the height of the longest: picking must not resize the section (its cover
+            background would rescale and everything below would jump).
+          */}
+          <div className="opt-text mt-10 grid">
+            {items.map((it, i) => (
+              <div key={it.name} aria-hidden={i !== active} className={`[grid-area:1/1] ${i === active ? "" : "invisible"}`}>
+                <p className={`paragraph max-w-sm ${dark ? "text-white/70" : "text-ink/65"}`}>{it.text}</p>
+                {it.href && itemCta && (
+                  <Link href={it.href} className={`link mt-6 inline-block ${dark ? "text-white" : "text-ink"}`}>
+                    <span className="sr-only">{it.name}: </span>
+                    {itemCta}
+                  </Link>
+                )}
+              </div>
+            ))}
           </div>
 
           <div className={`opt-foot mt-12 flex flex-wrap items-center justify-between gap-6 border-t pt-8 max-md:mt-10 max-md:gap-y-5 ${dark ? "border-white/15" : "border-neutral-400/30"}`}>

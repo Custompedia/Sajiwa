@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { Component, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { Logogram } from "@/components/brand/Logo";
 import { PillButton } from "@/components/ui/PillButton";
@@ -77,6 +77,81 @@ const CLUSTER = (() => {
 const MOBILE_MASK = "linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent)";
 
 /**
+ * Whether this browser can create the WebGL2 context three.js needs. It cannot
+ * when hardware acceleration is off, the GPU is blocklisted, or Chrome has
+ * blocked WebGL for the page after earlier context losses. The probe context
+ * is released straight away.
+ */
+let webgl2: boolean | undefined;
+function hasWebGL2() {
+  if (webgl2 === undefined) {
+    try {
+      const gl = document.createElement("canvas").getContext("webgl2");
+      gl?.getExtension("WEBGL_lose_context")?.loseContext();
+      webgl2 = !!gl;
+    } catch {
+      webgl2 = false;
+    }
+  }
+  return webgl2;
+}
+const never = () => () => {};
+
+/** Catches anything the 3D map throws, so a failing scene falls back to the flat map instead of taking the page down. */
+class MapBoundary extends Component<{ onError: () => void; children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  componentDidCatch() {
+    this.props.onError();
+  }
+  render() {
+    return this.state.failed ? null : this.props.children;
+  }
+}
+
+type FlatMapProps = {
+  items: { name: string; position: [number, number] }[];
+  siteLabel: string;
+  active: ActiveId;
+  setActive: (id: ActiveId) => void;
+};
+
+/** The street texture with CSS pins, framed on the landmark cluster; sized by the nearest inline-size container. */
+function FlatMap({ items, siteLabel, active, setActive }: FlatMapProps) {
+  return (
+    <div
+      className="absolute aspect-square"
+      style={{
+        width: `${CLUSTER.zoom * 100}cqw`,
+        left: `calc(50% - ${CLUSTER.fx * CLUSTER.zoom * 100}cqw)`,
+        top: `calc(50% - ${CLUSTER.fy * CLUSTER.zoom * 100}cqw)`,
+      }}
+    >
+      {/* PhotoWarmup may switch `loading` to eager before this part hydrates (as in Img) */}
+      {/* eslint-disable-next-line @next/next/no-img-element -- static texture, already sized/compressed */}
+      <img suppressHydrationWarning src={MAP_TEXTURE} alt="" loading="lazy" decoding="async" className="absolute inset-0 size-full" />
+      {items.map((p, i) => (
+        <div key={i} className="absolute" style={toPercent(p.position)}>
+          <PlacePin
+            name={p.name}
+            // tags open towards the middle of the screen so they never clip
+            labelSide={CLUSTER.view(p.position[0]) > 0.55 ? "left" : "right"}
+            active={active === i}
+            onActive={(on) => setActive(on ? i : null)}
+            tap
+          />
+        </div>
+      ))}
+      <div className="absolute" style={toPercent(SITE.position)}>
+        <SitePin dot label={siteLabel} active={active === "site"} onActive={(on) => setActive(on ? "site" : null)} />
+      </div>
+    </div>
+  );
+}
+
+/**
  * "Sekitar Sajiwa" — nearby landmarks around the showroom. Desktop (≥1121px)
  * gets a tilted 3D map of the real streets (react-three-fiber, lazy-loaded
  * when the section nears the viewport); smaller screens get the flat map
@@ -92,6 +167,12 @@ export function LocationMap({ id = "Location", children, kicker, heading, descri
   const [near, setNear] = useState(false);
   const [inView, setInView] = useState(false);
   const [ready, setReady] = useState(false);
+  /** The 3D map threw while mounting (WebGL lost or blocked since the probe). */
+  const [failed, setFailed] = useState(false);
+  // probed on desktop only, where the 3D map would be mounted; the server renders neither map
+  const webgl = useSyncExternalStore(never, () => !isDesktop || hasWebGL2(), () => true);
+  /** Desktop without a usable WebGL: the flat map takes the 3D map's place. */
+  const flat = isDesktop && (!webgl || failed);
 
   const items = useMemo(() => PLACES.map((p, i) => ({ ...p, name: places?.[i]?.name ?? p.name })), [places]);
 
@@ -119,7 +200,7 @@ export function LocationMap({ id = "Location", children, kicker, heading, descri
   }, []);
 
   useEffect(() => {
-    if (!isDesktop) return;
+    if (!isDesktop || flat) return;
     const start = () => preloadMapScene().then(() => setNear(true));
     if ("requestIdleCallback" in window) {
       const id = window.requestIdleCallback(start, { timeout: 4000 });
@@ -127,9 +208,10 @@ export function LocationMap({ id = "Location", children, kicker, heading, descri
     }
     const id = setTimeout(start, 1500);
     return () => clearTimeout(id);
-  }, [isDesktop]);
+  }, [isDesktop, flat]);
 
   const onReady = useCallback(() => setReady(true), []);
+  const onFail = useCallback(() => setFailed(true), []);
 
   return (
     <section
@@ -158,59 +240,36 @@ export function LocationMap({ id = "Location", children, kicker, heading, descri
             className="relative -mx-12 mt-8 aspect-[4/3] overflow-hidden [container-type:inline-size] max-md:-mx-5 max-md:aspect-[1/1.05] min-[1121px]:hidden"
             style={{ maskImage: MOBILE_MASK, WebkitMaskImage: MOBILE_MASK }}
           >
-            <div
-              className="absolute aspect-square"
-              style={{
-                width: `${CLUSTER.zoom * 100}cqw`,
-                left: `calc(50% - ${CLUSTER.fx * CLUSTER.zoom * 100}cqw)`,
-                top: `calc(50% - ${CLUSTER.fy * CLUSTER.zoom * 100}cqw)`,
-              }}
-            >
-              {/* PhotoWarmup may switch `loading` to eager before this part hydrates (as in Img) */}
-              {/* eslint-disable-next-line @next/next/no-img-element -- static texture, already sized/compressed */}
-              <img suppressHydrationWarning src={MAP_TEXTURE} alt="" loading="lazy" decoding="async" className="absolute inset-0 size-full" />
-              {items.map((p, i) => (
-                <div key={i} className="absolute" style={toPercent(p.position)}>
-                  <PlacePin
-                    name={p.name}
-                    // tags open towards the middle of the screen so they never clip
-                    labelSide={CLUSTER.view(p.position[0]) > 0.55 ? "left" : "right"}
-                    active={active === i}
-                    onActive={(on) => setActive(on ? i : null)}
-                    tap
-                  />
-                </div>
-              ))}
-              <div className="absolute" style={toPercent(SITE.position)}>
-                <SitePin dot label={siteLabel} active={active === "site"} onActive={(on) => setActive(on ? "site" : null)} />
-              </div>
-            </div>
+            <FlatMap items={items} siteLabel={siteLabel} active={active} setActive={setActive} />
           </div>
 
         </div>
 
       </div>
 
-      {/* ≥ 1121px: 3D map, mounted only on desktop once the section is near */}
+      {/* ≥ 1121px: 3D map, mounted only on desktop once the section is near; the flat map where WebGL is unavailable */}
       <div
         ref={mapBox}
         aria-hidden
-        className={`absolute top-1/2 right-[-3vw] z-0 aspect-video w-[70vw] -translate-y-1/2 overflow-hidden rounded-[1.25rem] transition-opacity duration-1000 ease-(--ease-sajiwa) max-[1120px]:hidden ${
-          ready ? "opacity-100" : "opacity-0"
+        className={`absolute top-1/2 right-[-3vw] z-0 aspect-video w-[70vw] -translate-y-1/2 overflow-hidden rounded-[1.25rem] transition-opacity duration-1000 ease-(--ease-sajiwa) [container-type:inline-size] max-[1120px]:hidden ${
+          ready || flat ? "opacity-100" : "opacity-0"
         }`}
         style={{ maskImage: FEATHER_MASK, WebkitMaskImage: FEATHER_MASK, maskSize: "100% 100%", WebkitMaskSize: "100% 100%" }}
       >
-        {isDesktop && near && (
-          <MapScene
-            places={items}
-            siteLabel={siteLabel}
-            active={active}
-            onActive={setActive}
-            running={inView}
-            reducedMotion={reducedMotion}
-            onReady={onReady}
-            pinLayer={mapBox}
-          />
+        {isDesktop && flat && <FlatMap items={items} siteLabel={siteLabel} active={active} setActive={setActive} />}
+        {isDesktop && near && !flat && (
+          <MapBoundary onError={onFail}>
+            <MapScene
+              places={items}
+              siteLabel={siteLabel}
+              active={active}
+              onActive={setActive}
+              running={inView}
+              reducedMotion={reducedMotion}
+              onReady={onReady}
+              pinLayer={mapBox}
+            />
+          </MapBoundary>
         )}
       </div>
     </section>

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { INSTAGRAM_HANDLE, INSTAGRAM_URL, whatsappHref } from "@/lib/contact";
+import { INSTAGRAM_HANDLE, INSTAGRAM_URL, PHONE_DISPLAY, whatsappHref } from "@/lib/contact";
 import { PillButton } from "@/components/ui/PillButton";
 import { Img } from "@/components/ui/Img";
 import { FooterMotion } from "./Footer.motion";
@@ -34,7 +34,7 @@ export function Footer({ lang, nav, t, waMessage, bookLabel }: Props) {
   ] as const;
 
   return (
-    <FooterMotion as="footer" className="relative border-t border-white/15 bg-charcoal text-white">
+    <FooterMotion as="footer" className="relative bg-charcoal text-white">
       <div className="wrapper pt-32 pb-16 max-md:pt-20">
         <div className="flex items-end justify-between gap-10 max-lg:flex-col max-lg:items-start">
           <h2 className="foot-heading heading-2 w-7/12 max-lg:w-full">{t.heading}</h2>
@@ -51,7 +51,7 @@ export function Footer({ lang, nav, t, waMessage, bookLabel }: Props) {
           <div>
             <p className="kicker mb-4 text-neutral-400">{t.contact}</p>
             <a href={whatsappHref(waMessage)} target="_blank" rel="noopener noreferrer" className="paragraph block py-1 text-white/75 hover:text-white max-md:py-2.5">
-              WhatsApp <span className="whitespace-nowrap">+62 822-6039-3160</span>
+              WhatsApp <span className="whitespace-nowrap">{PHONE_DISPLAY}</span>
             </a>
             <a href="https://sajiwa.co.id" className="paragraph block py-1 text-white/75 hover:text-white max-md:py-2.5">
               sajiwa.co.id
