@@ -12,7 +12,9 @@ export const ValuesMotion = scoped((root) => {
   const huge = SplitText.create(".vl-huge", { type: "chars" });
   const statement = SplitText.create(".vl-statement", { type: "words" });
 
-  gsap.from(huge.chars, { x: "100vw", stagger: 0.1, duration: 1.7, ease: "power2.inOut", scrollTrigger: { trigger: ".vl-stage", start: "top 65%" } });
+  // the letters wait until the section's opening (HomeTransitions: its card is full width once its top is at 12%)
+  // has finished, so they fly in across the whole screen instead of behind the card's clipped edge
+  gsap.from(huge.chars, { x: "100vw", stagger: 0.1, duration: 1.7, ease: "power2.inOut", scrollTrigger: { trigger: root, start: "top 12%" } });
   gsap.from(statement.words, {
     opacity: 0, y: "1.5rem", stagger: 0.035, duration: 0.8, ease: "power2.out",
     scrollTrigger: { trigger: ".vl-statement", start: "top 90%" },

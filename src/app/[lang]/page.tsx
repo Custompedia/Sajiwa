@@ -19,6 +19,7 @@ import { brandId } from "@/lib/products";
 import { eventCards } from "@/lib/events";
 import { renderTime } from "@/lib/now";
 import { EventsPreview } from "@/components/home/EventsPreview";
+import { HomeTransitions } from "@/components/home/HomeTransitions";
 
 /*
  * Hero intro video (sketch → white model → real facade), 15.6 s, built from the
@@ -142,18 +143,18 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           events={eventCards(lang, t.events.items)}
           serverNow={now}
           href={`/${lang}/events`}
+          instagram={INSTAGRAM_URL}
           labels={{
+            ...t.homeEvents,
             kicker: t.nav.events,
-            upcomingTitle: ev.board.title,
-            pastTitle: ev.docs.title,
-            description: ev.hero.description,
-            all: ev.detail.back,
-            upcoming: ev.board.upcoming,
-            past: ev.board.past,
-            ended: ev.board.ended,
+            types: ev.board.types,
             type: ev.board.type,
+            ended: ev.board.ended,
+            all: ev.detail.back,
+            follow: ev.follow.cta,
           }}
         />
+        <HomeTransitions />
       </main>
       <Footer lang={lang} nav={t.nav} t={t.footer} waMessage={t.whatsapp.message} bookLabel={t.whatsapp.label} />
       <WhatsAppButton label={t.whatsapp.label} message={t.whatsapp.message} />

@@ -1075,6 +1075,25 @@
           }
         ]
       },
+      "surfaces-in-light": {
+        "title": "Pameran: Permukaan dalam Cahaya",
+        "summary": "Pameran satu hari di SAJIWA: permukaan batu berukuran besar berdiri tegak di bawah cahaya siang galeri, untuk melihat bagaimana tiap finishing dan urat terbaca dari pagi sampai sore.",
+        "about": [
+          "Selama satu hari galeri batu menjadi ruang pameran. Lembaran besar marmer, travertine, limestone, dan onyx berdiri berdampingan di bawah skylight, sehingga Anda bisa melihat cahaya siang bergerak di tiap permukaan seiring waktu.",
+          "Tim SAJIWA siap sepanjang hari untuk membahas finishing, ukuran, dan di mana tiap batu paling cocok dipakai, serta menyisihkan sampel untuk proyek Anda."
+        ],
+        "posterAlt": "Poster Exhibition: Surfaces in Light, Sabtu 20 Maret 2027, 10.00–17.00 WIB di SAJIWA, dengan foto hitam-putih lembaran batu tinggi dalam berkas cahaya siang",
+        "sections": [
+          {
+            "title": "Info praktis",
+            "list": [
+              "Lokasi: SAJIWA, BSB City, Semarang.",
+              "Terbuka untuk arsitek, desainer, pemilik rumah, dan siapa pun yang ingin mengenal batu; datang kapan saja selama acara.",
+              "Pendaftaran segera dibuka dan diumumkan di Instagram, @bysajiwa."
+            ]
+          }
+        ]
+      },
       "grand-opening-sajiwa": {
         "title": "Grand Opening SAJIWA",
         "summary": "Pembukaan SAJIWA di BSB City, Semarang: tur khusus keliling bangunan, lalu talkshow.",
@@ -1152,6 +1171,16 @@
     },
     "cta": "Jelajahi brand",
     "itemCta": "Lihat brand"
+  },
+  "homeEvents": {
+    "title": "Tempat bertemu lewat *material*",
+    "description": "Events & Activity adalah program SAJIWA di showroom: talk, workshop, tur, dan pameran tempat arsitek, desainer, dan pemilik rumah melihat material dari dekat, mendengar langsung dari pembuat dan penggunanya, dan saling bertemu.",
+    "next": "Berikutnya",
+    "more": "Juga akan datang",
+    "latest": "Terbaru",
+    "earlier": "Sebelumnya",
+    "view": "Lihat acara",
+    "note": "Jadwal baru diumumkan di sini dan di Instagram lebih dulu."
   },
   "projectOptions": {
     "bigTitle": "Proyek",
@@ -1246,7 +1275,7 @@
           {
             "name": "Desainer interior",
             "text": "Perpustakaan finishing, tekstur, dan warna yang terkurasi untuk dibandingkan berdampingan, di bawah cahaya nyata.",
-            "alt": "Pelat contoh finishing kayu, batu, dan warna polos, berdiri berjajar di meja pajang"
+            "alt": "Sudut showroom yang tertata: rak terbuka berisi objek, meja kayu, dan bangku di depan dinding batu yang lembut"
           },
           {
             "name": "Pemilik proyek",

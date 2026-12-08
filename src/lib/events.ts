@@ -161,6 +161,18 @@ export const EXAMPLE_EVENTS: EventEntry[] = [
     registration: "soon",
     example: true,
   },
+  {
+    slug: "surfaces-in-light",
+    type: "exhibition",
+    startsAt: "2027-03-20T10:00:00+07:00",
+    endsAt: "2027-03-20T17:00:00+07:00",
+    timezone: "Asia/Jakarta",
+    venue: SAJIWA_VENUE,
+    poster: "/home/events/surfaces-in-light.webp",
+    hosts: [SAJIWA_HOST],
+    registration: "soon",
+    example: true,
+  },
 ];
 
 export function getEvents(): EventEntry[] {
@@ -223,6 +235,8 @@ export type EventCard = {
   href: string;
   type: EventType;
   title: string;
+  /** One or two sentences, from the copy. */
+  summary: string;
   month: string;
   day: string;
   /** "Fri, 23 Oct 2026 · 13:30–18:00 WIB" */
@@ -245,6 +259,7 @@ export function eventCards(lang: Locale, items: Record<string, EventCopy>): Even
       href: `/${lang}/events/${e.slug}`,
       type: e.type,
       title: copy.title,
+      summary: copy.summary,
       month: d.month,
       day: d.day,
       when: d.time ? `${d.short} · ${d.time}` : d.short,

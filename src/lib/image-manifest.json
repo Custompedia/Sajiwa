@@ -290,6 +290,15 @@
     ],
     "c": "#1c1c1c"
   },
+  "/home/events/surfaces-in-light.webp": {
+    "w": 1080,
+    "h": 1350,
+    "v": [
+      320,
+      640
+    ],
+    "c": "#242424"
+  },
   "/home/footer-dusk.webp": {
     "w": 1920,
     "h": 1080,

@@ -50,7 +50,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
       <AboutName t={p.name} />
       <AboutMark t={p.mark} />
       <AboutPurpose t={p.purpose} />
-      <AboutAudience t={p.audience} images={[{ src: "/home/showroom/products/sintered-stone-panel-display.webp", position: "65% 50%" }, { src: "/home/showroom/products/finish-sample-plates.webp" }, { src: "/home/showroom/products/timber-wall-and-ceiling-panelling.webp", position: "45% 50%" }, { src: "/home/about/arrival-facade.webp", position: "62% 50%" }, { src: "/home/showroom/lounge-table.webp", position: "52% 50%" }, { src: "/home/materials/gallery/grey-decking-and-stair-treads-2.webp" }]} />
+      <AboutAudience t={p.audience} images={[{ src: "/home/showroom/products/sintered-stone-panel-display.webp", position: "65% 50%" }, { src: "/home/showroom/consult-corner.webp" }, { src: "/home/showroom/products/timber-wall-and-ceiling-panelling.webp", position: "45% 50%" }, { src: "/home/about/arrival-facade.webp", position: "62% 50%" }, { src: "/home/showroom/lounge-table.webp", position: "52% 50%" }, { src: "/home/materials/gallery/grey-decking-and-stair-treads-2.webp" }]} />
       <AboutBuilding t={p.building} images={BUILDING} />
       <AboutClosing t={p.closing} next={{ href: `/${lang}/materials`, title: t.nav.materials, image: "/home/about/samples.webp" }} />
     </PageShell>

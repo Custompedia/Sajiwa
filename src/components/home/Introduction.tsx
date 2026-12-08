@@ -20,7 +20,7 @@ type Props = {
 /**
  * Port of the reference "Introduction": a 900vh pinned story with three
  * screens. Two photo frames morph, swap sizes and slide from the right half
- * to the left on the way to screen 2, then blur out for the type-only screen 3.
+ * to the left on the way to screen 2, then fade out for the type-only screen 3.
  */
 export function Introduction({ lang, t }: Props) {
   return (
@@ -47,7 +47,7 @@ export function Introduction({ lang, t }: Props) {
               Morphing photo frames, in the right half of the screen. Each photo has to say what SAJIWA is
               at a glance, even this small: the entrance with its sign and the stone gallery, then the
               stair hall and the facade. On the way to screen 2
-              they swap sizes and the half slides to the left; on the way to screen 3 they blur out.
+              they swap sizes and the half slides to the left; on the way to screen 3 they fade out.
             */}
             <div className="morph-wrapper absolute inset-0">
               <div className="morph-half relative ml-auto h-full w-1/2 stack:w-full">

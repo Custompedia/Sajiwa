@@ -30,7 +30,7 @@ const at = (progress: number) => () => {
 
 /**
  * Same choreography as the reference: one scrubbed timeline moves the frames
- * (fade in → morph, swap sizes and slide left at 15–48% → blur out at 68%),
+ * (fade in → morph, swap sizes and slide left at 15–48% → fade out at 68%),
  * while each screen's text plays forward or back as its scroll range is
  * entered or left, so the type always finishes its animation.
  */
@@ -46,7 +46,7 @@ export const IntroductionMotion = scoped(() => {
     const p = split(".intro-p", "words");
 
     gsap.set([pre.chars, h1.words, h2.words, h3.chars, p.words, ".intro-cta", ".intro-cta2"], hidden);
-    gsap.set(".morph-wrapper", { scale: 1.1, filter: "blur(4px)", opacity: 0 });
+    gsap.set(".morph-wrapper", { scale: 1.1, opacity: 0 });
     gsap.set(".intro-screen", { pointerEvents: "none" });
     gsap.set([".progress-num-2", ".progress-num-3"], { y: "1rem", opacity: 0, filter: "blur(4px)" });
 
@@ -54,14 +54,13 @@ export const IntroductionMotion = scoped(() => {
     const tl = gsap.timeline({ defaults: { ease: "power1.inOut" }, scrollTrigger: scrub });
     tl.fromTo(".intro-curtain", { xPercent: -4, yPercent: 2 }, { xPercent: 4, yPercent: -2, ease: "none", duration: 1 }, 0)
       .fromTo(".progress-fill", { scaleX: 0 }, { scaleX: 1, ease: "none", duration: 1 }, 0)
-      .to(".morph-wrapper", { scale: 1, filter: "blur(0px)", opacity: 1, duration: 0.1 }, 0)
-      // between the fade-in and the blur-out the frames carry no filter: even blur(0px) costs an offscreen pass per frame
-      .set(".morph-wrapper", { filter: "none" }, 0.1)
+      // the frames come and go with scale and opacity only: a blur on this screen-sized layer
+      // repainted it every frame and halved the frame rate while they faded (33–50 ms frames)
+      .to(".morph-wrapper", { scale: 1, opacity: 1, duration: 0.1 }, 0)
       .to("#frame1Clip path", { morphSVG: FRAME1.b, ease: "none", duration: 0.33 }, 0.15)
       .to("#frame2Clip path", { morphSVG: FRAME2.b, ease: "none", duration: 0.33 }, 0.15)
       .to([".frame1-b", ".frame2-b"], { opacity: 1, duration: 0.33 }, 0.15)
-      .set(".morph-wrapper", { filter: "blur(0px)" }, 0.68)
-      .to(".morph-wrapper", { scale: 1.1, filter: "blur(4px)", opacity: 0, duration: 0.1 }, 0.68)
+      .to(".morph-wrapper", { scale: 1.1, opacity: 0, duration: 0.1 }, 0.68)
       .to(".progress-num-1", { y: "-1rem", opacity: 0, filter: "blur(4px)", duration: 0.14 }, 0.33)
       .to(".progress-num-2", { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.14 }, 0.33)
       .to(".progress-num-2", { y: "-1rem", opacity: 0, filter: "blur(4px)", duration: 0.14 }, 0.75)

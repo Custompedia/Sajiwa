@@ -1075,6 +1075,25 @@
           }
         ]
       },
+      "surfaces-in-light": {
+        "title": "Exhibition: Surfaces in Light",
+        "summary": "A one-day exhibition at SAJIWA: large stone surfaces stood upright under the gallery's daylight, to see how each finish and vein reads from morning to afternoon.",
+        "about": [
+          "For one day the stone gallery becomes an exhibition. Large slabs of marble, travertine, limestone and onyx stand upright side by side under the skylight, so you can watch how daylight moves across each surface as the hours pass.",
+          "The SAJIWA team is on hand all day to talk through finishes, sizes and where each stone works best, and to set aside samples for your project."
+        ],
+        "posterAlt": "Poster for Exhibition: Surfaces in Light, Saturday 20 March 2027, 10:00–17:00 WIB at SAJIWA, with a black-and-white photograph of tall stone slabs in a shaft of daylight",
+        "sections": [
+          {
+            "title": "Practical info",
+            "list": [
+              "Venue: SAJIWA, BSB City, Semarang.",
+              "Open to architects, designers, homeowners and anyone curious about stone; come any time during the day.",
+              "Registration opens soon and will be announced on Instagram, @bysajiwa."
+            ]
+          }
+        ]
+      },
       "grand-opening-sajiwa": {
         "title": "Grand Opening SAJIWA",
         "summary": "The opening of SAJIWA in BSB City, Semarang: a special tour of the building, then a talkshow.",
@@ -1152,6 +1171,16 @@
     },
     "cta": "Explore brands",
     "itemCta": "View brand"
+  },
+  "homeEvents": {
+    "title": "Where people meet around *materials*",
+    "description": "Events & Activity is SAJIWA's programme in the showroom: talks, workshops, tours and exhibitions where architects, designers and homeowners see materials up close, hear from the people who make and use them, and meet each other.",
+    "next": "Next up",
+    "more": "Also coming up",
+    "latest": "Latest",
+    "earlier": "Earlier",
+    "view": "View event",
+    "note": "New dates are announced here and on Instagram first."
   },
   "projectOptions": {
     "bigTitle": "Projects",
@@ -1247,7 +1276,7 @@
           {
             "name": "Interior designers",
             "text": "A curated library of finishes, textures and colours to compare side by side, in real light.",
-            "alt": "Finish sample plates in timber, stone and solid colours, standing in rows on a display table"
+            "alt": "A styled corner of the showroom: open shelves with objects, a timber desk and stools against a soft stone wall"
           },
           {
             "name": "Project owners",
