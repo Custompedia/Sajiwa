@@ -36,8 +36,10 @@
  * the opening loader (terracotta mark, taupe-dark counter on cream paper),
  * the "Book a Visit" button (terracotta with cream text and hairline, black
  * on hover), section kickers and footer labels, the header logogram on
- * hover, the "Sajiwa Gallery" pin on the home map (terracotta-light on its
- * black pill, 5.1:1), and text selection. Never a
+ * hover, and text selection. One whole section keeps the old warm palette,
+ * at the owner's request: the home map (LocationMap) on cream, its streets
+ * cream, landmark pins taupe, the "Sajiwa Gallery" pin a terracotta pill with
+ * cream text (4.7:1). Elsewhere brown is never a
  * surface, a heading or body text. Everywhere else colour comes from the
  * photographs.
  * Black sections are never flat: each carries a dark stone or shadow ground
@@ -73,6 +75,8 @@
   --color-ink: #161616;
   /* Brand manual colours, accents only (see above). */
   --color-cream: #f4eee6;
+  --color-cream-dark: #e8dfd3;
+  --color-taupe: #9e8f7f;
   --color-taupe-dark: #6e6156;
   --color-terracotta: #9f5738;
   --color-terracotta-light: #b9785a;

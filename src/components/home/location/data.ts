@@ -87,7 +87,7 @@ export const PLACES: LocationPlace[] = [
 /** Scene framing (camera/fog/tilt mirror the reference, "U okolini"). */
 export const SCENE = {
   camera: { position: [0, -0.2, 4.5] as [number, number, number], fov: 45 },
-  fog: { color: "#ffffff", near: 4.5, far: 8.5 },
+  fog: { color: "#f4eee6", near: 4.5, far: 8.5 },
   /**
    * Base group rotation: tilt back, then turn the map so the camera looks
    * NNW (bearing 330°): the showroom is seen from its front-left, ~35° off

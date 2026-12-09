@@ -107,7 +107,10 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           ]}
         />
 
-        <Values lang={lang} t={t.values} />
+        {/* cream behind the card: Values opens out of the map's cream ground (see HomeTransitions) */}
+        <div className="bg-cream">
+          <Values lang={lang} t={t.values} />
+        </div>
 
         <Walkthrough t={t.walkthrough} />
 

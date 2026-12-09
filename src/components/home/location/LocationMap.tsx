@@ -217,7 +217,7 @@ export function LocationMap({ id = "Location", children, kicker, heading, descri
     <section
       ref={section}
       id={id}
-      className="relative isolate flex min-h-screen w-full items-center overflow-hidden bg-white py-28 max-[1120px]:py-20"
+      className="relative isolate flex min-h-screen w-full items-center overflow-hidden bg-cream py-28 max-[1120px]:py-20"
     >
       <div className="wrapper relative z-10 min-[1121px]:pointer-events-none">
         <div className="min-[1121px]:pointer-events-auto min-[1121px]:max-w-[34vw]">
@@ -308,7 +308,7 @@ export function PlacePin({
             active ? "scale-100" : "scale-0"
           }`}
         >
-          <div className="relative aspect-4/3 overflow-hidden rounded-xl bg-neutral-100 shadow-[0_10px_30px_-12px_rgb(0_0_0/0.45)]">
+          <div className="relative aspect-4/3 overflow-hidden rounded-xl bg-cream-dark shadow-[0_10px_30px_-12px_rgb(0_0_0/0.45)]">
             <Img src={image} alt={name} sizes="176px" className="absolute inset-0 h-full w-full object-cover" />
           </div>
         </div>
@@ -324,7 +324,7 @@ export function PlacePin({
       >
         <span
           className={`grid size-6 place-items-center rounded-full border shadow-[0_2px_8px_-2px_rgb(0_0_0/0.35)] transition-[scale,background-color,border-color,color] duration-500 ease-(--ease-sajiwa) motion-reduce:transition-none ${
-            active ? "scale-130 border-charcoal bg-charcoal text-white" : "border-neutral-400/50 bg-white text-neutral-600"
+            active ? "scale-130 border-charcoal bg-charcoal text-cream" : "border-taupe/50 bg-cream text-taupe-dark"
           }`}
         >
           <PinGlyph className="size-3" />
@@ -337,8 +337,8 @@ export function PlacePin({
             : labelSide === "bottom"
               ? "top-4 left-0 -translate-x-1/2"
               : "top-0 left-4.5 -translate-y-1/2"
-        } font-body text-[0.6875rem] font-medium tracking-[0.18em] whitespace-nowrap uppercase transition-colors duration-500 [text-shadow:0_0_6px_var(--color-white),0_0_2px_var(--color-white)] ${
-          active ? "text-charcoal" : "text-neutral-600"
+        } font-body text-[0.6875rem] font-medium tracking-[0.18em] whitespace-nowrap uppercase transition-colors duration-500 [text-shadow:0_0_6px_var(--color-cream),0_0_2px_var(--color-cream)] ${
+          active ? "text-charcoal" : "text-taupe-dark"
         }`}
       >
         {name}
@@ -347,15 +347,15 @@ export function PlacePin({
   );
 }
 
-/** Showroom pin: black pill with the logogram and name in the brand brown, a stem down to the building. */
+/** Showroom pin: terracotta pill with the logogram, a stem down to the building. */
 export function SitePin({ label, image, active, onActive, dot }: PinProps & { label: string; dot?: boolean }) {
   return (
     <div className="relative h-0 w-0">
       {/* flat map only: marks the building's footprint where the stem lands */}
       {dot && (
         <span aria-hidden className="absolute top-0 left-0 -translate-x-1/2 -translate-y-1/2">
-          <span className="absolute -inset-2.5 rounded-full bg-charcoal/20" />
-          <span className="relative block size-3 rounded-full border-2 border-white bg-charcoal shadow-[0_2px_8px_rgb(0_0_0/0.35)]" />
+          <span className="absolute -inset-2.5 rounded-full bg-terracotta/20" />
+          <span className="relative block size-3 rounded-full border-2 border-cream bg-terracotta shadow-[0_2px_8px_rgb(159_87_56/0.6)]" />
         </span>
       )}
       <div className="absolute bottom-0 left-0 flex -translate-x-1/2 flex-col items-center">
@@ -365,7 +365,7 @@ export function SitePin({ label, image, active, onActive, dot }: PinProps & { la
               active ? "scale-100" : "scale-0"
             }`}
           >
-            <div className="relative aspect-4/3 overflow-hidden rounded-xl bg-neutral-100 shadow-[0_10px_30px_-12px_rgb(0_0_0/0.45)]">
+            <div className="relative aspect-4/3 overflow-hidden rounded-xl bg-cream-dark shadow-[0_10px_30px_-12px_rgb(0_0_0/0.45)]">
               <Img src={image} alt={label} sizes="192px" className="absolute inset-0 h-full w-full object-cover" />
             </div>
           </div>
@@ -377,7 +377,7 @@ export function SitePin({ label, image, active, onActive, dot }: PinProps & { la
           onMouseEnter={() => onActive(true)}
           onMouseLeave={() => onActive(false)}
           onClick={() => onActive(!active)}
-          className={`pointer-events-auto relative flex cursor-pointer items-center gap-2 rounded-full bg-charcoal before:absolute before:-inset-y-2 before:-inset-x-1 py-1.5 pr-3.5 pl-2.5 text-terracotta-light focus-visible:outline-ink shadow-[0_8px_20px_-8px_rgb(0_0_0/0.45)] transition-transform duration-500 ease-(--ease-sajiwa) motion-reduce:transition-none ${
+          className={`pointer-events-auto relative flex cursor-pointer items-center gap-2 rounded-full bg-terracotta before:absolute before:-inset-y-2 before:-inset-x-1 py-1.5 pr-3.5 pl-2.5 text-cream focus-visible:outline-terracotta shadow-[0_8px_20px_-8px_rgb(159_87_56/0.7)] transition-transform duration-500 ease-(--ease-sajiwa) motion-reduce:transition-none ${
             active ? "scale-110" : ""
           }`}
         >
@@ -386,7 +386,7 @@ export function SitePin({ label, image, active, onActive, dot }: PinProps & { la
             {label}
           </span>
         </button>
-        <span className="h-5 w-px bg-charcoal/70" />
+        <span className="h-5 w-px bg-terracotta/70" />
       </div>
     </div>
   );
@@ -405,7 +405,7 @@ function PinGlyph({ className }: { className?: string }) {
 
 /**
  * Touch-friendly pin for the flat map: a pin disc inside a 44px hit area; the
- * name appears in a white tag only while the pin is active (tapped), so
+ * name appears in a cream tag only while the pin is active (tapped), so
  * labels never collide on a narrow screen.
  */
 function TapPin({
@@ -425,7 +425,7 @@ function TapPin({
       >
         <span
           className={`grid size-7 place-items-center rounded-full border shadow-[0_2px_8px_-2px_rgb(0_0_0/0.35)] transition-[scale,background-color,border-color,color] duration-500 ease-(--ease-sajiwa) motion-reduce:transition-none ${
-            active ? "scale-115 border-charcoal bg-charcoal text-white" : "border-neutral-400/50 bg-white text-neutral-600"
+            active ? "scale-115 border-charcoal bg-charcoal text-cream" : "border-taupe/50 bg-cream text-taupe-dark"
           }`}
         >
           <PinGlyph className="size-3.5" />
@@ -433,7 +433,7 @@ function TapPin({
       </button>
       <span
         aria-hidden
-        className={`pointer-events-none absolute rounded-full bg-white px-2.5 py-1 font-body text-[0.625rem] font-semibold tracking-[0.14em] whitespace-nowrap text-charcoal uppercase shadow-[0_6px_18px_-8px_rgb(0_0_0/0.45)] transition-[opacity,scale] duration-400 ease-(--ease-sajiwa) motion-reduce:transition-none ${
+        className={`pointer-events-none absolute rounded-full bg-cream px-2.5 py-1 font-body text-[0.625rem] font-semibold tracking-[0.14em] whitespace-nowrap text-charcoal uppercase shadow-[0_6px_18px_-8px_rgb(0_0_0/0.45)] transition-[opacity,scale] duration-400 ease-(--ease-sajiwa) motion-reduce:transition-none ${
           labelSide === "left"
             ? "top-0 right-5 origin-right -translate-y-1/2"
             : labelSide === "bottom"
