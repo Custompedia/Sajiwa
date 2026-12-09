@@ -116,7 +116,7 @@ export function Header({ lang, nav }: Props) {
               </span>
               <span className="max-[380px]:sr-only">{open ? nav.close : nav.menu}</span>
             </button>
-            <Link href={`/${lang}`} aria-label={nav.homeLabel} className="flex h-11 items-center px-2 text-neutral-400 transition-colors hover:text-white">
+            <Link href={`/${lang}`} aria-label={nav.homeLabel} className="flex h-11 items-center px-2 text-neutral-400 transition-colors hover:text-terracotta-light">
               <Logogram className="h-8 w-auto max-md:h-7" />
             </Link>
             <div className="flex h-10 items-center gap-1 justify-self-end rounded-full border border-white/30 px-1.5 max-md:h-9">

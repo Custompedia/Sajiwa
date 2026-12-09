@@ -347,7 +347,7 @@ export function PlacePin({
   );
 }
 
-/** Showroom pin: black pill with the logogram, a stem down to the building. */
+/** Showroom pin: black pill with the logogram and name in the brand brown, a stem down to the building. */
 export function SitePin({ label, image, active, onActive, dot }: PinProps & { label: string; dot?: boolean }) {
   return (
     <div className="relative h-0 w-0">
@@ -377,7 +377,7 @@ export function SitePin({ label, image, active, onActive, dot }: PinProps & { la
           onMouseEnter={() => onActive(true)}
           onMouseLeave={() => onActive(false)}
           onClick={() => onActive(!active)}
-          className={`pointer-events-auto relative flex cursor-pointer items-center gap-2 rounded-full bg-charcoal before:absolute before:-inset-y-2 before:-inset-x-1 py-1.5 pr-3.5 pl-2.5 text-white focus-visible:outline-ink shadow-[0_8px_20px_-8px_rgb(0_0_0/0.45)] transition-transform duration-500 ease-(--ease-sajiwa) motion-reduce:transition-none ${
+          className={`pointer-events-auto relative flex cursor-pointer items-center gap-2 rounded-full bg-charcoal before:absolute before:-inset-y-2 before:-inset-x-1 py-1.5 pr-3.5 pl-2.5 text-terracotta-light focus-visible:outline-ink shadow-[0_8px_20px_-8px_rgb(0_0_0/0.45)] transition-transform duration-500 ease-(--ease-sajiwa) motion-reduce:transition-none ${
             active ? "scale-110" : ""
           }`}
         >
