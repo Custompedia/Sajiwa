@@ -25,7 +25,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 export function AboutAudience({ t, images }: Props) {
   const heading = (
     <>
-      <Kicker className="text-neutral-400">{t.kicker}</Kicker>
+      <Kicker className="text-terracotta-light">{t.kicker}</Kicker>
       <h2 className="aa-title mt-6 font-heading text-[length:clamp(3rem,5.2vw,6rem)] leading-[1] font-light">
         <Mixed text={t.title} />
       </h2>

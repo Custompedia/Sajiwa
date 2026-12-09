@@ -15,9 +15,9 @@ const pad = (n: number) => String(n).padStart(2, "0");
 const fit = (letters: number) => `min(5.5rem, calc(100cqi / ${(letters * 0.6).toFixed(2)}))`;
 
 /**
- * The brand guide's Brand Purpose (Engage, Inspire, Connect, Elevate), told as
- * what SAJIWA does for its visitors, on white: four quadrants divided by a
- * hairline cross, every word at one size fitted to its quadrant. Left
+ * What a visit to SAJIWA is for (the launch post's "Mengenal Material Lebih
+ * Dekat": see, feel, understand, combine), on white: four quadrants divided
+ * by a hairline cross, every word at one size fitted to its quadrant. Left
  * quadrants align left, right ones right. Phones: one column under hairlines.
  */
 export function AboutPurpose({ t }: Props) {
@@ -27,10 +27,11 @@ export function AboutPurpose({ t }: Props) {
     <AboutPurposeMotion id="Purpose" className="relative bg-white pt-24 pb-20 text-ink max-lg:pt-24 max-lg:pb-20 max-md:pt-20 max-md:pb-16">
       <div className="wrapper">
         <div className="text-center">
-          <Kicker className="text-neutral-600">{t.kicker}</Kicker>
+          <Kicker className="text-terracotta">{t.kicker}</Kicker>
           <h2 className="pp-title heading-2 mt-5 font-light">
             <Mixed text={t.title} />
           </h2>
+          <p className="pp-fade paragraph mx-auto mt-6 max-w-[34rem] text-ink/70">{t.intro}</p>
         </div>
 
         <ol className="pp-grid relative mt-12 grid grid-cols-2 max-md:mt-10 max-md:grid-cols-1">

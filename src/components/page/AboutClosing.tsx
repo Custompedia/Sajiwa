@@ -1,36 +1,44 @@
 import Link from "next/link";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { Img } from "@/components/ui/Img";
-import { Arrow } from "@/components/ui/PillButton";
-import { Kicker } from "./About.parts";
+import { Arrow, PillButton } from "@/components/ui/PillButton";
+import { Kicker, Mixed } from "./About.parts";
 import { AboutMotion } from "./About.motion";
 
 type Props = {
   t: Dictionary["pages"]["about"]["closing"];
+  /** WhatsApp link that books a visit. */
+  visit: string;
   /** The next chapter: its page, its title and a photo shown inside the title. */
   next: { href: string; title: string; image: string };
 };
 
 /**
- * The "one heart" line as a large italic quote on white, then a "next
+ * The invitation to visit on white (the launch post's last slide): a large
+ * title on the left, one line and a button that books a visit on WhatsApp on
+ * the right, level with its last line, then a "next
  * chapter" link whose title carries a small rounded photo between its first
  * word and the rest, ending in an arrow. On hover the photo opens out to the right while the
  * words after it slide over by the same distance (clip-path and transforms,
  * so nothing reflows).
  */
-export function AboutClosing({ t, next }: Props) {
+export function AboutClosing({ t, visit, next }: Props) {
   const [first, ...rest] = next.title.split(" ");
   return (
-    <AboutMotion id="OneHeart" className="relative overflow-x-clip bg-white pt-28 pb-24 text-ink max-lg:pt-24 max-md:pt-20 max-md:pb-20">
+    <AboutMotion id="Visit" className="relative overflow-x-clip bg-white pt-28 pb-24 text-ink max-lg:pt-24 max-md:pt-20 max-md:pb-20">
       <div className="wrapper">
-        <Kicker className="text-neutral-600">{t.kicker}</Kicker>
-        <blockquote className="relative mt-10 max-w-[25ch] font-heading text-[clamp(2.25rem,4.6vw,4.75rem)] leading-[1.08] font-light italic max-md:mt-8 lg:ml-[16.66%]">
-          {/* hanging quote mark, outside the line masks of the reveal */}
-          <span aria-hidden className="ab-rise absolute top-0 right-full pr-[0.08em]">
-            “
-          </span>
-          <p className="ab-title">{t.quote}</p>
-        </blockquote>
+        <Kicker className="text-terracotta">{t.kicker}</Kicker>
+        <div className="mt-6 grid grid-cols-12 gap-x-10 gap-y-8 max-lg:grid-cols-1">
+          <h2 className="ab-title col-span-7 font-heading text-[clamp(2.25rem,4.6vw,4.75rem)] leading-[1.08] font-light max-lg:col-span-1 max-lg:max-w-[22ch]">
+            <Mixed text={t.title} />
+          </h2>
+          <div className="col-span-4 col-start-9 self-end max-lg:col-span-1 max-lg:col-start-1 max-lg:max-w-[30rem]">
+            <p className="ab-lines paragraph text-ink/70">{t.text}</p>
+            <PillButton href={visit} external className="ab-rise mt-8">
+              {t.cta}
+            </PillButton>
+          </div>
+        </div>
 
         <div className="ab-rise mt-20 border-t border-ink/15 pt-12 max-lg:mt-20 max-md:mt-14 max-md:pt-10">
           <p className="kicker text-neutral-600">{t.next}</p>

@@ -45,11 +45,11 @@ export function Footer({ lang, nav, t, waMessage, bookLabel }: Props) {
 
         <div className="mt-16 grid grid-cols-4 gap-10 border-t border-white/15 pt-10 max-lg:grid-cols-2 max-md:mt-12 max-md:gap-x-6 max-md:gap-y-9 max-md:pt-9">
           <div className="max-md:col-span-2">
-            <p className="kicker mb-4 text-neutral-400">{t.visit}</p>
+            <p className="kicker mb-4 text-terracotta-light">{t.visit}</p>
             <p className="paragraph text-white/75">{t.address}</p>
           </div>
           <div>
-            <p className="kicker mb-4 text-neutral-400">{t.contact}</p>
+            <p className="kicker mb-4 text-terracotta-light">{t.contact}</p>
             <a href={whatsappHref(waMessage)} target="_blank" rel="noopener noreferrer" className="paragraph block py-1 text-white/75 hover:text-white max-md:py-2.5">
               WhatsApp <span className="whitespace-nowrap">{PHONE_DISPLAY}</span>
             </a>
@@ -58,7 +58,7 @@ export function Footer({ lang, nav, t, waMessage, bookLabel }: Props) {
             </a>
           </div>
           <div>
-            <p className="kicker mb-4 text-neutral-400">{t.follow}</p>
+            <p className="kicker mb-4 text-terracotta-light">{t.follow}</p>
             <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="paragraph block py-1 text-white/75 hover:text-white max-md:py-2.5">
               Instagram <span className="whitespace-nowrap">{INSTAGRAM_HANDLE}</span>
             </a>

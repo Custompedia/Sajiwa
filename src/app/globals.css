@@ -30,9 +30,14 @@
 
 /*
  * SAJIWA design tokens.
- * Two tones, at the client's request (Dec 2026): black and white, nothing
- * else, the "Book a Visit" button included (black, with a white hairline so
- * it also reads on black sections). Colour comes from the photographs only.
+ * Two tones, at the client's request (Dec 2026): black and white surfaces
+ * and text. The brand manual's brown (Brainchild Communication 2024, p.14)
+ * returns as a sparing accent, at the owner's request, in four places only:
+ * the opening loader (terracotta mark, taupe-dark counter on cream paper),
+ * the "Book a Visit" button (terracotta with cream text and hairline, black
+ * on hover), section kickers and footer labels, and text selection. Never a
+ * surface, a heading or body text. Everywhere else colour comes from the
+ * photographs.
  * Black sections are never flat: each carries a dark stone or shadow ground
  * from public/home/intro, varied so neighbours never match: leaf shadows
  * (shade.webp: home Introduction, About audience), veined stone (vein.webp:
@@ -50,10 +55,10 @@
  * image placeholders.
  *
  * Per-surface rules:
- * white  text ink · muted ink/65+ · labels neutral-600 · lines ink/15 ·
- *        button .btn-dark
- * black  text white · muted white/60+ · labels neutral-400 · lines white/15 ·
- *        button .btn-light
+ * white  text ink · muted ink/65+ · labels neutral-600 · kickers terracotta
+ *        (5.4:1) · lines ink/15 · button .btn-dark
+ * black  text white · muted white/60+ · labels neutral-400 · kickers
+ *        terracotta-light (5.1:1) · lines white/15 · button .btn-light
  * Neighbouring sections alternate between the two. Colour comes from the
  * photographs. States: hover takes muted text to full text; outline buttons
  * fill with their text colour. Focus is a 2px outline in the element's text
@@ -64,6 +69,11 @@
 @theme {
   --color-charcoal: #161616;
   --color-ink: #161616;
+  /* Brand manual colours, accents only (see above). */
+  --color-cream: #f4eee6;
+  --color-taupe-dark: #6e6156;
+  --color-terracotta: #9f5738;
+  --color-terracotta-light: #b9785a;
 
   --font-heading: var(--font-heading-face), "Times New Roman", serif;
   --font-body: var(--font-body-face), "Helvetica Neue", Arial, sans-serif;
@@ -92,7 +102,7 @@
   }
 
   ::selection {
-    background: var(--color-ink);
+    background: var(--color-terracotta);
     color: var(--color-white);
   }
 }

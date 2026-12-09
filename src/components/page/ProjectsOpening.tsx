@@ -23,7 +23,7 @@ export function ProjectsOpening({ t, brands }: Props) {
   return (
     <ProjectsOpeningMotion id="opening" className="relative bg-charcoal bg-[url(/home/intro/marquina.webp)] bg-cover bg-center pt-40 pb-32 text-white max-lg:pt-28 max-lg:pb-24 max-md:pt-20 max-md:pb-20">
       <div className="wrapper flex flex-col items-center text-center">
-        <Kicker className="text-white">{t.kicker}</Kicker>
+        <Kicker className="text-terracotta-light">{t.kicker}</Kicker>
         <h2 className="po-title heading-1 mt-8 max-w-[16ch] text-[length:min(8rem,8.4vw)] leading-[0.98] max-lg:text-[length:min(5.25rem,11vw)] max-md:text-[length:min(3.25rem,12vw)]">
           <Mixed text={t.title} />
         </h2>

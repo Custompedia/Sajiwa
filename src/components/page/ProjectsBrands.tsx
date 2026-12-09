@@ -44,8 +44,8 @@ type Tone = "dark" | "light";
 
 /** Per-surface colours (globals.css): black carries white, white carries ink. */
 const TONE = {
-  dark: { bg: "bg-charcoal bg-[length:100%_auto] bg-top bg-no-repeat text-white", label: "text-neutral-400", accent: "text-white", muted: "text-white/75" },
-  light: { bg: "bg-white bg-[length:100%_auto] bg-top bg-no-repeat text-ink", label: "text-neutral-600", accent: "text-ink", muted: "text-ink/70" },
+  dark: { bg: "bg-charcoal bg-[length:100%_auto] bg-top bg-no-repeat text-white", label: "text-neutral-400", accent: "text-white", kicker: "text-terracotta-light", muted: "text-white/75" },
+  light: { bg: "bg-white bg-[length:100%_auto] bg-top bg-no-repeat text-ink", label: "text-neutral-600", accent: "text-ink", kicker: "text-terracotta", muted: "text-ink/70" },
 };
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -111,7 +111,7 @@ export function ProjectsBrands({ rail, brandLabel, chapters }: Props) {
                   </h3>
                 </div>
                 <div className="col-span-5 pb-4 max-lg:col-span-1 max-lg:pb-0">
-                  <p className={`pb-fade kicker ${t.accent}`}>{c.category}</p>
+                  <p className={`pb-fade kicker ${t.kicker}`}>{c.category}</p>
                   <p className={`pb-line mt-5 max-w-[30rem] text-[1.0625rem] leading-[1.65] ${t.muted}`}>{c.line}</p>
                   <Link href={c.href} className={`pb-fade link mt-8 inline-block ${t.accent}`}>
                     <span className="sr-only">{c.name}: </span>

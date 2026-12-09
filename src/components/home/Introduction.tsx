@@ -79,7 +79,7 @@ export function Introduction({ lang, t }: Props) {
             {/* Screen 1 */}
             <div className="intro-screen intro-screen-1 absolute inset-0">
               <div className="wrapper flex h-full flex-col justify-center stack:justify-start stack:pt-36 phone:pt-28">
-                <p className="intro-kicker kicker mb-6 text-white">{t.kicker}</p>
+                <p className="intro-kicker kicker mb-6 text-terracotta-light">{t.kicker}</p>
                 <h2 className="intro-h1 heading-2 w-5/12 max-xl:w-1/2 stack:w-full stack:max-w-[36rem]">{t.heading1}</h2>
               </div>
             </div>

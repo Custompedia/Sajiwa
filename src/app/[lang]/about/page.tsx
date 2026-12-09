@@ -5,10 +5,10 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { pageMetadata } from "@/lib/site";
 import { PageShell } from "@/components/page/PageShell";
 import { PageHero } from "@/components/page/PageHero";
+import { whatsappHref } from "@/lib/contact";
+import { AboutIntro } from "@/components/page/AboutIntro";
 import { AboutStory } from "@/components/page/AboutStory";
-import { AboutName } from "@/components/page/AboutName";
 import { AboutPurpose } from "@/components/page/AboutPurpose";
-import { AboutMark } from "@/components/page/AboutMark";
 import { AboutBuilding } from "@/components/page/AboutBuilding";
 import { AboutAudience } from "@/components/page/AboutAudience";
 import { AboutClosing } from "@/components/page/AboutClosing";
@@ -32,10 +32,12 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/about">): 
 }
 
 /**
- * About as a short walk through the SAJIWA brand guide, alternating black
- * and white: story (black) → the name (white) → the mark (black) → what we do (white) →
- * who we work with (black) → the building (white, its collage opening into a
- * full-screen photo) → one heart (black), then the black footer.
+ * About, told after the launch post on Instagram (bysajiwa, Nov 2026) and
+ * the brand guide, alternating white and black: what Sajiwa is, its name and
+ * its mark (white) → every material has a role (black) → materials up close
+ * (white) → who we work with (black) → the showroom (white, its collage
+ * opening into a full-screen photo) → an invitation to visit (white), then
+ * the black footer.
  */
 export default async function AboutPage({ params }: PageProps<"/[lang]/about">) {
   const { lang } = await params;
@@ -46,13 +48,12 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
   return (
     <PageShell lang={lang} t={t}>
       <PageHero image="/home/about/facade-grown.webp" position="50% 60%" kicker={p.hero.kicker} title={p.hero.title} description={p.hero.description} />
+      <AboutIntro t={p.intro} />
       <AboutStory t={p.background} images={["/home/intro/entrance.webp", "/home/intro/stone-gallery.webp"]} />
-      <AboutName t={p.name} />
-      <AboutMark t={p.mark} />
       <AboutPurpose t={p.purpose} />
       <AboutAudience t={p.audience} images={[{ src: "/home/showroom/products/sintered-stone-panel-display.webp", position: "65% 50%" }, { src: "/home/showroom/consult-corner.webp" }, { src: "/home/showroom/products/timber-wall-and-ceiling-panelling.webp", position: "45% 50%" }, { src: "/home/about/arrival-facade.webp", position: "62% 50%" }, { src: "/home/showroom/lounge-table.webp", position: "52% 50%" }, { src: "/home/materials/gallery/grey-decking-and-stair-treads-2.webp" }]} />
       <AboutBuilding t={p.building} images={BUILDING} />
-      <AboutClosing t={p.closing} next={{ href: `/${lang}/materials`, title: t.nav.materials, image: "/home/about/samples.webp" }} />
+      <AboutClosing t={p.closing} visit={whatsappHref(t.whatsapp.message)} next={{ href: `/${lang}/materials`, title: t.nav.materials, image: "/home/about/samples.webp" }} />
     </PageShell>
   );
 }

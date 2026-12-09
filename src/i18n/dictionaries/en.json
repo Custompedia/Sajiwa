@@ -1199,74 +1199,90 @@
       "hero": {
         "kicker": "About Sajiwa",
         "title": "About",
-        "description": "A curated building-materials showroom in BSB City, Semarang, founded by three people from the building-materials industry."
+        "description": "Every great space begins with thoughtful material choices."
+      },
+      "intro": {
+        "kicker": "Sajiwa",
+        "title": "Where Materials Meet *Purpose*",
+        "lead": "Sajiwa is a place that brings together material exploration, technical expertise and collaboration to bring the design of your home to life.",
+        "text": "Founded in Semarang by three people from the building-materials industry, Sajiwa is more than a store: a brand that hopes to raise the art of building and design in Indonesia.",
+        "name": {
+          "label": "The name",
+          "parts": [
+            "SA",
+            "JIWA"
+          ],
+          "gloss": [
+            "One",
+            "heart"
+          ],
+          "meaning": "Sajiwa means one heart.",
+          "text": "Sajiwa means one heart: founders, team and clients working towards one vision for every space."
+        },
+        "letter": {
+          "label": "The curved A",
+          "text": "Simple and modern, with a quiet nod to Indonesian heritage. The curved A is a bridge: the connection we build with every client."
+        },
+        "mark": {
+          "label": "The mark",
+          "text": "Our logomark draws on the architecture of our building: clean lines and slanted planes, modern and minimal, made to stay timeless."
+        }
       },
       "background": {
-        "kicker": "Our story",
-        "title": "Background *Overview*",
-        "statement": "Three founders from the building-materials industry, one shared passion for innovation and aesthetics, and one belief: beauty, quality and precision belong together.",
+        "kicker": "Our belief",
+        "title": "Every Material Has a Role",
+        "statement": "A space is shaped not only by its design, but by every material chosen to bring it to life. Each choice carries character, function and meaning.",
         "body": [
-          "Born and rooted in Semarang, Sajiwa curates materials that are as artful as they are functional, from artisan tiles to modern aluminium, for homes and commercial projects alike.",
-          "Every project is guided in person, from the first discussion and in-depth consultation to a seamless installation."
+          "That is why we curate materials that are as artful as they are functional, from natural stone and sintered panels to timber and modern aluminium, for homes and commercial projects alike.",
+          "Beauty, quality and precision belong together: every project is guided in person, from the first discussion to a careful installation."
         ],
         "imageAlts": [
           "The Sajiwa name in bronze letters on a veined stone wall at the entrance",
           "Full-height stone slabs on display in the stone gallery"
         ]
       },
-      "name": {
-        "kicker": "Behind the name",
-        "gloss": ["One", "heart"],
-        "meaning": "Sajiwa means one heart.",
-        "title": "Behind *the* Story",
-        "text": "Sajiwa means one heart. Brought together by a passion for well-built, beautiful homes and innovative design, its founders set out to create more than a store: a brand that elevates the art of building and design in Indonesia."
-      },
-      "mark": {
-        "kicker": "Brand identity",
-        "title": "The *Mark*",
-        "logogram": {
-          "label": "Logogram",
-          "text": "Our logomark draws on the architecture of our building: clean lines and slanted planes, modern and minimal, made to stay timeless."
-        },
-        "logotype": {
-          "label": "Logotype",
-          "letter": "The curved A",
-          "text": "Simple and modern, with a quiet nod to Indonesian heritage. The curved A is a bridge: the connection we build with every client."
-        }
-      },
       "building": {
-        "kicker": "The building",
-        "title": "A Semarang *Icon*",
-        "statement": "We aspire to make Sajiwa a landmark in Semarang, known for its architectural presence and for the materials it gathers.",
-        "text": "Stone-clad volumes tilt over a garden in BSB City; inside, every room shows materials in place. The collection keeps changing, to stay at the forefront of building and design.",
-        "imageAlts": ["The Sajiwa showroom facade in BSB City, Semarang, behind its mature garden", "The lit entrance stair under dark timber beams at dusk", "The side of the building, its stone volumes above a frangipani in bloom", "Timber steps between stone-clad walls leading into the showroom", "The round glass atrium with a tree at its heart", "Stairs rising from a terrazzo floor towards the atrium", "A wall of full-height timber doors and panels, each lit from above"]
+        "kicker": "The showroom",
+        "title": "More Than a Material Showroom",
+        "statement": "Sajiwa is a place that brings together a wide choice of materials, technical expertise and the experience of exploring materials, all in one space.",
+        "text": "Stone-clad volumes tilt over a garden in BSB City; inside, every room shows materials in place, and the collection keeps changing. We aspire to make Sajiwa a landmark in Semarang.",
+        "imageAlts": [
+          "The Sajiwa showroom facade in BSB City, Semarang, behind its mature garden",
+          "The lit entrance stair under dark timber beams at dusk",
+          "The side of the building, its stone volumes above a frangipani in bloom",
+          "Timber steps between stone-clad walls leading into the showroom",
+          "The round glass atrium with a tree at its heart",
+          "Stairs rising from a terrazzo floor towards the atrium",
+          "A wall of full-height timber doors and panels, each lit from above"
+        ]
       },
       "purpose": {
-        "kicker": "What we do",
-        "title": "What we do *for you*",
+        "kicker": "From Exploration to Realisation",
+        "title": "Getting to Know Materials Up Close",
+        "intro": "Sajiwa supports every stage of choosing and applying materials. In the showroom, you can:",
         "items": [
           {
-            "word": "Engage",
-            "text": "We bring the artistry of materials and architecture close, in what we share and in the showroom itself."
+            "word": "See",
+            "text": "Look at the details: edges, joints and finishes, in real light and at full size."
           },
           {
-            "word": "Inspire",
-            "text": "References for materials, and ideas for how to use them in your own home."
+            "word": "Feel",
+            "text": "Touch the texture of every surface before it goes into your home."
           },
           {
-            "word": "Connect",
-            "text": "A meeting place for everyone who shares a love of refined building materials."
+            "word": "Learn",
+            "text": "Understand each material's character: how it wears, how it ages and how to care for it."
           },
           {
-            "word": "Elevate",
-            "text": "A refined experience: elegant and informative, and always warm and approachable."
+            "word": "Combine",
+            "text": "Find the combination of materials that fits your design vision, with our team beside you."
           }
         ]
       },
       "audience": {
         "kicker": "Who we work with",
-        "title": "Who we *work* with",
-        "intro": "From the first sketch to the finished space: the people we build with, and what we bring to each of them.",
+        "title": "Partners in *Realising* Your Design Vision",
+        "intro": "Together with architects, interior designers and construction professionals, Sajiwa supports every design vision through precise material choices, technical expertise and attention to detail.",
         "items": [
           {
             "name": "Architects",
@@ -1301,8 +1317,10 @@
         ]
       },
       "closing": {
-        "kicker": "One heart",
-        "quote": "Sajiwa means one heart: founders, team and clients working towards one vision for every space.",
+        "kicker": "Visit us",
+        "title": "Discover a *New Perspective* in Choosing Materials",
+        "text": "Discover the Sajiwa experience at BSB City, Semarang. Book your visit and our team will be ready for you.",
+        "cta": "Book a visit",
         "next": "Next chapter",
         "nextImageAlt": "Textured stone and metal samples set at an angle on lit shelves"
       }

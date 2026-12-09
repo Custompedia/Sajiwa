@@ -41,7 +41,7 @@ function Block({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="br-row mt-24 border-t border-neutral-400/30 pt-14 max-md:mt-16 max-md:pt-10">
       {/* a label, not a second display size: the brand name is the page's one large title and each card names its piece */}
-      <h2 className="kicker text-neutral-600">{title}</h2>
+      <h2 className="kicker text-terracotta">{title}</h2>
       {children}
     </section>
   );

@@ -14,7 +14,7 @@ export function EventsFollow({ kicker, heading, primary, secondary }: Props) {
   return (
     <EventsFollowMotion id="follow" className="bg-white py-24 text-ink max-md:py-16">
       <div className="wrapper flex flex-col items-center text-center">
-        <Kicker className="text-ink">{kicker}</Kicker>
+        <Kicker className="text-terracotta">{kicker}</Kicker>
         <h2 className="ef-title heading-3 mt-4 text-[clamp(1.75rem,2.6vw,2.5rem)]">
           <Mixed text={heading} />
         </h2>

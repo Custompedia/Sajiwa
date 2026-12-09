@@ -217,7 +217,7 @@ export function ProjectDetail({ breadcrumb, name, meta, photos, labels, video, l
       <ProjectBrandMotion id="Brand" className="bg-white pb-32 text-ink max-md:pb-20">
         <div className="wrapper">
           <div className="border-t border-neutral-400/30 pt-24 max-md:pt-14 lg:mx-auto lg:max-w-[76rem]">
-            <p className="ab-kicker kicker text-center text-ink">{brand.kicker}</p>
+            <p className="ab-kicker kicker text-center text-terracotta">{brand.kicker}</p>
             <ul className={`mt-12 grid gap-x-16 gap-y-16 max-md:mt-9 ${brand.items.length > 1 ? "lg:grid-cols-2" : "mx-auto max-w-[44rem] text-center"}`}>
               {brand.items.map((b) => (
                 <li key={b.name} className="pd-brand">

@@ -10,7 +10,7 @@ type Props = {
 };
 
 /**
- * The brand guide's "Background Overview" on black: a large statement that
+ * "Every material has a role" on black: a large statement that
  * inks in as it is read, the story in a narrow column under it, and two
  * photos side by side at different heights that drift apart as the chapter
  * scrolls past (they never overlap).
@@ -19,7 +19,7 @@ export function AboutStory({ t, images }: Props) {
   return (
     <AboutMotion id="Story" className="relative overflow-x-clip bg-charcoal bg-[url(/home/intro/smoke.webp)] bg-cover bg-center py-28 text-white max-lg:py-24 max-md:py-20">
       <div className="wrapper">
-        <Kicker className="text-neutral-400">{t.kicker}</Kicker>
+        <Kicker className="text-terracotta-light">{t.kicker}</Kicker>
         <h2 className="ab-title heading-1 mt-6">
           <Mixed text={t.title} />
         </h2>

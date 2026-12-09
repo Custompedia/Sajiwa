@@ -28,7 +28,7 @@ export function Values({ lang, t }: Props) {
       <div className="vl-stage relative">
         <div className="vl-kicker wrapper flex">
           <div className="w-1/12 max-lg:hidden" />
-          <p className="kicker text-neutral-400">{t.tag}</p>
+          <p className="kicker text-terracotta-light">{t.tag}</p>
         </div>
 
         <h2

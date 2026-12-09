@@ -32,7 +32,7 @@ export function AboutBuilding({ t, images }: Props) {
   return (
     <AboutBuildingMotion id="Building" className="relative bg-white text-ink">
       <div className="wrapper pt-40 pb-16 max-lg:pt-28 max-md:pt-20 max-md:pb-10">
-        <Kicker className="text-neutral-600">{t.kicker}</Kicker>
+        <Kicker className="text-terracotta">{t.kicker}</Kicker>
         <h2 className="bd-title heading-1 mt-8">
           <Mixed text={t.title} />
         </h2>

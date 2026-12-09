@@ -75,7 +75,7 @@ export function EventsPreview({ events, serverNow, labels, href, instagram }: { 
         {/* what Events & Activity is */}
         <div className="grid grid-cols-12 items-end gap-x-8 gap-y-8 max-lg:grid-cols-1">
           <div className="col-span-7 max-lg:col-span-1">
-            <p className="ev-head kicker text-neutral-400">{labels.kicker}</p>
+            <p className="ev-head kicker text-terracotta-light">{labels.kicker}</p>
             <h2 className="ev-head mt-6 font-heading text-[length:clamp(2.75rem,5vw,5.5rem)] leading-[0.98] font-light tracking-[-0.01em] text-balance">
               <Mixed text={labels.title} />
             </h2>

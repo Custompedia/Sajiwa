@@ -104,7 +104,7 @@ export function OptionsSection({ id, items, title, stat, cta, itemCta, tone = "l
         {/* list panel */}
         <div className="opt-panel flex w-[42%] flex-col justify-between px-20 pt-36 pb-16 max-xl:px-12 max-lg:w-full max-lg:pt-28 max-md:px-5">
           <div>
-            <h2 className={`opt-head kicker mb-8 max-md:mb-6 ${dark ? "text-neutral-400" : "text-neutral-600"}`}>{title}</h2>
+            <h2 className={`opt-head kicker mb-8 max-md:mb-6 ${dark ? "text-terracotta-light" : "text-terracotta"}`}>{title}</h2>
             <ul
               className="relative flex flex-col"
               onMouseLeave={() => setMarker((m) => (m ? { ...m, on: false } : m))}

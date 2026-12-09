@@ -1199,74 +1199,91 @@
       "hero": {
         "kicker": "Tentang Sajiwa",
         "title": "Tentang",
-        "description": "Showroom material bangunan terkurasi di BSB City, Semarang, didirikan oleh tiga orang dari industri material bangunan."
+        "description": "Every great space begins with thoughtful material choices."
+      },
+      "intro": {
+        "kicker": "Sajiwa",
+        "title": "Where Materials Meet *Purpose*",
+        "lead": "Sajiwa adalah ruang yang mempertemukan eksplorasi material, keahlian teknis, dan kolaborasi dalam merealisasikan desain rumah Anda.",
+        "text": "Didirikan di Semarang oleh tiga orang dari industri material bangunan, Sajiwa lebih dari sekadar toko: sebuah merek yang ingin mengangkat seni membangun dan mendesain di Indonesia.",
+        "name": {
+          "label": "Nama",
+          "parts": [
+            "SA",
+            "JIWA"
+          ],
+          "gloss": [
+            "Satu",
+            "hati"
+          ],
+          "meaning": "Sajiwa berarti satu hati.",
+          "text": "Sajiwa berarti satu hati: pendiri, tim, dan klien bekerja menuju satu visi untuk setiap ruang."
+        },
+        "letter": {
+          "label": "Huruf A yang melengkung",
+          "text": "Sederhana dan modern, dengan sentuhan halus warisan budaya Indonesia. Huruf A yang melengkung adalah jembatan: ikatan yang kami bangun dengan setiap klien."
+        },
+        "mark": {
+          "label": "Logogram",
+          "text": "Logogram kami terinspirasi dari arsitektur gedung kami: garis yang bersih dan bidang yang miring, modern, minimal, dan tak lekang waktu."
+        }
       },
       "background": {
-        "kicker": "Kisah kami",
-        "title": "Latar *Belakang*",
-        "statement": "Tiga pendiri dari industri material bangunan, satu semangat yang sama akan inovasi dan estetika, dan satu keyakinan: keindahan, kualitas, dan presisi harus berjalan bersama.",
+        "kicker": "Keyakinan kami",
+        "title": "Setiap Material Memiliki Peran",
+        "statement": "Sebuah ruang tidak hanya dibentuk oleh desain, tetapi juga oleh setiap material yang dipilih untuk mewujudkannya. Setiap pilihan membawa karakter, fungsi, dan makna.",
         "body": [
-          "Lahir dan berakar di Semarang, Sajiwa mengkurasi material yang indah sekaligus fungsional, dari ubin artisan hingga aluminium modern, untuk hunian maupun proyek komersial.",
-          "Setiap proyek kami dampingi langsung, dari diskusi pertama dan konsultasi mendalam sampai pemasangan yang rapi."
+          "Karena itu kami mengkurasi material yang indah sekaligus fungsional, dari batu alam dan panel sinter hingga kayu dan aluminium modern, untuk hunian maupun proyek komersial.",
+          "Keindahan, kualitas, dan presisi harus berjalan bersama: setiap proyek kami dampingi langsung, dari diskusi pertama sampai pemasangan yang rapi."
         ],
         "imageAlts": [
           "Huruf perunggu Sajiwa di dinding batu berurat di pintu masuk",
           "Lembaran batu setinggi ruang yang dipajang di galeri batu"
         ]
       },
-      "name": {
-        "kicker": "Di balik nama",
-        "gloss": ["Satu", "hati"],
-        "meaning": "Sajiwa berarti satu hati.",
-        "title": "Awal *Mula*",
-        "text": "Sajiwa berarti satu hati. Dipertemukan oleh kecintaan pada rumah yang indah dan dibangun dengan baik, serta pada desain yang inovatif, para pendirinya ingin menghadirkan lebih dari sekadar toko: sebuah merek yang mengangkat seni membangun dan mendesain di Indonesia."
-      },
-      "mark": {
-        "kicker": "Identitas merek",
-        "title": "Logo *Kami*",
-        "logogram": {
-          "label": "Logogram",
-          "text": "Logogram kami terinspirasi dari arsitektur gedung kami: garis yang bersih dan bidang yang miring, modern, minimal, dan tak lekang waktu."
-        },
-        "logotype": {
-          "label": "Logotype",
-          "letter": "Huruf A yang melengkung",
-          "text": "Sederhana dan modern, dengan sentuhan halus warisan budaya Indonesia. Huruf A yang melengkung adalah jembatan: ikatan yang kami bangun dengan setiap klien."
-        }
-      },
       "building": {
-        "kicker": "Gedung kami",
-        "title": "Ikon *Semarang*",
-        "statement": "Kami ingin Sajiwa menjadi landmark di Semarang, dikenal lewat kehadiran arsitekturnya dan material yang dihadirkannya.",
-        "text": "Volume berlapis batu menjorok di atas taman di BSB City; di dalamnya, setiap ruang memperlihatkan material di tempatnya. Koleksinya terus berganti, agar selalu terdepan di dunia bangunan dan desain.",
-        "imageAlts": ["Fasad showroom Sajiwa di BSB City, Semarang, di balik tamannya yang rimbun", "Tangga masuk berlampu di bawah balok kayu gelap saat senja", "Sisi gedung, volume batunya di atas pohon kamboja yang berbunga", "Anak tangga kayu di antara dinding berlapis batu menuju showroom", "Atrium kaca bundar dengan pohon di tengahnya", "Tangga dari lantai terrazzo menuju atrium", "Dinding pintu dan panel kayu setinggi plafon, masing-masing disorot dari atas"]
+        "kicker": "Showroom kami",
+        "title": "Lebih dari Sekadar Showroom Material",
+        "statement": "Sajiwa adalah ruang yang mempertemukan berbagai pilihan material, keahlian teknis, dan pengalaman eksplorasi material dalam satu ruang.",
+        "text": "Volume berlapis batu menjorok di atas taman di BSB City; di dalamnya, setiap ruang memperlihatkan material di tempatnya, dan koleksinya terus berganti. Kami ingin Sajiwa menjadi landmark di Semarang.",
+        "imageAlts": [
+          "Fasad showroom Sajiwa di BSB City, Semarang, di balik tamannya yang rimbun",
+          "Tangga masuk berlampu di bawah balok kayu gelap saat senja",
+          "Sisi gedung, volume batunya di atas pohon kamboja yang berbunga",
+          "Anak tangga kayu di antara dinding berlapis batu menuju showroom",
+          "Atrium kaca bundar dengan pohon di tengahnya",
+          "Tangga dari lantai terrazzo menuju atrium",
+          "Dinding pintu dan panel kayu setinggi plafon, masing-masing disorot dari atas"
+        ]
       },
       "purpose": {
-        "kicker": "Yang kami lakukan",
-        "title": "Untuk *Anda*",
+        "kicker": "Dari Eksplorasi hingga Realisasi",
+        "title": "Mengenal Material Lebih Dekat",
+        "intro": "Sajiwa mendukung setiap tahapan pemilihan dan pengaplikasian material. Di showroom, Anda bisa:",
         "items": [
           {
-            "word": "Mengajak",
-            "text": "Kami mendekatkan keindahan material dan arsitektur, lewat apa yang kami bagikan dan lewat showroom itu sendiri."
+            "word": "Melihat",
+            "text": "Melihat detail: tepi, sambungan, dan finishing, dalam cahaya nyata dan ukuran sebenarnya."
           },
           {
-            "word": "Menginspirasi",
-            "text": "Referensi material, sekaligus ide untuk menerapkannya di rumah Anda sendiri."
+            "word": "Merasakan",
+            "text": "Merasakan tekstur setiap permukaan sebelum dipasang di rumah Anda."
           },
           {
-            "word": "Menghubungkan",
-            "text": "Tempat bertemu bagi siapa saja yang mencintai material bangunan yang berkelas."
+            "word": "Memahami",
+            "text": "Memahami karakter setiap material: ketahanannya, perubahannya seiring waktu, dan cara merawatnya."
           },
           {
-            "word": "Menyempurnakan",
-            "text": "Pengalaman yang elegan dan informatif, tetapi tetap hangat dan mudah didekati."
+            "word": "Memadukan",
+            "text": "Menemukan kombinasi material yang selaras dengan visi desain Anda, didampingi tim kami."
           }
         ]
       },
       "audience": {
         "kicker": "Dengan siapa kami bekerja",
-        "title": "Rekan *Kerja* Kami",
-        "intro": "Dari sketsa pertama sampai ruang yang selesai: orang-orang yang membangun bersama kami, dan apa yang kami berikan untuk masing-masing.",        "items": [
+        "title": "Partner dalam *Mewujudkan* Visi Desain Anda",
+        "intro": "Bersama arsitek, desainer interior, dan profesional konstruksi, Sajiwa mendukung setiap visi desain melalui ketepatan pemilihan material, keahlian teknis, dan perhatian terhadap detail.",
+        "items": [
           {
             "name": "Arsitek",
             "text": "Material yang bisa dispesifikasikan dengan yakin, dengan pendampingan teknis dan gambar kerja bila desain membutuhkannya.",
@@ -1300,8 +1317,10 @@
         ]
       },
       "closing": {
-        "kicker": "Satu hati",
-        "quote": "Sajiwa berarti satu hati: pendiri, tim, dan klien bekerja menuju satu visi untuk setiap ruang.",
+        "kicker": "Kunjungi kami",
+        "title": "Temukan *Perspektif Baru* dalam Memilih Material",
+        "text": "Rasakan pengalaman Sajiwa langsung di BSB City, Semarang. Jadwalkan kunjungan Anda, tim kami siap menyambut.",
+        "cta": "Jadwalkan kunjungan",
         "next": "Bab berikutnya",
         "nextImageAlt": "Sampel batu dan logam bertekstur yang dipajang miring di rak berlampu"
       }

@@ -222,7 +222,7 @@ export function LocationMap({ id = "Location", children, kicker, heading, descri
       <div className="wrapper relative z-10 min-[1121px]:pointer-events-none">
         <div className="min-[1121px]:pointer-events-auto min-[1121px]:max-w-[34vw]">
           {children}
-          {kicker && <p className="kicker text-ink">{kicker}</p>}
+          {kicker && <p className="kicker text-terracotta">{kicker}</p>}
           {heading && <h2 className="heading-2 mt-6 text-balance text-charcoal max-md:mt-4">{heading}</h2>}
           {description && (
             <p className="paragraph mt-6 max-w-[28rem] leading-[1.7] text-pretty text-ink/65 max-[1120px]:max-w-[34rem] max-md:mt-4">
