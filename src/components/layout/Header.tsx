@@ -82,6 +82,7 @@ export function Header({ lang, nav }: Props) {
     ["materials", `/${lang}/materials`],
     ["projects", `/${lang}/projects`],
     ["events", `/${lang}/events`],
+    ["careers", `/${lang}/careers`],
   ] as const;
 
   return (

@@ -9,6 +9,7 @@
     "materials": "Brands & Materials",
     "projects": "Projects",
     "events": "Events & Activity",
+    "careers": "Careers",
     "menu": "Menu",
     "close": "Close",
     "homeLabel": "Sajiwa home"
@@ -1493,6 +1494,238 @@
         },
         "location": "Location",
         "agenda": "Agenda"
+      }
+    },
+    "careers": {
+      "meta": {
+        "title": "Careers - SAJIWA",
+        "description": "Join the SAJIWA team, a curated building-materials showroom in BSB City, Semarang: open roles, how we work, and how we hire."
+      },
+      "hero": {
+        "kicker": "Careers at Sajiwa",
+        "title": "Careers",
+        "description": "Grow with a space where materials, expertise, and collaboration meet.",
+        "cta": "See open roles"
+      },
+      "intro": {
+        "kicker": "Working at Sajiwa",
+        "title": "One Heart, *One* Team",
+        "lead": "Sajiwa means one heart. Inside the team, that is simple: everyone knows the materials, is honest with clients, and works toward the same result.",
+        "text": "We are a materials showroom in BSB City, Semarang, serving architects, designers, and homeowners. Our work starts with one question: which material is right for this space?",
+        "notes": [
+          {
+            "title": "Know the material",
+            "text": "We touch, test, and study every material on display, so the advice we give holds up."
+          },
+          {
+            "title": "Guide honestly",
+            "text": "Architects, designers, and homeowners arrive with different questions. Our job is the right answer for their project."
+          },
+          {
+            "title": "Learn from every project",
+            "text": "Every finished project, every event, and every visit adds to what we know."
+          }
+        ]
+      },
+      "values": {
+        "kicker": "Our values",
+        "title": "Values We *Live* By",
+        "lead": "Sajiwa's five brand values, and what they look like in everyday work.",
+        "practice": [
+          "Details are checked before a client sees them, from the showroom layout to the quotation.",
+          "Trying new materials and new ways of working is part of the job.",
+          "We say it as it is, including when the answer is \"this material is not the right fit\".",
+          "Sales, design, and operations sit at one table for one project.",
+          "We look after the building and every visit as if they were our own work."
+        ]
+      },
+      "benefits": {
+        "kicker": "What you get",
+        "title": "Room to *Grow*",
+        "lead": "Working at Sajiwa means learning about materials every day, from the people who make them and the projects that use them.",
+        "imageAlt": "The lounge inside the SAJIWA showroom, behind a glass wall",
+        "note": "This list is an example and will be adjusted.",
+        "items": [
+          {
+            "title": "Learn from the brands",
+            "text": "Product training from our brand partners: Astral, Primestone, Smartwood, SKAYU, and Daalderop."
+          },
+          {
+            "title": "An office in the showroom",
+            "text": "You work in the BSB City showroom, among the materials you present."
+          },
+          {
+            "title": "Part of the events",
+            "text": "Help prepare talks, architecture tours, and workshops with Semarang's design community."
+          },
+          {
+            "title": "A clear path",
+            "text": "Regular reviews and a career path discussed from the start."
+          },
+          {
+            "title": "The essentials",
+            "text": "BPJS health and employment insurance, and annual leave."
+          },
+          {
+            "title": "A close team",
+            "text": "Your ideas reach the founders directly."
+          }
+        ]
+      },
+      "process": {
+        "kicker": "How we hire",
+        "title": "After You *Apply*",
+        "lead": "Five steps, from your application to your first day.",
+        "steps": [
+          {
+            "title": "Apply",
+            "text": "Your CV, and a portfolio if you have one, through the button on the role you choose."
+          },
+          {
+            "title": "Screening",
+            "text": "We read every application and contact suitable candidates within about two weeks."
+          },
+          {
+            "title": "Interview and showroom tour",
+            "text": "A conversation about your experience and plans, while you see the workplace for yourself."
+          },
+          {
+            "title": "Short task",
+            "text": "For some roles, such as a client role-play or a case study."
+          },
+          {
+            "title": "Offer",
+            "text": "If it fits both ways, we begin."
+          }
+        ]
+      },
+      "openings": {
+        "kicker": "Open roles",
+        "title": "Join the *Team*",
+        "lead": "Every role works from our showroom in BSB City, Semarang.",
+        "count": "{n} roles",
+        "example": "Example",
+        "posted": "Posted {date}",
+        "responsibilities": "What you will do",
+        "requirements": "What we look for",
+        "apply": "Apply for this role",
+        "departments": {
+          "sales": "Sales",
+          "project": "Projects",
+          "partnership": "Partnerships",
+          "operations": "Operations",
+          "design": "Design"
+        },
+        "types": {
+          "fullTime": "Full-time",
+          "partTime": "Part-time",
+          "internship": "Internship"
+        },
+        "arrangements": {
+          "onsite": "On-site",
+          "field": "Showroom & field",
+          "hybrid": "Hybrid"
+        },
+        "channels": {
+          "whatsapp": "Apply via WhatsApp",
+          "email": "Send an email",
+          "form": "Fill in the form",
+          "formSoon": "Form coming soon"
+        },
+        "message": "Hello Sajiwa, I would like to apply for the {role} role. A short introduction:",
+        "subject": "Application: {role}",
+        "empty": {
+          "title": "No open roles right now",
+          "text": "Introduce yourself through the open application below. We keep it for the next opening."
+        },
+        "open": {
+          "title": "Don't see the right role?",
+          "text": "Tell us who you are and what you would like to do at Sajiwa. We keep open applications for the next opening.",
+          "message": "Hello Sajiwa, I would like to send an open application. A short introduction:",
+          "subject": "Open application"
+        }
+      },
+      "roles": {
+        "material-consultant": {
+          "title": "Material Consultant",
+          "summary": "Guide architects, designers, and homeowners to the right materials, from their first visit to the quotation.",
+          "responsibilities": [
+            "Welcome showroom visitors and understand what their project needs",
+            "Explain the character, care, and price of materials from our five brands",
+            "Prepare quotations and follow them up until the project starts",
+            "Keep in touch with architects and contractors"
+          ],
+          "requirements": [
+            "1–2 years in building-materials, interior, or property sales",
+            "Enjoy learning the technical details of a product",
+            "Clear spoken and written communication",
+            "Based in Semarang or ready to move"
+          ]
+        },
+        "project-coordinator": {
+          "title": "Project Coordinator",
+          "summary": "Keep client projects on schedule, from the material order to installation.",
+          "responsibilities": [
+            "Coordinate orders, deliveries, and installation schedules",
+            "Be the link between clients, contractors, and brand partners",
+            "Check materials on site against the order",
+            "Document finished projects"
+          ],
+          "requirements": [
+            "2 years as a construction or interior project coordinator",
+            "A background in civil engineering, architecture, or similar is a plus",
+            "Careful and used to working to a schedule",
+            "A motorcycle licence (SIM C) and ready to visit sites"
+          ]
+        },
+        "architect-relations": {
+          "title": "Architect & Designer Relations",
+          "summary": "Build relationships with architecture and interior design studios in and around Semarang, so Sajiwa is the first place they look for materials.",
+          "responsibilities": [
+            "Visit architecture and design studios to present materials and e-catalogues",
+            "Arrange studio visits and material introductions at the showroom",
+            "Invite architects and designers to Sajiwa's talks, tours, and workshops",
+            "Record what their projects need and pass it on to the sales team"
+          ],
+          "requirements": [
+            "2 years in business development, B2B sales, or material specification",
+            "At home in architecture and interiors; a degree in the field is a plus",
+            "Comfortable presenting products to professionals",
+            "Own transport and a driving licence, ready to visit studios"
+          ]
+        },
+        "showroom-admin": {
+          "title": "Showroom & Admin Staff",
+          "summary": "Keep the showroom in order and the administration running smoothly.",
+          "responsibilities": [
+            "Look after the displays and material samples",
+            "Manage visit schedules and sample requests",
+            "Track sample and e-catalogue stock",
+            "Support quotation and order administration"
+          ],
+          "requirements": [
+            "High school or vocational diploma; a D3 is a plus",
+            "Tidy, careful, and friendly with visitors",
+            "Comfortable with Microsoft Office or Google Workspace",
+            "Willing to work weekends on rotation"
+          ]
+        },
+        "architecture-interior-intern": {
+          "title": "Architecture & Interior Design Intern",
+          "summary": "Three to six months learning materials first-hand, in the showroom and on projects.",
+          "responsibilities": [
+            "Help put together moodboards and material recommendations",
+            "Record specifications and swatches from e-catalogues",
+            "Join visits to projects in progress",
+            "Help prepare Events & Activity"
+          ],
+          "requirements": [
+            "Final-year student or recent graduate in architecture or interior design",
+            "Comfortable with SketchUp or similar design software",
+            "Keen to learn about materials in depth",
+            "Available for at least three months"
+          ]
+        }
       }
     }
   }

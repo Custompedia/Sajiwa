@@ -9,7 +9,7 @@ type Props = {
   kicker?: string;
   title: string;
   description?: string;
-  cta?: { href: string; label: string; external?: boolean };
+  cta?: { href: string; label: string; external?: boolean; arrow?: "right" | "down" };
   /** Opacity of the flat charcoal shade over the photo (raise for bright photos). */
   shade?: number;
 };
@@ -44,7 +44,7 @@ export function PageHero({ image, position, kicker, title, description, cta, sha
             {description && <p className="ph-fade paragraph max-w-xl text-white/85">{description}</p>}
             {cta && (
               <div className="ph-fade shrink-0">
-                <PillButton href={cta.href} tone="light" external={cta.external}>
+                <PillButton href={cta.href} tone="light" external={cta.external} arrow={cta.arrow}>
                   {cta.label}
                 </PillButton>
               </div>

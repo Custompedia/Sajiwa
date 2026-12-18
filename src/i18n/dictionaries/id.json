@@ -9,6 +9,7 @@
     "materials": "Brand & Material",
     "projects": "Proyek",
     "events": "Events & Activity",
+    "careers": "Karier",
     "menu": "Menu",
     "close": "Tutup",
     "homeLabel": "Beranda Sajiwa"
@@ -1493,6 +1494,238 @@
         },
         "location": "Lokasi",
         "agenda": "Agenda"
+      }
+    },
+    "careers": {
+      "meta": {
+        "title": "Karier - SAJIWA",
+        "description": "Bergabung dengan tim SAJIWA, showroom material pilihan di BSB City, Semarang: posisi terbuka, cara kami bekerja, dan proses rekrutmen."
+      },
+      "hero": {
+        "kicker": "Karier di Sajiwa",
+        "title": "Karier",
+        "description": "Tumbuh bersama ruang yang mempertemukan material, keahlian, dan kolaborasi.",
+        "cta": "Lihat posisi terbuka"
+      },
+      "intro": {
+        "kicker": "Bekerja di Sajiwa",
+        "title": "Satu Hati, *Satu* Tim",
+        "lead": "Sajiwa berarti satu hati. Di dalam tim, artinya sederhana: setiap orang paham materialnya, jujur kepada klien, dan bekerja menuju hasil yang sama.",
+        "text": "Kami showroom material di BSB City, Semarang, yang melayani arsitek, desainer, dan pemilik rumah. Pekerjaan kami dimulai dari satu pertanyaan: material apa yang tepat untuk ruang ini?",
+        "notes": [
+          {
+            "title": "Kenali materialnya",
+            "text": "Kami menyentuh, mencoba, dan mempelajari setiap material yang dipajang, supaya saran kami bisa dipertanggungjawabkan."
+          },
+          {
+            "title": "Dampingi dengan jujur",
+            "text": "Arsitek, desainer, dan pemilik rumah datang dengan pertanyaan berbeda. Tugas kami memberi jawaban yang tepat untuk proyek mereka."
+          },
+          {
+            "title": "Belajar dari setiap proyek",
+            "text": "Setiap proyek yang selesai, setiap acara, dan setiap kunjungan menambah apa yang kami tahu."
+          }
+        ]
+      },
+      "values": {
+        "kicker": "Nilai kami",
+        "title": "Nilai yang Kami *Jalani*",
+        "lead": "Lima nilai brand Sajiwa, dan wujudnya dalam pekerjaan sehari-hari.",
+        "practice": [
+          "Detail diperiksa sebelum klien melihatnya, dari susunan showroom sampai penawaran harga.",
+          "Mencoba material dan cara kerja baru termasuk bagian dari pekerjaan.",
+          "Kami bilang apa adanya, termasuk saat jawabannya \"material ini kurang cocok\".",
+          "Sales, desain, dan operasional duduk di satu meja untuk satu proyek.",
+          "Gedung dan pengalaman berkunjung kami rawat seperti karya sendiri."
+        ]
+      },
+      "benefits": {
+        "kicker": "Yang Anda dapatkan",
+        "title": "Ruang untuk *Tumbuh*",
+        "lead": "Bekerja di Sajiwa berarti belajar material setiap hari, dari orang yang membuatnya dan dari proyek yang memakainya.",
+        "imageAlt": "Ruang lounge di dalam showroom SAJIWA, dibatasi dinding kaca",
+        "note": "Daftar ini masih contoh dan akan disesuaikan.",
+        "items": [
+          {
+            "title": "Belajar langsung dari brand",
+            "text": "Pelatihan produk dari brand partner kami: Astral, Primestone, Smartwood, SKAYU, dan Daalderop."
+          },
+          {
+            "title": "Kantor di showroom",
+            "text": "Anda bekerja di showroom BSB City, di tengah material yang Anda tawarkan."
+          },
+          {
+            "title": "Bagian dari program acara",
+            "text": "Ikut menyiapkan talks, tur arsitektur, dan workshop bersama komunitas desain Semarang."
+          },
+          {
+            "title": "Jenjang yang jelas",
+            "text": "Evaluasi berkala dan jalur karier yang dibicarakan sejak awal."
+          },
+          {
+            "title": "Jaminan dasar",
+            "text": "BPJS Kesehatan, BPJS Ketenagakerjaan, dan cuti tahunan."
+          },
+          {
+            "title": "Tim yang dekat",
+            "text": "Ide Anda didengar langsung oleh para pendiri."
+          }
+        ]
+      },
+      "process": {
+        "kicker": "Proses rekrutmen",
+        "title": "Setelah Anda *Melamar*",
+        "lead": "Lima langkah, dari lamaran sampai hari pertama.",
+        "steps": [
+          {
+            "title": "Kirim lamaran",
+            "text": "CV, dan portofolio kalau ada, lewat tombol di posisi yang Anda pilih."
+          },
+          {
+            "title": "Seleksi berkas",
+            "text": "Kami membaca setiap lamaran dan menghubungi kandidat yang sesuai dalam ±2 minggu."
+          },
+          {
+            "title": "Wawancara dan tur showroom",
+            "text": "Ngobrol soal pengalaman dan rencana Anda, sambil melihat langsung tempat kerjanya."
+          },
+          {
+            "title": "Tugas singkat",
+            "text": "Untuk posisi tertentu, misalnya simulasi melayani klien atau studi kasus."
+          },
+          {
+            "title": "Penawaran",
+            "text": "Kalau cocok di kedua sisi, kita mulai."
+          }
+        ]
+      },
+      "openings": {
+        "kicker": "Posisi terbuka",
+        "title": "Bergabung dengan *Tim*",
+        "lead": "Semua posisi bekerja dari showroom kami di BSB City, Semarang.",
+        "count": "{n} posisi",
+        "example": "Contoh",
+        "posted": "Dibuka {date}",
+        "responsibilities": "Yang akan Anda kerjakan",
+        "requirements": "Yang kami cari",
+        "apply": "Lamar posisi ini",
+        "departments": {
+          "sales": "Sales",
+          "project": "Proyek",
+          "partnership": "Kemitraan",
+          "operations": "Operasional",
+          "design": "Desain"
+        },
+        "types": {
+          "fullTime": "Penuh waktu",
+          "partTime": "Paruh waktu",
+          "internship": "Magang"
+        },
+        "arrangements": {
+          "onsite": "Di showroom",
+          "field": "Showroom & lapangan",
+          "hybrid": "Hybrid"
+        },
+        "channels": {
+          "whatsapp": "Lamar via WhatsApp",
+          "email": "Kirim email",
+          "form": "Isi formulir",
+          "formSoon": "Formulir segera tersedia"
+        },
+        "message": "Halo Sajiwa, saya ingin melamar posisi {role}. Berikut perkenalan singkat saya:",
+        "subject": "Lamaran: {role}",
+        "empty": {
+          "title": "Belum ada posisi yang dibuka",
+          "text": "Kirim perkenalan Anda lewat lamaran terbuka di bawah. Kami simpan untuk kesempatan berikutnya."
+        },
+        "open": {
+          "title": "Tidak menemukan posisi yang cocok?",
+          "text": "Ceritakan siapa Anda dan apa yang ingin Anda kerjakan di Sajiwa. Lamaran terbuka kami simpan untuk kesempatan berikutnya.",
+          "message": "Halo Sajiwa, saya ingin mengirim lamaran terbuka. Berikut perkenalan singkat saya:",
+          "subject": "Lamaran terbuka"
+        }
+      },
+      "roles": {
+        "material-consultant": {
+          "title": "Material Consultant",
+          "summary": "Mendampingi arsitek, desainer, dan pemilik rumah memilih material yang tepat, dari kunjungan pertama sampai penawaran.",
+          "responsibilities": [
+            "Menyambut tamu showroom dan memahami kebutuhan proyek mereka",
+            "Menjelaskan karakter, perawatan, dan harga material dari lima brand kami",
+            "Menyusun penawaran dan menindaklanjutinya sampai proyek berjalan",
+            "Menjaga hubungan dengan arsitek dan kontraktor"
+          ],
+          "requirements": [
+            "Pengalaman 1–2 tahun di penjualan material bangunan, interior, atau properti",
+            "Senang mempelajari detail teknis produk",
+            "Komunikasi lisan dan tulisan yang rapi",
+            "Berdomisili di Semarang atau siap pindah"
+          ]
+        },
+        "project-coordinator": {
+          "title": "Project Coordinator",
+          "summary": "Menjaga proyek klien berjalan sesuai jadwal, dari pesanan material sampai barang terpasang.",
+          "responsibilities": [
+            "Mengoordinasikan pesanan, pengiriman, dan jadwal pemasangan",
+            "Menjadi penghubung antara klien, kontraktor, dan brand partner",
+            "Memeriksa kesesuaian material di lokasi proyek",
+            "Mendokumentasikan proyek yang sudah selesai"
+          ],
+          "requirements": [
+            "Pengalaman 2 tahun sebagai koordinator proyek konstruksi atau interior",
+            "Latar belakang teknik sipil, arsitektur, atau sejenisnya menjadi nilai tambah",
+            "Teliti dan terbiasa bekerja dengan jadwal",
+            "Memiliki SIM C dan siap datang ke lokasi proyek"
+          ]
+        },
+        "architect-relations": {
+          "title": "Architect & Designer Relations",
+          "summary": "Membangun hubungan dengan studio arsitek dan desainer interior di Semarang dan sekitarnya, supaya Sajiwa menjadi tempat pertama mereka mencari material.",
+          "responsibilities": [
+            "Mengunjungi studio arsitek dan desainer untuk mempresentasikan material dan e-katalog",
+            "Mengatur kunjungan studio dan sesi pengenalan material di showroom",
+            "Mengundang arsitek dan desainer ke talks, tur, dan workshop Sajiwa",
+            "Mencatat kebutuhan proyek mereka dan meneruskannya ke tim sales"
+          ],
+          "requirements": [
+            "Pengalaman 2 tahun di business development, sales B2B, atau specifier material",
+            "Paham dunia arsitektur dan interior; latar belakang pendidikan di bidang itu menjadi nilai tambah",
+            "Nyaman mempresentasikan produk di depan profesional",
+            "Memiliki kendaraan dan SIM, siap mengunjungi studio"
+          ]
+        },
+        "showroom-admin": {
+          "title": "Showroom & Admin Staff",
+          "summary": "Menjaga showroom tetap rapi dan administrasinya berjalan lancar.",
+          "responsibilities": [
+            "Merawat display dan sampel material",
+            "Mengatur jadwal kunjungan dan permintaan sampel",
+            "Mencatat stok sampel dan e-katalog",
+            "Membantu administrasi penawaran dan pesanan"
+          ],
+          "requirements": [
+            "Pendidikan minimal SMA/SMK; D3 menjadi nilai tambah",
+            "Rapi, teliti, dan ramah kepada tamu",
+            "Menguasai Microsoft Office atau Google Workspace",
+            "Bersedia bekerja di akhir pekan secara bergiliran"
+          ]
+        },
+        "architecture-interior-intern": {
+          "title": "Magang Arsitektur & Desain Interior",
+          "summary": "Tiga sampai enam bulan belajar material langsung di showroom dan di proyek.",
+          "responsibilities": [
+            "Membantu menyusun moodboard dan rekomendasi material",
+            "Mendata spesifikasi dan swatch dari e-katalog",
+            "Ikut kunjungan ke proyek yang sedang berjalan",
+            "Membantu persiapan Events & Activity"
+          ],
+          "requirements": [
+            "Mahasiswa tingkat akhir atau lulusan baru arsitektur atau desain interior",
+            "Menguasai SketchUp atau software desain sejenis",
+            "Ingin mempelajari material lebih dalam",
+            "Bisa magang minimal tiga bulan"
+          ]
+        }
       }
     }
   }

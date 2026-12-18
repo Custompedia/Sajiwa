@@ -23,7 +23,7 @@ export const SITE_ICONS: Metadata["icons"] = {
 export const OG_IMAGE = { url: "/og.jpg", width: 1200, height: 630, alt: "SAJIWA showroom, BSB City Semarang" };
 
 /** Inner pages, as path segments after the locale ("" is the home page). */
-export const PAGES = ["", "about", "materials", "projects", "events"] as const;
+export const PAGES = ["", "about", "materials", "projects", "events", "careers"] as const;
 
 const OG_LOCALE: Record<Locale, string> = { en: "en_US", id: "id_ID" };
 
