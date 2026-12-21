@@ -1504,39 +1504,134 @@
       "hero": {
         "kicker": "Careers at Sajiwa",
         "title": "Careers",
-        "description": "Grow with a space where materials, expertise, and collaboration meet.",
+        "description": "Join a team that keeps learning, has the courage to test new ideas, and follows through on its commitments.",
         "cta": "See open roles"
       },
       "intro": {
-        "kicker": "Working at Sajiwa",
-        "title": "One Heart, *One* Team",
-        "lead": "Sajiwa means one heart. Inside the team, that is simple: everyone knows the materials, is honest with clients, and works toward the same result.",
-        "text": "We are a materials showroom in BSB City, Semarang, serving architects, designers, and homeowners. Our work starts with one question: which material is right for this space?",
-        "notes": [
+        "kicker": "Vision & mission",
+        "title": "A Place to *Experience*, Collaborate, and Bring Ideas to Life",
+        "lead": "To be a space to explore, collaborate, and bring architectural ideas to life.",
+        "text": "Sajiwa means one heart. Inside the team, that is simple: everyone knows the materials, is honest with clients, and works toward the same result.",
+        "missionLabel": "Mission",
+        "missions": [
           {
-            "title": "Know the material",
-            "text": "We touch, test, and study every material on display, so the advice we give holds up."
+            "title": "Offer a curated collection of materials",
+            "text": "We carefully select and test materials before offering them, with design, function, and quality in mind."
           },
           {
-            "title": "Guide honestly",
-            "text": "Architects, designers, and homeowners arrive with different questions. Our job is the right answer for their project."
+            "title": "Broaden design perspectives through hands-on experiences",
+            "text": "We create a space where visitors can touch, compare, and experience materials firsthand to understand what each option offers."
           },
           {
-            "title": "Learn from every project",
-            "text": "Every finished project, every event, and every visit adds to what we know."
+            "title": "Help clients make confident choices",
+            "text": "We offer honest recommendations that align with each client's design vision and support them from consultation through installation and after-sales service."
+          },
+          {
+            "title": "Create a space for architects and designers to collaborate",
+            "text": "We bring ideas and expertise together to turn design concepts into choices that work for each project."
+          },
+          {
+            "title": "Build a team that keeps sharpening its skills and brings energy to everything it does",
+            "text": "We keep learning, have the courage to test new ideas, and follow through on our commitments."
           }
-        ]
+        ],
+        "teamLabel": "The fifth mission, about the team",
+        "teamNote": "This is where you come in."
       },
       "values": {
-        "kicker": "Our values",
-        "title": "Values We *Live* By",
-        "lead": "Sajiwa's five brand values, and what they look like in everyday work.",
-        "practice": [
-          "Details are checked before a client sees them, from the showroom layout to the quotation.",
-          "Trying new materials and new ways of working is part of the job.",
-          "We say it as it is, including when the answer is \"this material is not the right fit\".",
-          "Sales, design, and operations sit at one table for one project.",
-          "We look after the building and every visit as if they were our own work."
+        "kicker": "Core values",
+        "title": "Five Values, One Word: *IDEAS*",
+        "lead": "The first letters of our five values spell IDEAS, in English and in Indonesian. Here is what they look like in everyday work, and the competencies behind them.",
+        "behaviour": "In everyday work",
+        "competencies": "Competencies",
+        "items": [
+          {
+            "letter": "I",
+            "title": "Imagine Boldly, Do It Right",
+            "alt": "Ide Besar, Wujudkan dengan Benar",
+            "behaviours": [
+              "Propose new ideas when you see an opportunity or when the old way no longer fits.",
+              "Make decisions and weigh their impact, testing ideas on a small scale before applying them more widely."
+            ],
+            "competencies": [
+              {
+                "name": "Creative Thinking",
+                "text": "Seeing new possibilities and developing alternatives."
+              },
+              {
+                "name": "Problem Solving",
+                "text": "Weighing benefits, risks, and impact when choosing the next step."
+              }
+            ]
+          },
+          {
+            "letter": "D",
+            "title": "Deliver with Pride",
+            "alt": "Dedikasi untuk Hasil yang Membanggakan",
+            "behaviours": [
+              "Give consistent care and effort at every stage of the work, including when it hits obstacles or needs redoing.",
+              "Complete your commitments with pride."
+            ],
+            "competencies": [
+              {
+                "name": "Optimistic",
+                "text": "Believing every target and challenge can be met, and taking real steps to meet it."
+              },
+              {
+                "name": "Accountability",
+                "text": "Owning your commitments and following them through to the end."
+              }
+            ]
+          },
+          {
+            "letter": "E",
+            "title": "Elevate the Standard",
+            "alt": "Eksplorasi untuk Standar Lebih Tinggi",
+            "behaviours": [
+              "Actively look for feedback, references, or new ways of working to raise the quality of the work.",
+              "Have the courage to hold the work to a high standard."
+            ],
+            "competencies": [
+              {
+                "name": "Learning Agility",
+                "text": "Always learning, from new things as well as from experience and feedback."
+              }
+            ]
+          },
+          {
+            "letter": "A",
+            "title": "Advise with Care",
+            "alt": "Ada dalam Melayani",
+            "behaviours": [
+              "Ask and listen to understand each customer's priorities and needs.",
+              "Explain the strengths and limits of every option clearly and precisely, then advise what fits the need."
+            ],
+            "competencies": [
+              {
+                "name": "Empathic Listening",
+                "text": "Listening to understand the customer's needs and point of view."
+              },
+              {
+                "name": "Consultative Communication",
+                "text": "Helping customers make a choice and understand the reasons behind a recommendation."
+              }
+            ]
+          },
+          {
+            "letter": "S",
+            "title": "Speak Openly and Respectfully",
+            "alt": "Saling Terbuka dan Menghargai",
+            "behaviours": [
+              "Share opinions and feedback openly, backed by data you can stand behind.",
+              "Respect every difference of opinion and respond to it well."
+            ],
+            "competencies": [
+              {
+                "name": "Assertive Communication",
+                "text": "Sharing views and disagreements openly while respecting the other person."
+              }
+            ]
+          }
         ]
       },
       "benefits": {
@@ -1587,7 +1682,7 @@
           },
           {
             "title": "Interview and showroom tour",
-            "text": "A conversation about your experience and plans, while you see the workplace for yourself."
+            "text": "We want to know your experience and how you work, with IDEAS as our guide, while you see the workplace for yourself."
           },
           {
             "title": "Short task",
@@ -1643,7 +1738,8 @@
           "text": "Tell us who you are and what you would like to do at Sajiwa. We keep open applications for the next opening.",
           "message": "Hello Sajiwa, I would like to send an open application. A short introduction:",
           "subject": "Open application"
-        }
+        },
+        "competencies": "Key competencies"
       },
       "roles": {
         "material-consultant": {

@@ -16,6 +16,8 @@ export type OpeningRow = {
   requirements: string[];
   /** Department · type · arrangement · location, already in the page's language. */
   meta: string[];
+  /** Core competencies (English names, as in the core values document). */
+  competencies: string[];
   posted: string;
   example: boolean;
   apply: ApplyLink[];
@@ -81,7 +83,15 @@ export function CareersOpenings({ t, roles, open }: Props) {
                 <div className="grid grid-cols-12 gap-x-10 gap-y-10 pb-14 max-lg:grid-cols-1 max-md:pb-10">
                   <div className="col-span-6 max-lg:col-span-1">
                     <p className="heading-3 max-w-[28ch] font-light max-md:text-[1.375rem]">{role.summary}</p>
-                    <p className="small mt-6 text-neutral-600">{role.posted}</p>
+                    <p className="mt-8 text-[0.875rem] leading-[1.4] font-semibold">{t.competencies}</p>
+                    <ul className="mt-3 flex flex-wrap gap-2">
+                      {role.competencies.map((c) => (
+                        <li key={c} className="rounded-full border border-ink/20 px-3 py-1 text-[0.8125rem] leading-snug text-ink/80">
+                          {c}
+                        </li>
+                      ))}
+                    </ul>
+                    <p className="small mt-8 text-neutral-600">{role.posted}</p>
                   </div>
                   <div className="col-span-6 grid grid-cols-2 gap-x-10 gap-y-8 max-lg:col-span-1 max-md:grid-cols-1">
                     <List title={t.responsibilities} items={role.responsibilities} />

@@ -15,12 +15,29 @@ export type JobType = "fullTime" | "partTime" | "internship";
 /** "field": the showroom and visits to studios and sites. */
 export type Arrangement = "onsite" | "field" | "hybrid";
 
+/**
+ * The core competencies from SAJIWA's core values (Ikigai Consulting, "Core
+ * Competency"), grouped by value. The names stay in English in both languages,
+ * as in the document; their meaning is in `pages.careers.values.items`.
+ */
+export type Competency =
+  | "Creative Thinking"
+  | "Problem Solving"
+  | "Optimistic"
+  | "Accountability"
+  | "Learning Agility"
+  | "Empathic Listening"
+  | "Consultative Communication"
+  | "Assertive Communication";
+
 export type Role = {
   /** Anchor of the role on the page, #posisi-<slug>. Do not change once shared. */
   slug: string;
   department: Department;
   type: JobType;
   arrangement: Arrangement;
+  /** The competencies the role leans on most, shown under its summary. */
+  competencies: Competency[];
   /** ISO date the role was posted, newest first on the page. */
   posted: string;
   /** Placeholder for the client pitch, not a real opening. */
@@ -28,11 +45,11 @@ export type Role = {
 };
 
 export const ROLES: Role[] = [
-  { slug: "material-consultant", department: "sales", type: "fullTime", arrangement: "onsite", posted: "2026-12-15", example: true },
-  { slug: "project-coordinator", department: "project", type: "fullTime", arrangement: "onsite", posted: "2026-12-15", example: true },
-  { slug: "architect-relations", department: "partnership", type: "fullTime", arrangement: "field", posted: "2026-12-10", example: true },
-  { slug: "showroom-admin", department: "operations", type: "fullTime", arrangement: "onsite", posted: "2026-12-10", example: true },
-  { slug: "architecture-interior-intern", department: "design", type: "internship", arrangement: "onsite", posted: "2026-12-05", example: true },
+  { slug: "material-consultant", department: "sales", type: "fullTime", arrangement: "onsite", competencies: ["Empathic Listening", "Consultative Communication"], posted: "2026-12-15", example: true },
+  { slug: "project-coordinator", department: "project", type: "fullTime", arrangement: "onsite", competencies: ["Problem Solving", "Accountability"], posted: "2026-12-15", example: true },
+  { slug: "architect-relations", department: "partnership", type: "fullTime", arrangement: "field", competencies: ["Consultative Communication", "Assertive Communication"], posted: "2026-12-10", example: true },
+  { slug: "showroom-admin", department: "operations", type: "fullTime", arrangement: "onsite", competencies: ["Accountability", "Empathic Listening"], posted: "2026-12-10", example: true },
+  { slug: "architecture-interior-intern", department: "design", type: "internship", arrangement: "onsite", competencies: ["Learning Agility", "Creative Thinking"], posted: "2026-12-05", example: true },
 ];
 
 /** Every role works from the showroom. */

@@ -5,17 +5,23 @@ import { AboutMotion } from "./About.motion";
 type Props = { t: Dictionary["pages"]["careers"]["intro"] };
 
 /**
- * Why work here, on white and text only: the name's meaning turned into a
- * team ("One Heart, One Team") as one serif line, the lead beside a short
- * note on what Sajiwa is, then three numbered ways of working under a hairline,
- * each number set large in the serif.
+ * Vision and mission on white, text only (from SAJIWA's vision, mission and
+ * core values document): the vision as the serif title, its strategic
+ * meaning as the lead beside what the name means for the team, then the
+ * first four missions in a row under a hairline. The fifth, about the team
+ * itself, closes the section on its own, larger, as the bridge to the rest of
+ * the careers page.
  */
 export function CareersIntro({ t }: Props) {
+  const team = t.missions[t.missions.length - 1];
+  const missions = t.missions.slice(0, -1);
+  const number = (i: number) => String(i + 1).padStart(2, "0");
+
   return (
-    <AboutMotion id="bekerja" className="relative overflow-x-clip bg-white pt-28 pb-24 text-ink max-lg:pt-24 max-lg:pb-20 max-md:pt-20 max-md:pb-16">
+    <AboutMotion id="bekerja" className="relative overflow-x-clip bg-white pt-28 pb-28 text-ink max-lg:pt-24 max-lg:pb-20 max-md:pt-20 max-md:pb-16">
       <div className="wrapper">
         <Kicker className="text-terracotta">{t.kicker}</Kicker>
-        <h2 className="ab-title heading-1 mt-6 max-w-[16ch]">
+        <h2 className="ab-title mt-6 max-w-[24ch] font-heading text-balance text-[clamp(2.5rem,5.4vw,5.75rem)] leading-[1.02] font-light tracking-[-0.02em]">
           <Mixed text={t.title} />
         </h2>
 
@@ -25,17 +31,33 @@ export function CareersIntro({ t }: Props) {
         </div>
 
         <div className="ab-rule mt-20 h-px origin-left bg-ink/15 max-md:mt-14" />
-        <ol className="mt-12 grid grid-cols-3 gap-x-12 gap-y-12 max-lg:grid-cols-1 max-md:mt-10">
-          {t.notes.map((note, i) => (
-            <li key={note.title} className="ab-rise flex flex-col">
-              <span aria-hidden className="font-heading text-[clamp(3rem,4.6vw,4.5rem)] leading-none font-light text-ink/25">
-                {String(i + 1).padStart(2, "0")}
+        <p className="ab-rise kicker mt-10 text-[0.75rem] text-neutral-600">{t.missionLabel}</p>
+        <ol className="mt-8 grid grid-cols-4 gap-x-10 gap-y-12 max-xl:grid-cols-2 max-md:grid-cols-1 max-md:gap-y-10">
+          {missions.map((mission, i) => (
+            <li key={mission.title} className="ab-rise flex flex-col">
+              <span aria-hidden className="font-heading text-[clamp(2.5rem,3.6vw,3.5rem)] leading-none font-light text-ink/25">
+                {number(i)}
               </span>
-              <h3 className="mt-8 font-heading text-[1.625rem] leading-[1.15] max-md:mt-6">{note.title}</h3>
-              <p className="paragraph mt-4 max-w-[24rem] text-ink/70">{note.text}</p>
+              <h3 className="mt-6 font-heading text-[1.5rem] leading-[1.18]">{mission.title}</h3>
+              <p className="mt-4 max-w-[24rem] text-[0.9375rem] leading-[1.6] text-ink/70">{mission.text}</p>
             </li>
           ))}
         </ol>
+
+        {/* the fifth mission is the team's own: it leads into the rest of the page */}
+        <div className="ab-rise mt-24 grid grid-cols-12 gap-x-10 gap-y-6 border-t border-ink/15 pt-12 max-md:mt-16 max-md:grid-cols-1 max-md:pt-10">
+          <div className="col-span-3 max-lg:col-span-12 max-md:col-span-1">
+            <p className="font-heading text-[clamp(2.5rem,3.6vw,3.5rem)] leading-none font-light text-terracotta">{number(missions.length)}</p>
+            <p className="kicker mt-5 text-[0.75rem] text-terracotta">{t.teamLabel}</p>
+          </div>
+          <div className="col-span-9 max-lg:col-span-12 max-md:col-span-1">
+            <h3 className="heading-2 max-w-[24ch] font-light">{team.title}</h3>
+            <div className="mt-8 flex items-end justify-between gap-x-10 gap-y-4 max-lg:flex-col max-lg:items-start">
+              <p className="paragraph max-w-[34rem] text-ink/70">{team.text}</p>
+              <p className="shrink-0 font-heading text-[1.5rem] leading-tight italic">{t.teamNote}</p>
+            </div>
+          </div>
+        </div>
       </div>
     </AboutMotion>
   );

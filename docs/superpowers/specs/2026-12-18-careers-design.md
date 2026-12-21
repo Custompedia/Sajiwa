@@ -20,8 +20,8 @@ Halaman `/<lang>/careers` sebagai kerangka. Urutan ceritanya diambil dari custom
 | # | Section | Latar | Komponen | Pola |
 |---|---|---|---|---|
 | 1 | Hero | foto | `PageHero` | sama dengan halaman lain, tombol turun ke posisi |
-| 2 | Bekerja di Sajiwa | putih | `CareersIntro` | judul serif, paragraf, 3 catatan bernomor di bawah garis |
-| 3 | Nilai dalam keseharian | hitam | `CareersValues` | daftar 5 nilai; baris aktif menyala, lainnya meredup |
+| 2 | Visi & misi | putih | `CareersIntro` | visi sebagai judul, misi 1–4 berjajar, misi ke-5 (tim) ditonjolkan |
+| 3 | Core values IDEAS | hitam | `CareersValues` | huruf I-D-E-A-S besar di kiri, indikator perilaku dan kompetensi; baris aktif menyala, lainnya meredup |
 | 4 | Yang Anda dapatkan | putih | `CareersBenefits` | foto dalam bingkai miring SAJIWA + benefit bernomor |
 | 5 | Proses rekrutmen | hitam | `CareersProcess` | timeline 5 langkah, garis tumbuh mengikuti scroll |
 | 6 | Posisi terbuka | putih | `CareersOpenings` | baris accordion + kotak lamaran terbuka |
@@ -31,7 +31,8 @@ Menu dan footer mendapat "Karier / Careers"; `PAGES` mendapat `careers` (sitemap
 ## Data
 
 - `src/lib/careers.ts`: `ROLES` (slug, departemen, tipe, pengaturan kerja, tanggal, `example`), `APPLY_CHANNELS`, `CAREERS_EMAIL`, `APPLY_FORM_URL`, pembuat link lamaran.
-- Teks di `pages.careers` pada kedua kamus, teks posisi di `pages.careers.roles.<slug>`. Judul nilai diambil dari `values.items` (beranda), penjelasan praktiknya dari `pages.careers.values.practice` dengan urutan yang sama.
+- Teks di `pages.careers` pada kedua kamus, teks posisi di `pages.careers.roles.<slug>`.
+- Revisi 21 Des 2026: visi, misi, core values IDEAS, indikator perilaku, dan core competency mengikuti "Visi, Misi & Core Values - SAJIWA GALLERY.pdf" hlm. 1–8. Tiap posisi punya `competencies` (kompetensi utama).
 
 ## Gerak
 

@@ -21,8 +21,9 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/careers">)
 
 /**
  * Careers, a skeleton for the client (Dec 2026), told in the order of
- * custompedia.agency/careers in Sajiwa's own look, alternating white and black:
- * hero → why work here (white) → the values in practice (black) → what you get
+ * custompedia.agency/careers in Sajiwa's own look, with the vision, mission and
+ * core values (IDEAS) from SAJIWA's own document, alternating white and black:
+ * hero → vision and mission (white) → the core values (black) → what you get
  * (white) → how we hire (black) → open roles and the open application
  * (white), then the black footer. Every role is an example for now
  * (src/lib/careers.ts).
@@ -46,6 +47,7 @@ export default async function CareersPage({ params }: PageProps<"/[lang]/careers
         responsibilities: copy.responsibilities,
         requirements: copy.requirements,
         meta: [o.departments[role.department], o.types[role.type], o.arrangements[role.arrangement], ROLE_LOCATION],
+        competencies: role.competencies,
         posted: o.posted.replace("{date}", date.format(new Date(`${role.posted}T12:00:00+07:00`))),
         example: Boolean(role.example),
         apply: applyLinks({ message: o.message.replace("{role}", copy.title), subject: o.subject.replace("{role}", copy.title) }),
@@ -64,7 +66,7 @@ export default async function CareersPage({ params }: PageProps<"/[lang]/careers
         cta={{ href: "#posisi", label: p.hero.cta, arrow: "down" }}
       />
       <CareersIntro t={p.intro} />
-      <CareersValues t={p.values} values={t.values.items} />
+      <CareersValues t={p.values} />
       <CareersBenefits t={p.benefits} image={{ src: "/home/walkthrough/lounge.webp", position: "55% 50%" }} example={BENEFITS_EXAMPLE} />
       <CareersProcess t={p.process} />
       <CareersOpenings t={o} roles={roles} open={applyLinks({ message: o.open.message, subject: o.open.subject })} />

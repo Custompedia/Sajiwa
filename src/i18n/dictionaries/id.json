@@ -1504,39 +1504,134 @@
       "hero": {
         "kicker": "Karier di Sajiwa",
         "title": "Karier",
-        "description": "Tumbuh bersama ruang yang mempertemukan material, keahlian, dan kolaborasi.",
+        "description": "Bergabung dengan tim yang terus memperbarui pengetahuan, berani menguji ide, dan berkomitmen atas apa yang dikerjakan.",
         "cta": "Lihat posisi terbuka"
       },
       "intro": {
-        "kicker": "Bekerja di Sajiwa",
-        "title": "Satu Hati, *Satu* Tim",
-        "lead": "Sajiwa berarti satu hati. Di dalam tim, artinya sederhana: setiap orang paham materialnya, jujur kepada klien, dan bekerja menuju hasil yang sama.",
-        "text": "Kami showroom material di BSB City, Semarang, yang melayani arsitek, desainer, dan pemilik rumah. Pekerjaan kami dimulai dari satu pertanyaan: material apa yang tepat untuk ruang ini?",
-        "notes": [
+        "kicker": "Visi & misi",
+        "title": "A Place to *Experience*, Collaborate, and Bring Ideas to Life",
+        "lead": "Menjadi ruang untuk mengeksplorasi, berkolaborasi, dan mewujudkan gagasan arsitektur ke kehidupan.",
+        "text": "Sajiwa berarti satu hati. Di dalam tim, artinya sederhana: setiap orang paham materialnya, jujur kepada klien, dan bekerja menuju hasil yang sama.",
+        "missionLabel": "Misi",
+        "missions": [
           {
-            "title": "Kenali materialnya",
-            "text": "Kami menyentuh, mencoba, dan mempelajari setiap material yang dipajang, supaya saran kami bisa dipertanggungjawabkan."
+            "title": "Menghadirkan koleksi material yang terkurasi",
+            "text": "Kami menyeleksi dan mencoba langsung material sebelum menawarkannya, dengan mempertimbangkan desain, fungsi, dan kualitas."
           },
           {
-            "title": "Dampingi dengan jujur",
-            "text": "Arsitek, desainer, dan pemilik rumah datang dengan pertanyaan berbeda. Tugas kami memberi jawaban yang tepat untuk proyek mereka."
+            "title": "Membuka wawasan desain melalui pengalaman langsung",
+            "text": "Kami menghadirkan ruang tempat pengunjung bisa menyentuh, membandingkan, dan merasakan material untuk memahami nilai setiap pilihan."
           },
           {
-            "title": "Belajar dari setiap proyek",
-            "text": "Setiap proyek yang selesai, setiap acara, dan setiap kunjungan menambah apa yang kami tahu."
+            "title": "Membantu klien memilih dengan yakin",
+            "text": "Kami memberikan rekomendasi yang jujur sesuai dengan visi desain, serta mendampingi klien dari konsultasi hingga pemasangan dan layanan purna jual."
+          },
+          {
+            "title": "Membangun ruang kolaborasi bagi arsitek dan desainer",
+            "text": "Kami mempertemukan ide dan keahlian yang bisa diterjemahkan menjadi pilihan yang tepat."
+          },
+          {
+            "title": "Membangun tim yang terus mengasah keahlian dan penuh energi dalam setiap hal yang dikerjakan",
+            "text": "Kami terus memperbarui pengetahuan, berani menguji ide, dan berkomitmen atas apa yang kami lakukan."
           }
-        ]
+        ],
+        "teamLabel": "Misi kelima, tentang tim",
+        "teamNote": "Di sinilah Anda masuk."
       },
       "values": {
-        "kicker": "Nilai kami",
-        "title": "Nilai yang Kami *Jalani*",
-        "lead": "Lima nilai brand Sajiwa, dan wujudnya dalam pekerjaan sehari-hari.",
-        "practice": [
-          "Detail diperiksa sebelum klien melihatnya, dari susunan showroom sampai penawaran harga.",
-          "Mencoba material dan cara kerja baru termasuk bagian dari pekerjaan.",
-          "Kami bilang apa adanya, termasuk saat jawabannya \"material ini kurang cocok\".",
-          "Sales, desain, dan operasional duduk di satu meja untuk satu proyek.",
-          "Gedung dan pengalaman berkunjung kami rawat seperti karya sendiri."
+        "kicker": "Core values",
+        "title": "Lima Nilai, Satu Kata: *IDEAS*",
+        "lead": "Huruf depan kelima nilai kami membentuk IDEAS, dalam bahasa Inggris maupun Indonesia. Ini wujudnya dalam pekerjaan sehari-hari, dan kompetensi yang menopangnya.",
+        "behaviour": "Dalam keseharian",
+        "competencies": "Kompetensi",
+        "items": [
+          {
+            "letter": "I",
+            "title": "Ide Besar, Wujudkan dengan Benar",
+            "alt": "Imagine Boldly, Do It Right",
+            "behaviours": [
+              "Mengusulkan ide baru saat melihat peluang atau ketika cara lama sudah tidak relevan.",
+              "Berani mengambil keputusan dan mempertimbangkan dampaknya, serta menguji ide dalam skala kecil sebelum menerapkannya lebih luas."
+            ],
+            "competencies": [
+              {
+                "name": "Creative Thinking",
+                "text": "Melihat kemungkinan baru dan mengembangkan alternatif."
+              },
+              {
+                "name": "Problem Solving",
+                "text": "Menimbang manfaat, risiko, dan dampak saat menentukan langkah."
+              }
+            ]
+          },
+          {
+            "letter": "D",
+            "title": "Dedikasi untuk Hasil yang Membanggakan",
+            "alt": "Deliver with Pride",
+            "behaviours": [
+              "Mencurahkan perhatian dan usaha yang konsisten di setiap tahap pekerjaan, termasuk saat menghadapi kendala atau perlu mengerjakan ulang.",
+              "Menyelesaikan komitmen dengan rasa bangga."
+            ],
+            "competencies": [
+              {
+                "name": "Optimistic",
+                "text": "Yakin bahwa setiap target dan tantangan dapat dihadapi, dan mengambil langkah nyata untuk mencapainya."
+              },
+              {
+                "name": "Accountability",
+                "text": "Bertanggung jawab atas komitmen dan menindaklanjutinya sampai tuntas."
+              }
+            ]
+          },
+          {
+            "letter": "E",
+            "title": "Eksplorasi untuk Standar Lebih Tinggi",
+            "alt": "Elevate the Standard",
+            "behaviours": [
+              "Aktif mencari masukan, referensi, atau cara kerja baru untuk meningkatkan kualitas pekerjaan.",
+              "Berani menerapkan standar yang tinggi untuk hasil pekerjaan."
+            ],
+            "competencies": [
+              {
+                "name": "Learning Agility",
+                "text": "Terus belajar, baik hal baru maupun dari pengalaman dan masukan."
+              }
+            ]
+          },
+          {
+            "letter": "A",
+            "title": "Ada dalam Melayani",
+            "alt": "Advise with Care",
+            "behaviours": [
+              "Bertanya dan mendengarkan untuk memahami prioritas dan kebutuhan customer.",
+              "Menjelaskan kelebihan dan keterbatasan setiap pilihan dengan tepat dan terukur, lalu memberikan saran yang sesuai kebutuhan."
+            ],
+            "competencies": [
+              {
+                "name": "Empathic Listening",
+                "text": "Mendengarkan untuk memahami kebutuhan dan sudut pandang customer."
+              },
+              {
+                "name": "Consultative Communication",
+                "text": "Membantu customer membuat pilihan dan memahami alasan di balik rekomendasi."
+              }
+            ]
+          },
+          {
+            "letter": "S",
+            "title": "Saling Terbuka dan Menghargai",
+            "alt": "Speak Openly and Respectfully",
+            "behaviours": [
+              "Menyampaikan pendapat dan masukan secara terbuka dan dengan data yang bisa dipertanggungjawabkan.",
+              "Menghargai setiap perbedaan pendapat dan mampu merespons dengan cara yang baik."
+            ],
+            "competencies": [
+              {
+                "name": "Assertive Communication",
+                "text": "Menyampaikan pandangan dan perbedaan secara terbuka dan tetap menghargai lawan bicara."
+              }
+            ]
+          }
         ]
       },
       "benefits": {
@@ -1587,7 +1682,7 @@
           },
           {
             "title": "Wawancara dan tur showroom",
-            "text": "Ngobrol soal pengalaman dan rencana Anda, sambil melihat langsung tempat kerjanya."
+            "text": "Kami ingin mengenal pengalaman dan cara kerja Anda, dengan IDEAS sebagai acuan, sambil Anda melihat langsung tempat kerjanya."
           },
           {
             "title": "Tugas singkat",
@@ -1643,7 +1738,8 @@
           "text": "Ceritakan siapa Anda dan apa yang ingin Anda kerjakan di Sajiwa. Lamaran terbuka kami simpan untuk kesempatan berikutnya.",
           "message": "Halo Sajiwa, saya ingin mengirim lamaran terbuka. Berikut perkenalan singkat saya:",
           "subject": "Lamaran terbuka"
-        }
+        },
+        "competencies": "Kompetensi utama"
       },
       "roles": {
         "material-consultant": {
