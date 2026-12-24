@@ -14,7 +14,7 @@ import type { MediaItem } from '../lib/types'
 export type Suggest = { group?: string; owner?: string }
 /** Set by an editor (or a settings tab) so every photo picker inside it knows which photos to suggest. */
 export const SuggestContext = createContext<Suggest | undefined>(undefined)
-const GROUPS = ['Material', 'Brand', 'Events', 'Proyek', 'Careers']
+const GROUPS = ['Material', 'Brand', 'Events', 'Proyek', 'Careers', 'Halaman']
 
 export function MediaPicker({
   open,

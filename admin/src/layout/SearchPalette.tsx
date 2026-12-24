@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router'
 import { Dialog } from '@cloudflare/kumo'
 import {
+  AddressBook,
   ArrowDown,
   ArrowElbowDownLeft,
   ArrowRight,
@@ -70,6 +71,9 @@ export function SearchPalette({ open, onOpenChange }: { open: boolean; onOpenCha
       { key: 'p:/careers', label: 'Careers', kind: 'Konten', to: '/careers', icon: Briefcase },
       { key: 'p:/careers/new', label: 'Lowongan baru', kind: 'Careers', to: '/careers/new', icon: Plus },
       { key: 'p:/careers/settings', label: 'Halaman Careers', kind: 'Pengaturan halaman', to: '/careers/settings', icon: Browsers },
+      { key: 'p:/home/settings', label: 'Halaman Beranda', kind: 'Pengaturan halaman', to: '/home/settings', icon: Browsers },
+      { key: 'p:/about/settings', label: 'Halaman Tentang', kind: 'Pengaturan halaman', to: '/about/settings', icon: Browsers },
+      { key: 'p:/site/settings', label: 'Kontak & Footer', kind: 'WhatsApp, telepon, Instagram, alamat, menu', to: '/site/settings', icon: AddressBook },
       { key: 'p:/media', label: 'Media', kind: 'Konten', to: '/media', icon: ImagesSquare },
       ...(user?.role === 'admin' ? [{ key: 'p:/users', label: 'Pengguna', kind: 'Admin', to: '/users', icon: UsersThree }] : []),
       { key: 'p:/profile', label: 'Profil & password', kind: 'Akun', to: '/profile', icon: UserCircle },

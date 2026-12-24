@@ -5,12 +5,13 @@ import { getEvents, type EventCopy, type EventEntry } from "@/lib/events";
 import { BRAND_MORE, PROJECTS, type Project } from "@/lib/projects";
 import { GALLERY, FAMILY_IDS, PRODUCTS, type Product } from "@/lib/products";
 import { BRAND_ASSETS, BRAND_IDS, type BrandCopy } from "@/lib/brands";
-import { CENTER, slugify, SPEC_KEYS, tx, type BrandContent, type CareersPage, type EventContent, type EventsPage, type Focus, type MaterialContent, type MaterialsPage, type ProjectContent, type ProjectOrder, type ProjectsPage, type RoleContent, type Tx } from "@shared/content";
+import { CONTACT } from "@/lib/contact";
+import { CENTER, NAV_KEYS, slugify, SPEC_KEYS, tx, type AboutPage, type BrandContent, type CareersPage, type EventContent, type EventsPage, type Focus, type FramedPhoto, type HomePage, type MaterialContent, type MaterialsPage, type ProjectContent, type ProjectOrder, type ProjectsPage, type RoleContent, type SiteSettings, type Tx } from "@shared/content";
 import type { Snapshot } from "./types";
 
 /*
  * The content that ships with the site (src/lib/events.ts, src/lib/careers.ts, src/lib/projects.ts, src/lib/brands.ts,
- * src/lib/products.ts and the dictionaries) in the CMS's shape. Two uses: what the website shows while the database cannot be read, and what admin/scripts/seed.mjs puts in
+ * src/lib/products.ts, src/lib/contact.ts and the dictionaries) in the CMS's shape. Two uses: what the website shows while the database cannot be read, and what admin/scripts/seed.mjs puts in
  * the database to start with. A photo's id is its path here ("/home/events/x.webp"); see photo.ts.
  */
 
@@ -304,6 +305,154 @@ function materialsPage(): MaterialsPage {
   };
 }
 
+const at = (id: string, alt: Tx = tx(), position?: string): FramedPhoto => ({ id, alt, focus: focus(position) });
+
+function homePage(): HomePage {
+  const t = (of: (d: typeof en) => string): Tx => both(en, id, of);
+  // these photos are cut to a shape in an SVG, which has no alt text
+  const plain = (name: string) => ({ id: `/home/intro/${name}.webp`, alt: tx() });
+  const stops = ["arrival", "atrium", "stone-gallery", "wood-room", "lounge"];
+  return {
+    meta: { title: t((d) => d.meta.title), description: t((d) => d.meta.description) },
+    hero: { title: t((d) => d.hero.title) },
+    intro: {
+      kicker: t((d) => d.intro.kicker),
+      heading1: t((d) => d.intro.heading1),
+      heading2: t((d) => d.intro.heading2),
+      cta2: t((d) => d.intro.cta2),
+      heading3: t((d) => d.intro.heading3),
+      paragraph: t((d) => d.intro.paragraph),
+      cta: t((d) => d.intro.cta),
+      tall1: plain("entrance"),
+      square1: plain("stone-gallery"),
+      tall2: plain("atrium-stairs"),
+      square2: plain("facade-sign"),
+    },
+    around: {
+      kicker: t((d) => d.around.kicker),
+      heading: t((d) => d.around.heading),
+      description: t((d) => d.around.description),
+      directions: t((d) => d.around.directions),
+      siteLabel: t((d) => d.around.siteLabel),
+      places: ["SPBU Pertamina BSB Barat", "Wisma BCA BSB", "Basilia Point BSB City", "Virgin Cake & Bakery BSB", "Suzuki BSB City", "Halmahera Music BSB"],
+    },
+    values: {
+      tag: t((d) => d.values.tag),
+      huge: t((d) => d.values.huge),
+      description: t((d) => d.values.description),
+      cta: t((d) => d.values.cta),
+      items: titled(en.values.items, id.values.items),
+      wide: at("/home/about/facade-grown.webp", t((d) => d.values.imageAlts[0]), "30% 50%"),
+      tall: at("/home/values/sign-wall.webp", t((d) => d.values.imageAlts[1]), "45% 38%"),
+    },
+    walkthrough: { heading: t((d) => d.walkthrough.heading), stops: stops.map((name, n) => ({ label: t((d) => d.walkthrough.markers[n]), photo: at(`/home/walkthrough/${name}.webp`) })) },
+  };
+}
+
+function aboutPage(): AboutPage {
+  const e = en.pages.about;
+  const i = id.pages.about;
+  const t = (of: (d: typeof e) => string): Tx => both(e, i, of);
+  const audiences: [string, string?][] = [
+    ["/home/showroom/products/sintered-stone-panel-display.webp", "65% 50%"],
+    ["/home/showroom/consult-corner.webp"],
+    ["/home/showroom/products/timber-wall-and-ceiling-panelling.webp", "45% 50%"],
+    ["/home/about/arrival-facade.webp", "62% 50%"],
+    ["/home/showroom/lounge-table.webp", "52% 50%"],
+    ["/home/materials/gallery/grey-decking-and-stair-treads-2.webp"],
+  ];
+  const building: [string, string?][] = [
+    ["/home/about/facade-grown.webp", "50% 60%"],
+    ["/home/about/entrance.webp", "50% 60%"],
+    ["/home/about/exterior-bloom.webp", "40% 50%"],
+    ["/home/about/arrival-empty.webp"],
+    ["/home/about/atrium-empty.webp", "60% 50%"],
+    ["/home/dim/atrium-stairs.webp"],
+    ["/home/showroom/wood-doors.webp"],
+  ];
+  return {
+    meta: { title: t((d) => d.meta.title), description: t((d) => d.meta.description) },
+    hero: {
+      kicker: t((d) => d.hero.kicker),
+      title: t((d) => d.hero.title),
+      description: t((d) => d.hero.description),
+      photo: at("/home/about/facade-grown.webp", t((d) => d.building.imageAlts[0]), "50% 60%"),
+    },
+    intro: {
+      kicker: t((d) => d.intro.kicker),
+      title: t((d) => d.intro.title),
+      lead: t((d) => d.intro.lead),
+      text: t((d) => d.intro.text),
+      name: {
+        label: t((d) => d.intro.name.label),
+        glossSa: t((d) => d.intro.name.gloss[0]),
+        glossJiwa: t((d) => d.intro.name.gloss[1]),
+        meaning: t((d) => d.intro.name.meaning),
+        text: t((d) => d.intro.name.text),
+      },
+      letter: { label: t((d) => d.intro.letter.label), text: t((d) => d.intro.letter.text) },
+      mark: { label: t((d) => d.intro.mark.label), text: t((d) => d.intro.mark.text) },
+    },
+    story: {
+      kicker: t((d) => d.background.kicker),
+      title: t((d) => d.background.title),
+      statement: t((d) => d.background.statement),
+      body: paragraphs(e.background.body, i.background.body),
+      portrait: at("/home/intro/entrance.webp", t((d) => d.background.imageAlts[0])),
+      square: at("/home/intro/stone-gallery.webp", t((d) => d.background.imageAlts[1])),
+    },
+    purpose: {
+      kicker: t((d) => d.purpose.kicker),
+      title: t((d) => d.purpose.title),
+      intro: t((d) => d.purpose.intro),
+      items: e.purpose.items.map((x, n) => ({ title: tx(x.word, i.purpose.items[n].word), text: tx(x.text, i.purpose.items[n].text) })),
+    },
+    audience: {
+      kicker: t((d) => d.audience.kicker),
+      title: t((d) => d.audience.title),
+      intro: t((d) => d.audience.intro),
+      items: e.audience.items.map((x, n) => {
+        const y = i.audience.items[n];
+        const [src, position] = audiences[n];
+        return { name: tx(x.name, y.name), text: tx(x.text, y.text), photo: at(src, tx(x.alt, y.alt), position) };
+      }),
+    },
+    building: {
+      kicker: t((d) => d.building.kicker),
+      title: t((d) => d.building.title),
+      statement: t((d) => d.building.statement),
+      text: t((d) => d.building.text),
+      photos: building.map(([src, position], n) => at(src, t((d) => d.building.imageAlts[n]), position)),
+    },
+    closing: {
+      kicker: t((d) => d.closing.kicker),
+      title: t((d) => d.closing.title),
+      text: t((d) => d.closing.text),
+      cta: t((d) => d.closing.cta),
+      next: t((d) => d.closing.next),
+      nextPhoto: at("/home/about/samples.webp", t((d) => d.closing.nextImageAlt)),
+    },
+  };
+}
+
+function site(): SiteSettings {
+  const t = (of: (d: typeof en) => string): Tx => both(en, id, of);
+  return {
+    contact: { ...CONTACT },
+    nav: Object.fromEntries(NAV_KEYS.map((k) => [k, t((d) => d.nav[k])])) as SiteSettings["nav"],
+    footer: {
+      heading: t((d) => d.footer.heading),
+      visit: t((d) => d.footer.visit),
+      address: t((d) => d.footer.address),
+      contact: t((d) => d.footer.contact),
+      follow: t((d) => d.footer.follow),
+      rights: t((d) => d.footer.rights),
+      photo: at("/home/footer-dusk.webp", t((d) => d.footer.imageAlt), "50% 55%"),
+    },
+    booking: { label: t((d) => d.whatsapp.label), message: t((d) => d.whatsapp.message) },
+  };
+}
+
 let made: Snapshot | undefined;
 
 /** The built-in content, made once. */
@@ -320,6 +469,9 @@ export function builtin(): Snapshot {
     eventsPage: eventsPage(),
     projectsPage: projectsPage(),
     materialsPage: materialsPage(),
+    homePage: homePage(),
+    aboutPage: aboutPage(),
+    site: site(),
     media: {},
   });
 }

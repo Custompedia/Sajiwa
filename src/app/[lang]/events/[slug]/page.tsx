@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { SITE_NAME, SITE_URL, pageMetadata } from "@/lib/site";
-import { INSTAGRAM_URL, whatsappHref } from "@/lib/contact";
+import { contactOf } from "@/lib/contact";
 import type { Preview } from "@/lib/cms";
 import { photoPosition, photoSrc, type PhotoSrc } from "@/lib/cms/photo";
 import { getView, NO_INDEX } from "@/lib/cms/view";
@@ -30,7 +30,7 @@ async function load({ params, searchParams }: PageProps<"/[lang]/events/[slug]">
   const { snapshot, preview, now } = await getView(searchParams, (p: Preview) => p.kind === "event" && p.ref === slug);
   const event = snapshot.events.find((e) => e.slug === slug);
   if (!hasLocale(lang) || !event) return null;
-  return { lang, event, media: snapshot.media, preview, now, copy: eventText(event, lang) };
+  return { lang, event, snapshot, preview, now, copy: eventText(event, lang) };
 }
 
 const MANIFEST: Record<string, { w: number; h: number }> = imageManifest;
@@ -44,13 +44,13 @@ function shareImage(photo: PhotoSrc, alt: string) {
 export async function generateMetadata(props: PageProps<"/[lang]/events/[slug]">): Promise<Metadata> {
   const data = await load(props);
   if (!data) return {};
-  const { lang, event, copy, media, preview } = data;
+  const { lang, event, copy, snapshot, preview } = data;
   const metadata = pageMetadata({
     lang,
     page: `events/${event.slug}`,
     title: `${copy.title} - SAJIWA`,
     description: copy.summary,
-    image: shareImage(photoSrc(event.poster.id, media), copy.posterAlt),
+    image: shareImage(photoSrc(event.poster.id, snapshot.media), copy.posterAlt),
   });
   if (preview) return { ...metadata, robots: NO_INDEX };
   // a placeholder date must not turn up in search results as a real event
@@ -97,19 +97,21 @@ function eventJsonLd(e: EventContent, poster: PhotoSrc, lang: string, title: str
 export default async function EventPage(props: PageProps<"/[lang]/events/[slug]">) {
   const data = await load(props);
   if (!data) notFound();
-  const { lang, event: e, media, copy, preview, now } = data;
+  const { lang, event: e, snapshot, copy, preview, now } = data;
+  const { media } = snapshot;
+  const contact = contactOf(snapshot.site);
   const t = await getDictionary(lang);
   const p = t.pages.events;
   const d = p.detail;
   const dates = eventDates(e, lang);
   const fill = (s: string) => s.replace("{event}", copy.title).replace("{date}", dates.long);
   // one label wherever registration happens: Luma, the organiser's page, or WhatsApp (shown only while registration is open)
-  const register = { href: e.lumaUrl || e.registrationUrl || whatsappHref(fill(d.message)), label: d.register };
+  const register = { href: e.lumaUrl || e.registrationUrl || contact.whatsapp(fill(d.message)), label: d.register };
   const poster = photoSrc(e.poster.id, media);
   const gallery = eventPhotos(e, lang, media);
 
   return (
-    <PageShell lang={lang} t={t}>
+    <PageShell lang={lang} t={t} cms={snapshot}>
       {!e.example && !preview && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(eventJsonLd(e, poster, lang, copy.title, copy.summary)).replace(/</g, "\\u003c") }} />}
       <EventDetail
         back={{ href: `/${lang}/events`, label: d.back }}
@@ -124,8 +126,8 @@ export default async function EventPage(props: PageProps<"/[lang]/events/[slug]"
           serverNow: now,
           registration: e.registration,
           register,
-          ask: { href: whatsappHref(fill(d.askMessage)), label: d.ask },
-          follow: { href: INSTAGRAM_URL, label: p.board.follow },
+          ask: { href: contact.whatsapp(fill(d.askMessage)), label: d.ask },
+          follow: { href: contact.instagram, label: p.board.follow },
           hasPhotos: gallery.length > 0,
           calendar: { href: googleCalendarUrl(e, lang, copy), label: d.google },
           labels: { registration: d.registration, state: d.state, note: d.note },

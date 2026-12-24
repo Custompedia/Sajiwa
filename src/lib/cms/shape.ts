@@ -1,4 +1,4 @@
-import { blankBrand, blankCareersPage, blankEvent, blankEventsPage, blankMaterial, blankMaterialsPage, blankProject, blankProjectsPage, blankRole, CENTER, tx, validDate, validWibIso, type BrandContent, type CareersPage, type EventContent, type EventsPage, type MaterialContent, type MaterialsPage, type ProjectContent, type ProjectsPage, type RoleContent } from "@shared/content";
+import { blankAboutPage, blankBrand, blankCareersPage, blankEvent, blankEventsPage, blankHomePage, blankMaterial, blankMaterialsPage, blankProject, blankProjectsPage, blankRole, blankSiteSettings, CENTER, tx, validDate, validWibIso, type AboutPage, type BrandContent, type CareersPage, type EventContent, type EventsPage, type HomePage, type MaterialContent, type MaterialsPage, type ProjectContent, type ProjectsPage, type RoleContent, type SiteSettings } from "@shared/content";
 import { builtin } from "./builtin";
 
 /*
@@ -33,6 +33,10 @@ const BRAND_PART = { line: tx(), more: [wide] };
 const BRAND = { ...blankBrand(), swatches: [wide], catalogues: [{ file: "", name: "", label: tx() }] };
 const MATERIAL = { ...blankMaterial(), photos: [{ ...wide, focus: CENTER }] };
 const MATERIALS_PAGE = { ...blankMaterialsPage(), groups: [{ key: "", label: tx() }] };
+const HOME = (() => {
+  const p = blankHomePage();
+  return { ...p, values: { ...p.values, items: [titled] }, walkthrough: { ...p.walkthrough, stops: [{ label: tx(), photo: { ...wide, focus: CENTER } }] } };
+})();
 
 type Json = Record<string, unknown>;
 const isObject = (v: unknown): v is Json => typeof v === "object" && v !== null && !Array.isArray(v);
@@ -66,6 +70,28 @@ export const asMaterial = (v: unknown) => (isObject(v) && v.slug ? (fill(MATERIA
 export const asCareersPage = (v: unknown) => (isObject(v) ? (fill(CAREERS, v, builtin().careers) as CareersPage) : null);
 export const asEventsPage = (v: unknown) => (isObject(v) ? (fill(blankEventsPage(), v, builtin().eventsPage) as EventsPage) : null);
 export const asMaterialsPage = (v: unknown) => (isObject(v) ? (fill(MATERIALS_PAGE, v, builtin().materialsPage) as MaterialsPage) : null);
+export const asSiteSettings = (v: unknown) => (isObject(v) ? (fill(blankSiteSettings(), v, builtin().site) as SiteSettings) : null);
+
+/** A list the layout has a fixed number of places for: the one that ships with the site when the number is off. */
+const exactly = <T,>(list: T[], standard: T[]) => (list.length === standard.length ? list : standard);
+
+export function asHomePage(v: unknown): HomePage | null {
+  if (!isObject(v)) return null;
+  const standard = builtin().homePage;
+  const p = fill(HOME, v, standard) as HomePage;
+  return { ...p, around: { ...p.around, places: exactly(p.around.places, standard.around.places) } };
+}
+export function asAboutPage(v: unknown): AboutPage | null {
+  if (!isObject(v)) return null;
+  const standard = builtin().aboutPage;
+  const p = fill(blankAboutPage(), v, standard) as AboutPage;
+  return {
+    ...p,
+    purpose: { ...p.purpose, items: exactly(p.purpose.items, standard.purpose.items) },
+    audience: { ...p.audience, items: exactly(p.audience.items, standard.audience.items) },
+    building: { ...p.building, photos: exactly(p.building.photos, standard.building.photos) },
+  };
+}
 export function asProjectsPage(v: unknown): ProjectsPage | null {
   if (!isObject(v)) return null;
   const brands = isObject(v.brands) ? v.brands : builtin().projectsPage.brands;

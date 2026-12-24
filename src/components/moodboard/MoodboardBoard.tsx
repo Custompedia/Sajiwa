@@ -24,6 +24,8 @@ type Props = {
   complete: boolean;
   labels: { count: string; countOne: string; save: string; unsave: string };
   catalogue: string;
+  /** The number the list is sent to. */
+  whatsapp: string;
 };
 
 const noop = () => () => {};
@@ -54,7 +56,7 @@ function Cross() {
  * flashing the empty state. Removing a piece offers Undo; clearing everything
  * asks for a second tap.
  */
-export function MoodboardBoard({ t, products, suggested, complete, labels, catalogue }: Props) {
+export function MoodboardBoard({ t, products, suggested, complete, labels, catalogue, whatsapp }: Props) {
   const scope = useRef<HTMLDivElement>(null);
   const ready = useSyncExternalStore(noop, () => true, () => false);
   const { slugs, toggle, remove, clear, keep } = useMoodboard();
@@ -115,7 +117,7 @@ export function MoodboardBoard({ t, products, suggested, complete, labels, catal
           {ready && !empty && (
             <div data-book-avoid className="mt-10 flex flex-wrap items-center justify-center gap-x-10 gap-y-5 max-md:mt-8 max-md:w-full max-md:flex-col">
               <a
-                href={whatsappHref(moodboardMessage(t, pieces))}
+                href={whatsappHref(moodboardMessage(t, pieces), whatsapp)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn cursor-pointer justify-between gap-6 border-charcoal bg-charcoal text-white hover:bg-white hover:text-ink focus-visible:outline-charcoal max-md:h-auto max-md:min-h-12 max-md:w-full max-md:py-3.5 max-md:text-left max-md:whitespace-normal max-md:tracking-[0.16em]"

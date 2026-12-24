@@ -100,7 +100,7 @@ export default async function ProjectsPage({ params, searchParams }: PageProps<"
   };
 
   return (
-    <PageShell lang={lang} t={t}>
+    <PageShell lang={lang} t={t} cms={snapshot}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <PageHero image={photoSrc(hero.id, media)} position={photoPosition(hero.focus)} shade={0.45} kicker={p.hero.kicker} title={p.hero.title} description={p.hero.description} />
       <ProjectsOpening t={p.opening} brands={chapters.map(({ id, name, category, count }) => ({ id, name, category, count }))} />

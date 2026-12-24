@@ -19,8 +19,8 @@ const SHAPES = {
 };
 
 /**
- * Rendered after its section, so its setup is queued after the section's own; one from the CMS brings its transition
- * along, because it may arrive after the rest of the page.
+ * Rendered after its section, so its setup is queued after the section's own; a section that may be missing (no
+ * brands) brings its transition along.
  */
 export function HomeTransition({ id }: { id: keyof typeof SHAPES }) {
   useGSAP((context) => {

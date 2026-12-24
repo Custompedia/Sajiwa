@@ -1,6 +1,5 @@
 "use client";
 
-import { whatsappHref } from "@/lib/contact";
 import { useStepAside } from "./useStepAside";
 
 /**
@@ -14,12 +13,12 @@ import { useStepAside } from "./useStepAside";
  * where the narration bar takes the bottom edge, it shrinks to a round icon
  * button beside the bar.
  */
-export function WhatsAppButton({ label, message }: { label: string; message: string }) {
+export function WhatsAppButton({ label, href }: { label: string; href: string }) {
   const aside = useStepAside();
 
   return (
     <a
-      href={whatsappHref(message)}
+      href={href}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={label}

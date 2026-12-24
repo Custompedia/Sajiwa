@@ -1,15 +1,13 @@
 import type { Locale } from "@/i18n/config";
 import { aboutLead } from "@/lib/brands";
 import { brandPhoto } from "@/lib/catalogue";
-import { getCms } from "@/lib/cms";
-import { visitTime } from "@/lib/cms/view";
+import type { Snapshot } from "@/lib/cms";
 import { HomeTransition } from "./HomeTransitions";
 import { OptionsSection } from "./OptionsSection";
 
-/** The home page's brands, from the CMS on every visit. Goes in a <Suspense>. */
-export async function HomeBrands({ lang }: { lang: Locale }) {
-  await visitTime();
-  const { brands, materialsPage, media } = await getCms();
+/** The home page's brands. */
+export function HomeBrands({ lang, cms }: { lang: Locale; cms: Snapshot }) {
+  const { brands, materialsPage, media } = cms;
   const { home } = materialsPage;
   if (!brands.length) return null;
   return (
@@ -27,6 +25,3 @@ export async function HomeBrands({ lang }: { lang: Locale }) {
     </>
   );
 }
-
-/** Its place until it arrives: the section's black ground, about as tall. */
-export const HomeBrandsFallback = () => <section aria-hidden className="min-h-screen bg-charcoal max-lg:min-h-[72rem]" />;

@@ -59,10 +59,11 @@ export function photoId(path) {
   return `${base || 'image'}-${randomBytes(4).toString('hex')}`
 }
 
-/** What `--only=<part>` adds to a database that already has the rest: its content, the tables it fills, its page. */
+/** What `--only=<part>` adds to a database that already has the rest: its content, the tables it fills, its pages. */
 export const PARTS = {
-  projects: { content: ['projects', 'projectsPage'], tables: ['projects', 'project_order'], what: 'proyek atau pengaturan Halaman Proyek' },
-  materials: { content: ['brands', 'materials', 'materialsPage'], tables: ['brands', 'materials', 'catalogue_order'], what: 'brand, material, atau pengaturan Halaman Brand & Material' },
+  pages: { content: ['homePage', 'aboutPage', 'site'], tables: [], pages: ['home', 'about', 'site'], what: 'pengaturan Halaman Beranda, Halaman Tentang, atau Kontak & Footer' },
+  projects: { content: ['projects', 'projectsPage'], tables: ['projects', 'project_order'], pages: ['projects'], what: 'proyek atau pengaturan Halaman Proyek' },
+  materials: { content: ['brands', 'materials', 'materialsPage'], tables: ['brands', 'materials', 'catalogue_order'], pages: ['materials'], what: 'brand, material, atau pengaturan Halaman Brand & Material' },
 }
 /** Every string of `v` replaced where `swap` has another: a project names some of its photos by id alone. */
 const swapIds = (v, swap) =>
@@ -74,15 +75,16 @@ const swapIds = (v, swap) =>
  */
 export async function prepare(cms, photos, { only } = {}) {
   const source = cms.builtin()
-  const { events, roles, projects, brands, materials, careers: careersPage, eventsPage, projectsPage, materialsPage } = source
-  const all = { events, roles, projects, brands, materials, careers: careersPage, eventsPage, projectsPage, materialsPage }
+  const { events, roles, projects, brands, materials, careers: careersPage, eventsPage, projectsPage, materialsPage, homePage, aboutPage, site } = source
+  const all = { events, roles, projects, brands, materials, careers: careersPage, eventsPage, projectsPage, materialsPage, homePage, aboutPage, site }
   const brandSlugs = brands.map((b) => b.slug)
   let content = structuredClone(only ? Object.fromEntries(PARTS[only].content.map((k) => [k, all[k]])) : all)
 
   const library = new Map() // path -> { path, id, bytes, alt }
   const found = []
   walkPhotos(content, (p) => p.id && found.push(p))
-  for (const p of found) if (!library.has(p.id)) library.set(p.id, { path: p.id, alt: { ...p.alt } })
+  // some places need no alt text (a photo cut to a shape): the library takes it from one that has it
+  for (const p of found) if (!library.get(p.id)?.alt.id) library.set(p.id, { path: p.id, alt: { ...p.alt } })
   await Promise.all([...library.values()].map(async (p) => {
     p.bytes = await photos.read(p.path)
     p.id = photoId(p.path)
@@ -118,6 +120,13 @@ export async function prepare(cms, photos, { only } = {}) {
       ...(careers ? { careers, events: checked('Halaman Events', schemas.eventsPage, content.eventsPage, checklist.eventsPageIssues) } : {}),
       ...(content.projectsPage ? { projects: checked('Halaman Proyek', schemas.projectsPage, content.projectsPage, checklist.projectsPageIssues) } : {}),
       ...(materialsDoc ? { materials: materialsDoc } : {}),
+      ...(content.site
+        ? {
+            home: checked('Halaman Beranda', schemas.homePage, content.homePage, checklist.homePageIssues),
+            about: checked('Halaman Tentang', schemas.aboutPage, content.aboutPage, checklist.aboutPageIssues),
+            site: checked('Kontak & Footer', schemas.siteSettings, content.site, checklist.siteSettingsIssues),
+          }
+        : {}),
     },
   }
   // two files under one id would show the wrong photo
@@ -187,8 +196,8 @@ export async function seed(stores, prepared, { cms, photos, log = () => {}, sign
   const { only } = prepared
   const part = only && PARTS[only]
   const refuseFilled = async () => {
-    const some = part.tables.map((t) => `SELECT 1 AS n FROM ${t}`).join(' UNION ALL ')
-    if (await CONTENT_DB.prepare(`${some} UNION ALL SELECT 1 FROM pages WHERE key = ? LIMIT 1`).bind(only).first()) throw new Error(`Database sudah berisi ${part.what}, tidak ada yang ditulis.`)
+    const some = [...part.tables.map((t) => `SELECT 1 AS n FROM ${t}`), 'SELECT 1 AS n FROM pages WHERE key IN (SELECT value FROM json_each(?))'].join(' UNION ALL ')
+    if (await CONTENT_DB.prepare(`${some} LIMIT 1`).bind(JSON.stringify(part.pages)).first()) throw new Error(`Database sudah berisi ${part.what}, tidak ada yang ditulis.`)
   }
   const before = await counts(stores)
   if (part) await refuseFilled()
@@ -200,7 +209,8 @@ export async function seed(stores, prepared, { cms, photos, log = () => {}, sign
   // photos and PDFs first: content never points at a photo that is not there
   const written = []
   /** a row of the final write that names photos of this run alone: tells whether the write arrived */
-  const [proofRow, proofDoc] = only === 'materials' ? ["brands WHERE slug = '" + prepared.brands[0].slug + "'", prepared.brands[0]] : ["pages WHERE key = 'projects'", prepared.pages.projects]
+  const proofPage = only === 'pages' ? 'home' : 'projects'
+  const [proofRow, proofDoc] = only === 'materials' ? [`brands WHERE slug = '${prepared.brands[0].slug}'`, prepared.brands[0]] : [`pages WHERE key = '${proofPage}'`, prepared.pages[proofPage]]
   let sent = false
   try {
     let done = 0

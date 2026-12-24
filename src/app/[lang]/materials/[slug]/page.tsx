@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { hasLocale, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { SITE_URL, pageMetadata } from "@/lib/site";
-import { whatsappHref } from "@/lib/contact";
+import { contactOf } from "@/lib/contact";
 import { aboutLead } from "@/lib/brands";
 import { catalogueLinks, groupLabel, logoOf, materialCard } from "@/lib/catalogue";
 import type { Preview, Snapshot } from "@/lib/cms";
@@ -71,13 +71,13 @@ export default async function MaterialPage(props: PageProps<"/[lang]/materials/[
   const catalogue = `/${lang}/materials`;
   const fill = (s: string) => s.replace("{product}", name);
   // the link lets the team see which piece the guest means without asking (deck slide 18)
-  const say = (message: string) => whatsappHref(`${fill(message)}\n${SITE_URL}/${lang}/materials/${material.slug}`);
+  const say = (message: string) => contactOf(snapshot.site).whatsapp(`${fill(message)}\n${SITE_URL}/${lang}/materials/${material.slug}`);
   const more = related(material, snapshot, lang);
   // a draft without photos yet still opens: one grey tile
   const photos = material.photos.length ? material.photos : [{ id: "", alt: { en: "", id: "" }, focus: { x: 50, y: 50 } }];
 
   return (
-    <PageShell lang={lang} t={t}>
+    <PageShell lang={lang} t={t} cms={snapshot}>
       <MaterialsProduct
         photos={photos.map((photo, i) => {
           const { src, alt } = rowPhoto(photo, i, name, lang, media, t.pages.projects.detail.photoAlt);
@@ -87,7 +87,7 @@ export default async function MaterialPage(props: PageProps<"/[lang]/materials/[
         name={name}
         breadcrumb={{
           label: pr.breadcrumb,
-          items: [{ href: catalogue, label: t.nav.materials }, ...(group ? [{ label: group }] : []), ...(maker ? [{ href: `/${lang}/brands/${maker.slug}`, label: maker.name }] : [])],
+          items: [{ href: catalogue, label: snapshot.site.nav.materials[lang] }, ...(group ? [{ label: group }] : []), ...(maker ? [{ href: `/${lang}/brands/${maker.slug}`, label: maker.name }] : [])],
         }}
         lede={material.text[lang]}
         story={paragraphs(material.story[lang])}

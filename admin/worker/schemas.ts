@@ -1,25 +1,34 @@
 import { z } from 'zod'
 import {
+  ABOUT_AUDIENCES,
+  ABOUT_BUILDING,
+  ABOUT_PURPOSES,
   APPLY_CHANNELS,
   ARRANGEMENTS,
   DATE_ISO,
   EVENT_FORMATS,
   EVENT_TYPES,
   JOB_TYPES,
+  MAP_PLACES,
+  MAX_STOPS,
+  MAX_VALUES,
   REGISTRATIONS,
   SPEC_KEYS,
   validDate,
   validWibIso,
   WIB_ISO,
+  type AboutPage,
   type BrandContent,
   type CareersPage,
   type EventContent,
   type EventsPage,
+  type HomePage,
   type MaterialContent,
   type MaterialsPage,
   type ProjectContent,
   type ProjectsPage,
   type RoleContent,
+  type SiteSettings,
 } from '../../shared/content'
 
 /*
@@ -205,3 +214,58 @@ export const materialsPage: z.ZodType<MaterialsPage> = z
   .superRefine((p, ctx) => {
     if (!unique(p.groups.map((g) => g.key))) ctx.addIssue({ code: 'custom', path: ['groups'], message: 'Ada kunci kelompok material yang dobel.' })
   })
+
+export const homePage: z.ZodType<HomePage> = z.object({
+  meta: z.object({ title: tx(120), description: tx(300) }),
+  hero: z.object({ title: tx(80) }),
+  intro: z.object({
+    kicker: tx(80),
+    heading1: tx(240),
+    heading2: tx(240),
+    cta2: tx(60),
+    heading3: tx(80),
+    paragraph: tx(600),
+    cta: tx(60),
+    tall1: photo,
+    square1: photo,
+    tall2: photo,
+    square2: photo,
+  }),
+  around: z.object({ kicker: tx(80), heading: tx(160), description: tx(600), directions: tx(60), siteLabel: tx(60), places: z.array(str(60)).length(MAP_PLACES) }),
+  values: z.object({ tag: tx(80), huge: tx(16), description: tx(400), cta: tx(60), items: z.array(titled).max(MAX_VALUES, `Paling banyak ${MAX_VALUES} nilai.`), wide: framed, tall: framed }),
+  walkthrough: z.object({ heading: tx(80), stops: z.array(z.object({ label: tx(60), photo: framed })).max(MAX_STOPS, `Paling banyak ${MAX_STOPS} ruangan.`) }),
+})
+
+const labelled = z.object({ label: tx(80), text: tx(600) })
+export const aboutPage: z.ZodType<AboutPage> = z.object({
+  meta: z.object({ title: tx(120), description: tx(300) }),
+  hero: z.object({ kicker: tx(80), title: tx(160), description: tx(400), photo: framed }),
+  intro: z.object({
+    kicker: tx(80),
+    title: tx(80),
+    lead: tx(600),
+    text: tx(600),
+    name: z.object({ label: tx(80), glossSa: tx(20), glossJiwa: tx(20), meaning: tx(160), text: tx(600) }),
+    letter: labelled,
+    mark: labelled,
+  }),
+  story: z.object({ kicker: tx(80), title: tx(160), statement: tx(600), body: tx(2400), portrait: framed, square: framed }),
+  purpose: z.object({ kicker: tx(80), title: tx(160), intro: tx(600), items: z.array(z.object({ title: tx(24), text: tx(400) })).length(ABOUT_PURPOSES) }),
+  audience: z.object({ kicker: tx(80), title: tx(160), intro: tx(600), items: z.array(z.object({ name: tx(60), text: tx(400), photo: framed })).length(ABOUT_AUDIENCES) }),
+  building: z.object({ kicker: tx(80), title: tx(160), statement: tx(600), text: tx(600), photos: z.array(framed).length(ABOUT_BUILDING) }),
+  closing: z.object({ kicker: tx(80), title: tx(160), text: tx(600), cta: tx(60), next: tx(60), nextPhoto: framed }),
+})
+
+export const siteSettings: z.ZodType<SiteSettings> = z.object({
+  contact: z.object({
+    whatsapp: z.string().max(30).regex(/^(\+?\d[\d\s()-]*)?$/, 'Nomor WhatsApp hanya boleh angka, spasi, dan tanda minus, misalnya +62 811-2526-3333.'),
+    instagram: z.string().regex(/^[\w.]{0,30}$/, 'Akun Instagram: tulis nama akunnya saja, tanpa @ dan tanpa link.'),
+    maps: url,
+    street: str(160),
+    city: str(80),
+    region: str(80),
+  }),
+  nav: z.object({ home: tx(30), about: tx(30), materials: tx(30), projects: tx(30), events: tx(30), careers: tx(30) }),
+  footer: z.object({ heading: tx(200), visit: tx(40), address: tx(200), contact: tx(40), follow: tx(40), rights: tx(80), photo: framed }),
+  booking: z.object({ label: tx(30), message: tx(400) }),
+})

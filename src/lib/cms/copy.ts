@@ -1,12 +1,13 @@
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { lines, type CareersPage, type EventsPage, type ProjectsPage, type TitledText } from "@shared/content";
+import { lines, paragraphs, type AboutPage, type CareersPage, type EventsPage, type HomePage, type ProjectsPage, type SiteSettings, type TitledText } from "@shared/content";
 
 /*
  * The CMS's page settings in one language, laid over the dictionary sections they replace: components keep taking a
  * dictionary section, with the CMS's text in it and the interface labels still from the dictionary.
  */
 
+type About = Dictionary["pages"]["about"];
 type Careers = Dictionary["pages"]["careers"];
 type Events = Dictionary["pages"]["events"];
 type Projects = Dictionary["pages"]["projects"];
@@ -97,4 +98,57 @@ export function projectsCopy(p: Projects, c: ProjectsPage, lang: Locale): Projec
     opening: { ...p.opening, kicker: c.opening.kicker[lang], title: c.opening.title[lang], text: c.opening.text[lang] },
     chapters: { ...p.chapters, more: c.moreLabel[lang] },
   };
+}
+
+/** The parts of the home page with only text; the walkthrough's stops carry their photos (see the page). */
+export function homeCopy(d: Dictionary, c: HomePage, lang: Locale): Pick<Dictionary, "hero" | "intro" | "around" | "values"> {
+  const { intro, around, values } = c;
+  return {
+    hero: { ...d.hero, title: c.hero.title[lang] },
+    intro: {
+      kicker: intro.kicker[lang],
+      heading1: intro.heading1[lang],
+      heading2: intro.heading2[lang],
+      heading3: intro.heading3[lang],
+      paragraph: intro.paragraph[lang],
+      cta: intro.cta[lang],
+      cta2: intro.cta2[lang],
+    },
+    around: { kicker: around.kicker[lang], siteLabel: around.siteLabel[lang], heading: around.heading[lang], description: around.description[lang], directions: around.directions[lang] },
+    values: {
+      tag: values.tag[lang],
+      huge: values.huge[lang],
+      description: values.description[lang],
+      cta: values.cta[lang],
+      imageAlts: [values.wide.alt[lang], values.tall.alt[lang]],
+      items: titled(values.items, lang),
+    },
+  };
+}
+
+export function aboutCopy(p: About, c: AboutPage, lang: Locale): About {
+  const { intro, story, purpose, audience, building, closing } = c;
+  return {
+    meta: { title: c.meta.title[lang], description: c.meta.description[lang] },
+    hero: { kicker: c.hero.kicker[lang], title: c.hero.title[lang], description: c.hero.description[lang] },
+    intro: {
+      kicker: intro.kicker[lang],
+      title: intro.title[lang],
+      lead: intro.lead[lang],
+      text: intro.text[lang],
+      name: { ...p.intro.name, label: intro.name.label[lang], gloss: [intro.name.glossSa[lang], intro.name.glossJiwa[lang]], meaning: intro.name.meaning[lang], text: intro.name.text[lang] },
+      letter: { label: intro.letter.label[lang], text: intro.letter.text[lang] },
+      mark: { label: intro.mark.label[lang], text: intro.mark.text[lang] },
+    },
+    background: { kicker: story.kicker[lang], title: story.title[lang], statement: story.statement[lang], body: paragraphs(story.body[lang]), imageAlts: [story.portrait.alt[lang], story.square.alt[lang]] },
+    building: { kicker: building.kicker[lang], title: building.title[lang], statement: building.statement[lang], text: building.text[lang], imageAlts: building.photos.map((x) => x.alt[lang]) },
+    purpose: { kicker: purpose.kicker[lang], title: purpose.title[lang], intro: purpose.intro[lang], items: purpose.items.map((x) => ({ word: x.title[lang], text: x.text[lang] })) },
+    audience: { kicker: audience.kicker[lang], title: audience.title[lang], intro: audience.intro[lang], items: audience.items.map((x) => ({ name: x.name[lang], text: x.text[lang], alt: x.photo.alt[lang] })) },
+    closing: { kicker: closing.kicker[lang], title: closing.title[lang], text: closing.text[lang], cta: closing.cta[lang], next: closing.next[lang], nextImageAlt: closing.nextPhoto.alt[lang] },
+  };
+}
+
+/** The menu: its pages as the CMS names them, its own controls from the dictionary. */
+export function navCopy(d: Dictionary["nav"], { nav }: SiteSettings, lang: Locale): Dictionary["nav"] {
+  return { ...d, home: nav.home[lang], about: nav.about[lang], materials: nav.materials[lang], projects: nav.projects[lang], events: nav.events[lang], careers: nav.careers[lang] };
 }

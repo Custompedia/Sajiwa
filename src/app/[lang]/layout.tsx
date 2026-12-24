@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
     // Base for every relative URL in the head (canonical, hreflang, share image).
     metadataBase: new URL(SITE_URL),
     applicationName: SITE_NAME,
-    // Home-page defaults; each inner page overrides them with its own pageMetadata().
+    // For a page without its own (not found); every page sets these from the CMS.
     ...pageMetadata({ lang, page: "", title: t.meta.title, description: t.meta.description }),
     icons: SITE_ICONS,
     robots: { index: true, follow: true },

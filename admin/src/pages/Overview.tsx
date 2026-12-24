@@ -13,10 +13,13 @@ const breakdown = (c: Counts | undefined) =>
   c ? [c.draft && `${c.draft} draft`, c.changed && `${c.changed} ada perubahan`, c.taken_down && `${c.taken_down} diturunkan`].filter(Boolean).join(' · ') || 'tidak ada draft' : ''
 
 const PAGES = [
+  { key: 'home', label: 'Halaman Beranda', where: 'Perkenalan, peta, nilai brand, dan tur showroom', to: '/home/settings' },
+  { key: 'about', label: 'Halaman Tentang', where: 'Semua teks dan foto halaman Tentang', to: '/about/settings' },
   { key: 'materials', label: 'Halaman Brand & Material', where: 'Halaman Brand & Material, kelompok material, pesan WhatsApp, dan bagian brand di Beranda', to: '/materials/settings' },
   { key: 'events', label: 'Halaman Events', where: 'Events & Activity dan bagian acara di Beranda', to: '/events/settings' },
   { key: 'projects', label: 'Halaman Proyek', where: 'Halaman Proyek, kalimat per brand, dan bagian proyek di Beranda', to: '/projects/settings' },
   { key: 'careers', label: 'Halaman Careers', where: 'Visi & misi, nilai IDEAS, benefit, departemen, cara melamar', to: '/careers/settings' },
+  { key: 'site', label: 'Kontak & Footer', where: 'Nomor WhatsApp, Instagram, alamat, nama menu, dan footer di semua halaman', to: '/site/settings' },
 ] as const
 
 /** The first page after sign-in: what is live, what waits, and the page settings. */

@@ -108,12 +108,12 @@ export default async function ProjectPage(props: PageProps<"/[lang]/projects/[sl
   const photos = project.photos.length ? project.photos : [{ id: "", alt: { en: "", id: "" }, focus: { x: 50, y: 50 } }];
 
   return (
-    <PageShell lang={lang} t={t}>
+    <PageShell lang={lang} t={t} cms={snapshot}>
       {!preview && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(projectJsonLd(project, media, lang, brands)).replace(/</g, "\\u003c") }} />}
       <ProjectDetail
         breadcrumb={{
           label: d.breadcrumb,
-          items: [{ href: list, label: t.nav.projects }, ...brands.map((b) => ({ href: `${list}#brand-${b.slug}`, label: b.name }))],
+          items: [{ href: list, label: snapshot.site.nav.projects[lang] }, ...brands.map((b) => ({ href: `${list}#brand-${b.slug}`, label: b.name }))],
         }}
         name={name}
         meta={[scope, project.place].filter(Boolean).join(" · ")}

@@ -31,14 +31,15 @@ Tidak ada akun bawaan dan tidak ada password di repo. Akun berikutnya dibuat dar
 ## Data awal
 
 `npm run seed` memindahkan konten bawaan website (`src/lib/events.ts`, `src/lib/careers.ts`, `src/lib/projects.ts`,
-`src/lib/brands.ts`, `src/lib/products.ts`, kamus, serta foto dan PDF-nya di `public/`) ke CMS dalam keadaan tayang: 5 brand,
-34 material, 6 acara, 5 lowongan, 20 proyek, urutannya, Halaman Brand & Material, Halaman Careers,
-Halaman Events, Halaman Proyek, 325 foto, dan 6 PDF (beberapa menit). Perlu `npm install` di root repo dulu (pengolah fotonya
+`src/lib/brands.ts`, `src/lib/products.ts`, `src/lib/contact.ts`, kamus, serta foto dan PDF-nya di `public/`) ke CMS dalam
+keadaan tayang: 5 brand, 34 material, 6 acara, 5 lowongan, 20 proyek, urutannya, ketujuh pengaturan halaman (termasuk
+Kontak & Footer), 345 foto, dan 6 PDF (beberapa menit). Perlu `npm install` di root repo dulu (pengolah fotonya
 dari sana).
 
 | Perintah | Yang dilakukan |
 | --- | --- |
 | `npm run seed` | Mengisi database dan bucket lokal |
+| `npm run seed -- --only=pages` | Menambah Halaman Beranda, Halaman Tentang, dan Kontak & Footer beserta fotonya ke database yang sudah berisi. Yang lain tidak disentuh. Menolak kalau salah satunya sudah ada. Bisa digabung dengan `--remote` atau `--dry-run` |
 | `npm run seed -- --only=materials` | Menambah brand, material, urutannya, Halaman Brand & Material, serta foto dan e-katalognya ke database yang sudah berisi. Yang lain tidak disentuh. Menolak kalau sudah ada brand atau material. Bisa digabung dengan `--remote` atau `--dry-run` |
 | `npm run seed -- --only=projects` | Sama, untuk proyek: menambah proyek, urutannya, dan Halaman Proyek ke database yang sudah berisi. Acara, lowongan, halaman lain, dan foto yang ada tidak disentuh. Menolak kalau sudah ada proyek. Bisa digabung dengan `--remote` atau `--dry-run` |
 | `npm run seed -- --dry-run` | Hanya memeriksa konten dan menghitung isi database; tidak menulis apa pun |
@@ -65,10 +66,13 @@ dokumen yang tidak lolos pemeriksaan Publish.
 | **Events** (`/events`) | Acara: judul, alamat, jenis, waktu WIB (atau tanggal saja), tempat, teks, poster 4:5 dengan titik fokus, dokumentasi, sesi dan pembicara, penyelenggara, pendaftaran |
 | **Proyek** (`/projects`) | Proyek: nama, alamat, brand (yang pertama memimpin), pekerjaan, deskripsi, lokasi, kapasitas, spesifikasi, material dari katalog, foto dengan titik fokus dan sampul per brand, video (hanya proyek yang sudah punya), Tampil di Beranda. **Atur urutan** mengatur urutan per brand |
 | **Careers** (`/careers`) | Lowongan: posisi, departemen, tipe dan pengaturan kerja, lokasi, tanggal posting, kompetensi utama, ringkasan, tanggung jawab, kualifikasi |
+| **Halaman Beranda** (`/home/settings`) | SEO, perkenalan, teks peta dan nama tempat, nilai brand, tur showroom |
+| **Halaman Tentang** (`/about/settings`) | Semua teks dan foto halaman Tentang |
 | **Halaman Brand & Material** (`/materials/settings`) | SEO, pembuka, penutup, kelompok material, teks spesifikasi kosong, pesan WhatsApp, bagian brand di Beranda |
 | **Halaman Events** (`/events/settings`) | SEO, hero, papan acara, dokumentasi, ajakan follow, bagian acara di Beranda |
 | **Halaman Proyek** (`/projects/settings`) | SEO, hero, pembuka, kalimat dan foto karya lain per brand, bagian proyek di Beranda |
-| **Halaman Careers** (`/careers/settings`, tombol di daftar Careers) | SEO, hero, visi & misi, nilai IDEAS dan kompetensinya, benefit, proses rekrutmen, teks daftar lowongan, lamaran terbuka, departemen, cara melamar |
+| **Halaman Careers** (`/careers/settings`) | SEO, hero, visi & misi, nilai IDEAS dan kompetensinya, benefit, proses rekrutmen, teks daftar lowongan, lamaran terbuka, departemen, cara melamar |
+| **Kontak & Footer** (`/site/settings`) | Nomor WhatsApp dan telepon, Instagram, link Maps, alamat, tombol dan pesan WhatsApp umum, nama menu, footer. Berlaku di semua halaman |
 
 - **Draft → Publish → Turunkan → Trash.** Simpan draft tidak mengubah website. Publish menyalin draft ke versi tayang;
   mengedit konten yang tayang membuat status "Tayang · ada perubahan" sampai di-publish lagi. Turunkan menyembunyikan dari
@@ -87,6 +91,10 @@ dokumen yang tidak lolos pemeriksaan Publish.
   brand atau material (di luar Trash) tidak bisa dihapus.
 - **Urutan brand dan material** langsung berlaku saat disimpan, tanpa Publish.
 - **Logo**: PNG transparan atau logo di latar polos (latarnya dihapus di browser); website menampilkannya dalam satu warna.
+- **Jumlah yang tetap**: enam tempat di peta, empat kata, enam mitra, dan tujuh foto gedung di Halaman Tentang bagian dari tata
+  letak, jadi hanya isinya yang bisa diganti. Nilai brand paling banyak 5, ruangan tur paling banyak 9.
+- **Nomor WhatsApp** ditulis bebas (`0811-…` atau `+62 811-…`); link-nya dibuat otomatis. Lamaran kerja memakai nomor di Halaman
+  Careers, atau nomor ini kalau di sana kosong.
 - **Narasi audio** material belum bisa diunggah; tombol dengarkan membacakan teksnya.
 - **Preview** membuat link pratinjau draft yang berlaku 1 jam.
 - Setiap Publish, Turunkan, dan Trash dari konten yang tayang mengganti `meta.version`, tanda bagi website untuk memuat ulang konten.

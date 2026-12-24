@@ -47,6 +47,8 @@ export default async function CareersPage({ params, searchParams }: PageProps<"/
   if (!hasLocale(lang)) notFound();
   const t = await getDictionary(lang);
   const { careers, media } = snapshot;
+  // applications go to the site's own number unless Careers has another
+  const apply = { ...careers.apply, whatsapp: careers.apply.whatsapp || snapshot.site.contact.whatsapp };
   const p = careersCopy(t.pages.careers, careers, lang);
   const o = p.openings;
   const date = new Intl.DateTimeFormat(lang === "id" ? "id-ID" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Jakarta" });
@@ -65,12 +67,12 @@ export default async function CareersPage({ params, searchParams }: PageProps<"/
         competencies: competencyNames(careers, role.competencies),
         posted: o.posted.replace("{date}", date.format(new Date(`${role.posted}T12:00:00+07:00`))),
         example: role.example,
-        apply: applyLinks(careers.apply, { message: o.message.replace("{role}", title), subject: o.subject.replace("{role}", title) }),
+        apply: applyLinks(apply, { message: o.message.replace("{role}", title), subject: o.subject.replace("{role}", title) }),
       };
     });
 
   return (
-    <PageShell lang={lang} t={t}>
+    <PageShell lang={lang} t={t} cms={snapshot}>
       <PageHero
         image={photoSrc(careers.hero.photo.id, media)}
         position={photoPosition(careers.hero.photo.focus)}
@@ -84,7 +86,7 @@ export default async function CareersPage({ params, searchParams }: PageProps<"/
       <CareersValues t={p.values} />
       <CareersBenefits t={p.benefits} image={{ src: photoSrc(careers.benefits.photo.id, media), position: photoPosition(careers.benefits.photo.focus) }} example={careers.benefits.example} />
       <CareersProcess t={p.process} />
-      <CareersOpenings t={o} roles={roles} open={applyLinks(careers.apply, { message: o.open.message, subject: o.open.subject })} />
+      <CareersOpenings t={o} roles={roles} open={applyLinks(apply, { message: o.open.message, subject: o.open.subject })} />
       <PreviewBar preview={preview} t={t.preview} />
     </PageShell>
   );

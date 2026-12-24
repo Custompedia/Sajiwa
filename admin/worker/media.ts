@@ -1,6 +1,7 @@
 import { Hono } from 'hono'
 import { z } from 'zod'
 import { now, type AppEnv, type Env } from './env'
+import type { PageKey } from './pages'
 import { firstError } from './validate'
 
 /*
@@ -24,8 +25,17 @@ function slugify(name: string) {
 }
 const shortId = () => Array.from(crypto.getRandomValues(new Uint8Array(4)), (b) => b.toString(36).padStart(2, '0')).join('').slice(0, 6)
 
-export type Use = { title: string; group: 'Material' | 'Brand' | 'Events' | 'Careers' | 'Proyek'; kind: 'event' | 'role' | 'project' | 'brand' | 'material' | 'page' }
-const PAGE_GROUP: Record<string, Use['group']> = { events: 'Events', careers: 'Careers', projects: 'Proyek', materials: 'Material' }
+export type Use = { title: string; group: 'Material' | 'Brand' | 'Events' | 'Careers' | 'Proyek' | 'Halaman'; kind: 'event' | 'role' | 'project' | 'brand' | 'material' | 'page' }
+const page = (group: Use['group'], title = `Halaman ${group}`): Use => ({ title, group, kind: 'page' })
+const PAGE_USE: Record<PageKey, Use> = {
+  home: page('Halaman', 'Halaman Beranda'),
+  about: page('Halaman', 'Halaman Tentang'),
+  site: page('Halaman', 'Kontak & Footer'),
+  materials: page('Material'),
+  projects: page('Proyek'),
+  events: page('Events'),
+  careers: page('Careers'),
+}
 const TABLES: { table: string; group: Use['group']; kind: Use['kind'] }[] = [
   { table: 'materials', group: 'Material', kind: 'material' },
   { table: 'brands', group: 'Brand', kind: 'brand' },
@@ -56,8 +66,7 @@ export async function mediaUsage(env: Env) {
     for (const r of records[i].results) for (const json of [r.draft, r.published]) scan(json, { title: r.title ?? '', group, kind })
   })
   for (const r of pages.results) {
-    const group = PAGE_GROUP[r.key ?? ''] ?? 'Events'
-    for (const json of [r.draft, r.published]) scan(json, { title: `Halaman ${group}`, group, kind: 'page' })
+    for (const json of [r.draft, r.published]) scan(json, PAGE_USE[r.key as PageKey] ?? page('Halaman', r.key))
   }
   return used
 }

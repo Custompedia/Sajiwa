@@ -1,15 +1,17 @@
 /*
  * Data awal: moves what the website shows without the CMS (src/lib/events.ts, src/lib/careers.ts,
- * src/lib/projects.ts, src/lib/brands.ts, src/lib/products.ts, the dictionaries, their photos and PDFs) into the CMS as published content.
+ * src/lib/projects.ts, src/lib/brands.ts, src/lib/products.ts,
+ * src/lib/contact.ts, the dictionaries, their photos and PDFs) into the CMS as published content.
  *
  *   npm run seed                    local database and buckets (../.wrangler/state, what `npm run dev` uses)
  *   npm run seed -- --dry-run       check the content and count what the database holds; writes nothing
  *   npm run seed -- --reset         local only: empty the content and photos first (the accounts stay)
  *   npm run seed -- --remote        the databases and buckets on Cloudflare (after `npx wrangler login`)
  *
+ *   npm run seed -- --only=pages      add just Halaman Beranda, Halaman Tentang and Kontak & Footer
  *   npm run seed -- --only=materials  add just the brands, the materials, their order and the Brands & Materials page
  *   npm run seed -- --only=projects   add just the projects, their order and the projects page
- *                                   (both to a database that already has the rest, with --remote or --dry-run too;
+ *                                   (each to a database that already has the rest, with --remote or --dry-run too;
  *                                   nothing that is there is touched)
  *
  * It refuses to run on a database that already holds content (with --only: of that part). Ctrl+C stops it and removes the files it wrote.

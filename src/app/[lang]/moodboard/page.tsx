@@ -38,7 +38,7 @@ export default async function MoodboardPage({ params }: PageProps<"/[lang]/moodb
   const slugs = cms.materials.map((m) => m.slug);
 
   return (
-    <PageShell lang={lang} t={t}>
+    <PageShell lang={lang} t={t} cms={cms}>
       <MoodboardBoard
         t={t.moodboard}
         products={cms.materials.map((m) => materialCard(cms, lang, m))}
@@ -46,6 +46,7 @@ export default async function MoodboardPage({ params }: PageProps<"/[lang]/moodb
         suggested={[...new Set([...SUGGESTED.filter((s) => slugs.includes(s)), ...slugs])].slice(0, SUGGESTED.length)}
         labels={{ count: pr.count, countOne: pr.countOne, save: pr.saveCard, unsave: pr.unsaveCard }}
         catalogue={`/${lang}/materials`}
+        whatsapp={cms.site.contact.whatsapp}
       />
     </PageShell>
   );

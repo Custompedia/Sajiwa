@@ -1,6 +1,7 @@
 import { PillButton } from "@/components/ui/PillButton";
 import { LogogramOutline } from "@/components/brand/Logo";
-import { Img } from "@/components/ui/Img";
+import { Img, photoAt } from "@/components/ui/Img";
+import type { PhotoSrc } from "@/lib/cms/photo";
 import { IntroductionMotion } from "./Introduction.motion";
 import { FRAME1, FRAME2 } from "./Introduction.shapes";
 
@@ -15,14 +16,19 @@ type Props = {
     cta: string;
     cta2: string;
   };
+  /** One tall and one square photo on the first screen, and what they change into on the second. */
+  photos: Record<"tall1" | "square1" | "tall2" | "square2", PhotoSrc>;
 };
+
+/** Sharp enough for the frames on a dense screen (at most 34rem tall). */
+const WIDTH = 1080;
 
 /**
  * Port of the reference "Introduction": a 900vh pinned story with three
  * screens. Two photo frames morph, swap sizes and slide from the right half
  * to the left on the way to screen 2, then fade out for the type-only screen 3.
  */
-export function Introduction({ lang, t }: Props) {
+export function Introduction({ lang, t, photos }: Props) {
   return (
     <IntroductionMotion id="Introduction" className="relative">
       <div className="intro-scroller relative h-[900vh] stack:h-[600vh] phone:h-[460vh]">
@@ -45,8 +51,7 @@ export function Introduction({ lang, t }: Props) {
           <div className="intro-parallax absolute inset-0 will-change-transform">
             {/*
               Morphing photo frames, in the right half of the screen. Each photo has to say what SAJIWA is
-              at a glance, even this small: the entrance with its sign and the stone gallery, then the
-              stair hall and the facade. On the way to screen 2
+              at a glance, even this small. On the way to screen 2
               they swap sizes and the half slides to the left; on the way to screen 3 they fade out.
             */}
             <div className="morph-wrapper absolute inset-0">
@@ -58,8 +63,8 @@ export function Introduction({ lang, t }: Props) {
                         <path d={FRAME1.a} />
                       </clipPath>
                     </defs>
-                    <image href="/home/intro/entrance.webp" width="600" height="800" preserveAspectRatio="xMidYMid slice" clipPath="url(#frame1Clip)" />
-                    <image className="frame1-b" href="/home/intro/atrium-stairs.webp" width="600" height="800" preserveAspectRatio="xMidYMid slice" clipPath="url(#frame1Clip)" opacity="0" />
+                    <image href={photoAt(photos.tall1, WIDTH)} width="600" height="800" preserveAspectRatio="xMidYMid slice" clipPath="url(#frame1Clip)" />
+                    <image className="frame1-b" href={photoAt(photos.tall2, WIDTH)} width="600" height="800" preserveAspectRatio="xMidYMid slice" clipPath="url(#frame1Clip)" opacity="0" />
                   </svg>
                 </div>
                 <div className="frame2 absolute right-[62%] bottom-[10%] h-[21rem] w-[21rem] max-xl:h-[16rem] max-xl:w-[16rem] stack:right-auto stack:bottom-[calc(12svh+min(46vw,34svh)*0.62)] stack:left-[9vw] stack:aspect-square stack:h-auto stack:w-[min(30vw,22svh)] phone:bottom-[calc(11svh+min(60vw,36svh)*0.7)] phone:left-[5vw] phone:w-[min(36vw,22svh)]">
@@ -69,8 +74,8 @@ export function Introduction({ lang, t }: Props) {
                         <path d={FRAME2.a} />
                       </clipPath>
                     </defs>
-                    <image href="/home/intro/stone-gallery.webp" width="560" height="560" preserveAspectRatio="xMidYMid slice" clipPath="url(#frame2Clip)" />
-                    <image className="frame2-b" href="/home/intro/facade-sign-1080w.webp" width="560" height="560" preserveAspectRatio="xMidYMid slice" clipPath="url(#frame2Clip)" opacity="0" />
+                    <image href={photoAt(photos.square1, WIDTH)} width="560" height="560" preserveAspectRatio="xMidYMid slice" clipPath="url(#frame2Clip)" />
+                    <image className="frame2-b" href={photoAt(photos.square2, WIDTH)} width="560" height="560" preserveAspectRatio="xMidYMid slice" clipPath="url(#frame2Clip)" opacity="0" />
                   </svg>
                 </div>
               </div>

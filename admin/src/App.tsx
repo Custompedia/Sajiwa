@@ -18,6 +18,9 @@ const pages = {
   materialsSettings: () => import('./pages/MaterialsSettings'),
   projectEditor: () => import('./pages/ProjectEditor'),
   projectsSettings: () => import('./pages/ProjectsSettings'),
+  homeSettings: () => import('./pages/HomeSettings'),
+  aboutSettings: () => import('./pages/AboutSettings'),
+  siteSettings: () => import('./pages/SiteSettings'),
   media: () => import('./pages/Media'),
   users: () => import('./pages/Users'),
   profile: () => import('./pages/Profile'),
@@ -31,6 +34,9 @@ const BrandEditor = lazyPage(pages.brandEditor)
 const MaterialsSettings = lazyPage(pages.materialsSettings)
 const ProjectEditor = lazyPage(pages.projectEditor)
 const ProjectsSettings = lazyPage(pages.projectsSettings)
+const HomeSettings = lazyPage(pages.homeSettings)
+const AboutSettings = lazyPage(pages.aboutSettings)
+const SiteSettings = lazyPage(pages.siteSettings)
 const Media = lazyPage(pages.media)
 const Users = lazyPage(pages.users)
 const Profile = lazyPage(pages.profile)
@@ -70,6 +76,9 @@ export function App() {
           <Route path="/careers" element={<ContentList key="role" kind="role" />} />
           <Route path="/careers/settings" element={<CareersSettings />} />
           <Route path="/careers/:id" element={<RoleEditor />} />
+          <Route path="/home/settings" element={<HomeSettings />} />
+          <Route path="/about/settings" element={<AboutSettings />} />
+          <Route path="/site/settings" element={<SiteSettings />} />
           <Route path="/media" element={<Media />} />
           <Route path="/users" element={user.role === 'admin' ? <Users /> : <Navigate to="/" replace />} />
           <Route path="/profile" element={<Profile />} />

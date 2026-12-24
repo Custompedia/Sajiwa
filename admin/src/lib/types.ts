@@ -1,7 +1,7 @@
 import type { RecordState } from '../../../shared/content'
 
 export type Kind = 'event' | 'role' | 'project' | 'brand' | 'material'
-export type PageKey = 'careers' | 'events' | 'projects' | 'materials'
+export type PageKey = 'home' | 'about' | 'materials' | 'projects' | 'events' | 'careers' | 'site'
 
 /** GET /api/events, /api/roles, /api/projects, /api/brands or /api/materials: one row of the list. */
 export interface ListItem {

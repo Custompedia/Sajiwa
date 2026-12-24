@@ -1,10 +1,11 @@
 import type { Dictionary } from "@/i18n/dictionaries";
 import { Img } from "@/components/ui/Img";
+import type { PhotoSrc } from "@/lib/cms/photo";
 import { Kicker, Mixed } from "./About.parts";
 import { AboutAudienceMotion } from "./AboutAudience.motion";
 import { FRAME, GAP, PIECES } from "./AboutAudience.puzzle";
 
-type Photo = { src: string; position?: string };
+type Photo = { src: PhotoSrc; position?: string };
 
 type Props = {
   t: Dictionary["pages"]["about"]["audience"];
@@ -41,7 +42,7 @@ export function AboutAudience({ t, images }: Props) {
           {heading}
           <ol className="mt-14 grid grid-cols-2 gap-x-10 gap-y-14 max-md:mt-10 max-md:grid-cols-1 max-md:gap-y-12">
             {t.items.map((a, i) => (
-              <li key={a.name} className="aa-row">
+              <li key={i} className="aa-row">
                 <div className="aspect-[4/3] overflow-hidden rounded-[1rem] bg-white/5">
                   <Img sizes="(max-width: 767px) 92vw, 46vw" src={images[i].src} alt={a.alt} loading="lazy" className="h-full w-full object-cover" style={{ objectPosition: images[i].position }} />
                 </div>
@@ -75,7 +76,7 @@ export function AboutAudience({ t, images }: Props) {
             <ul className="aa-slides absolute flex" style={{ left: `${FRAME.left}vw`, top: `${FRAME.top}vh`, gap: `${GAP}vw` }}>
               {t.items.map((a, i) => (
                 <li
-                  key={a.name}
+                  key={i}
                   className="aa-slide relative shrink-0 overflow-hidden rounded-[1.25rem] bg-white/5 shadow-[0_40px_90px_-40px_rgb(0_0_0/0.9)]"
                   style={{ width: `${FRAME.width}vw`, height: `${FRAME.height}vh` }}
                 >

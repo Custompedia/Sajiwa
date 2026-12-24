@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { Img } from "@/components/ui/Img";
+import type { PhotoSrc } from "@/lib/cms/photo";
 import { Arrow, PillButton } from "@/components/ui/PillButton";
 import { Kicker, Mixed } from "./About.parts";
 import { AboutMotion } from "./About.motion";
@@ -10,7 +11,7 @@ type Props = {
   /** WhatsApp link that books a visit. */
   visit: string;
   /** The next chapter: its page, its title and a photo shown inside the title. */
-  next: { href: string; title: string; image: string };
+  next: { href: string; title: string; image: PhotoSrc; position?: string };
 };
 
 /**
@@ -52,6 +53,7 @@ export function AboutClosing({ t, visit, next }: Props) {
                   src={next.image}
                   alt={t.nextImageAlt}
                   className="ab-img h-full w-full object-cover transition-transform duration-1000 ease-read group-hover:scale-110"
+                  style={{ objectPosition: next.position }}
                 />
               </span>
             </span>

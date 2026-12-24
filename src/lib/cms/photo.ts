@@ -1,4 +1,4 @@
-import { objectPosition, type Focus, type MediaMeta } from "@shared/content";
+import { objectPosition, type FramedPhoto, type Focus, type MediaMeta } from "@shared/content";
 
 /** A photo from the CMS library: every width is ready, listed in `srcSet`. */
 export type LibraryPhoto = { src: string; srcSet: string; w: number; h: number };
@@ -25,3 +25,6 @@ export const photoUrl = (photo: PhotoSrc) => (typeof photo === "string" ? photo 
 
 /** object-position for a cropped photo; undefined when it is simply centred (the browser's default). */
 export const photoPosition = (focus: Focus) => (focus.x === 50 && focus.y === 50 ? undefined : objectPosition(focus));
+
+/** A cropped photo as components take it. */
+export const framedPhoto = (photo: FramedPhoto, media: Record<string, MediaMeta>) => ({ src: photoSrc(photo.id, media), position: photoPosition(photo.focus) });

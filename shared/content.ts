@@ -1,6 +1,6 @@
 /*
- * The CMS content as the dashboard writes it and the website reads it: events, roles, projects, brands, materials and
- * the settings of the Events, Careers, Projects and Brands & Materials pages. Plain types and small helpers, no dependencies: the admin Worker, the dashboard and (plan 3) the
+ * The CMS content as the dashboard writes it and the website reads it: events, roles, projects, brands, materials, the
+ * settings of every page, and the contact details, menu and footer they share. Plain types and small helpers, no dependencies: the admin Worker, the dashboard and (plan 3) the
  * website all import this file. Field names follow the website's dictionaries (pages.careers.*, pages.events.*,
  * homeEvents, events.items.<slug>) so the seed copies them 1:1. Interface labels stay in the dictionaries.
  */
@@ -465,7 +465,114 @@ export interface MaterialsPage {
   home: { title: Tx; stat: Tx; cta: Tx; itemCta: Tx }
 }
 
+/** Pins on the home page's map: their places are drawn into it (src/components/home/location/data.ts), only the names can change. */
+export const MAP_PLACES = 6
+/** As many values as the home page has columns, and walkthrough stops as its two-digit numbers (01-09) count. */
+export const MAX_VALUES = 5
+export const MAX_STOPS = 9
+
+/** Halaman Beranda (pages.key = 'home'). Its brands, projects and events parts are set with those pages (`home`). */
+export interface HomePage {
+  meta: { title: Tx; description: Tx }
+  /** the title is drawn as the logo: this is what screen readers and search engines read */
+  hero: { title: Tx }
+  /** three screens; the photos (no alt text, they are cut to a shape) change from the first to the second screen */
+  intro: { kicker: Tx; heading1: Tx; heading2: Tx; cta2: Tx; heading3: Tx; paragraph: Tx; cta: Tx; tall1: Photo; square1: Photo; tall2: Photo; square2: Photo }
+  /** places: MAP_PLACES names, in the order of the pins */
+  around: { kicker: Tx; heading: Tx; description: Tx; directions: Tx; siteLabel: Tx; places: string[] }
+  values: { tag: Tx; huge: Tx; description: Tx; cta: Tx; items: TitledText[]; wide: FramedPhoto; tall: FramedPhoto }
+  /** the alt text may stay empty: the website then says the stop's name */
+  walkthrough: { heading: Tx; stops: { label: Tx; photo: FramedPhoto }[] }
+}
+
+/** Fixed by the layout of the about page: the four quadrants, the puzzle, and the collage of the building. */
+export const ABOUT_PURPOSES = 4
+export const ABOUT_AUDIENCES = 6
+export const ABOUT_BUILDING = 7
+
+/** Halaman Tentang (pages.key = 'about'). */
+export interface AboutPage {
+  meta: { title: Tx; description: Tx }
+  hero: { kicker: Tx; title: Tx; description: Tx; photo: FramedPhoto }
+  /** glossSa, glossJiwa = the words under SA and JIWA; name.meaning is read out instead of the drawing */
+  intro: { kicker: Tx; title: Tx; lead: Tx; text: Tx; name: { label: Tx; glossSa: Tx; glossJiwa: Tx; meaning: Tx; text: Tx }; letter: { label: Tx; text: Tx }; mark: { label: Tx; text: Tx } }
+  /** body = paragraphs */
+  story: { kicker: Tx; title: Tx; statement: Tx; body: Tx; portrait: FramedPhoto; square: FramedPhoto }
+  /** ABOUT_PURPOSES items: title = the big word */
+  purpose: { kicker: Tx; title: Tx; intro: Tx; items: TitledText[] }
+  /** ABOUT_AUDIENCES items */
+  audience: { kicker: Tx; title: Tx; intro: Tx; items: { name: Tx; text: Tx; photo: FramedPhoto }[] }
+  /** ABOUT_BUILDING photos; the first grows to fill the screen */
+  building: { kicker: Tx; title: Tx; statement: Tx; text: Tx; photos: FramedPhoto[] }
+  /** next = the label over the link to Brands & Materials, which carries nextPhoto */
+  closing: { kicker: Tx; title: Tx; text: Tx; cta: Tx; next: Tx; nextPhoto: FramedPhoto }
+}
+
+export const NAV_KEYS = ['home', 'about', 'materials', 'projects', 'events', 'careers'] as const
+export type NavKey = (typeof NAV_KEYS)[number]
+
+/** Kontak & Footer (pages.key = 'site'): what every page shares. */
+export interface SiteSettings {
+  /**
+   * whatsapp: as people write it ("+62 811-2526-3333"), shown like that; instagram: the account name; maps: the
+   * Google Maps link; street, city, region: the address in the data for search engines
+   */
+  contact: { whatsapp: string; instagram: string; maps: string; street: string; city: string; region: string }
+  /** the menu's words, also used in breadcrumbs and in the footer */
+  nav: Record<NavKey, Tx>
+  /** visit, contact and follow are the small labels over the address, the number and Instagram */
+  footer: { heading: Tx; visit: Tx; address: Tx; contact: Tx; follow: Tx; rights: Tx; photo: FramedPhoto }
+  /** the button on every page that opens WhatsApp, and the message it fills in */
+  booking: { label: Tx; message: Tx }
+}
+
+/** The digits of a phone number as people write it, with the country code: "0811-2526-3333" -> "6281125263333". */
+export const phoneDigits = (number: string) => number.replace(/\D/g, '').replace(/^0/, '62')
+
 const titled = (): TitledText => ({ title: tx(), text: tx() })
+const plain = (): Photo => ({ id: '', alt: tx() })
+const times = <T>(n: number, make: () => T): T[] => Array.from({ length: n }, make)
+
+export function blankHomePage(): HomePage {
+  return {
+    meta: { title: tx(), description: tx() },
+    hero: { title: tx() },
+    intro: { kicker: tx(), heading1: tx(), heading2: tx(), cta2: tx(), heading3: tx(), paragraph: tx(), cta: tx(), tall1: plain(), square1: plain(), tall2: plain(), square2: plain() },
+    around: { kicker: tx(), heading: tx(), description: tx(), directions: tx(), siteLabel: tx(), places: times(MAP_PLACES, () => '') },
+    values: { tag: tx(), huge: tx(), description: tx(), cta: tx(), items: [], wide: framed(), tall: framed() },
+    walkthrough: { heading: tx(), stops: [] },
+  }
+}
+
+export function blankAboutPage(): AboutPage {
+  return {
+    meta: { title: tx(), description: tx() },
+    hero: { kicker: tx(), title: tx(), description: tx(), photo: framed() },
+    intro: {
+      kicker: tx(),
+      title: tx(),
+      lead: tx(),
+      text: tx(),
+      name: { label: tx(), glossSa: tx(), glossJiwa: tx(), meaning: tx(), text: tx() },
+      letter: { label: tx(), text: tx() },
+      mark: { label: tx(), text: tx() },
+    },
+    story: { kicker: tx(), title: tx(), statement: tx(), body: tx(), portrait: framed(), square: framed() },
+    purpose: { kicker: tx(), title: tx(), intro: tx(), items: times(ABOUT_PURPOSES, titled) },
+    audience: { kicker: tx(), title: tx(), intro: tx(), items: times(ABOUT_AUDIENCES, () => ({ name: tx(), text: tx(), photo: framed() })) },
+    building: { kicker: tx(), title: tx(), statement: tx(), text: tx(), photos: times(ABOUT_BUILDING, framed) },
+    closing: { kicker: tx(), title: tx(), text: tx(), cta: tx(), next: tx(), nextPhoto: framed() },
+  }
+}
+
+export function blankSiteSettings(): SiteSettings {
+  return {
+    contact: { whatsapp: '', instagram: '', maps: '', street: '', city: '', region: '' },
+    nav: { home: tx(), about: tx(), materials: tx(), projects: tx(), events: tx(), careers: tx() },
+    footer: { heading: tx(), visit: tx(), address: tx(), contact: tx(), follow: tx(), rights: tx(), photo: framed() },
+    booking: { label: tx(), message: tx() },
+  }
+}
 
 export function blankCareersPage(): CareersPage {
   return {

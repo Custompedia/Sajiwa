@@ -1,4 +1,4 @@
-import type { BrandContent, CareersPage, EventContent, EventsPage, MaterialContent, MaterialsPage, MediaMeta, ProjectContent, ProjectOrder, ProjectsPage, RoleContent } from "@shared/content";
+import type { AboutPage, BrandContent, CareersPage, EventContent, EventsPage, HomePage, MaterialContent, MaterialsPage, MediaMeta, ProjectContent, ProjectOrder, ProjectsPage, RoleContent, SiteSettings } from "@shared/content";
 
 /** Everything the website shows from the CMS: the published copies only. */
 export type Snapshot = {
@@ -20,6 +20,10 @@ export type Snapshot = {
   eventsPage: EventsPage;
   projectsPage: ProjectsPage;
   materialsPage: MaterialsPage;
+  homePage: HomePage;
+  aboutPage: AboutPage;
+  /** Contact details, menu and footer, on every page. */
+  site: SiteSettings;
   /** Size, colour and widths of every library photo the content uses, by media id. */
   media: Record<string, MediaMeta>;
 };

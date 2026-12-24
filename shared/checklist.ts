@@ -1,17 +1,27 @@
 import {
+  ABOUT_AUDIENCES,
+  ABOUT_BUILDING,
+  ABOUT_PURPOSES,
   competencyKeys,
   LANGS,
+  MAP_PLACES,
+  NAV_KEYS,
+  phoneDigits,
   SPEC_KEYS,
+  type AboutPage,
   type BrandContent,
   type CareersPage,
   type EventContent,
   type EventsPage,
+  type FramedPhoto,
+  type HomePage,
   type Lang,
   type MaterialContent,
   type MaterialsPage,
   type ProjectContent,
   type ProjectsPage,
   type RoleContent,
+  type SiteSettings,
   type SpecKey,
   type TitledText,
   type Tx,
@@ -54,6 +64,11 @@ function collect() {
       text(`${field}.${i}.text`, `${label} ${i + 1}: isi`, it.text)
     })
   }
+  /** a photo with its alt text */
+  const photo = (field: string, label: string, p: FramedPhoto) => {
+    need(field, `${label} belum dipilih`, p.id)
+    text(`${field}.alt`, `${label}: teks alternatif`, p.alt)
+  }
   /** a text that may stay empty, but not in one language only */
   const both = (field: string, label: string, t: Tx) => {
     if (emptyIn(t).length === 1) text(field, label, t)
@@ -63,7 +78,7 @@ function collect() {
     const langs = LANGS.filter((l) => t[l].trim() && !t[l].includes(tag))
     if (langs.length) out.push({ field, label, langs, text: `${label} ${langNames(langs)}: tulis ${tag} di tempat ${what}` })
   }
-  return { out, text, both, need, titled, tag }
+  return { out, text, both, need, photo, titled, tag }
 }
 
 /** "Judul: EN belum diisi", "Ringkasan: ID & EN belum diisi", "Poster belum dipilih". */
@@ -321,5 +336,122 @@ export function materialsPageIssues(p: MaterialsPage): Issue[] {
   c.text('home.stat', 'Beranda: teks setelah jumlah brand', p.home.stat)
   c.text('home.cta', 'Beranda: teks tombol', p.home.cta)
   c.text('home.itemCta', 'Beranda: teks link per brand', p.home.itemCta)
+  return c.out
+}
+
+export function homePageIssues(p: HomePage): Issue[] {
+  const c = collect()
+  c.text('meta.title', 'SEO: judul halaman', p.meta.title)
+  c.text('meta.description', 'SEO: deskripsi', p.meta.description)
+  c.text('hero.title', 'Hero: judul', p.hero.title)
+  c.text('intro.kicker', 'Perkenalan: label kecil', p.intro.kicker)
+  c.text('intro.heading1', 'Perkenalan layar 1: judul', p.intro.heading1)
+  c.need('intro.tall1', 'Perkenalan layar 1: foto tinggi belum dipilih', p.intro.tall1.id)
+  c.need('intro.square1', 'Perkenalan layar 1: foto kotak belum dipilih', p.intro.square1.id)
+  c.text('intro.heading2', 'Perkenalan layar 2: judul', p.intro.heading2)
+  c.text('intro.cta2', 'Perkenalan layar 2: teks tombol', p.intro.cta2)
+  c.need('intro.tall2', 'Perkenalan layar 2: foto tinggi belum dipilih', p.intro.tall2.id)
+  c.need('intro.square2', 'Perkenalan layar 2: foto kotak belum dipilih', p.intro.square2.id)
+  c.text('intro.heading3', 'Perkenalan layar 3: judul', p.intro.heading3)
+  c.text('intro.paragraph', 'Perkenalan layar 3: paragraf', p.intro.paragraph)
+  c.text('intro.cta', 'Perkenalan layar 3: teks link', p.intro.cta)
+  c.text('around.kicker', 'Peta: label kecil', p.around.kicker)
+  c.text('around.heading', 'Peta: judul', p.around.heading)
+  c.text('around.description', 'Peta: paragraf', p.around.description)
+  c.text('around.directions', 'Peta: teks tombol', p.around.directions)
+  c.text('around.siteLabel', 'Peta: nama di pin SAJIWA', p.around.siteLabel)
+  for (let i = 0; i < MAP_PLACES; i++) c.need(`around.places.${i}`, `Peta: nama tempat ${i + 1} belum diisi`, p.around.places[i]?.trim())
+  c.text('values.tag', 'Nilai: label kecil', p.values.tag)
+  c.text('values.huge', 'Nilai: kata besar', p.values.huge)
+  c.text('values.description', 'Nilai: kalimat', p.values.description)
+  c.text('values.cta', 'Nilai: teks tombol', p.values.cta)
+  c.photo('values.wide', 'Nilai: foto lebar', p.values.wide)
+  c.photo('values.tall', 'Nilai: foto tinggi', p.values.tall)
+  c.titled('values.items', 'Nilai', p.values.items)
+  c.text('walkthrough.heading', 'Tur showroom: judul', p.walkthrough.heading)
+  c.need('walkthrough.stops', 'Tur showroom: belum ada ruangannya', p.walkthrough.stops.length)
+  p.walkthrough.stops.forEach((s, i) => {
+    c.text(`walkthrough.stops.${i}.label`, `Tur showroom ${i + 1}: nama ruangan`, s.label)
+    c.need(`walkthrough.stops.${i}.photo`, `Tur showroom ${i + 1}: foto belum dipilih`, s.photo.id)
+    c.both(`walkthrough.stops.${i}.photo.alt`, `Tur showroom ${i + 1}: teks alternatif foto`, s.photo.alt)
+  })
+  return c.out
+}
+
+export function aboutPageIssues(p: AboutPage): Issue[] {
+  const c = collect()
+  const part = (name: string, label: string, x: { kicker: Tx; title: Tx }) => {
+    c.text(`${name}.kicker`, `${label}: label kecil`, x.kicker)
+    c.text(`${name}.title`, `${label}: judul`, x.title)
+  }
+  c.text('meta.title', 'SEO: judul halaman', p.meta.title)
+  c.text('meta.description', 'SEO: deskripsi', p.meta.description)
+  part('hero', 'Hero', p.hero)
+  c.text('hero.description', 'Hero: deskripsi', p.hero.description)
+  c.photo('hero.photo', 'Hero: foto', p.hero.photo)
+  part('intro', 'Perkenalan', p.intro)
+  c.text('intro.lead', 'Perkenalan: kalimat utama', p.intro.lead)
+  c.text('intro.text', 'Perkenalan: paragraf', p.intro.text)
+  c.text('intro.name.label', 'Arti nama: label', p.intro.name.label)
+  c.text('intro.name.glossSa', 'Arti nama: di bawah SA', p.intro.name.glossSa)
+  c.text('intro.name.glossJiwa', 'Arti nama: di bawah JIWA', p.intro.name.glossJiwa)
+  c.text('intro.name.meaning', 'Arti nama: kalimat untuk pembaca layar', p.intro.name.meaning)
+  c.text('intro.name.text', 'Arti nama: teks', p.intro.name.text)
+  c.text('intro.letter.label', 'Huruf A: label', p.intro.letter.label)
+  c.text('intro.letter.text', 'Huruf A: teks', p.intro.letter.text)
+  c.text('intro.mark.label', 'Logogram: label', p.intro.mark.label)
+  c.text('intro.mark.text', 'Logogram: teks', p.intro.mark.text)
+  part('story', 'Keyakinan', p.story)
+  c.text('story.statement', 'Keyakinan: pernyataan', p.story.statement)
+  c.text('story.body', 'Keyakinan: paragraf', p.story.body)
+  c.photo('story.portrait', 'Keyakinan: foto tinggi', p.story.portrait)
+  c.photo('story.square', 'Keyakinan: foto kotak', p.story.square)
+  part('purpose', 'Di showroom', p.purpose)
+  c.text('purpose.intro', 'Di showroom: paragraf', p.purpose.intro)
+  for (let i = 0; i < ABOUT_PURPOSES; i++) {
+    c.text(`purpose.items.${i}.title`, `Di showroom ${i + 1}: kata besar`, p.purpose.items[i]?.title)
+    c.text(`purpose.items.${i}.text`, `Di showroom ${i + 1}: teks`, p.purpose.items[i]?.text)
+  }
+  part('audience', 'Mitra', p.audience)
+  c.text('audience.intro', 'Mitra: paragraf', p.audience.intro)
+  for (let i = 0; i < ABOUT_AUDIENCES; i++) {
+    const a = p.audience.items[i]
+    c.text(`audience.items.${i}.name`, `Mitra ${i + 1}: nama`, a?.name)
+    c.text(`audience.items.${i}.text`, `Mitra ${i + 1}: teks`, a?.text)
+    if (a) c.photo(`audience.items.${i}.photo`, `Mitra ${i + 1}: foto`, a.photo)
+  }
+  part('building', 'Gedung', p.building)
+  c.text('building.statement', 'Gedung: pernyataan', p.building.statement)
+  c.text('building.text', 'Gedung: paragraf', p.building.text)
+  c.need('building.photos', `Gedung: fotonya harus ${ABOUT_BUILDING}`, p.building.photos.length === ABOUT_BUILDING)
+  p.building.photos.forEach((x, i) => c.photo(`building.photos.${i}`, `Gedung: foto ${i + 1}`, x))
+  part('closing', 'Penutup', p.closing)
+  c.text('closing.text', 'Penutup: teks', p.closing.text)
+  c.text('closing.cta', 'Penutup: teks tombol', p.closing.cta)
+  c.text('closing.next', 'Penutup: label halaman berikutnya', p.closing.next)
+  c.photo('closing.nextPhoto', 'Penutup: foto halaman berikutnya', p.closing.nextPhoto)
+  return c.out
+}
+
+const NAV_NAME: Record<(typeof NAV_KEYS)[number], string> = { home: 'Beranda', about: 'Tentang', materials: 'Brand & Material', projects: 'Proyek', events: 'Events', careers: 'Careers' }
+
+export function siteSettingsIssues(p: SiteSettings): Issue[] {
+  const c = collect()
+  c.need('contact.whatsapp', 'Nomor WhatsApp belum diisi dengan benar', /^\d{8,15}$/.test(phoneDigits(p.contact.whatsapp)))
+  c.need('contact.instagram', 'Akun Instagram belum diisi', p.contact.instagram)
+  c.need('contact.maps', 'Link Google Maps belum diisi', p.contact.maps)
+  c.text('footer.address', 'Alamat', p.footer.address)
+  c.need('contact.street', 'Alamat untuk Google: jalan belum diisi', p.contact.street.trim())
+  c.need('contact.city', 'Alamat untuk Google: kota belum diisi', p.contact.city.trim())
+  c.need('contact.region', 'Alamat untuk Google: provinsi belum diisi', p.contact.region.trim())
+  c.text('booking.label', 'Tombol WhatsApp: teks', p.booking.label)
+  c.text('booking.message', 'Tombol WhatsApp: pesan', p.booking.message)
+  for (const k of NAV_KEYS) c.text(`nav.${k}`, `Menu ${NAV_NAME[k]}`, p.nav[k])
+  c.text('footer.heading', 'Footer: judul', p.footer.heading)
+  c.text('footer.visit', 'Footer: label alamat', p.footer.visit)
+  c.text('footer.contact', 'Footer: label kontak', p.footer.contact)
+  c.text('footer.follow', 'Footer: label Instagram', p.footer.follow)
+  c.text('footer.rights', 'Footer: hak cipta', p.footer.rights)
+  c.photo('footer.photo', 'Footer: foto', p.footer.photo)
   return c.out
 }

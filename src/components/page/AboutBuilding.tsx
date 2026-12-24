@@ -1,14 +1,15 @@
 import type { CSSProperties } from "react";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { Img } from "@/components/ui/Img";
+import type { PhotoSrc } from "@/lib/cms/photo";
 import { Kicker, Mixed } from "./About.parts";
 import { COLLAGE } from "./AboutBuilding.collage";
 import { AboutBuildingMotion } from "./AboutBuilding.motion";
 
 type Props = {
   t: Dictionary["pages"]["about"]["building"];
-  /** Seven photos, index-matched to t.imageAlts and the collage pieces; the first is the facade the collage zooms into. */
-  images: { src: string; position?: string }[];
+  /** Seven photos, index-matched to t.imageAlts and the collage pieces; the first is the one the collage zooms into. */
+  images: { src: PhotoSrc; position?: string }[];
 };
 
 const pieceVars = (i: number) => {
@@ -43,7 +44,7 @@ export function AboutBuilding({ t, images }: Props) {
           <div className="bd-box relative aspect-[3/2] w-[min(82rem,90vw,calc((100svh-6rem)*1.5))] portrait:aspect-[2/3] portrait:w-[min(90vw,calc((100svh-6rem)*2/3))]">
             {images.map((img, i) => (
               <div
-                key={img.src}
+                key={i}
                 className={`bd-piece absolute top-(--y) left-(--x) h-(--h) w-(--w) overflow-hidden bg-neutral-100 [clip-path:var(--c)] portrait:top-(--py) portrait:left-(--px) portrait:h-(--ph) portrait:w-(--pw) portrait:[clip-path:var(--pc)] ${i === 0 ? "bd-main z-1" : ""}`}
                 style={pieceVars(i)}
               >

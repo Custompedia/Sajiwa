@@ -2,22 +2,50 @@ import { Hono, type Context } from 'hono'
 import type { z } from 'zod'
 import { now, type AppEnv, type Env } from './env'
 import { firstError } from './validate'
-import { careersPage, eventsPage, materialsPage, projectsPage } from './schemas'
+import { aboutPage, careersPage, eventsPage, homePage, materialsPage, projectsPage, siteSettings } from './schemas'
 import { bumpVersion } from './version'
 import { createPreview, langOf } from './preview'
 import { missingMediaIssues } from './mediaRefs'
-import { careersPageIssues, eventsPageIssues, issuesMessage, materialsPageIssues, projectsPageIssues, type Issue } from '../../shared/checklist'
-import { assignGroupKeys, assignKeys, blankCareersPage, blankEventsPage, blankMaterialsPage, blankProjectsPage, competencyKeys, type CareersPage, type EventsPage, type MaterialsPage, type ProjectsPage, type RoleContent } from '../../shared/content'
+import { aboutPageIssues, careersPageIssues, eventsPageIssues, homePageIssues, issuesMessage, materialsPageIssues, projectsPageIssues, siteSettingsIssues, type Issue } from '../../shared/checklist'
+import {
+  assignGroupKeys,
+  assignKeys,
+  blankAboutPage,
+  blankCareersPage,
+  blankEventsPage,
+  blankHomePage,
+  blankMaterialsPage,
+  blankProjectsPage,
+  blankSiteSettings,
+  competencyKeys,
+  type AboutPage,
+  type CareersPage,
+  type EventsPage,
+  type HomePage,
+  type MaterialsPage,
+  type ProjectsPage,
+  type RoleContent,
+  type SiteSettings,
+} from '../../shared/content'
 
 /*
- * The settings of the Events, Careers, Projects and Brands & Materials pages: one document each in `pages`, with a draft and a published copy like
- * events and roles, but only Simpan and Publish (no Turunkan, no Trash). A page never saved reads as the blank one.
+ * The settings of every page, and what they share (`site`: contact details, menu, footer): one document each in
+ * `pages`, with a draft and a published copy like events and roles, but only Simpan and Publish (no Turunkan, no Trash). A page never saved reads as the blank one.
  * Careers defines the departments and competencies roles point at by key, Brands & Materials the groups of materials
  * that brands and materials point at: one still in use cannot be removed.
  */
 
-export type PageKey = 'careers' | 'events' | 'projects' | 'materials'
-type PageDoc = CareersPage | EventsPage | ProjectsPage | MaterialsPage
+interface PageDocs {
+  home: HomePage
+  about: AboutPage
+  materials: MaterialsPage
+  projects: ProjectsPage
+  events: EventsPage
+  careers: CareersPage
+  site: SiteSettings
+}
+export type PageKey = keyof PageDocs
+type PageDoc = PageDocs[PageKey]
 interface PageRow {
   key: PageKey
   draft: string
@@ -28,14 +56,19 @@ interface PageRow {
   published_at: string | null
 }
 
-const BLANK: Record<PageKey, () => PageDoc> = { careers: blankCareersPage, events: blankEventsPage, projects: blankProjectsPage, materials: blankMaterialsPage }
-const SCHEMA = { careers: careersPage, events: eventsPage, projects: projectsPage, materials: materialsPage } as Record<PageKey, z.ZodType<PageDoc>>
-const ISSUES: Record<PageKey, (p: PageDoc) => Issue[]> = {
-  careers: (p) => careersPageIssues(p as CareersPage),
-  events: (p) => eventsPageIssues(p as EventsPage),
-  projects: (p) => projectsPageIssues(p as ProjectsPage),
-  materials: (p) => materialsPageIssues(p as MaterialsPage),
+const PAGES: { [K in PageKey]: { blank: () => PageDocs[K]; schema: z.ZodType<PageDocs[K]>; issues: (p: PageDocs[K]) => Issue[] } } = {
+  home: { blank: blankHomePage, schema: homePage, issues: homePageIssues },
+  about: { blank: blankAboutPage, schema: aboutPage, issues: aboutPageIssues },
+  materials: { blank: blankMaterialsPage, schema: materialsPage, issues: materialsPageIssues },
+  projects: { blank: blankProjectsPage, schema: projectsPage, issues: projectsPageIssues },
+  events: { blank: blankEventsPage, schema: eventsPage, issues: eventsPageIssues },
+  careers: { blank: blankCareersPage, schema: careersPage, issues: careersPageIssues },
+  site: { blank: blankSiteSettings, schema: siteSettings, issues: siteSettingsIssues },
 }
+/** In the order of the menu. */
+export const PAGE_KEYS = Object.keys(PAGES) as PageKey[]
+/** What still stops this document's Publish (it was checked against its own page's schema when it was saved). */
+const issuesOf = (key: PageKey, doc: PageDoc) => (PAGES[key].issues as (p: PageDoc) => Issue[])(doc)
 
 const pageRow = (env: Env, key: PageKey) => env.CONTENT_DB.prepare('SELECT * FROM pages WHERE key = ?').bind(key).first<PageRow>()
 
@@ -45,7 +78,7 @@ export async function readPage(env: Env, key: PageKey) {
   return {
     key,
     saved: !!r,
-    draft: r ? (JSON.parse(r.draft) as PageDoc) : BLANK[key](),
+    draft: r ? (JSON.parse(r.draft) as PageDoc) : PAGES[key].blank(),
     published: r?.published ? (JSON.parse(r.published) as PageDoc) : null,
     dirty: !!r?.dirty,
     updated_by: r?.updated_by ?? null,
@@ -121,7 +154,7 @@ export const pagesApi = new Hono<AppEnv>()
 
 const keyOf = (c: Context<AppEnv>): PageKey | null => {
   const k = c.req.param('key') ?? ''
-  return Object.hasOwn(BLANK, k) ? (k as PageKey) : null
+  return Object.hasOwn(PAGES, k) ? (k as PageKey) : null
 }
 const unknownPage = (c: Context<AppEnv>) => c.json({ error: 'not_found', message: 'Halaman tidak dikenal.' }, 404)
 
@@ -135,7 +168,7 @@ pagesApi.put('/:key', async (c) => {
   const key = keyOf(c)
   if (!key) return unknownPage(c)
   const body = (await c.req.json().catch(() => null)) as { content?: unknown } | null
-  const parsed = SCHEMA[key].safeParse(body?.content)
+  const parsed = PAGES[key].schema.safeParse(body?.content)
   if (!parsed.success) return c.json({ error: 'invalid', message: firstError(parsed.error) }, 400)
   const row = await pageRow(c.env, key)
   let doc: PageDoc = parsed.data
@@ -170,7 +203,7 @@ pagesApi.post('/:key/publish', async (c) => {
   const row = await pageRow(c.env, key)
   if (!row) return c.json({ error: 'not_saved', message: 'Simpan pengaturan halaman ini dulu.' }, 400)
   const doc = JSON.parse(row.draft) as PageDoc
-  const issues = [...ISSUES[key](doc), ...(await missingMediaIssues(c.env, doc))]
+  const issues = [...issuesOf(key, doc), ...(await missingMediaIssues(c.env, doc))]
   if (issues.length) return c.json({ error: 'incomplete', message: issuesMessage(issues), issues }, 400)
   if (key === 'careers') {
     const names = row.published ? (JSON.parse(row.published) as CareersPage) : (doc as CareersPage)

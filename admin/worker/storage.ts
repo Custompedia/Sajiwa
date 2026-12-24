@@ -1,5 +1,6 @@
 import { Hono } from 'hono'
 import type { AppEnv, Env } from './env'
+import { PAGE_KEYS } from './pages'
 import type { RecordState } from '../../shared/content'
 
 /*
@@ -32,7 +33,7 @@ async function counts(env: Env, table: 'events' | 'roles' | 'projects' | 'brands
 /** The page settings: saved at all, live, and with changes not yet published. */
 async function pageStates(env: Env) {
   const { results } = await env.CONTENT_DB.prepare('SELECT key, dirty, published IS NOT NULL AS live FROM pages').all<{ key: string; dirty: number; live: number }>()
-  return (['materials', 'careers', 'events', 'projects'] as const).map((key) => {
+  return PAGE_KEYS.map((key) => {
     const r = results.find((x) => x.key === key)
     return { key, saved: !!r, live: !!r?.live, dirty: !!r?.dirty }
   })

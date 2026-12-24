@@ -338,7 +338,7 @@ export function PagePublishPanel({
         <div className="mt-5 border-t border-kumo-hairline pt-4">
           <Checklist issues={issues} />
         </div>
-        <Facts live={live} publishedAt={record.published_at} path={`/id/${pageKey}`} />
+        <Facts live={live} publishedAt={record.published_at} path={pageKey === 'home' || pageKey === 'site' ? '/id' : `/id/${pageKey}`} />
       </AsideSection>
     </>
   )

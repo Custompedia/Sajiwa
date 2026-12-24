@@ -19,6 +19,8 @@ export function previewPath(kind: PreviewRecord['kind'], ref: string, token: str
   if (kind === 'material') return `/${lang}/materials/${ref}?preview=${token}`
   if (kind === 'brand') return `/${lang}/brands/${ref}?preview=${token}`
   if (kind === 'role') return `/${lang}/careers?preview=${token}#posisi-${ref}`
+  // the contact details and the footer are on every page: the home page shows them with the address and the map
+  if (ref === 'home' || ref === 'site') return `/${lang}?preview=${token}`
   return `/${lang}/${ref}?preview=${token}`
 }
 

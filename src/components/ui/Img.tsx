@@ -14,6 +14,15 @@ function srcSetFor(src: PhotoSrc) {
   return m ? [...m.v.map((w) => `${variant(src, w)} ${w}w`), `${src} ${m.w}w`].join(", ") : undefined;
 }
 
+/** One address of a photo, at least `width` wide where there is one: for places without a srcset (an SVG <image>). */
+export function photoAt(src: PhotoSrc, width: number) {
+  if (typeof src === "string") {
+    const w = MANIFEST[src]?.v.find((v) => v >= width);
+    return w ? variant(src, w) : src;
+  }
+  return src.srcSet.split(", ").map((s) => s.split(" ")).find(([, w]) => parseInt(w) >= width)?.[0] ?? src.src;
+}
+
 type Props = Omit<ImgHTMLAttributes<HTMLImageElement>, "src"> & {
   /** A file under public/, or a photo from the CMS (photoSrc in src/lib/cms/photo.ts). */
   src: PhotoSrc;

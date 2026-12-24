@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { pageMetadata } from "@/lib/site";
-import { whatsappHref } from "@/lib/contact";
+import { contactOf } from "@/lib/contact";
 import { brandPhoto, brandSwatches, groupLabel, logoOf } from "@/lib/catalogue";
 import type { Preview } from "@/lib/cms";
 import { getView, NO_INDEX } from "@/lib/cms/view";
@@ -63,14 +63,14 @@ export default async function MaterialsPage({ params, searchParams }: PageProps<
   });
 
   return (
-    <PageShell lang={lang} t={t}>
+    <PageShell lang={lang} t={t} cms={snapshot}>
       <BrandsList
         title={page.title[lang]}
         text={page.text[lang]}
         rail={p.rail}
         view={p.view}
         brands={brands}
-        closing={{ title: page.closing.title[lang], text: page.closing.text[lang], cta: page.closing.cta[lang], href: whatsappHref(page.messages.catalogue[lang]) }}
+        closing={{ title: page.closing.title[lang], text: page.closing.text[lang], cta: page.closing.cta[lang], href: contactOf(snapshot.site).whatsapp(page.messages.catalogue[lang]) }}
       />
       <PreviewBar preview={preview} t={t.preview} />
     </PageShell>

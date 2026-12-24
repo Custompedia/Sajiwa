@@ -1,7 +1,7 @@
 import { inOrder, inSiteOrder, type BrandContent, type MediaMeta, type ProjectContent, type ProjectOrder } from "@shared/content";
 import { readPreview, type PreviewRecord } from "@shared/preview";
 import { builtin } from "./builtin";
-import { asBrand, asCareersPage, asEvent, asEventsPage, asMaterial, asMaterialsPage, asProject, asProjectsPage, asRole } from "./shape";
+import { asAboutPage, asBrand, asCareersPage, asEvent, asEventsPage, asHomePage, asMaterial, asMaterialsPage, asProject, asProjectsPage, asRole, asSiteSettings } from "./shape";
 import type { Snapshot } from "./types";
 
 /*
@@ -23,7 +23,7 @@ export type ReadOptions = {
 };
 
 /** Raise when the shape of Snapshot changes: a copy cached by an older deploy is then never read. */
-const FORMAT = 3;
+const FORMAT = 4;
 const TIMEOUT = 4000;
 const DAY = 86400;
 /** After a failure, how long this isolate leaves the database alone: visitors then do not wait for the timeout each. */
@@ -127,6 +127,9 @@ async function readAll(db: CmsDb): Promise<Snapshot> {
     eventsPage: page("events", asEventsPage) ?? builtin().eventsPage,
     projectsPage: page("projects", asProjectsPage) ?? builtin().projectsPage,
     materialsPage: page("materials", asMaterialsPage) ?? builtin().materialsPage,
+    homePage: page("home", asHomePage) ?? builtin().homePage,
+    aboutPage: page("about", asAboutPage) ?? builtin().aboutPage,
+    site: page("site", asSiteSettings) ?? builtin().site,
   };
   return { source: "cms", ...content, media: await readMedia(db.MEDIA_DB, photoIds(content)) };
 }
@@ -219,6 +222,9 @@ export async function readPreviewSnapshot(db: Partial<CmsDb> | null, token: stri
         else if (p.ref === "careers") snapshot.careers = usable(asCareersPage(p.content));
         else if (p.ref === "projects") snapshot.projectsPage = usable(asProjectsPage(p.content));
         else if (p.ref === "materials") snapshot.materialsPage = usable(asMaterialsPage(p.content));
+        else if (p.ref === "home") snapshot.homePage = usable(asHomePage(p.content));
+        else if (p.ref === "about") snapshot.aboutPage = usable(asAboutPage(p.content));
+        else if (p.ref === "site") snapshot.site = usable(asSiteSettings(p.content));
         else snapshot.eventsPage = usable(asEventsPage(p.content));
         const missing = photoIds(p.content).filter((id) => !live.media[id]);
         snapshot.media = { ...live.media, ...(await readMedia(MEDIA_DB, missing)) };

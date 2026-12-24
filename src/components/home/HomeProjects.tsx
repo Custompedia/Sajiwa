@@ -1,13 +1,11 @@
 import type { Locale } from "@/i18n/config";
-import { getCms } from "@/lib/cms";
-import { visitTime } from "@/lib/cms/view";
+import type { Snapshot } from "@/lib/cms";
 import { coverOf } from "@/lib/projects";
 import { OptionsSection } from "./OptionsSection";
 
-/** The home page's projects ("Tampil di Beranda" in the CMS), read on every visit. Goes in a <Suspense>. */
-export async function HomeProjects({ lang }: { lang: Locale }) {
-  await visitTime();
-  const { projects, projectsPage, brands, media } = await getCms();
+/** The home page's projects ("Tampil di Beranda" in the CMS). */
+export function HomeProjects({ lang, cms }: { lang: Locale; cms: Snapshot }) {
+  const { projects, projectsPage, brands, media } = cms;
   const nameOf = (slug: string) => brands.find((b) => b.slug === slug)?.name;
   const { home } = projectsPage;
   const featured = projects.filter((p) => p.featured);
@@ -29,6 +27,3 @@ export async function HomeProjects({ lang }: { lang: Locale }) {
     />
   );
 }
-
-/** Its place until it arrives: the section's white ground, about as tall. */
-export const HomeProjectsFallback = () => <section aria-hidden className="min-h-screen bg-white max-lg:min-h-[72rem]" />;

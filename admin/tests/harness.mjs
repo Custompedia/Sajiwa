@@ -17,8 +17,8 @@ const compiled = await build({
       export { pruneAuth } from './worker/auth.ts';
       export { hashPassword } from './worker/crypto.ts';
       export { insertUserSql } from './worker/accounts.ts';
-      export { assignGroupKeys, assignKeys, blankBrand, blankCareersPage, blankEvent, blankEventsPage, blankMaterial, blankMaterialsPage, blankProject, blankProjectsPage, blankRole, CENTER, inBrandOrder, inSiteOrder } from '../shared/content.ts';
-      export { brandIssues, careersPageIssues, eventIssues, eventsPageIssues, issuesMessage, issueText, materialIssues, materialsPageIssues, projectIssues, projectsPageIssues, roleIssues } from '../shared/checklist.ts';
+      export { assignGroupKeys, assignKeys, blankAboutPage, blankBrand, blankCareersPage, blankEvent, blankEventsPage, blankHomePage, blankMaterial, blankMaterialsPage, blankProject, blankProjectsPage, blankRole, blankSiteSettings, CENTER, inBrandOrder, inSiteOrder } from '../shared/content.ts';
+      export { aboutPageIssues, brandIssues, careersPageIssues, eventIssues, eventsPageIssues, homePageIssues, issuesMessage, issueText, materialIssues, materialsPageIssues, projectIssues, projectsPageIssues, roleIssues, siteSettingsIssues } from '../shared/checklist.ts';
     `,
     loader: 'ts',
   },
@@ -37,22 +37,27 @@ export const {
   insertUserSql,
   assignGroupKeys,
   assignKeys,
+  blankAboutPage,
   blankBrand,
   blankCareersPage,
   blankEvent,
   blankEventsPage,
+  blankHomePage,
   blankMaterial,
   blankMaterialsPage,
   blankProject,
   blankProjectsPage,
   blankRole,
+  blankSiteSettings,
   CENTER,
   inBrandOrder,
   inSiteOrder,
+  aboutPageIssues,
   brandIssues,
   careersPageIssues,
   eventIssues,
   eventsPageIssues,
+  homePageIssues,
   issuesMessage,
   issueText,
   materialIssues,
@@ -60,6 +65,7 @@ export const {
   projectIssues,
   projectsPageIssues,
   roleIssues,
+  siteSettingsIssues,
 } = await import(pathToFileURL(modulePath).href)
 await rm(directory, { recursive: true, force: true })
 
@@ -224,3 +230,19 @@ export function materialsPageFull() {
 }
 export const fullBrand = (slug, photo, extra = {}) => ({ ...fillTx(blankBrand()), slug, name: slug, group: 'aluminium', photo: { id: photo, alt: { en: '', id: '' }, focus: { ...CENTER } }, ...extra })
 export const fullMaterial = (slug, photo, extra = {}) => ({ ...fillTx(blankMaterial()), slug, title: { en: slug, id: slug }, group: 'aluminium', photos: [{ id: photo, alt: { en: 'Cover', id: 'Sampul' }, focus: { ...CENTER } }], ...extra })
+
+/** Complete settings of the home page, the about page and Kontak & Footer, every photo of them `photo`. */
+const withPhotos = (v, photo) => {
+  if (Array.isArray(v)) return v.map((x) => withPhotos(x, photo))
+  if (!v || typeof v !== 'object') return v
+  return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, k === 'id' && 'alt' in v ? photo : withPhotos(x, photo)]))
+}
+export function homePageFull(photo) {
+  const p = fillTx(blankHomePage())
+  const item = { title: { en: 'Trust', id: 'Percaya' }, text: { en: 'Text', id: 'Teks' } }
+  const stop = { label: { en: 'Atrium', id: 'Atrium' }, photo: { id: '', alt: { en: '', id: '' }, focus: { ...CENTER } } }
+  return withPhotos({ ...p, around: { ...p.around, places: p.around.places.map((_, i) => `Tempat ${i + 1}`) }, values: { ...p.values, items: [item] }, walkthrough: { ...p.walkthrough, stops: [stop] } }, photo)
+}
+export const aboutPageFull = (photo) => withPhotos(fillTx(blankAboutPage()), photo)
+export const siteSettingsFull = (photo) =>
+  withPhotos({ ...fillTx(blankSiteSettings()), contact: { whatsapp: '0811-2526-3333', instagram: 'bysajiwa', maps: 'https://maps.example/sajiwa', street: 'Jalan Puri', city: 'Semarang', region: 'Jawa Tengah' } }, photo)

@@ -9,8 +9,8 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
 /**
  * One word size for all four, fitted to this language's longest word at 0.6em
- * per letter, a safe width for the heading serif at any size: English gets
- * bigger words than Indonesian ("Menyempurnakan").
+ * per letter, a safe width for the heading serif at any size: the shorter the
+ * words, the bigger they are.
  */
 const fit = (letters: number) => `min(5.5rem, calc(100cqi / ${(letters * 0.6).toFixed(2)}))`;
 
@@ -41,7 +41,7 @@ export function AboutPurpose({ t }: Props) {
             const right = i % 2 === 1;
             return (
               <li
-                key={it.word}
+                key={i}
                 className={`pp-item @container flex flex-col px-[7%] py-9 max-md:border-t max-md:border-ink/15 max-md:px-0 max-md:py-8 max-md:first:border-t-0 ${right ? "items-end text-right max-md:items-start max-md:text-left" : "items-start"}`}
               >
                 <span className="pp-fade small text-neutral-600 tabular-nums">{pad(i + 1)}</span>

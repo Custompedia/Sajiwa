@@ -1,17 +1,22 @@
 import assert from 'node:assert/strict'
 import {
+  aboutPageFull,
+  aboutPageIssues,
   addUser,
   assignGroupKeys,
   assignKeys,
+  blankAboutPage,
   blankBrand,
   blankCareersPage,
   blankEvent,
   blankEventsPage,
+  blankHomePage,
   blankMaterial,
   blankMaterialsPage,
   blankProject,
   blankProjectsPage,
   blankRole,
+  blankSiteSettings,
   brandIssues,
   careersPageIssues,
   CENTER,
@@ -21,6 +26,8 @@ import {
   fillTx,
   fullBrand,
   fullMaterial,
+  homePageFull,
+  homePageIssues,
   imageForm,
   inBrandOrder,
   inSiteOrder,
@@ -35,6 +42,8 @@ import {
   projectsPageIssues,
   roleIssues,
   setupCache,
+  siteSettingsFull,
+  siteSettingsIssues,
 } from './harness.mjs'
 
 /* The content modules: the publish checklist (shared/checklist.ts) on its own, then the real Worker routes. */
@@ -362,7 +371,7 @@ assert.equal((await admin.request('POST', '/api/pages/events/publish')).status, 
 const epFull = fillTx({ ...ep0, hero: { ...ep0.hero, photo: { id: eventsHeroId, alt: T(''), focus: { x: 50, y: 62 } } } })
 await hit(admin, 'PUT', '/api/pages/events', { content: epFull })
 await hit(admin, 'POST', '/api/pages/events/publish')
-assert.equal((await admin.request('GET', '/api/pages/home')).status, 404)
+assert.equal((await admin.request('GET', '/api/pages/lain')).status, 404)
 check('the events page settings: save, an incomplete Publish refused, Publish')
 
 // --- photos, overview, roles of the accounts ----------------------------------------------------------------------
@@ -377,11 +386,15 @@ const s = await hit(admin, 'GET', '/api/storage')
 assert.equal(s.events.taken_down, 1)
 assert.equal(s.roles.published, 1)
 assert.equal(s.roles.changed, 1)
+const untouched = (key) => ({ key, saved: false, live: false, dirty: false })
 assert.deepEqual(s.pages, [
-  { key: 'materials', saved: false, live: false, dirty: false },
-  { key: 'careers', saved: true, live: true, dirty: true },
+  untouched('home'),
+  untouched('about'),
+  untouched('materials'),
+  untouched('projects'),
   { key: 'events', saved: true, live: true, dirty: false },
-  { key: 'projects', saved: false, live: false, dirty: false },
+  { key: 'careers', saved: true, live: true, dirty: true },
+  untouched('site'),
 ])
 check('the overview counts each state, live records with unpublished changes, and the pages')
 
@@ -614,7 +627,7 @@ check('a PDF is uploaded, served and checked (type, size, session), and Publish 
 const cUse = (await hit(admin, 'GET', '/api/media')).items.find((m) => m.id === cPhoto).usedIn
 assert.deepEqual(cUse.map((u) => `${u.group}/${u.kind}/${u.title}`).sort(), ['Brand/brand/astral', 'Brand/brand/smartwood', 'Material/material/jendela', 'Material/material/pintu'])
 const cs = await hit(admin, 'GET', '/api/storage')
-assert.deepEqual([cs.brands.published, cs.materials.published, cs.pages[0]], [2, 2, { key: 'materials', saved: true, live: true, dirty: false }])
+assert.deepEqual([cs.brands.published, cs.materials.published, cs.pages[2]], [2, 2, { key: 'materials', saved: true, live: true, dirty: false }])
 assert.equal(cs.photos, env.MEDIA_DB.db.prepare('SELECT COUNT(*) AS n FROM media').get().n)
 assert.equal(cs.buckets[0].objects, cs.photos + 1)
 check('photos of brands and materials are in use, and the overview counts both and the PDFs')
@@ -700,6 +713,66 @@ env.MEDIA_DB.prepare = mediaPrepare
 assert.equal(crowdedRes.data.issues.length, 120)
 await hit(admin, 'PUT', '/api/pages/projects', { content: ppFull })
 check('a page with more than 100 photos is still checked within the limits of D1')
+
+// --- home, about, contact & footer ------------------------------------------------------------------------------------
+const homeFull = homePageFull('foto')
+const aboutFull = aboutPageFull('foto')
+const siteFull = siteSettingsFull('foto')
+assert.deepEqual([homePageIssues(homeFull), aboutPageIssues(aboutFull), siteSettingsIssues(siteFull)], [[], [], []])
+const bareHome = fields(homePageIssues(blankHomePage()))
+for (const f of ['meta.title', 'intro.tall1', 'around.places.5', 'values.items', 'values.wide', 'walkthrough.stops']) assert.ok(bareHome.includes(f), f)
+const bareAbout = fields(aboutPageIssues(blankAboutPage()))
+for (const f of ['hero.photo', 'intro.name.meaning', 'story.body', 'purpose.items.3.title', 'audience.items.5.photo', 'building.photos.6', 'closing.nextPhoto']) assert.ok(bareAbout.includes(f), f)
+const bareSite = fields(siteSettingsIssues(blankSiteSettings()))
+for (const f of ['contact.whatsapp', 'contact.instagram', 'contact.maps', 'footer.address', 'nav.careers', 'booking.message', 'footer.photo']) assert.ok(bareSite.includes(f), f)
+const withNumber = (whatsapp) => fields(siteSettingsIssues({ ...siteFull, contact: { ...siteFull.contact, whatsapp } }))
+assert.deepEqual([withNumber('+62 811-2526-3333'), withNumber('0811'), withNumber('0')], [[], ['contact.whatsapp'], ['contact.whatsapp']])
+const stops = (photo) => fields(homePageIssues({ ...homeFull, walkthrough: { ...homeFull.walkthrough, stops: [{ ...homeFull.walkthrough.stops[0], photo: { ...homeFull.walkthrough.stops[0].photo, ...photo } }] } }))
+assert.deepEqual([stops({ alt: T('') }), stops({ alt: T('Hall', '') }), stops({ id: '' })], [[], ['walkthrough.stops.0.photo.alt'], ['walkthrough.stops.0.photo']])
+check('checklists of the home page, the about page and Kontak & Footer: complete ones pass, blank ones name what is missing')
+
+const pagePhoto = await upload('halaman.jpg')
+const NEW = { home: [homePageFull(pagePhoto), blankHomePage()], about: [aboutPageFull(pagePhoto), blankAboutPage()], site: [siteSettingsFull(pagePhoto), blankSiteSettings()] }
+for (const [key, [full, blank]] of Object.entries(NEW)) {
+  const path = `/api/pages/${key}`
+  assert.equal((await admin.request('GET', path, undefined, { auth: false })).status, 401)
+  const start = await hit(admin, 'GET', path)
+  assert.deepEqual([start.saved, start.draft], [false, blank], key)
+  await hit(admin, 'PUT', path, { content: blank })
+  assert.ok((await admin.request('POST', `${path}/publish`)).data.issues.length > 5, key)
+  await hit(ed, 'PUT', path, { content: full })
+  await hit(ed, 'POST', `${path}/publish`)
+  const saved = await hit(admin, 'GET', path)
+  assert.deepEqual([saved.draft, saved.published, saved.dirty], [full, full, false], key)
+}
+const notTaken = async (key, change) => {
+  const content = structuredClone(NEW[key][0])
+  change(content)
+  assert.equal((await admin.request('PUT', `/api/pages/${key}`, { content })).status, 400, `${key}: ${change}`)
+}
+await notTaken('home', (c) => c.around.places.pop())
+await notTaken('home', (c) => (c.values.items = Array(6).fill(c.values.items[0])))
+await notTaken('home', (c) => (c.walkthrough.stops = Array(10).fill(c.walkthrough.stops[0])))
+await notTaken('about', (c) => c.purpose.items.pop())
+await notTaken('about', (c) => c.audience.items.push(c.audience.items[0]))
+await notTaken('about', (c) => c.building.photos.pop())
+await notTaken('site', (c) => (c.contact.whatsapp = 'telepon kami'))
+await notTaken('site', (c) => (c.contact.instagram = 'https://instagram.com/bysajiwa'))
+await notTaken('site', (c) => (c.contact.maps = 'javascript:alert(1)'))
+await notTaken('site', (c) => delete c.nav.events)
+check('home, about and Kontak & Footer: blank to published by an editor, and what the layout or a link cannot take is refused')
+
+const previewPath = async (key) => (await hit(admin, 'POST', `/api/pages/${key}/preview`, { lang: 'en' })).path.split('?')[0]
+assert.deepEqual([await previewPath('home'), await previewPath('about'), await previewPath('site')], ['/en', '/en/about', '/en'])
+const pageUse = (await hit(admin, 'GET', '/api/media')).items.find((m) => m.id === pagePhoto).usedIn
+assert.deepEqual(pageUse.map((u) => `${u.group}/${u.kind}/${u.title}`).sort(), ['Halaman/page/Halaman Beranda', 'Halaman/page/Halaman Tentang', 'Halaman/page/Kontak & Footer'])
+assert.equal((await admin.request('DELETE', `/api/media/${pagePhoto}`)).status, 409)
+await hit(admin, 'PUT', '/api/pages/about', { content: aboutPageFull('hilang-1') })
+const goneIssues = (await admin.request('POST', '/api/pages/about/publish')).data.issues.map((i) => i.label)
+assert.equal(goneIssues.length, 17)
+for (const name of ['mitra 6', 'gedung 7', 'halaman berikutnya', 'keyakinan (tinggi)']) assert.ok(goneIssues.some((l) => l.includes(name)), `${name}: ${goneIssues[0]}`)
+await hit(admin, 'PUT', '/api/pages/about', { content: NEW.about[0] })
+check('their previews open the right page, their photos are in use, and a photo that is gone is named by its place')
 
 // migration 0002 on a database that already has content
 const { DatabaseSync } = await import('node:sqlite')

@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { pageMetadata } from "@/lib/site";
-import { whatsappHref } from "@/lib/contact";
+import { contactOf } from "@/lib/contact";
 import { aboutLead } from "@/lib/brands";
 import { brandGallery, brandSwatches, catalogueLinks, groupLabel, logoOf, materialCard } from "@/lib/catalogue";
 import type { Preview } from "@/lib/cms";
@@ -46,11 +46,11 @@ export default async function BrandPage(props: PageProps<"/[lang]/brands/[brand]
   const b = t.brandList;
   const pieces = snapshot.materials.filter((m) => m.brand === brand.slug);
   const catalogues = catalogueLinks(brand, lang, b.download);
-  const ask = (message: string) => whatsappHref(message.replace("{brand}", brand.name));
+  const ask = (message: string) => contactOf(snapshot.site).whatsapp(message.replace("{brand}", brand.name));
   const fact = (label: string, value: string | undefined) => (value ? [{ label, value }] : []);
 
   return (
-    <PageShell lang={lang} t={t}>
+    <PageShell lang={lang} t={t} cms={snapshot}>
       <BrandDetail
         logo={logoOf(brand, media)}
         name={brand.name}
@@ -58,7 +58,7 @@ export default async function BrandPage(props: PageProps<"/[lang]/brands/[brand]
         about={brand.about[lang]}
         photos={brandGallery(brand, pieces, media, lang)}
         galleryLabels={{ list: t.products.galleryLabel.replace("{product}", brand.name), count: t.products.gallery, enlarge: t.products.enlarge, close: t.products.close, prev: t.products.prev, next: t.products.next }}
-        breadcrumb={{ label: p.detail.breadcrumb, list: { href: `/${lang}/materials`, label: t.nav.materials } }}
+        breadcrumb={{ label: p.detail.breadcrumb, list: { href: `/${lang}/materials`, label: snapshot.site.nav.materials[lang] } }}
         facts={[
           ...fact(p.facts.material, groupLabel(snapshot, brand.group, lang)),
           ...fact(p.facts.origin, brand.origin[lang]),

@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { pageMetadata } from "@/lib/site";
-import { INSTAGRAM_URL, whatsappHref } from "@/lib/contact";
+import { contactOf } from "@/lib/contact";
 import type { Preview } from "@/lib/cms";
 import { eventsCopy } from "@/lib/cms/copy";
 import { photoPosition, photoSrc } from "@/lib/cms/photo";
@@ -50,6 +50,7 @@ export default async function EventsPage({ params, searchParams }: PageProps<"/[
   const p = eventsCopy(t.pages.events, snapshot.eventsPage, lang);
   const hero = snapshot.eventsPage.hero.photo;
 
+  const contact = contactOf(snapshot.site);
   const cards = eventCards(lang, snapshot);
 
   // photos from the real past events, most recent first
@@ -58,7 +59,7 @@ export default async function EventsPage({ params, searchParams }: PageProps<"/[
   const source = documented[0];
 
   return (
-    <PageShell lang={lang} t={t}>
+    <PageShell lang={lang} t={t} cms={snapshot}>
       <PageHero image={photoSrc(hero.id, snapshot.media)} position={photoPosition(hero.focus)} shade={0.45} kicker={p.hero.kicker} title={p.hero.title} description={p.hero.description} />
       <EventsAnnouncements
         kicker={p.board.kicker}
@@ -66,7 +67,7 @@ export default async function EventsPage({ params, searchParams }: PageProps<"/[
         events={cards}
         serverNow={now}
         labels={p.board}
-        instagram={INSTAGRAM_URL}
+        instagram={contact.instagram}
       />
       {source && (
         <EventsDocs
@@ -83,8 +84,8 @@ export default async function EventsPage({ params, searchParams }: PageProps<"/[
       <EventsFollow
         kicker={p.follow.kicker}
         heading={p.follow.heading}
-        primary={{ href: INSTAGRAM_URL, label: p.follow.cta }}
-        secondary={{ href: whatsappHref(p.follow.message), label: p.follow.secondary }}
+        primary={{ href: contact.instagram, label: p.follow.cta }}
+        secondary={{ href: contact.whatsapp(p.follow.message), label: p.follow.secondary }}
       />
       <PreviewBar preview={preview} t={t.preview} />
     </PageShell>

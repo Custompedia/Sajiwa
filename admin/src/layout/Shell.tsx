@@ -2,7 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import type { Icon } from '@phosphor-icons/react'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { DropdownMenu, Sidebar, useSidebar } from '@cloudflare/kumo'
-import { ArrowSquareOut, Briefcase, Browsers, Buildings, CalendarDots, CaretDown, GearSix, House, ImagesSquare, Swatches, Tag, MagnifyingGlass, List, SignOut, User, UserCircle, UsersThree } from '@phosphor-icons/react'
+import { AddressBook, ArrowSquareOut, Briefcase, Browsers, Buildings, CalendarDots, CaretDown, GearSix, House, ImagesSquare, Swatches, Tag, MagnifyingGlass, List, SignOut, User, UserCircle, UsersThree } from '@phosphor-icons/react'
 import { useSession } from '../lib/session'
 import { SearchPalette } from './SearchPalette'
 
@@ -54,11 +54,20 @@ export function Shell({ children }: { children: ReactNode }) {
               <NavItem icon={Tag} to="/brands" active={at('/brands')} label="Brand" />
               <NavItem icon={CalendarDots} to="/events" active={at('/events') && !at('/events/settings')} label="Events" />
               <NavItem icon={Buildings} to="/projects" active={at('/projects') && !at('/projects/settings')} label="Proyek" />
-              <NavItem icon={Briefcase} to="/careers" active={at('/careers')} label="Careers" />
-              <NavItem icon={Browsers} to="/materials/settings" active={at('/materials/settings')} label="Halaman Brand & Material" />
-              <NavItem icon={Browsers} to="/events/settings" active={at('/events/settings')} label="Halaman Events" />
-              <NavItem icon={Browsers} to="/projects/settings" active={at('/projects/settings')} label="Halaman Proyek" />
+              <NavItem icon={Briefcase} to="/careers" active={at('/careers') && !at('/careers/settings')} label="Careers" />
               <NavItem icon={ImagesSquare} to="/media" active={at('/media')} label="Media" />
+            </Sidebar.Menu>
+          </Sidebar.Group>
+          <Sidebar.Group>
+            <Sidebar.GroupLabel>Halaman</Sidebar.GroupLabel>
+            <Sidebar.Menu>
+              <NavItem icon={Browsers} to="/home/settings" active={at('/home/settings')} label="Halaman Beranda" />
+              <NavItem icon={Browsers} to="/about/settings" active={at('/about/settings')} label="Halaman Tentang" />
+              <NavItem icon={Browsers} to="/materials/settings" active={at('/materials/settings')} label="Halaman Brand & Material" />
+              <NavItem icon={Browsers} to="/projects/settings" active={at('/projects/settings')} label="Halaman Proyek" />
+              <NavItem icon={Browsers} to="/events/settings" active={at('/events/settings')} label="Halaman Events" />
+              <NavItem icon={Browsers} to="/careers/settings" active={at('/careers/settings')} label="Halaman Careers" />
+              <NavItem icon={AddressBook} to="/site/settings" active={at('/site/settings')} label="Kontak & Footer" />
             </Sidebar.Menu>
           </Sidebar.Group>
           {user?.role === 'admin' && (

@@ -1,22 +1,39 @@
-import { Suspense } from "react";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
-import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
-import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
-import { MoodboardButton } from "@/components/moodboard/MoodboardButton";
+import { PageShell } from "@/components/page/PageShell";
+import { PreviewBar } from "@/components/page/PreviewBar";
 import { Hero } from "@/components/home/Hero";
 import { Introduction } from "@/components/home/Introduction";
 import { Values } from "@/components/home/Values";
 import { Walkthrough } from "@/components/home/Walkthrough";
 import { LocationMap } from "@/components/home/location/LocationMap";
-import { INSTAGRAM_URL, MAPS_URL, PHONE_E164 } from "@/lib/contact";
-import { OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site";
-import { HomeBrands, HomeBrandsFallback } from "@/components/home/HomeBrands";
-import { HomeEvents, HomeEventsFallback } from "@/components/home/HomeEvents";
-import { HomeProjects, HomeProjectsFallback } from "@/components/home/HomeProjects";
+import type { Preview } from "@/lib/cms";
+import { homeCopy } from "@/lib/cms/copy";
+import { framedPhoto, photoSrc } from "@/lib/cms/photo";
+import { getView, NO_INDEX } from "@/lib/cms/view";
+import { contactOf } from "@/lib/contact";
+import { OG_IMAGE, pageMetadata, SITE_NAME, SITE_URL } from "@/lib/site";
+import { HomeBrands } from "@/components/home/HomeBrands";
+import { HomeEvents } from "@/components/home/HomeEvents";
+import { HomeProjects } from "@/components/home/HomeProjects";
 import { HomeTransition } from "@/components/home/HomeTransitions";
+
+/** Rendered on every visit from the CMS; see materials/page.tsx. */
+export const instant = false;
+
+/** The drafts this page can preview: its own settings, and the contact details and footer every page shares. */
+const shows = (p: Preview) => p.kind === "page" && (p.ref === "home" || p.ref === "site");
+
+export async function generateMetadata({ params, searchParams }: PageProps<"/[lang]">): Promise<Metadata> {
+  const { snapshot, preview } = await getView(searchParams, shows);
+  const { lang } = await params;
+  if (!hasLocale(lang)) return {};
+  const { meta } = snapshot.homePage;
+  const metadata = pageMetadata({ lang, page: "", title: meta.title[lang], description: meta.description[lang] });
+  return preview ? { ...metadata, robots: NO_INDEX } : metadata;
+}
 
 /*
  * Hero intro video (sketch → white model → real facade), 15.6 s, built from the
@@ -38,10 +55,15 @@ const HERO_VIDEO_MOBILE = [
  * idea per section and one photo at a time: the client found photos stacked on background
  * photos tiring.
  */
-export default async function Home({ params }: PageProps<"/[lang]">) {
+export default async function Home({ params, searchParams }: PageProps<"/[lang]">) {
+  const { snapshot, preview, now } = await getView(searchParams, shows);
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const t = await getDictionary(lang);
+  const { homePage: page, site, media } = snapshot;
+  const p = homeCopy(t, page, lang);
+  const contact = contactOf(site);
+  const { intro, values, walkthrough, around } = page;
 
   // Structured data for search engines and maps: who and where the showroom is.
   const jsonLd = {
@@ -49,78 +71,65 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
     "@type": "HomeAndConstructionBusiness",
     "@id": `${SITE_URL}/#showroom`,
     name: SITE_NAME,
-    description: t.meta.description,
+    description: page.meta.description[lang],
     url: `${SITE_URL}/${lang}`,
     image: SITE_URL + OG_IMAGE.url,
     logo: `${SITE_URL}/icon-512.png`,
-    telephone: PHONE_E164,
+    telephone: contact.phoneE164,
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Jalan Puri Arga Golf, BSB City",
-      addressLocality: "Semarang",
-      addressRegion: "Jawa Tengah",
+      streetAddress: site.contact.street,
+      addressLocality: site.contact.city,
+      addressRegion: site.contact.region,
       addressCountry: "ID",
     },
     // the Google Maps "Sajiwa Gallery" pin (same point the location map is built around)
     geo: { "@type": "GeoCoordinates", latitude: -7.0392078, longitude: 110.3297333 },
-    hasMap: MAPS_URL,
-    sameAs: [INSTAGRAM_URL],
+    hasMap: contact.maps,
+    sameAs: [contact.instagram],
   };
 
   return (
-    <>
+    <PageShell lang={lang} t={t} cms={snapshot}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      <Header lang={lang} nav={t.nav} />
-      <main className="w-full overflow-x-clip">
-        <Hero
-          src={HERO_VIDEO}
-          mobileSrc={HERO_VIDEO_MOBILE}
-          poster="/home/hero-poster.jpg"
-          mobilePoster="/home/hero-poster-m.jpg"
-          title={t.hero.title}
-          loadingLabel={t.hero.loading}
-        />
-        <Introduction lang={lang} t={t.intro} />
+      <Hero
+        src={HERO_VIDEO}
+        mobileSrc={HERO_VIDEO_MOBILE}
+        poster="/home/hero-poster.jpg"
+        mobilePoster="/home/hero-poster-m.jpg"
+        title={p.hero.title}
+        loadingLabel={p.hero.loading}
+      />
+      <Introduction
+        lang={lang}
+        t={p.intro}
+        photos={{ tall1: photoSrc(intro.tall1.id, media), square1: photoSrc(intro.square1.id, media), tall2: photoSrc(intro.tall2.id, media), square2: photoSrc(intro.square2.id, media) }}
+      />
 
-        <LocationMap
-          kicker={t.around.kicker}
-          siteLabel={t.around.siteLabel}
-          heading={t.around.heading}
-          description={t.around.description}
-          cta={{ href: MAPS_URL, label: t.around.directions }}
-          places={[
-            { name: "SPBU Pertamina BSB Barat" },
-            { name: "Wisma BCA BSB" },
-            { name: "Basilia Point BSB City" },
-            { name: "Virgin Cake & Bakery BSB" },
-            { name: "Suzuki BSB City" },
-            { name: "Halmahera Music BSB" },
-          ]}
-        />
+      <LocationMap
+        kicker={p.around.kicker}
+        siteLabel={p.around.siteLabel}
+        heading={p.around.heading}
+        description={p.around.description}
+        cta={{ href: contact.maps, label: p.around.directions }}
+        places={around.places.map((name) => ({ name }))}
+      />
 
-        {/* cream behind the card: Values opens out of the map's cream ground (see HomeTransitions) */}
-        <div className="bg-cream">
-          <Values lang={lang} t={t.values} />
-          <HomeTransition id="Values" />
-        </div>
+      {/* cream behind the card: Values opens out of the map's cream ground (see HomeTransitions) */}
+      <div className="bg-cream">
+        <Values lang={lang} t={p.values} photos={[framedPhoto(values.wide, media), framedPhoto(values.tall, media)]} />
+        <HomeTransition id="Values" />
+      </div>
 
-        <Walkthrough t={t.walkthrough} />
+      <Walkthrough
+        heading={walkthrough.heading[lang]}
+        stops={walkthrough.stops.map((s) => ({ label: s.label[lang], alt: s.photo.alt[lang] || s.label[lang], ...framedPhoto(s.photo, media) }))}
+      />
 
-        <Suspense fallback={<HomeBrandsFallback />}>
-          <HomeBrands lang={lang} />
-        </Suspense>
-
-        <Suspense fallback={<HomeProjectsFallback />}>
-          <HomeProjects lang={lang} />
-        </Suspense>
-
-        <Suspense fallback={<HomeEventsFallback />}>
-          <HomeEvents lang={lang} t={t} />
-        </Suspense>
-      </main>
-      <Footer lang={lang} nav={t.nav} t={t.footer} waMessage={t.whatsapp.message} bookLabel={t.whatsapp.label} />
-      <WhatsAppButton label={t.whatsapp.label} message={t.whatsapp.message} />
-      <MoodboardButton lang={lang} label={t.moodboard.button} countLabel={t.moodboard.buttonCount} />
-    </>
+      <HomeBrands lang={lang} cms={snapshot} />
+      <HomeProjects lang={lang} cms={snapshot} />
+      <HomeEvents lang={lang} t={t} cms={snapshot} now={now} />
+      <PreviewBar preview={preview} t={t.preview} />
+    </PageShell>
   );
 }

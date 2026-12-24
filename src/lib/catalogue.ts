@@ -1,9 +1,9 @@
 import type { Locale } from "@/i18n/config";
 import type { ProductCardData } from "@/components/page/ProductCard";
 import { BRAND_ASSETS } from "@/lib/brands";
-import { photoPosition, photoSrc, photoUrl } from "@/lib/cms/photo";
+import { framedPhoto, photoSrc, photoUrl } from "@/lib/cms/photo";
 import type { Snapshot } from "@/lib/cms/types";
-import type { BrandContent, FramedPhoto, MaterialContent } from "@shared/content";
+import type { BrandContent, MaterialContent } from "@shared/content";
 
 /* What the pages make of the CMS's brands and materials, in one language. */
 
@@ -23,9 +23,7 @@ export function logoOf(b: BrandContent, media: Media): Logo | undefined {
 /** The label of a group of materials; undefined for a key the page does not have. */
 export const groupLabel = ({ materialsPage }: Snapshot, key: string, lang: Locale) => materialsPage.groups.find((g) => g.key === key)?.label[lang];
 
-const framed = (photo: FramedPhoto, media: Media) => ({ src: photoSrc(photo.id, media), position: photoPosition(photo.focus) });
-
-export const brandPhoto = (b: BrandContent, media: Media) => framed(b.photo, media);
+export const brandPhoto = (b: BrandContent, media: Media) => framedPhoto(b.photo, media);
 
 export const brandSwatches = (b: BrandContent, media: Media, lang: Locale) => b.swatches.map((s) => ({ name: s.alt[lang], src: photoSrc(s.id, media) }));
 
@@ -42,7 +40,7 @@ export const catalogueLinks = (b: BrandContent, lang: Locale, download: string) 
 /** The photo that stands for a material: its first, or a grey tile while a draft has none. */
 export function materialCover(m: MaterialContent, media: Media, lang: Locale) {
   const photo = m.photos[0];
-  return photo ? { ...framed(photo, media), alt: photo.alt[lang] } : { src: photoSrc("", media), alt: "", position: undefined };
+  return photo ? { ...framedPhoto(photo, media), alt: photo.alt[lang] } : { src: photoSrc("", media), alt: "", position: undefined };
 }
 
 /** A material as the cards show it. */

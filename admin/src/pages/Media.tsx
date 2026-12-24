@@ -12,12 +12,12 @@ import { useConfirm } from '../components/Confirm'
 import { FieldShell } from '../components/Fields'
 
 /*
- * Every photo in storage, to look through: grouped by Material, Brand, Events, Proyek and Careers and then by record or page, with
+ * Every photo in storage, to look through: grouped by Material, Brand, Events, Proyek, Careers and Halaman and then by record or page, with
  * search and filters. Photos arrive here by themselves when someone uploads them in an editor; there is no upload here.
  * Photos nothing uses any more are listed apart and cleaned up automatically after a week.
  */
 
-const GROUPS = ['Material', 'Brand', 'Events', 'Proyek', 'Careers'] as const
+const GROUPS = ['Material', 'Brand', 'Events', 'Proyek', 'Careers', 'Halaman'] as const
 const UNUSED = 'Tidak dipakai'
 
 export default function Media() {

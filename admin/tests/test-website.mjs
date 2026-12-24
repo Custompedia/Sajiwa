@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { build } from 'esbuild'
-import { addUser, assignKeys, blankEvent, blankProject, blankRole, brandIssues, careersPageIssues, CENTER, client, eventIssues, eventsPageIssues, fullBrand, fullMaterial, imageForm, makeEnv, materialIssues, materialsPageIssues, projectIssues, projectsPageIssues, roleIssues, root, setupCache } from './harness.mjs'
+import { aboutPageIssues, addUser, assignKeys, blankEvent, blankProject, blankRole, brandIssues, careersPageIssues, CENTER, client, eventIssues, eventsPageIssues, fullBrand, fullMaterial, homePageIssues, imageForm, makeEnv, materialIssues, materialsPageIssues, projectIssues, projectsPageIssues, roleIssues, root, setupCache, siteSettingsIssues } from './harness.mjs'
 
 const checks = []
 const check = (name) => (checks.push(name), console.log('PASS', name))
@@ -19,6 +19,8 @@ const compiled = await build({
       export { builtin } from './src/lib/cms/builtin.ts';
       export { photoIds, readMedia, readPreviewSnapshot, readSnapshot } from './src/lib/cms/read.ts';
       export { photoPosition, photoSrc } from './src/lib/cms/photo.ts';
+      export { aboutCopy, homeCopy, navCopy } from './src/lib/cms/copy.ts';
+      export { contactOf } from './src/lib/contact.ts';
       export { coverOf, projectCard, rowPhoto, videoOf } from './src/lib/projects.ts';
       export { PRODUCTS } from './src/lib/products.ts';
       export { BRAND_ASSETS, BRAND_IDS } from './src/lib/brands.ts';
@@ -70,7 +72,24 @@ assert.deepEqual(materialsPageIssues(base.materialsPage), [])
 for (const b of base.brands) assert.deepEqual(brandIssues(b, base.materialsPage), [], b.slug)
 for (const m of base.materials) assert.deepEqual(materialIssues(m, base.materialsPage, slugsLive), [], m.slug)
 assert.deepEqual(projectsPageIssues(base.projectsPage), [])
+assert.deepEqual([homePageIssues(base.homePage), aboutPageIssues(base.aboutPage), siteSettingsIssues(base.site)], [[], [], []])
 check('the built-in content passes every publish checklist, in both languages')
+
+// laid over the dictionaries, the built-in documents give the very texts the components had before
+for (const lang of ['en', 'id']) {
+  const d = cms[lang]
+  assert.deepEqual(cms.homeCopy(d, base.homePage, lang), { hero: d.hero, intro: d.intro, around: d.around, values: d.values })
+  assert.deepEqual(cms.aboutCopy(d.pages.about, base.aboutPage, lang), d.pages.about)
+  assert.deepEqual(cms.navCopy(d.nav, base.site, lang), d.nav)
+}
+check('the home page, the about page and the menu show the texts of the dictionaries until the CMS says otherwise')
+
+const contact = (c) => cms.contactOf({ ...base.site, contact: { ...base.site.contact, ...c } })
+const official = contact({})
+assert.deepEqual([official.phone, official.phoneE164, official.instagram, official.handle], ['+62 811-2526-3333', '+6281125263333', 'https://www.instagram.com/bysajiwa/', '@bysajiwa'])
+assert.equal(official.whatsapp('Halo & apa kabar?'), 'https://wa.me/6281125263333?text=Halo%20%26%20apa%20kabar%3F')
+for (const whatsapp of ['0811-2526-3333', '62 811 2526 3333', '(+62) 811 25263333']) assert.equal(contact({ whatsapp }).phoneE164, '+6281125263333', whatsapp)
+check('contact links are right however the number is written')
 
 const tour = base.events.find((e) => e.slug === 'arsitektour-sajiwa')
 assert.deepEqual(tour.poster.focus, { x: 44, y: 50 })
@@ -146,6 +165,7 @@ assert.equal(empty.source, 'cms')
 assert.deepEqual([empty.events, empty.roles, empty.projects, empty.projectOrder, empty.brands, empty.materials], [[], [], [], {}, [], []])
 assert.deepEqual(empty.materialsPage, base.materialsPage)
 assert.deepEqual(empty.projectsPage, base.projectsPage)
+assert.deepEqual([empty.homePage, empty.aboutPage, empty.site], [base.homePage, base.aboutPage, base.site])
 assert.deepEqual(empty.careers, base.careers)
 assert.deepEqual(empty.eventsPage, base.eventsPage)
 check('an empty CMS has no events or roles; pages never published keep the built-in text')
@@ -290,6 +310,42 @@ assert.equal(pageDraft.snapshot.projectsPage.hero.title.en, 'Draft hero')
 assert.deepEqual(pageDraft.snapshot.eventsPage, ordered.eventsPage)
 assert.deepEqual((await read()).projectsPage, base.projectsPage)
 check('previews of a new project and of the projects page settings')
+
+// --- home, about, contact & footer ----------------------------------------------------------------------------------
+const seePage = async (key) => cms.readPreviewSnapshot(env, (await hit('POST', `/api/pages/${key}/preview`, {})).token, ordered)
+// every photo from the library: Publish refuses the built-in paths
+const inLibrary = (doc) => JSON.parse(JSON.stringify(doc), (k, v) => (k === 'id' && typeof v === 'string' && v.startsWith('/') ? photo : v))
+const nextHome = { ...inLibrary(base.homePage), hero: { title: T('New hero', 'Hero baru') } }
+const nextAbout = { ...inLibrary(base.aboutPage), meta: { title: T('New about'), description: T('d') } }
+const nextSite = { ...inLibrary(base.site), contact: { ...base.site.contact, whatsapp: '0812-0000-1111' }, nav: { ...base.site.nav, events: T('Agenda') } }
+for (const [key, field, doc] of [['home', 'homePage', nextHome], ['about', 'aboutPage', nextAbout], ['site', 'site', nextSite]]) {
+  await hit('PUT', `/api/pages/${key}`, { content: doc })
+  const seen = await seePage(key)
+  assert.deepEqual([seen.kind, seen.ref, seen.snapshot[field]], ['page', key, doc], key)
+  assert.deepEqual(seen.snapshot.eventsPage, ordered.eventsPage)
+  assert.deepEqual((await read())[field], base[field], `${key} is not live before Publish`)
+  await hit('POST', `/api/pages/${key}/publish`)
+  const live = await read()
+  assert.deepEqual(live[field], doc, key)
+  assert.ok(live.media[photo], 'its photos come along')
+}
+assert.equal(cms.contactOf((await read()).site).phoneE164, '+6281200001111')
+check('home, about and Kontak & Footer: a draft shows in its preview only, and Publish puts it live')
+
+// a document of an older release, or one the layout cannot take
+const setPage = (key, doc) => {
+  env.CONTENT_DB.db.prepare('UPDATE pages SET published = ? WHERE key = ?').run(JSON.stringify(doc), key)
+  env.CONTENT_DB.db.exec(`UPDATE meta SET value = 'uji-${key}-${Math.random()}' WHERE key = 'version'`)
+}
+const { walkthrough: _w, ...noTour } = nextHome
+setPage('home', { ...noTour, around: { ...nextHome.around, places: ['Satu'] } })
+setPage('about', { ...nextAbout, building: { ...nextAbout.building, photos: nextAbout.building.photos.slice(0, 3) }, purpose: { ...nextAbout.purpose, items: [] } })
+setPage('site', { contact: { whatsapp: '0812-0000-1111' } })
+const mended = await read()
+assert.deepEqual([mended.homePage.hero, mended.homePage.walkthrough.heading, mended.homePage.around.places], [nextHome.hero, base.homePage.walkthrough.heading, base.homePage.around.places])
+assert.deepEqual([mended.aboutPage.meta, mended.aboutPage.building.photos, mended.aboutPage.purpose.items], [nextAbout.meta, base.aboutPage.building.photos, base.aboutPage.purpose.items])
+assert.deepEqual([mended.site.contact, mended.site.nav], [{ ...base.site.contact, whatsapp: '0812-0000-1111' }, base.site.nav])
+check('an incomplete home, about or contact document is completed from the built-in one')
 
 // a row from an older release lacks newer fields; a brand that is not live is left out (the page skips such a piece itself)
 env.CONTENT_DB.db.prepare('UPDATE projects SET published = ? WHERE id = ?').run(JSON.stringify({ slug: 'a', title: T('A'), brands: ['astral', 'lama'], products: ['pintu', 'lama'], photos: [{ id: photo, alt: T('x') }] }), a)
