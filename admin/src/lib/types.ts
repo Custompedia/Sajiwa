@@ -1,8 +1,10 @@
+import type { Brand } from '../../../shared/catalogue'
 import type { RecordState } from '../../../shared/content'
 
-export type Kind = 'event' | 'role'
+export type Kind = 'event' | 'role' | 'project'
+export type PageKey = 'careers' | 'events' | 'projects'
 
-/** GET /api/events or /api/roles: one row of the list. */
+/** GET /api/events, /api/roles or /api/projects: one row of the list. */
 export interface ListItem {
   id: number
   slug: string
@@ -18,15 +20,20 @@ export interface ListItem {
   example: number | null
   /** events */
   starts_at?: string
+  /** events: the poster; projects: the cover */
   poster?: string | null
   /** roles */
   posted?: string
   department?: string | null
   /** roles: the competency keys of the draft, as JSON text */
   competencies?: string | null
+  /** projects: the brand keys of the draft, as JSON text; the list page reads them into an array */
+  brands?: string | Brand[]
+  place?: string | null
+  featured?: number | null
 }
 
-/** GET /api/events/:id or /api/roles/:id */
+/** GET /api/events/:id, /api/roles/:id or /api/projects/:id */
 export interface ContentRecord<T> {
   id: number
   slug: string
@@ -43,7 +50,7 @@ export interface ContentRecord<T> {
 
 /** GET /api/pages/:key */
 export interface PageRecord<T> {
-  key: 'careers' | 'events'
+  key: PageKey
   saved: boolean
   draft: T
   published: T | null
@@ -65,7 +72,7 @@ export interface MediaItem {
   original_bytes: number
   created_by: string | null
   created_at: string
-  usedIn: { title: string; group: string; kind: 'event' | 'role' | 'page' }[]
+  usedIn: { title: string; group: string; kind: 'event' | 'role' | 'project' | 'page' }[]
 }
 
 /** How many records stand where; `changed` = live with changes not yet published. */
@@ -77,7 +84,8 @@ export interface Storage {
   buckets: { name: string; bytes: number; objects: number }[]
   events: Counts
   roles: Counts
-  pages: { key: 'careers' | 'events'; saved: boolean; live: boolean; dirty: boolean }[]
+  projects: Counts
+  pages: { key: PageKey; saved: boolean; live: boolean; dirty: boolean }[]
   /** bytes the total is measured against (R2's free 10 GB) */
   quota: number
 }

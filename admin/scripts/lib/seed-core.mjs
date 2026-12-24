@@ -53,11 +53,20 @@ export function photoId(path) {
   return `${base || 'image'}-${randomBytes(4).toString('hex')}`
 }
 
-/** The built-in content with library photo ids, checked. Throws with every problem when something would not publish. */
-export async function prepare(cms, photos) {
+/** What `--only=projects` adds to a database that already has the rest. */
+const PROJECT_PARTS = ['projects', 'projectsPage']
+/** Every string of `v` replaced where `swap` has another: a project names some of its photos by id alone. */
+const swapIds = (v, swap) =>
+  typeof v === 'string' ? (swap.get(v) ?? v) : Array.isArray(v) ? v.map((x) => swapIds(x, swap)) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, swapIds(x, swap)])) : v
+
+/**
+ * The built-in content with library photo ids, checked. Throws with every problem when something would not publish.
+ * `only: 'projects'` takes just the projects and their page.
+ */
+export async function prepare(cms, photos, { only } = {}) {
   const source = cms.builtin()
-  const { events, roles } = source
-  const content = structuredClone({ events, roles, careers: source.careers, eventsPage: source.eventsPage })
+  const all = { events: source.events, roles: source.roles, projects: source.projects, careers: source.careers, eventsPage: source.eventsPage, projectsPage: source.projectsPage }
+  let content = structuredClone(only ? Object.fromEntries(PROJECT_PARTS.map((k) => [k, all[k]])) : all)
 
   const library = new Map() // path -> { path, id, bytes, alt }
   const found = []
@@ -67,7 +76,7 @@ export async function prepare(cms, photos) {
     p.bytes = await photos.read(p.path)
     p.id = photoId(p.path)
   }))
-  for (const p of found) p.id = library.get(p.id).id
+  content = swapIds(content, new Map([...library].map(([path, p]) => [path, p.id])))
 
   const { schemas, checklist } = cms
   const problems = []
@@ -81,11 +90,17 @@ export async function prepare(cms, photos) {
     for (const i of issues(parsed.data)) problems.push(`${what}: ${checklist.issueText(i)}`)
     return parsed.data
   }
-  const careers = checked('Halaman Careers', schemas.careersPage, content.careers, checklist.careersPageIssues)
+  const careers = content.careers && checked('Halaman Careers', schemas.careersPage, content.careers, checklist.careersPageIssues)
   const docs = {
-    events: content.events.map((e) => checked(`Acara ${e.slug}`, schemas.eventContent, e, checklist.eventIssues)),
-    roles: content.roles.map((r) => checked(`Lowongan ${r.slug}`, schemas.roleContent, r, (d) => checklist.roleIssues(d, careers))),
-    pages: { careers, events: checked('Halaman Events', schemas.eventsPage, content.eventsPage, checklist.eventsPageIssues) },
+    only,
+    events: (content.events ?? []).map((e) => checked(`Acara ${e.slug}`, schemas.eventContent, e, checklist.eventIssues)),
+    roles: (content.roles ?? []).map((r) => checked(`Lowongan ${r.slug}`, schemas.roleContent, r, (d) => checklist.roleIssues(d, careers))),
+    projects: content.projects.map((p) => checked(`Proyek ${p.slug}`, schemas.projectContent, p, checklist.projectIssues)),
+    projectOrder: source.projectOrder,
+    pages: {
+      ...(careers ? { careers, events: checked('Halaman Events', schemas.eventsPage, content.eventsPage, checklist.eventsPageIssues) } : {}),
+      projects: checked('Halaman Proyek', schemas.projectsPage, content.projectsPage, checklist.projectsPageIssues),
+    },
   }
   // two files under one id would show the wrong photo
   if (new Set([...library.values()].map((p) => p.id)).size !== library.size) problems.push('Dua foto mendapat id yang sama.')
@@ -93,11 +108,11 @@ export async function prepare(cms, photos) {
   return { ...docs, photos: [...library.values()] }
 }
 
-/** How many rows each table holds: { events, roles, pages, media }. */
+/** How many rows each table holds: { events, roles, projects, pages, media }. */
 export async function counts({ CONTENT_DB, MEDIA_DB }) {
   const n = async (db, table) => Number((await db.prepare(`SELECT COUNT(*) AS n FROM ${table}`).first()).n)
-  const [events, roles, pages, media] = await Promise.all([n(CONTENT_DB, 'events'), n(CONTENT_DB, 'roles'), n(CONTENT_DB, 'pages'), n(MEDIA_DB, 'media')])
-  return { events, roles, pages, media }
+  const [events, roles, projects, pages, media] = await Promise.all([n(CONTENT_DB, 'events'), n(CONTENT_DB, 'roles'), n(CONTENT_DB, 'projects'), n(CONTENT_DB, 'pages'), n(MEDIA_DB, 'media')])
+  return { events, roles, projects, pages, media }
 }
 
 const objectKeys = (id, widths) => widths.map((w) => `media/${id}-${w}.webp`)
@@ -105,7 +120,7 @@ const objectKeys = (id, widths) => widths.map((w) => `media/${id}-${w}.webp`)
 /** Empty the content and the photo library (never the accounts). */
 export async function reset(stores, { cms }) {
   const { CONTENT_DB } = stores
-  await CONTENT_DB.batch([...['events', 'roles', 'pages', 'previews'].map((t) => CONTENT_DB.prepare(`DELETE FROM ${t}`)), cms.bumpVersion(stores)])
+  await CONTENT_DB.batch([...['events', 'roles', 'projects', 'project_order', 'pages', 'previews'].map((t) => CONTENT_DB.prepare(`DELETE FROM ${t}`)), cms.bumpVersion(stores)])
   await deletePhotos(stores)
 }
 
@@ -125,7 +140,7 @@ const LEFTOVER_MINUTES = 15
  * the seed's own and not recent. Recent ones may belong to a seed that is running in another window.
  */
 async function onlyLeftovers({ MEDIA_DB }, n) {
-  if (n.events || n.roles || n.pages || !n.media) return false
+  if (n.events || n.roles || n.projects || n.pages || !n.media) return false
   const { others, newest } = await MEDIA_DB.prepare("SELECT SUM(created_by IS NOT 'seed') AS others, MAX(created_at) AS newest FROM media").first()
   if (Number(others)) return false
   if (Date.now() - Date.parse(newest) < LEFTOVER_MINUTES * 60_000)
@@ -134,17 +149,25 @@ async function onlyLeftovers({ MEDIA_DB }, n) {
 }
 
 /**
- * Write everything `prepare` returned. Refuses a database that already holds content.
+ * Write everything `prepare` returned. Refuses a database that already holds content; projects alone are added to
+ * whatever is there, unless it already has a project or the projects page.
  *   signal: stops it, cleaning up, as a failure would
  *   settle: ms to wait before asking whether a final write without an answer arrived after all
  */
 export async function seed(stores, prepared, { cms, photos, log = () => {}, signal, settle = 0 }) {
   const { CONTENT_DB, MEDIA_DB, MEDIA, ORIGINALS } = stores
   const refuse = (n) => {
-    throw new Error(`Database sudah berisi (${n.events} acara, ${n.roles} lowongan, ${n.pages} halaman, ${n.media} foto), tidak ada yang ditulis.`)
+    throw new Error(`Database sudah berisi (${n.events} acara, ${n.roles} lowongan, ${n.projects} proyek, ${n.pages} halaman, ${n.media} foto), tidak ada yang ditulis.`)
+  }
+  const { only } = prepared
+  const hasProjects = async () => !!(await CONTENT_DB.prepare("SELECT 1 AS n FROM projects UNION ALL SELECT 1 FROM project_order UNION ALL SELECT 1 FROM pages WHERE key = 'projects' LIMIT 1").first())
+  const refuseProjects = () => {
+    throw new Error('Database sudah berisi proyek atau pengaturan Halaman Proyek, tidak ada yang ditulis.')
   }
   const before = await counts(stores)
-  if (await onlyLeftovers(stores, before)) {
+  if (only) {
+    if (await hasProjects()) refuseProjects()
+  } else if (await onlyLeftovers(stores, before)) {
     log(`  membersihkan ${before.media} foto sisa pengisian yang terputus`)
     await deletePhotos(stores)
   } else if (Object.values(before).some(Boolean)) refuse(before)
@@ -171,7 +194,9 @@ export async function seed(stores, prepared, { cms, photos, log = () => {}, sign
 
     // the uploads take a while: someone may have started in the dashboard meanwhile
     const now = await counts(stores)
-    if (now.events || now.roles || now.pages || now.media !== prepared.photos.length) refuse(now)
+    if (only) {
+      if (await hasProjects()) refuseProjects()
+    } else if (now.events || now.roles || now.projects || now.pages || now.media !== prepared.photos.length) refuse(now)
     signal?.throwIfAborted()
 
     const at = new Date().toISOString()
@@ -186,6 +211,11 @@ export async function seed(stores, prepared, { cms, photos, log = () => {}, sign
     await CONTENT_DB.batch([
       ...prepared.events.map((e) => row('events', 'starts_at', e.startsAt, e)),
       ...prepared.roles.map((r) => row('roles', 'posted', r.posted, r)),
+      ...prepared.projects.map((p) => row('projects', 'brands', JSON.stringify(p.brands), p)),
+      // the rows' ids are known only once they are in
+      ...Object.entries(prepared.projectOrder).map(([brand, slugs]) =>
+        CONTENT_DB.prepare('INSERT INTO project_order (brand, ids) SELECT ?1, json_group_array(id) FROM (SELECT p.id FROM json_each(?2) AS j JOIN projects AS p ON p.slug = j.value ORDER BY j.key)').bind(brand, JSON.stringify(slugs)),
+      ),
       ...Object.entries(prepared.pages).map(([key, doc]) => {
         const json = JSON.stringify(doc)
         return CONTENT_DB.prepare('INSERT INTO pages (key, draft, published, dirty, updated_by, updated_at, published_at) VALUES (?, ?, ?, 0, ?, ?, ?)').bind(key, json, json, WHO, at, at)
@@ -196,11 +226,11 @@ export async function seed(stores, prepared, { cms, photos, log = () => {}, sign
     // the content may be live although its answer got lost: then its photos must stay
     if (sent) {
       if (settle) await new Promise((done) => setTimeout(done, settle))
-      const live = await CONTENT_DB.prepare("SELECT published FROM pages WHERE key = 'careers'").first().catch((cause) => {
+      const live = await CONTENT_DB.prepare("SELECT published FROM pages WHERE key = 'projects'").first().catch((cause) => {
         throw new Error('Koneksi terputus saat menulis konten, dan database tidak bisa dibaca untuk memastikan hasilnya. Tidak ada yang dihapus. Cek dengan --dry-run setelah koneksi kembali.', { cause })
       })
       // the photo ids in it are this run's alone
-      if (live?.published === JSON.stringify(prepared.pages.careers)) return counts(stores)
+      if (live?.published === JSON.stringify(prepared.pages.projects)) return counts(stores)
     }
     // leave the stores as empty as they were, so the seed can simply run again
     const failed = []

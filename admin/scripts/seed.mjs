@@ -1,13 +1,16 @@
 /*
- * Data awal: moves what the website shows without the CMS (src/lib/events.ts, src/lib/careers.ts, the dictionaries
- * and their photos) into the CMS as published content.
+ * Data awal: moves what the website shows without the CMS (src/lib/events.ts, src/lib/careers.ts,
+ * src/lib/projects.ts, the dictionaries and their photos) into the CMS as published content.
  *
  *   npm run seed                    local database and buckets (../.wrangler/state, what `npm run dev` uses)
  *   npm run seed -- --dry-run       check the content and count what the database holds; writes nothing
  *   npm run seed -- --reset         local only: empty the content and photos first (the accounts stay)
  *   npm run seed -- --remote        the databases and buckets on Cloudflare (after `npx wrangler login`)
  *
- * It refuses to run on a database that already holds content. Ctrl+C stops it and removes the photos it wrote.
+ *   npm run seed -- --only=projects  add just the projects, their order and the projects page to a database that already
+ *                                   has the rest (with --remote or --dry-run too); nothing that is there is touched
+ *
+ * It refuses to run on a database that already holds content (with --only=projects: projects). Ctrl+C stops it and removes the photos it wrote.
  */
 import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
@@ -18,9 +21,9 @@ import { loadCms } from './lib/bundle.mjs'
 import { publicPhotos } from './lib/photos.mjs'
 import { counts, prepare, reset, seed } from './lib/seed-core.mjs'
 
-const FLAGS = ['--remote', '--reset', '--dry-run']
+const FLAGS = ['--remote', '--reset', '--dry-run', '--only=projects']
 const args = process.argv.slice(2)
-const [remote, wipe, dry] = FLAGS.map((f) => args.includes(f))
+const [remote, wipe, dry, onlyProjects] = FLAGS.map((f) => args.includes(f))
 
 const configPath = fileURLToPath(new URL('../wrangler.jsonc', import.meta.url))
 const BINDINGS = ['CONTENT_DB', 'MEDIA_DB', 'MEDIA', 'ORIGINALS']
@@ -67,20 +70,24 @@ async function open() {
   }
 }
 
-const say = (n) => `${n.events} acara, ${n.roles} lowongan, ${n.pages} halaman, ${n.media} foto`
+const say = (n) => `${n.events} acara, ${n.roles} lowongan, ${n.projects} proyek, ${n.pages} halaman, ${n.media} foto`
 const where = remote ? 'Cloudflare' : 'lokal'
 
 async function main() {
   const unknown = args.filter((a) => !FLAGS.includes(a))
   if (unknown.length) throw new Error(`Pilihan tidak dikenal: ${unknown.join(', ')}. Yang ada: ${FLAGS.join(', ')}.`)
   // `npm run seed --remote` without the extra `--`: npm keeps the flag to itself
-  const swallowed = FLAGS.filter((f) => !args.includes(f) && process.env[`npm_config_${f.slice(2).replace('-', '_')}`] === 'true')
+  const swallowed = FLAGS.filter((f) => {
+    const [name, value = 'true'] = f.slice(2).split('=')
+    return !args.includes(f) && process.env[`npm_config_${name.replace('-', '_')}`] === value
+  })
   if (swallowed.length) throw new Error(`Pilihan harus ditulis setelah "--": npm run seed -- ${swallowed.join(' ')}`)
+  if (wipe && onlyProjects) throw new Error('--reset mengosongkan semua konten, tidak bisa bersama --only=projects.')
   if (remote && wipe) throw new Error('--reset hanya untuk database lokal, tidak bisa bersama --remote.')
 
   const cms = await loadCms()
-  const prepared = await prepare(cms, publicPhotos)
-  console.log(`Data awal lolos pemeriksaan: ${say({ events: prepared.events.length, roles: prepared.roles.length, pages: 2, media: prepared.photos.length })}.`)
+  const prepared = await prepare(cms, publicPhotos, { only: onlyProjects ? 'projects' : undefined })
+  console.log(`Data awal lolos pemeriksaan: ${say({ events: prepared.events.length, roles: prepared.roles.length, projects: prepared.projects.length, pages: Object.keys(prepared.pages).length, media: prepared.photos.length })}.`)
 
   const { stores, close } = await open()
   try {
@@ -99,7 +106,7 @@ async function main() {
       stop.abort(new Error('Dihentikan.'))
     })
     const after = await seed(stores, prepared, { cms, photos: publicPhotos, log: console.log, signal: stop.signal, settle: remote ? 5000 : 0 })
-    console.log(`Selesai. Isi database ${where}: ${say(after)}, semuanya tayang.`)
+    console.log(`Selesai. Isi database ${where}: ${say(after)}. Yang baru diisi langsung tayang.`)
   } finally {
     await close()
   }

@@ -6,16 +6,16 @@ import { incompleteIssues } from './actions'
 import { useToasts } from '../components/Toaster'
 import { PUBLIC_SITE } from '../layout/Shell'
 import { api, ApiError } from './api'
-import type { PageRecord } from './types'
+import type { PageKey, PageRecord } from './types'
 import { mutate, useFetch } from './useFetch'
 
 /*
- * The settings of one website page (Careers or Events): one document, Simpan draft and Publish only. Like the
+ * The settings of one website page (Careers, Events or Projects): one document, Simpan draft and Publish only. Like the
  * record editor, nothing is saved behind the user's back and leaving with unsaved changes is held. A save answers
  * with the draft as stored (new departments and competencies get their keys there), which replaces the form unless
  * the user typed meanwhile.
  */
-export function usePageEditor<T>(key: 'careers' | 'events', check: (p: T) => Issue[]) {
+export function usePageEditor<T>(key: PageKey, check: (p: T) => Issue[]) {
   const toasts = useToasts()
   const path = `/pages/${key}`
   const { data, error } = useFetch<PageRecord<T>>(path)

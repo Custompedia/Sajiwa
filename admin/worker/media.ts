@@ -22,17 +22,18 @@ function slugify(name: string) {
 }
 const shortId = () => Array.from(crypto.getRandomValues(new Uint8Array(4)), (b) => b.toString(36).padStart(2, '0')).join('').slice(0, 6)
 
-export type Use = { title: string; group: 'Events' | 'Careers'; kind: 'event' | 'role' | 'page' }
-const PAGE_GROUP: Record<string, Use['group']> = { events: 'Events', careers: 'Careers' }
+export type Use = { title: string; group: 'Events' | 'Careers' | 'Proyek'; kind: 'event' | 'role' | 'project' | 'page' }
+const PAGE_GROUP: Record<string, Use['group']> = { events: 'Events', careers: 'Careers', projects: 'Proyek' }
 
 /**
  * Where every media id is used: { id: [{ title: 'Grand Opening', group: 'Events', kind: 'event' }, ...] }.
  * Draft and published copies both count, Trash included: a restorable record keeps its photos until it is deleted for good.
  */
 export async function mediaUsage(env: Env) {
-  const [events, roles, pages] = await env.CONTENT_DB.batch<{ title?: string; key?: string; draft: string; published: string | null }>([
+  const [events, roles, projects, pages] = await env.CONTENT_DB.batch<{ title?: string; key?: string; draft: string; published: string | null }>([
     env.CONTENT_DB.prepare('SELECT title, draft, published FROM events'),
     env.CONTENT_DB.prepare('SELECT title, draft, published FROM roles'),
+    env.CONTENT_DB.prepare('SELECT title, draft, published FROM projects'),
     env.CONTENT_DB.prepare('SELECT key, draft, published FROM pages'),
   ])
   const used = new Map<string, Use[]>()
@@ -46,6 +47,7 @@ export async function mediaUsage(env: Env) {
   }
   for (const r of events.results) for (const json of [r.draft, r.published]) scan(json, { title: r.title ?? '', group: 'Events', kind: 'event' })
   for (const r of roles.results) for (const json of [r.draft, r.published]) scan(json, { title: r.title ?? '', group: 'Careers', kind: 'role' })
+  for (const r of projects.results) for (const json of [r.draft, r.published]) scan(json, { title: r.title ?? '', group: 'Proyek', kind: 'project' })
   for (const r of pages.results) {
     const group = PAGE_GROUP[r.key ?? ''] ?? 'Events'
     for (const json of [r.draft, r.published]) scan(json, { title: `Halaman ${group}`, group, kind: 'page' })
@@ -151,7 +153,7 @@ export async function cleanupMedia(env: Env) {
 
   if (!used.size) {
     // Nothing used at all is what a misconfigured (empty) content database looks like: never delete on that evidence.
-    const content = await env.CONTENT_DB.prepare('SELECT (SELECT COUNT(*) FROM events) + (SELECT COUNT(*) FROM roles) + (SELECT COUNT(*) FROM pages) AS n').first<{ n: number }>()
+    const content = await env.CONTENT_DB.prepare('SELECT (SELECT COUNT(*) FROM events) + (SELECT COUNT(*) FROM roles) + (SELECT COUNT(*) FROM projects) + (SELECT COUNT(*) FROM pages) AS n').first<{ n: number }>()
     if (!content?.n) {
       console.warn('media cleanup skipped: the content database is empty but media rows exist')
       return 0

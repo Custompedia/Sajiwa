@@ -79,7 +79,7 @@ export function Login() {
         <h1 id="login-title" className="text-[26px] font-semibold tracking-tight">
           Masuk ke dashboard
         </h1>
-        <p className="mt-1.5 text-[15px] text-white/70">Kelola acara dan lowongan website SAJIWA.</p>
+        <p className="mt-1.5 text-[15px] text-white/70">Kelola konten website SAJIWA.</p>
 
         <form className="mt-7 grid gap-4" onSubmit={submit} noValidate>
           <label className="grid gap-1.5">

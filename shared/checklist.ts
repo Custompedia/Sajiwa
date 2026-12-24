@@ -1,4 +1,5 @@
-import { competencyKeys, LANGS, type CareersPage, type EventContent, type EventsPage, type Lang, type RoleContent, type TitledText, type Tx } from './content'
+import { BRAND_NAME, BRANDS, MATERIALS } from './catalogue'
+import { competencyKeys, LANGS, type CareersPage, type EventContent, type EventsPage, type Lang, type ProjectContent, type ProjectsPage, type RoleContent, type TitledText, type Tx } from './content'
 
 /*
  * What still stops Publish: the same list in the dashboard (live, as the user types) and in the Worker (the real
@@ -190,5 +191,41 @@ export function eventsPageIssues(p: EventsPage): Issue[] {
   c.text('follow.message', 'Ajakan follow: pesan WhatsApp', p.follow.message)
   c.text('home.title', 'Beranda: judul bagian acara', p.home.title)
   c.text('home.description', 'Beranda: deskripsi bagian acara', p.home.description)
+  return c.out
+}
+
+export function projectIssues(p: ProjectContent): Issue[] {
+  const c = collect()
+  c.text('title', 'Nama proyek', p.title)
+  c.need('brands', 'Brand belum dipilih', p.brands.length)
+  c.text('scope', 'Pekerjaan', p.scope)
+  c.text('text', 'Deskripsi', p.text)
+  // optional, but not in one language only
+  if (emptyIn(p.spec).length === 1) c.text('spec', 'Spesifikasi', p.spec)
+  const known = new Set(MATERIALS.map((m) => m.slug))
+  c.need('products', 'Ada material yang sudah tidak ada di katalog', p.products.every((s) => known.has(s)))
+  c.need('photos', 'Foto belum ada: tambahkan minimal satu', p.photos.length)
+  if (p.photos.length) c.text('photos.0.alt', 'Foto sampul: teks alternatif', p.photos[0].alt)
+  return c.out
+}
+
+export function projectsPageIssues(p: ProjectsPage): Issue[] {
+  const c = collect()
+  c.text('meta.title', 'SEO: judul halaman', p.meta.title)
+  c.text('meta.description', 'SEO: deskripsi', p.meta.description)
+  c.text('hero.kicker', 'Hero: label kecil', p.hero.kicker)
+  c.text('hero.title', 'Hero: judul', p.hero.title)
+  c.text('hero.description', 'Hero: deskripsi', p.hero.description)
+  c.need('hero.photo', 'Hero: foto belum dipilih', p.hero.photo.id)
+  c.text('hero.photo.alt', 'Hero: teks alternatif foto', p.hero.photo.alt)
+  c.text('opening.kicker', 'Pembuka: label kecil', p.opening.kicker)
+  c.text('opening.title', 'Pembuka: judul', p.opening.title)
+  c.text('opening.text', 'Pembuka: paragraf', p.opening.text)
+  for (const b of BRANDS) c.text(`brands.${b}.line`, `${BRAND_NAME[b]}: kalimat pembuka`, p.brands[b].line)
+  if (BRANDS.some((b) => p.brands[b].more.length)) c.text('moreLabel', 'Label foto karya lain', p.moreLabel)
+  c.text('home.title', 'Beranda: judul bagian proyek', p.home.title)
+  c.text('home.stat', 'Beranda: teks setelah jumlah proyek', p.home.stat)
+  c.text('home.cta', 'Beranda: teks tombol', p.home.cta)
+  c.text('home.itemCta', 'Beranda: teks link per proyek', p.home.itemCta)
   return c.out
 }

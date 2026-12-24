@@ -3,24 +3,25 @@ import type { z } from 'zod'
 import { now, type AppEnv, type Env } from './env'
 import { isUniqueError } from './auth'
 import { firstError } from './validate'
-import { eventContent, roleContent } from './schemas'
+import { eventContent, projectContent, projectOrder, roleContent } from './schemas'
 import { bumpVersion } from './version'
 import { createPreview, langOf } from './preview'
 import { missingMediaIssues } from './mediaRefs'
 import { readPage } from './pages'
-import { eventIssues, issuesMessage, roleIssues, type Issue } from '../../shared/checklist'
-import type { CareersPage, EventContent, RecordState, RoleContent } from '../../shared/content'
+import { eventIssues, issuesMessage, projectIssues, roleIssues, type Issue } from '../../shared/checklist'
+import type { CareersPage, EventContent, ProjectContent, ProjectOrder, RecordState, RoleContent } from '../../shared/content'
 
 /*
- * Events and roles share one life (spec "Alur konten"):
+ * Events, roles and projects share one life (spec "Alur konten"):
  *   Draft ──Publish──► Tayang ──Turunkan──► Diturunkan ──Publish──► Tayang;  any ──► Trash ──► Pulihkan / Hapus permanen
  * Saving changes only `draft`. Publish copies it to `published` and changes meta.version in one D1 batch, so a
  * failure halfway leaves both as they were. The address (slug) is fixed from the first Publish on, so a shared link
- * never breaks. There is no manual order: events sort by start, roles by the date they were posted.
+ * never breaks. Events sort by start and roles by the date they were posted;
+ * projects have an order per brand (orderRoutes), which is live as soon as it is saved.
  */
 
-export type Kind = 'event' | 'role'
-type Content = EventContent | RoleContent
+export type Kind = 'event' | 'role' | 'project'
+type Content = EventContent | RoleContent | ProjectContent
 
 interface Row {
   id: number
@@ -38,6 +39,7 @@ interface Row {
   trashed_at: string | null
 }
 
+/** `order` is the column beside slug and title that the list needs, taken from the draft by `orderOf`. */
 const CONFIG = {
   event: {
     table: 'events',
@@ -54,6 +56,14 @@ const CONFIG = {
     order: 'posted',
     orderOf: (c: Content) => (c as RoleContent).posted,
     cols: "posted, json_extract(draft, '$.department') AS department, json_extract(draft, '$.competencies') AS competencies",
+  },
+  project: {
+    table: 'projects',
+    noun: 'Proyek',
+    schema: projectContent as z.ZodType<Content>,
+    order: 'brands',
+    orderOf: (c: Content) => JSON.stringify((c as ProjectContent).brands),
+    cols: "brands, json_extract(draft, '$.photos[0].id') AS poster, json_extract(draft, '$.place') AS place, json_extract(draft, '$.featured') AS featured",
   },
 }
 
@@ -73,7 +83,11 @@ export function contentRoutes(kind: Kind) {
   const parse = async (c: Context<AppEnv>) => schema.safeParse(((await c.req.json().catch(() => null)) as { content?: unknown } | null)?.content)
   const slugTaken = async (env: Env, slug: string, id: number | null) => !!(await env.CONTENT_DB.prepare(`SELECT 1 FROM ${table} WHERE slug = ? AND id IS NOT ?`).bind(slug, id).first())
   const issuesOf = async (env: Env, content: Content): Promise<Issue[]> => [
-    ...(kind === 'event' ? eventIssues(content as EventContent) : roleIssues(content as RoleContent, (await readPage(env, 'careers')).published as CareersPage | null)),
+    ...(kind === 'event'
+      ? eventIssues(content as EventContent)
+      : kind === 'project'
+        ? projectIssues(content as ProjectContent)
+        : roleIssues(content as RoleContent, (await readPage(env, 'careers')).published as CareersPage | null)),
     ...(await missingMediaIssues(env, content)),
   ]
   /** Statements of a batch: did the guarded UPDATE (always the first) touch its row? */
@@ -207,3 +221,21 @@ export function contentRoutes(kind: Kind) {
 
   return app
 }
+
+/** The order of the projects in each brand's chapter (/api/projects/order, mounted before the records). */
+export const orderRoutes = new Hono<AppEnv>()
+
+orderRoutes.get('/', async (c) => {
+  const { results } = await c.env.CONTENT_DB.prepare('SELECT brand, ids FROM project_order').all<{ brand: string; ids: string }>()
+  return c.json({ order: Object.fromEntries(results.map((r) => [r.brand, JSON.parse(r.ids)])) as ProjectOrder<number> })
+})
+
+orderRoutes.put('/', async (c) => {
+  const p = projectOrder.safeParse(await c.req.json().catch(() => null))
+  if (!p.success) return c.json({ error: 'invalid', message: firstError(p.error) }, 400)
+  await c.env.CONTENT_DB.batch([
+    c.env.CONTENT_DB.prepare('INSERT INTO project_order (brand, ids) VALUES (?, ?) ON CONFLICT(brand) DO UPDATE SET ids = excluded.ids').bind(p.data.brand, JSON.stringify(p.data.ids)),
+    bumpVersion(c.env),
+  ])
+  return c.json({ ok: true })
+})

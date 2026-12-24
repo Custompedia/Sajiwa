@@ -1,6 +1,6 @@
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { lines, type CareersPage, type EventsPage, type TitledText } from "@shared/content";
+import { lines, type CareersPage, type EventsPage, type ProjectsPage, type TitledText } from "@shared/content";
 
 /*
  * The CMS's page settings in one language, laid over the dictionary sections they replace: components keep taking a
@@ -9,6 +9,7 @@ import { lines, type CareersPage, type EventsPage, type TitledText } from "@shar
 
 type Careers = Dictionary["pages"]["careers"];
 type Events = Dictionary["pages"]["events"];
+type Projects = Dictionary["pages"]["projects"];
 
 const titled = (items: TitledText[], lang: Locale) => items.map((x) => ({ title: x.title[lang], text: x.text[lang] }));
 
@@ -87,3 +88,13 @@ export function eventsCopy(p: Events, c: EventsPage, lang: Locale): Events {
 
 /** The events part of the home page (t.homeEvents). */
 export const homeEventsCopy = (h: Dictionary["homeEvents"], c: EventsPage, lang: Locale): Dictionary["homeEvents"] => ({ ...h, title: c.home.title[lang], description: c.home.description[lang] });
+
+export function projectsCopy(p: Projects, c: ProjectsPage, lang: Locale): Projects {
+  return {
+    ...p,
+    meta: { title: c.meta.title[lang], description: c.meta.description[lang] },
+    hero: { ...p.hero, kicker: c.hero.kicker[lang], title: c.hero.title[lang], description: c.hero.description[lang] },
+    opening: { ...p.opening, kicker: c.opening.kicker[lang], title: c.opening.title[lang], text: c.opening.text[lang] },
+    chapters: { ...p.chapters, more: c.moreLabel[lang] },
+  };
+}

@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { BRANDS, MATERIALS } from '../../shared/catalogue'
 import {
   APPLY_CHANNELS,
   ARRANGEMENTS,
@@ -13,6 +14,8 @@ import {
   type CareersPage,
   type EventContent,
   type EventsPage,
+  type ProjectContent,
+  type ProjectsPage,
   type RoleContent,
 } from '../../shared/content'
 
@@ -86,6 +89,25 @@ export const roleContent: z.ZodType<RoleContent> = z.object({
   qualifications: long,
 })
 
+const brand = z.enum(BRANDS)
+export const projectContent: z.ZodType<ProjectContent> = z.object({
+  slug,
+  brands: z.array(brand).max(BRANDS.length).refine(unique, 'Brand dipilih dua kali.'),
+  title: tx(120),
+  scope: tx(160),
+  text: tx(1200),
+  spec: tx(300),
+  place: str(120),
+  capacity: z.number('Kapasitas harus berupa angka.').int('Kapasitas: angka bulat.').min(0).max(9999, 'Kapasitas paling besar 9999 liter.'),
+  products: z.array(z.enum(MATERIALS.map((m) => m.slug), 'Material tidak ada di katalog.')).max(12).refine(unique, 'Material dipilih dua kali.'),
+  photos: z.array(framed.refine((p) => p.id, 'Ada foto yang kosong.')).max(60, 'Paling banyak 60 foto per proyek.').refine((list) => unique(list.map((p) => p.id)), 'Ada foto yang dobel.'),
+  covers: z.partialRecord(brand, mediaId),
+  featured: z.boolean(),
+  video: z.boolean(),
+  videoBeside: mediaId,
+})
+export const projectOrder = z.object({ brand, ids: z.array(z.number().int().positive()).max(500).refine((ids) => new Set(ids).size === ids.length, 'Ada proyek yang dobel.') })
+
 export const careersPage: z.ZodType<CareersPage> = z
   .object({
     meta: z.object({ title: tx(120), description: tx(300) }),
@@ -124,4 +146,14 @@ export const eventsPage: z.ZodType<EventsPage> = z.object({
   docs: z.object({ kicker: tx(80), title: tx(160) }),
   follow: z.object({ kicker: tx(80), heading: tx(200), message: tx(400) }),
   home: z.object({ title: tx(200), description: tx(1200) }),
+})
+
+const brandPart = z.object({ line: tx(400), more: z.array(photo.refine((p) => p.id, 'Ada foto yang kosong.')).max(24, 'Paling banyak 24 foto per brand.') })
+export const projectsPage: z.ZodType<ProjectsPage> = z.object({
+  meta: z.object({ title: tx(120), description: tx(300) }),
+  hero: z.object({ kicker: tx(80), title: tx(160), description: tx(400), photo: framed }),
+  opening: z.object({ kicker: tx(80), title: tx(160), text: tx(600) }),
+  moreLabel: tx(80),
+  brands: z.record(brand, brandPart),
+  home: z.object({ title: tx(80), stat: tx(80), cta: tx(60), itemCta: tx(60) }),
 })

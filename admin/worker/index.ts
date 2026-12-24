@@ -4,7 +4,7 @@ import { auth, pruneAuth, requireUser, sameOrigin } from './auth'
 import { users } from './users'
 import { cleanupMedia, mediaApi } from './media'
 import { storageApi } from './storage'
-import { contentRoutes } from './content'
+import { contentRoutes, orderRoutes } from './content'
 import { pagesApi } from './pages'
 import { publicApi } from './preview'
 import { serveMedia } from '../../shared/media'
@@ -22,12 +22,14 @@ api.use('*', async (c, next) => {
 })
 api.route('/auth', auth)
 api.route('/public', publicApi)
-for (const path of ['/media/*', '/storage/*', '/users/*', '/events/*', '/roles/*', '/pages/*']) api.use(path, requireUser)
+for (const path of ['/media/*', '/storage/*', '/users/*', '/events/*', '/roles/*', '/projects/*', '/pages/*']) api.use(path, requireUser)
 api.route('/media', mediaApi)
 api.route('/storage', storageApi)
 api.route('/users', users)
 api.route('/events', contentRoutes('event'))
 api.route('/roles', contentRoutes('role'))
+api.route('/projects/order', orderRoutes)
+api.route('/projects', contentRoutes('project'))
 api.route('/pages', pagesApi)
 api.notFound((c) => c.json({ error: 'not_found', message: 'Tidak ditemukan.' }, 404))
 api.onError((err, c) => {

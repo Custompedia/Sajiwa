@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import { Img } from "@/components/ui/Img";
+import type { PhotoSrc } from "@/lib/cms/photo";
 import type { Loop } from "@/lib/projects";
 import { LoopVideo } from "./LoopVideo";
 import { PhotoButton, ProjectPhotos } from "./ProjectPhotos";
@@ -9,8 +10,8 @@ import { ProjectBrandMotion, ProjectGalleryMotion } from "./ProjectDetail.motion
 
 type Action = { href: string; label: string };
 
-/** A photo with its width / height ratio (from the image manifest). */
-export type DetailPhoto = { src: string; alt: string; position?: string; ratio: number };
+/** A photo with its width / height ratio. */
+export type DetailPhoto = { src: PhotoSrc; alt: string; position?: string; ratio: number };
 
 type Props = {
   /** Projects › brand, small above the title. */
@@ -159,7 +160,7 @@ export function ProjectDetail({ breadcrumb, name, meta, photos, labels, video, l
 
       <ProductStoryMotion id="About" className="bg-white pt-20 pb-28 text-ink max-md:pt-12 max-md:pb-20">
         <div className="mx-auto w-full max-w-[40rem] px-5">
-          <p className="ps-lede text-[1.1875rem] leading-[1.7] text-ink/85 max-md:text-[1.0625rem]">{lede}</p>
+          <p className="ps-lede whitespace-pre-line text-[1.1875rem] leading-[1.7] text-ink/85 max-md:text-[1.0625rem]">{lede}</p>
           <dl className="mt-14 border-t border-neutral-400/30 max-md:mt-10">
             {facts.map((f) => (
               <div key={f.label} className="ps-row flex items-baseline justify-between gap-8 border-b border-neutral-400/30 py-3.5">

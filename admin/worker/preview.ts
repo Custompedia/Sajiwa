@@ -15,6 +15,7 @@ const HOUR = 3600e3
 /** Where the website shows a draft. A role opens on the careers page, at its own anchor. */
 export function previewPath(kind: PreviewRecord['kind'], ref: string, token: string, lang: Lang) {
   if (kind === 'event') return `/${lang}/events/${ref}?preview=${token}`
+  if (kind === 'project') return `/${lang}/projects/${ref}?preview=${token}`
   if (kind === 'role') return `/${lang}/careers?preview=${token}#posisi-${ref}`
   return `/${lang}/${ref}?preview=${token}`
 }

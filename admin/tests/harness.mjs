@@ -17,8 +17,8 @@ const compiled = await build({
       export { pruneAuth } from './worker/auth.ts';
       export { hashPassword } from './worker/crypto.ts';
       export { insertUserSql } from './worker/accounts.ts';
-      export { assignKeys, blankCareersPage, blankEvent, blankEventsPage, blankRole, CENTER } from '../shared/content.ts';
-      export { careersPageIssues, eventIssues, eventsPageIssues, issuesMessage, issueText, roleIssues } from '../shared/checklist.ts';
+      export { assignKeys, blankCareersPage, blankEvent, blankEventsPage, blankProject, blankProjectsPage, blankRole, CENTER, inBrandOrder, inSiteOrder } from '../shared/content.ts';
+      export { careersPageIssues, eventIssues, eventsPageIssues, issuesMessage, issueText, projectIssues, projectsPageIssues, roleIssues } from '../shared/checklist.ts';
     `,
     loader: 'ts',
   },
@@ -39,13 +39,19 @@ export const {
   blankCareersPage,
   blankEvent,
   blankEventsPage,
+  blankProject,
+  blankProjectsPage,
   blankRole,
   CENTER,
+  inBrandOrder,
+  inSiteOrder,
   careersPageIssues,
   eventIssues,
   eventsPageIssues,
   issuesMessage,
   issueText,
+  projectIssues,
+  projectsPageIssues,
   roleIssues,
 } = await import(pathToFileURL(modulePath).href)
 await rm(directory, { recursive: true, force: true })

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Img } from "@/components/ui/Img";
+import type { PhotoSrc } from "@/lib/cms/photo";
 import type { Loop } from "@/lib/projects";
 import { LoopVideo } from "./LoopVideo";
 
@@ -9,7 +10,7 @@ export type ProjectCardData = {
   /** What the brand did there, e.g. "Backlit stone lift core". */
   scope: string;
   place?: string;
-  image: { src: string; position?: string };
+  image: { src: PhotoSrc; position?: string };
   /** The project's loop, previewed over the photo while the card is hovered. */
   loop?: Loop;
 };

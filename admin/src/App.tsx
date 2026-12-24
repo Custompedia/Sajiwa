@@ -13,6 +13,8 @@ const pages = {
   eventsSettings: () => import('./pages/EventsSettings'),
   roleEditor: () => import('./pages/RoleEditor'),
   careersSettings: () => import('./pages/CareersSettings'),
+  projectEditor: () => import('./pages/ProjectEditor'),
+  projectsSettings: () => import('./pages/ProjectsSettings'),
   media: () => import('./pages/Media'),
   users: () => import('./pages/Users'),
   profile: () => import('./pages/Profile'),
@@ -21,6 +23,8 @@ const EventEditor = lazyPage(pages.eventEditor)
 const EventsSettings = lazyPage(pages.eventsSettings)
 const RoleEditor = lazyPage(pages.roleEditor)
 const CareersSettings = lazyPage(pages.careersSettings)
+const ProjectEditor = lazyPage(pages.projectEditor)
+const ProjectsSettings = lazyPage(pages.projectsSettings)
 const Media = lazyPage(pages.media)
 const Users = lazyPage(pages.users)
 const Profile = lazyPage(pages.profile)
@@ -49,6 +53,9 @@ export function App() {
           <Route path="/events" element={<ContentList key="event" kind="event" />} />
           <Route path="/events/settings" element={<EventsSettings />} />
           <Route path="/events/:id" element={<EventEditor />} />
+          <Route path="/projects" element={<ContentList key="project" kind="project" />} />
+          <Route path="/projects/settings" element={<ProjectsSettings />} />
+          <Route path="/projects/:id" element={<ProjectEditor />} />
           <Route path="/careers" element={<ContentList key="role" kind="role" />} />
           <Route path="/careers/settings" element={<CareersSettings />} />
           <Route path="/careers/:id" element={<RoleEditor />} />

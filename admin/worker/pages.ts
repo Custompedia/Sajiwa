@@ -2,21 +2,21 @@ import { Hono, type Context } from 'hono'
 import type { z } from 'zod'
 import { now, type AppEnv, type Env } from './env'
 import { firstError } from './validate'
-import { careersPage, eventsPage } from './schemas'
+import { careersPage, eventsPage, projectsPage } from './schemas'
 import { bumpVersion } from './version'
 import { createPreview, langOf } from './preview'
 import { missingMediaIssues } from './mediaRefs'
-import { careersPageIssues, eventsPageIssues, issuesMessage, type Issue } from '../../shared/checklist'
-import { assignKeys, blankCareersPage, blankEventsPage, competencyKeys, type CareersPage, type EventsPage, type RoleContent } from '../../shared/content'
+import { careersPageIssues, eventsPageIssues, issuesMessage, projectsPageIssues, type Issue } from '../../shared/checklist'
+import { assignKeys, blankCareersPage, blankEventsPage, blankProjectsPage, competencyKeys, type CareersPage, type EventsPage, type ProjectsPage, type RoleContent } from '../../shared/content'
 
 /*
- * The settings of the Events and Careers pages: one document each in `pages`, with a draft and a published copy like
+ * The settings of the Events, Careers and Projects pages: one document each in `pages`, with a draft and a published copy like
  * events and roles, but only Simpan and Publish (no Turunkan, no Trash). A page never saved reads as the blank one.
  * Careers defines the departments and competencies roles point at by key: one still in use cannot be removed.
  */
 
-export type PageKey = 'careers' | 'events'
-type PageDoc = CareersPage | EventsPage
+export type PageKey = 'careers' | 'events' | 'projects'
+type PageDoc = CareersPage | EventsPage | ProjectsPage
 interface PageRow {
   key: PageKey
   draft: string
@@ -27,11 +27,12 @@ interface PageRow {
   published_at: string | null
 }
 
-const BLANK: Record<PageKey, () => PageDoc> = { careers: blankCareersPage, events: blankEventsPage }
-const SCHEMA = { careers: careersPage, events: eventsPage } as Record<PageKey, z.ZodType<PageDoc>>
+const BLANK: Record<PageKey, () => PageDoc> = { careers: blankCareersPage, events: blankEventsPage, projects: blankProjectsPage }
+const SCHEMA = { careers: careersPage, events: eventsPage, projects: projectsPage } as Record<PageKey, z.ZodType<PageDoc>>
 const ISSUES: Record<PageKey, (p: PageDoc) => Issue[]> = {
   careers: (p) => careersPageIssues(p as CareersPage),
   events: (p) => eventsPageIssues(p as EventsPage),
+  projects: (p) => projectsPageIssues(p as ProjectsPage),
 }
 
 const pageRow = (env: Env, key: PageKey) => env.CONTENT_DB.prepare('SELECT * FROM pages WHERE key = ?').bind(key).first<PageRow>()
@@ -99,8 +100,8 @@ function missingInUse(next: CareersPage, usage: Usage, names: CareersPage | null
 export const pagesApi = new Hono<AppEnv>()
 
 const keyOf = (c: Context<AppEnv>): PageKey | null => {
-  const k = c.req.param('key')
-  return k === 'careers' || k === 'events' ? k : null
+  const k = c.req.param('key') ?? ''
+  return Object.hasOwn(BLANK, k) ? (k as PageKey) : null
 }
 const unknownPage = (c: Context<AppEnv>) => c.json({ error: 'not_found', message: 'Halaman tidak dikenal.' }, 404)
 

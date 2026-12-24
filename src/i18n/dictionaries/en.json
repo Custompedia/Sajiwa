@@ -1392,6 +1392,7 @@
         },
         "litres": "{n} litres",
         "photos": "Photos",
+        "photoAlt": "Photo {n}, {project}",
         "video": {"pause": "Pause video", "play": "Play video"},
         "gallery": {
           "list": "Photos of {project}",

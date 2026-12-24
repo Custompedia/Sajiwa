@@ -17,7 +17,7 @@ export function incompleteIssues(e: unknown): Issue[] | null {
 }
 
 /*
- * What can be done to an event or a role, from its list row or its editor, with the confirmations and toasts that
+ * What can be done to an event, a role or a project, from its list row or its editor, with the confirmations and toasts that
  * go with it. Each returns the server's answer when it went through, null or false when not.
  */
 /** `onIncomplete` gets the Worker's checklist when Publish is refused for missing items (else a toast says why). */
@@ -26,7 +26,6 @@ export function useContentActions(kind: Kind, onIncomplete?: (issues: Issue[]) =
   const { confirm, dialog: confirmDialog } = useConfirm()
   const [previewUrl, setPreviewUrl] = useState<string | null>(null)
   const { api: base, noun } = KINDS[kind]
-  const isRole = kind === 'role'
   const dialog = (
     <>
       {confirmDialog}
@@ -62,9 +61,9 @@ export function useContentActions(kind: Kind, onIncomplete?: (issues: Issue[]) =
     takedown: async (id: number, title: string) =>
       (await confirm({
         title: `Turunkan “${title}”?`,
-        body: isRole
+        body: kind === 'role'
           ? 'Lowongan yang sudah terisi cukup diturunkan, tidak perlu dihapus. Lowongan ini hilang dari website tapi tetap tersimpan di sini dan bisa di-publish lagi.'
-          : 'Acara ini hilang dari website tapi tetap tersimpan di sini dan bisa di-publish lagi kapan saja.',
+          : `${noun} ini hilang dari website tapi tetap tersimpan di sini dan bisa di-publish lagi kapan saja.`,
         action: 'Turunkan',
       })) && run(`${base}/${id}/takedown`, 'POST', { title: `${noun} diturunkan`, description: `“${title}” tidak lagi tampil di website.` }),
 

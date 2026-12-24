@@ -5,6 +5,8 @@ import {
   blankCareersPage,
   blankEvent,
   blankEventsPage,
+  blankProject,
+  blankProjectsPage,
   blankRole,
   careersPageIssues,
   CENTER,
@@ -12,9 +14,13 @@ import {
   eventIssues,
   eventsPageIssues,
   imageForm,
+  inBrandOrder,
+  inSiteOrder,
   issuesMessage,
   issueText,
   makeEnv,
+  projectIssues,
+  projectsPageIssues,
   roleIssues,
   setupCache,
 } from './harness.mjs'
@@ -106,6 +112,34 @@ const ep = blankEventsPage()
 assert.ok(fields(eventsPageIssues(ep)).includes('hero.photo'))
 assert.deepEqual(eventsPageIssues(fillTx({ ...ep, hero: { ...ep.hero, photo: { id: 'hero-abc123', alt: T(''), focus: CENTER } } })), [])
 check('events page checklist')
+
+// --- projects: checklist and order ----------------------------------------------------------------------------------
+const framed = (id, alt = T('')) => ({ id, alt, focus: { ...CENTER } })
+const fullProject = (slug, brands, photos = [framed('sampul-abc123', T('Cover', 'Sampul'))]) => ({ ...blankProject(), slug, brands, title: T(slug), scope: T('Doors', 'Pintu'), text: T('Text', 'Teks'), photos })
+assert.deepEqual(projectIssues(fullProject('rumah-a', ['astral'])), [])
+assert.deepEqual(fields(projectIssues(blankProject())), ['title', 'brands', 'scope', 'text', 'photos'])
+assert.deepEqual(projectIssues(fullProject('rumah-a', ['astral'], [framed('a-1', T('Cover', '')), framed('a-2')])).map((i) => [i.field, i.langs]), [['photos.0.alt', ['en', 'id'].slice(1)]])
+assert.deepEqual(projectIssues({ ...fullProject('rumah-a', ['astral']), spec: T('Oak', '') }).map((i) => [i.field, i.langs]), [['spec', ['id']]])
+assert.deepEqual(fields(projectIssues({ ...fullProject('rumah-a', ['astral']), products: ['tidak-ada'] })), ['products'])
+check('project checklist: texts, a brand, a photo; only the cover needs an alt text, and the specification is optional')
+
+const pr1 = [{ id: 1, brands: ['astral', 'smartwood'] }, { id: 2, brands: ['smartwood'] }, { id: 3, brands: ['astral'] }, { id: 4, brands: ['skayu'] }, { id: 5, brands: [] }]
+const idsOf = (list) => list.map((x) => x.id)
+const orderA = { astral: [3, 1, 99], smartwood: [2] }
+assert.deepEqual(idsOf(inBrandOrder(pr1, 'astral', orderA, (x) => x.id)), [3, 1])
+assert.deepEqual(idsOf(inBrandOrder(pr1, 'smartwood', orderA, (x) => x.id)), [2, 1])
+assert.deepEqual(idsOf(inSiteOrder(pr1, orderA, (x) => x.id)), [3, 1, 2, 4, 5])
+assert.deepEqual(idsOf(inSiteOrder(pr1, {}, (x) => x.id)), [1, 3, 2, 4, 5])
+check('order per brand: unknown ids are ignored, a project the order does not name comes last, and every project appears once overall')
+
+const pp0 = blankProjectsPage()
+assert.ok(fields(projectsPageIssues(pp0)).includes('brands.skayu.line'))
+const projectsPageFull = (hero) => ({ ...fillTx(pp0), hero: { ...fillTx(pp0.hero), photo: framed(hero, T('Hero')) } })
+assert.deepEqual(projectsPageIssues(projectsPageFull('hero-abc123')), [])
+const noLabel = { ...projectsPageFull('hero-abc123'), moreLabel: T('') }
+assert.deepEqual(projectsPageIssues(noLabel), [])
+assert.deepEqual(fields(projectsPageIssues({ ...noLabel, brands: { ...noLabel.brands, astral: { line: T('x'), more: [{ id: 'm-1', alt: T('') }] } } })), ['moreLabel'])
+check('projects page checklist; the label of the extra photos is needed only when a brand has some')
 
 // --- API ----------------------------------------------------------------------------------------------------------
 setupCache()
@@ -312,6 +346,7 @@ assert.equal(s.roles.changed, 1)
 assert.deepEqual(s.pages, [
   { key: 'careers', saved: true, live: true, dirty: true },
   { key: 'events', saved: true, live: true, dirty: false },
+  { key: 'projects', saved: false, live: false, dirty: false },
 ])
 check('the overview counts each state, live records with unpublished changes, and the two pages')
 
@@ -462,5 +497,92 @@ check('the address stays locked after Trash and Pulihkan')
 for (const path of [`/api/events/${evRe}/publish`, `/api/events/${evRe}/preview`]) assert.equal((await admin.request('POST', path, undefined, { auth: false })).status, 401, path)
 check('Publish and Preview need a session')
 
+// --- projects: API ----------------------------------------------------------------------------------------------------
+const pCover = await upload('proyek-sampul.jpg')
+const pSecond = await upload('proyek-dua.jpg')
+const pMore = await upload('proyek-lain.jpg')
+for (const path of ['/api/projects', '/api/projects/order']) assert.equal((await admin.request('GET', path, undefined, { auth: false })).status, 401, path)
+const twoPhotos = [framed(pCover, T('Cover', 'Sampul')), framed(pSecond)]
+const project = { ...fullProject('rumah-danau', ['astral', 'smartwood'], twoPhotos), covers: { smartwood: pSecond }, videoBeside: pSecond, products: ['water-heaters'], capacity: 80, featured: true, place: 'Solo' }
+const { id: pj } = await hit(admin, 'POST', '/api/projects', { content: project }, 201)
+assert.deepEqual((await hit(admin, 'GET', `/api/projects/${pj}`)).draft, project)
+await hit(admin, 'POST', `/api/projects/${pj}/publish`)
+const pRow = (await hit(admin, 'GET', '/api/projects')).items.find((i) => i.id === pj)
+assert.deepEqual([pRow.state, JSON.parse(pRow.brands), pRow.poster, pRow.place, pRow.featured], ['published', ['astral', 'smartwood'], pCover, 'Solo', 1])
+assert.match((await hit(admin, 'POST', `/api/projects/${pj}/preview`, { lang: 'en' })).path, /^\/en\/projects\/rumah-danau\?preview=/)
+assert.equal((await admin.request('PUT', `/api/projects/${pj}`, { content: { ...project, slug: 'lain' } })).data.error, 'slug_locked')
+check('a project is saved, published, listed with its brands and cover, and previewed at its own address')
+
+for (const [bad, pattern] of [
+  [{ brands: ['astral', 'astral'] }, /Brand dipilih dua kali/],
+  [{ brands: ['merek-lain'] }, /./],
+  [{ products: ['tidak-ada'] }, /katalog/],
+  [{ photos: [twoPhotos[0], twoPhotos[0]] }, /dobel/],
+  [{ photos: [framed('')] }, /kosong/],
+  [{ capacity: -1 }, /./],
+  [{ capacity: 1.5 }, /./],
+]) {
+  const r = await admin.request('POST', '/api/projects', { content: { ...project, slug: 'salah', ...bad } })
+  assert.equal(r.status, 400, JSON.stringify(bad))
+  assert.match(r.data.message, pattern)
+}
+check('a repeated or unknown brand, an unknown material, a repeated or empty photo and a wrong capacity are refused')
+
+const { id: pj2 } = await hit(admin, 'POST', '/api/projects', { content: { ...project, slug: 'rumah-bukit', covers: {}, videoBeside: '' } }, 201)
+const vOrder = version()
+await hit(admin, 'PUT', '/api/projects/order', { brand: 'astral', ids: [pj2, pj] })
+assert.notEqual(version(), vOrder)
+await hit(admin, 'PUT', '/api/projects/order', { brand: 'smartwood', ids: [pj, pj2] })
+await hit(admin, 'PUT', '/api/projects/order', { brand: 'astral', ids: [pj, pj2] })
+assert.deepEqual((await hit(admin, 'GET', '/api/projects/order')).order, { astral: [pj, pj2], smartwood: [pj, pj2] })
+for (const body of [{ brand: 'lain', ids: [pj] }, { brand: 'astral', ids: [pj, pj] }, { brand: 'astral', ids: ['x'] }, null]) assert.equal((await admin.request('PUT', '/api/projects/order', body)).status, 400)
+check('the order of a brand is saved on its own, is live at once (the version changes), and nonsense is refused')
+
+const pageStart = await hit(admin, 'GET', '/api/pages/projects')
+assert.deepEqual([pageStart.saved, pageStart.draft], [false, blankProjectsPage()])
+const ppFull = projectsPageFull(pCover)
+ppFull.brands.astral.more = [{ id: pMore, alt: T('') }]
+await hit(admin, 'PUT', '/api/pages/projects', { content: ppFull })
+await hit(admin, 'POST', '/api/pages/projects/publish')
+const { skayu: _, ...fourBrands } = ppFull.brands
+assert.equal((await admin.request('PUT', '/api/pages/projects', { content: { ...ppFull, brands: fourBrands } })).status, 400)
+check('the projects page settings: save and Publish; a brand cannot be missing')
+
+const photoUse = Object.fromEntries((await hit(admin, 'GET', '/api/media')).items.map((m) => [m.id, m.usedIn]))
+assert.deepEqual(photoUse[pMore], [{ title: 'Halaman Proyek', group: 'Proyek', kind: 'page' }])
+assert.deepEqual(photoUse[pSecond].map((u) => [u.group, u.kind]), [['Proyek', 'project'], ['Proyek', 'project']].slice(0, photoUse[pSecond].length))
+assert.equal((await admin.request('DELETE', `/api/media/${pSecond}`)).status, 409)
+const counted = await hit(admin, 'GET', '/api/storage')
+assert.deepEqual([counted.projects.published, counted.projects.draft], [1, 1])
+assert.deepEqual(counted.pages[2], { key: 'projects', saved: true, live: true, dirty: false })
+check('photos of projects and their page are in use, and the overview counts projects')
+
+// more photos than D1 takes values in one statement
+const lots = Array.from({ length: 24 * 5 }, (_, n) => ({ id: `hilang-${n}`, alt: T('') }))
+const crowded = structuredClone(ppFull)
+;['astral', 'primestone', 'smartwood', 'skayu', 'daalderop'].forEach((b, n) => (crowded.brands[b].more = lots.slice(n * 24, n * 24 + 24)))
+await hit(admin, 'PUT', '/api/pages/projects', { content: crowded })
+const mediaPrepare = env.MEDIA_DB.prepare.bind(env.MEDIA_DB)
+env.MEDIA_DB.prepare = (sql) => (assert.ok((sql.match(/\?/g) ?? []).length <= 100, 'too many values for D1'), mediaPrepare(sql))
+const crowdedRes = await admin.request('POST', '/api/pages/projects/publish')
+env.MEDIA_DB.prepare = mediaPrepare
+assert.equal(crowdedRes.data.issues.length, 120)
+await hit(admin, 'PUT', '/api/pages/projects', { content: ppFull })
+check('a page with more than 100 photos is still checked within the limits of D1')
+
+// migration 0002 on a database that already has content
+const { DatabaseSync } = await import('node:sqlite')
+const { readFile } = await import('node:fs/promises')
+const sqlOf = (n) => readFile(new URL(`../migrations/content/${n}`, import.meta.url), 'utf8')
+const old = new DatabaseSync(':memory:')
+old.exec(await sqlOf('0001_init.sql'))
+old.exec("INSERT INTO pages (key, draft, published, dirty, updated_by, published_at) VALUES ('careers', '{\"a\":1}', '{}', 1, 'x', 'y'), ('events', '{}', NULL, 0, NULL, NULL); INSERT INTO events (slug, title, starts_at, draft) VALUES ('e', 'E', '2026', '{}'); INSERT INTO previews VALUES ('t', 'role', 'r', '{}', '2099')")
+const dump = () => ['pages', 'previews', 'events', 'meta'].map((t) => old.prepare(`SELECT * FROM ${t}`).all())
+const kept = dump()
+old.exec(await sqlOf('0002_projects.sql'))
+assert.deepEqual(dump(), kept)
+old.exec("INSERT INTO pages (key, draft) VALUES ('projects', '{}'); INSERT INTO previews VALUES ('u', 'project', 'r', '{}', '2099')")
+assert.throws(() => old.exec("INSERT INTO pages (key, draft) VALUES ('lain', '{}')"), /CHECK/)
+check('migration 0002 keeps every row of a database in use and allows projects')
 
 console.log(`\n${checks.length} checks passed`)

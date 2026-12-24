@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { build } from 'esbuild'
-import { addUser, assignKeys, blankEvent, blankRole, careersPageIssues, CENTER, client, eventIssues, eventsPageIssues, imageForm, makeEnv, roleIssues, root, setupCache } from './harness.mjs'
+import { addUser, assignKeys, blankEvent, blankProject, blankRole, careersPageIssues, CENTER, client, eventIssues, eventsPageIssues, imageForm, makeEnv, projectIssues, projectsPageIssues, roleIssues, root, setupCache } from './harness.mjs'
 
 const checks = []
 const check = (name) => (checks.push(name), console.log('PASS', name))
@@ -19,6 +19,11 @@ const compiled = await build({
       export { builtin } from './src/lib/cms/builtin.ts';
       export { photoIds, readMedia, readPreviewSnapshot, readSnapshot } from './src/lib/cms/read.ts';
       export { photoPosition, photoSrc } from './src/lib/cms/photo.ts';
+      export { coverOf, projectCard, rowPhoto, videoOf } from './src/lib/projects.ts';
+      export { PRODUCTS, brandId } from './src/lib/products.ts';
+      export * as catalogue from './shared/catalogue.ts';
+      export { default as en } from './src/i18n/dictionaries/en.json';
+      export { default as id } from './src/i18n/dictionaries/id.json';
     `,
     loader: 'ts',
   },
@@ -55,6 +60,9 @@ assert.deepEqual(careersPageIssues(base.careers), [])
 assert.deepEqual(eventsPageIssues(base.eventsPage), [])
 for (const r of base.roles) assert.deepEqual(roleIssues(r, base.careers), [], r.slug)
 assert.deepEqual(assignKeys(base.careers), base.careers)
+assert.equal(base.projects.length, 20)
+for (const p of base.projects) assert.deepEqual(projectIssues(p), [], p.slug)
+assert.deepEqual(projectsPageIssues(base.projectsPage), [])
 check('the built-in content passes every publish checklist, in both languages')
 
 const tour = base.events.find((e) => e.slug === 'arsitektour-sajiwa')
@@ -69,6 +77,30 @@ const none = await logged(async () => [cms.photoSrc('', {}), cms.photoSrc('gone-
 assert.ok(none.value.every((p) => p.src.startsWith('data:image/svg+xml')))
 assert.equal(none.lines.length, 1) // a missing photo is worth a log line; a draft without one is not
 check('photos: a file, a library photo with its widths, and a grey tile when there is none')
+
+// --- projects: the lists shared with the dashboard, and what the pages make of a project ----------------------------
+const { BRANDS, BRAND_NAME, MATERIALS, PROJECT_VIDEOS } = cms.catalogue
+for (const d of [cms.en, cms.id]) {
+  assert.deepEqual(d.brandList.items.map((b) => [cms.brandId(b.name), b.name]), BRANDS.map((b) => [b, BRAND_NAME[b]]))
+  assert.deepEqual(Object.keys(d.projects.brands).sort(), [...BRANDS].sort())
+}
+assert.deepEqual(MATERIALS.map((m) => [m.slug, m.name]), cms.PRODUCTS.map((p, n) => [p.slug, cms.id.products.items[n].name]))
+assert.deepEqual(base.projects.filter((p) => p.video).map((p) => p.slug).sort(), [...PROJECT_VIDEOS])
+check('shared/catalogue.ts matches the website: brands, materials and videos')
+
+const sun = base.projects.find((p) => p.slug === 'sun-seeker-house')
+assert.equal(cms.coverOf(sun, {}).src, '/home/projects/sun-seeker-house/1.webp')
+assert.equal(cms.coverOf(sun, {}, 'smartwood').src, '/home/projects/sun-seeker-house/9.webp')
+assert.equal(cms.coverOf({ ...sun, photos: sun.photos.slice(0, 2) }, {}, 'smartwood').src, '/home/projects/sun-seeker-house/1.webp') // the chosen photo was taken out
+assert.ok(cms.coverOf(blankProject(), {}).src.src.startsWith('data:'))
+const label = cms.id.pages.projects.detail.photoAlt
+assert.equal(cms.rowPhoto({ id: sun.photos[2].id, alt: T('') }, 2, 'Sun Seeker House', 'id', {}, label).alt, 'Foto 3, Sun Seeker House')
+assert.equal(cms.rowPhoto(sun.photos[2], 2, 'Sun Seeker House', 'id', {}, label).alt, sun.photos[2].alt.id)
+const bar = base.projects.find((p) => p.slug === 'the-concierge-bar')
+assert.ok(cms.videoOf(bar))
+assert.equal(cms.videoOf({ ...bar, video: false }), undefined)
+assert.equal(cms.videoOf({ ...sun, video: true }), undefined) // there is no file for it
+check('a project: its cover per brand, automatic alt texts, and a video only where there is one and it is on')
 
 // --- reading what the dashboard published ---------------------------------------------------------------------------
 const cacheEntries = setupCache()
@@ -92,7 +124,8 @@ const cached = () => [...cacheEntries.keys()].filter((k) => k.includes('/live?')
 
 const empty = await read()
 assert.equal(empty.source, 'cms')
-assert.deepEqual([empty.events, empty.roles], [[], []])
+assert.deepEqual([empty.events, empty.roles, empty.projects, empty.projectOrder], [[], [], [], {}])
+assert.deepEqual(empty.projectsPage, base.projectsPage)
 assert.deepEqual(empty.careers, base.careers)
 assert.deepEqual(empty.eventsPage, base.eventsPage)
 check('an empty CMS has no events or roles; pages never published keep the built-in text')
@@ -177,6 +210,40 @@ env.CONTENT_DB.db.prepare('UPDATE previews SET expires_at = ? WHERE token = ?').
 for (const token of [pv.token, 'x'.repeat(43), '', "' OR 1=1 --"]) assert.equal(await cms.readPreviewSnapshot(env, token, live), null)
 assert.equal(await cms.readPreviewSnapshot(null, pv.token, live), null)
 check('an expired, unknown or malformed preview link gives nothing')
+
+// --- projects from the dashboard --------------------------------------------------------------------------------------
+const pic = { id: photo, alt: T('Cover', 'Sampul'), focus: CENTER }
+const make = async (slug, brands, publish = true) => {
+  const { id } = await hit('POST', '/api/projects', { content: { ...blankProject(), slug, brands, title: T(slug), scope: T('s'), text: T('t'), photos: [pic] } }, 201)
+  if (publish) await hit('POST', `/api/projects/${id}/publish`)
+  return id
+}
+const a = await make('a', ['astral'])
+const b = await make('b', ['smartwood', 'astral'])
+const hidden = await make('hidden', ['astral'], false)
+const slugsOf = (s) => s.projects.map((p) => p.slug)
+assert.deepEqual(slugsOf(await read()), ['a', 'b'])
+await hit('PUT', '/api/projects/order', { brand: 'astral', ids: [hidden, b, a] })
+const ordered = await read()
+assert.deepEqual(slugsOf(ordered), ['b', 'a'])
+assert.deepEqual(ordered.projectOrder, { astral: ['b', 'a'] })
+check('projects: only the published ones, in the order set per brand as soon as it is saved')
+
+const draftView = await cms.readPreviewSnapshot(env, (await hit('POST', `/api/projects/${hidden}/preview`, {})).token, ordered)
+assert.deepEqual([draftView.kind, draftView.ref, slugsOf(draftView.snapshot)], ['project', 'hidden', ['b', 'a', 'hidden']])
+await hit('PUT', '/api/pages/projects', { content: { ...base.projectsPage, hero: { ...base.projectsPage.hero, title: T('Draft hero'), photo: pic }, brands: { ...base.projectsPage.brands, astral: { line: T('x'), more: [] } } } })
+const pageDraft = await cms.readPreviewSnapshot(env, (await hit('POST', '/api/pages/projects/preview', {})).token, ordered)
+assert.equal(pageDraft.snapshot.projectsPage.hero.title.en, 'Draft hero')
+assert.deepEqual(pageDraft.snapshot.eventsPage, ordered.eventsPage)
+assert.deepEqual((await read()).projectsPage, base.projectsPage)
+check('previews of a new project and of the projects page settings')
+
+// a row from an older release lacks newer fields; a brand or piece no longer in the code is left out
+env.CONTENT_DB.db.prepare('UPDATE projects SET published = ? WHERE id = ?').run(JSON.stringify({ slug: 'a', title: T('A'), brands: ['astral', 'lama'], products: ['water-heaters', 'lama'], photos: [{ id: photo, alt: T('x') }] }), a)
+env.CONTENT_DB.db.exec("UPDATE meta SET value = 'lama' WHERE key = 'version'")
+const older = (await read()).projects.find((p) => p.slug === 'a')
+assert.deepEqual(older, { ...blankProject(), slug: 'a', title: T('A'), brands: ['astral'], products: ['water-heaters'], photos: [{ id: photo, alt: T('x'), focus: CENTER }] })
+check('an older or partly outdated project is completed, not dropped')
 
 // --- when something is wrong ----------------------------------------------------------------------------------------
 assert.equal(env.CONTENT_DB.db.prepare("SELECT COUNT(*) AS n FROM events WHERE state = 'published'").get().n, 1)

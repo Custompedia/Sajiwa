@@ -7,14 +7,14 @@ import type { MediaItem } from '../lib/types'
 
 /*
  * Choose photos already in storage (new photos are uploaded by dropping them on the photo slot itself).
- * `suggest` puts the photos that fit first: the event or role being edited, then its group (Events or Careers); every
+ * `suggest` puts the photos that fit first: the event, project or role being edited, then its group (Events, Proyek or Careers); every
  * other photo follows, grouped the same way as the Media page. `multiple` picks several, in click order.
  */
 
 export type Suggest = { group?: string; owner?: string }
 /** Set by an editor (or a settings tab) so every photo picker inside it knows which photos to suggest. */
 export const SuggestContext = createContext<Suggest | undefined>(undefined)
-const GROUPS = ['Events', 'Careers']
+const GROUPS = ['Events', 'Proyek', 'Careers']
 
 export function MediaPicker({
   open,
@@ -94,7 +94,7 @@ export function MediaPicker({
               <InputGroup.Addon>
                 <MagnifyingGlass size={16} />
               </InputGroup.Addon>
-              <InputGroup.Input placeholder="Cari nama file, acara, atau lowongan" aria-label="Cari foto" value={q} onChange={(e) => setQ(e.target.value)} />
+              <InputGroup.Input placeholder="Cari nama file, acara, proyek, atau lowongan" aria-label="Cari foto" value={q} onChange={(e) => setQ(e.target.value)} />
             </InputGroup>
           </div>
           <div className="mt-4 flex flex-wrap gap-1.5" role="group" aria-label="Kategori">

@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router'
 import { Button, LayerCard } from '@cloudflare/kumo'
-import { Briefcase, CalendarDots, CaretRight, Database, ImagesSquare, Plus } from '@phosphor-icons/react'
+import { Briefcase, Buildings, CalendarDots, CaretRight, ImagesSquare, Plus } from '@phosphor-icons/react'
 import { StateBadge } from '../components/StateBadge'
 import { Page } from '../layout/Page'
 import { bytes } from '../lib/format'
@@ -14,10 +14,11 @@ const breakdown = (c: Counts | undefined) =>
 
 const PAGES = [
   { key: 'events', label: 'Halaman Events', where: 'Events & Activity dan bagian acara di Beranda', to: '/events/settings' },
+  { key: 'projects', label: 'Halaman Proyek', where: 'Halaman Proyek, kalimat per brand, dan bagian proyek di Beranda', to: '/projects/settings' },
   { key: 'careers', label: 'Halaman Careers', where: 'Visi & misi, nilai IDEAS, benefit, departemen, cara melamar', to: '/careers/settings' },
 ] as const
 
-/** The first page after sign-in: what is live, what waits, and the two page settings. */
+/** The first page after sign-in: what is live, what waits, and the page settings. */
 export function Overview() {
   const { user } = useSession()
   const navigate = useNavigate()
@@ -26,9 +27,9 @@ export function Overview() {
 
   const tiles = [
     { label: 'Acara tayang', value: s?.events.published, sub: breakdown(s?.events), icon: CalendarDots, to: '/events' },
+    { label: 'Proyek tayang', value: s?.projects.published, sub: breakdown(s?.projects), icon: Buildings, to: '/projects' },
     { label: 'Lowongan tayang', value: s?.roles.published, sub: breakdown(s?.roles), icon: Briefcase, to: '/careers' },
-    { label: 'Foto di Media', value: s?.buckets[0]?.objects, sub: 'dipakai di acara, lowongan, dan halaman', icon: ImagesSquare, to: '/media' },
-    { label: 'Penyimpanan foto', value: used === undefined ? undefined : bytes(used), sub: s ? `dari ${bytes(s.quota)} gratis per bulan` : '', icon: Database, to: '/media' },
+    { label: 'Foto di Media', value: s?.buckets[0]?.objects, sub: s && used !== undefined ? `${bytes(used)} dari ${bytes(s.quota)} gratis per bulan` : '', icon: ImagesSquare, to: '/media' },
   ]
 
   return (
@@ -39,6 +40,9 @@ export function Overview() {
         <>
           <Button icon={Plus} onClick={() => navigate('/events/new')}>
             Acara baru
+          </Button>
+          <Button icon={Plus} onClick={() => navigate('/projects/new')}>
+            Proyek baru
           </Button>
           <Button icon={Plus} onClick={() => navigate('/careers/new')}>
             Lowongan baru

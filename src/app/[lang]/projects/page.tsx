@@ -3,77 +3,82 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { SITE_URL, pageMetadata } from "@/lib/site";
-import { brandId } from "@/lib/products";
-import { BRAND, BRAND_MORE, PROJECTS, PROJECT_BRANDS, coverFor, loopFor, projectsOf } from "@/lib/projects";
-import imageManifest from "@/lib/image-manifest.json";
+import type { Preview } from "@/lib/cms";
+import { projectsCopy } from "@/lib/cms/copy";
+import { photoPosition, photoSrc } from "@/lib/cms/photo";
+import { getView, NO_INDEX } from "@/lib/cms/view";
+import { projectCard, rowPhoto } from "@/lib/projects";
+import { BRANDS, type Brand } from "@shared/catalogue";
+import { inBrandOrder } from "@shared/content";
 import { PageShell } from "@/components/page/PageShell";
 import { PageHero } from "@/components/page/PageHero";
+import { PreviewBar } from "@/components/page/PreviewBar";
 import { ProjectsOpening } from "@/components/page/ProjectsOpening";
 import { ProjectsBrands, type BrandChapter, type ChapterLayout } from "@/components/page/ProjectsBrands";
 
-const MANIFEST: Record<string, { w: number; h: number }> = imageManifest;
+/*
+ * Rendered on every visit from the CMS, so a Publish shows at once. The page waits for that content rather than
+ * showing a placeholder first (a few milliseconds), so it opts out of the instant-navigation check.
+ */
+export const instant = false;
 
-export async function generateMetadata({ params }: PageProps<"/[lang]/projects">): Promise<Metadata> {
+/** The drafts this page can preview: its own settings. */
+const shows = (p: Preview) => p.kind === "page" && p.ref === "projects";
+
+export async function generateMetadata({ params, searchParams }: PageProps<"/[lang]/projects">): Promise<Metadata> {
+  const { snapshot, preview } = await getView(searchParams, shows);
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
-  const { meta } = (await getDictionary(lang)).pages.projects;
-  return pageMetadata({ lang, page: "projects", title: meta.title, description: meta.description });
+  const { meta } = snapshot.projectsPage;
+  const metadata = pageMetadata({ lang, page: "projects", title: meta.title[lang], description: meta.description[lang] });
+  return preview ? { ...metadata, robots: NO_INDEX } : metadata;
 }
 
-/**
- * Each brand's chapter has a layout of its own so the five read apart (see
- * ProjectsBrands); a brand added later without one gets `feature`, which also
- * suits a single project.
- */
-const LAYOUTS: Partial<Record<number, ChapterLayout>> = {
-  [BRAND.astral]: "feature",
-  [BRAND.primestone]: "tower",
-  [BRAND.smartwood]: "mosaic",
-  [BRAND.skayu]: "split",
-  [BRAND.daalderop]: "ledger",
+/** Each brand's chapter has a layout of its own so the five read apart (see ProjectsBrands). */
+const LAYOUTS: Record<Brand, ChapterLayout> = {
+  astral: "feature",
+  primestone: "tower",
+  smartwood: "mosaic",
+  skayu: "split",
+  daalderop: "ledger",
 };
 
 /**
  * Projects, brand by brand: hero → the opening and the index of brands
- * (black) → one chapter per brand, white and black in turn (five, so the
- * last is white) → footer (black).
+ * (black) → one chapter per brand with projects, white and black in turn (all
+ * five, so the last is white) → footer (black).
  */
-export default async function ProjectsPage({ params }: PageProps<"/[lang]/projects">) {
+export default async function ProjectsPage({ params, searchParams }: PageProps<"/[lang]/projects">) {
+  const { snapshot, preview } = await getView(searchParams, shows);
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const t = await getDictionary(lang);
-  const p = t.pages.projects;
-  const items = t.projects.items as Record<string, { name: string; scope: string }>;
-  const brandLines = t.projects.brands as Record<string, string>;
-  const moreAlts = t.projects.more as Record<string, string[]>;
+  const { projects, projectOrder, projectsPage, media } = snapshot;
+  const p = projectsCopy(t.pages.projects, projectsPage, lang);
+  const hero = projectsPage.hero.photo;
   const count = (n: number) => (n === 1 ? p.opening.countOne : p.opening.count.replace("{n}", String(n)));
 
-  const chapters: BrandChapter[] = PROJECT_BRANDS.map((b) => {
-    const { name, category } = t.brandList.items[b];
-    const id = brandId(name);
-    const projects = projectsOf(b);
+  const chapters: BrandChapter[] = BRANDS.flatMap((id, i) => {
+    const own = inBrandOrder(projects, id, projectOrder, (x) => x.slug);
+    if (!own.length) return [];
+    const { name, category } = t.brandList.items[i];
+    const { line, more } = projectsPage.brands[id];
     return {
       id,
       name,
       category,
-      line: brandLines[id],
+      line: line[lang],
       href: `/${lang}/brands/${id}`,
-      count: count(projects.length),
-      layout: LAYOUTS[b] ?? "feature",
-      projects: projects.map((project) => ({
-        href: `/${lang}/projects/${project.slug}`,
-        name: items[project.slug].name,
-        scope: items[project.slug].scope,
-        place: project.place,
-        capacity: project.capacity,
-        image: coverFor(project, b),
-        loop: project.video ? loopFor(project.slug) : undefined,
-      })),
-      more: BRAND_MORE[b] && {
-        label: p.chapters.more,
-        photos: BRAND_MORE[b].map((photo, i) => ({ src: photo.src, alt: moreAlts[id][i], ratio: MANIFEST[photo.src] ? MANIFEST[photo.src].w / MANIFEST[photo.src].h : 1.5 })),
-        labels: { ...p.detail.gallery, list: `${name}: ${p.chapters.more}` },
-      },
+      count: count(own.length),
+      layout: LAYOUTS[id],
+      projects: own.map((project) => ({ ...projectCard(project, lang, media, id), capacity: project.capacity || undefined })),
+      more: more.length
+        ? {
+            label: p.chapters.more,
+            photos: more.map((photo, n) => rowPhoto(photo, n, name, lang, media, p.detail.photoAlt)),
+            labels: { ...p.detail.gallery, list: `${name}: ${p.chapters.more}` },
+          }
+        : undefined,
     };
   });
 
@@ -85,11 +90,11 @@ export default async function ProjectsPage({ params }: PageProps<"/[lang]/projec
     url: `${SITE_URL}/${lang}/projects`,
     mainEntity: {
       "@type": "ItemList",
-      itemListElement: PROJECTS.map((project, i) => ({
+      itemListElement: projects.map((project, i) => ({
         "@type": "ListItem",
         position: i + 1,
         url: `${SITE_URL}/${lang}/projects/${project.slug}`,
-        name: items[project.slug].name,
+        name: project.title[lang],
       })),
     },
   };
@@ -97,9 +102,10 @@ export default async function ProjectsPage({ params }: PageProps<"/[lang]/projec
   return (
     <PageShell lang={lang} t={t}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      <PageHero image="/home/projects/sun-seeker-house/1.webp" position="50% 40%" shade={0.45} kicker={p.hero.kicker} title={p.hero.title} description={p.hero.description} />
+      <PageHero image={photoSrc(hero.id, media)} position={photoPosition(hero.focus)} shade={0.45} kicker={p.hero.kicker} title={p.hero.title} description={p.hero.description} />
       <ProjectsOpening t={p.opening} brands={chapters.map(({ id, name, category, count }) => ({ id, name, category, count }))} />
       <ProjectsBrands rail={p.chapters.rail} brandLabel={p.chapters.brand} chapters={chapters} />
+      <PreviewBar preview={preview} t={t.preview} />
     </PageShell>
   );
 }

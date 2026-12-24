@@ -12,12 +12,12 @@ import { useConfirm } from '../components/Confirm'
 import { FieldShell } from '../components/Fields'
 
 /*
- * Every photo in storage, to look through: grouped by Events and Careers and then by event, role or page, with
+ * Every photo in storage, to look through: grouped by Events, Proyek and Careers and then by event, project, role or page, with
  * search and filters. Photos arrive here by themselves when someone uploads them in an editor; there is no upload here.
  * Photos nothing uses any more are listed apart and cleaned up automatically after a week.
  */
 
-const GROUPS = ['Events', 'Careers'] as const
+const GROUPS = ['Events', 'Proyek', 'Careers'] as const
 const UNUSED = 'Tidak dipakai'
 
 export default function Media() {
@@ -63,7 +63,7 @@ export default function Media() {
     <Page
       wide
       title="Media"
-      description="Semua foto yang tersimpan, dikelompokkan per Events dan Careers. Foto masuk ke sini otomatis setiap kali diunggah di acara, lowongan, atau pengaturan halaman."
+      description="Semua foto yang tersimpan, dikelompokkan per Events, Proyek, dan Careers. Foto masuk ke sini otomatis setiap kali diunggah di acara, proyek, lowongan, atau pengaturan halaman."
     >
       <div className="mb-6 rounded-xl bg-kumo-recessed p-1.5 ring-1 ring-kumo-hairline">
         <div className="admin-filterbar flex flex-wrap overflow-hidden rounded-lg bg-kumo-base ring-1 ring-kumo-line sm:flex-nowrap">

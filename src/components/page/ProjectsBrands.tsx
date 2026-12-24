@@ -1,6 +1,7 @@
 import { Fragment, type CSSProperties } from "react";
 import Link from "next/link";
 import { Img } from "@/components/ui/Img";
+import { photoUrl, type PhotoSrc } from "@/lib/cms/photo";
 import { ChapterRail } from "./ChapterRail";
 import type { LightboxLabels } from "./Lightbox";
 import { PhotoButton, ProjectPhotos } from "./ProjectPhotos";
@@ -29,7 +30,7 @@ export type BrandChapter = {
   layout: ChapterLayout;
   projects: (ProjectCardData & { capacity?: number })[];
   /** The brand's finished work that belongs to no named project, with each photo's width / height ratio. */
-  more?: { label: string; photos: { src: string; alt: string; ratio: number }[]; labels: LightboxLabels & { enlarge: string } };
+  more?: { label: string; photos: { src: PhotoSrc; alt: string; ratio: number }[]; labels: LightboxLabels & { enlarge: string } };
 };
 
 type Props = {
@@ -271,7 +272,7 @@ function More({ more, tone }: { more: NonNullable<BrandChapter["more"]>; tone: T
       <ProjectPhotos photos={more.photos} labels={more.labels}>
         <ul aria-label={more.label} className="mt-8 flex flex-wrap gap-x-4 max-md:gap-2.5">
           {more.photos.map((p, i) => (
-            <Fragment key={p.src}>
+            <Fragment key={photoUrl(p.src)}>
               {/* a zero-height full-width item ends the row; its height is the gap between rows */}
               {breaks.has(i) && <li aria-hidden className="h-4 basis-full max-md:hidden" />}
               <li

@@ -3,29 +3,28 @@ import { defaultLocale, locales } from "@/i18n/config";
 import { productIndex } from "@/lib/products";
 import { BRAND_ASSETS } from "@/lib/brands";
 import { getCms, getPreview } from "@/lib/cms";
-import { findProject } from "@/lib/projects";
 
 const BRANDS = new RegExp(`^(?:/(${locales.join("|")}))?/brands/?$`);
 const SHOWROOM = new RegExp(`^(?:/(${locales.join("|")}))?/showroom/?$`);
 
 /**
- * Whether an event has a page: live in the CMS, or a draft opened through its Preview link. "unknown" while the
- * database does not answer: the event may be newer than what the site still has.
+ * Whether an event or a project has a page: live in the CMS, or a draft opened through its Preview link. "unknown" while the
+ * database does not answer: it may be newer than what the site still has.
  */
-async function eventExists(slug: string, preview: string | null): Promise<boolean | "unknown"> {
-  const { events, outage } = await getCms();
-  if (events.some((e) => e.slug === slug)) return true;
+async function recordExists(kind: "event" | "project", slug: string, preview: string | null): Promise<boolean | "unknown"> {
+  const { events, projects, outage } = await getCms();
+  if ((kind === "event" ? events : projects).some((x) => x.slug === slug)) return true;
   if (outage) return "unknown";
   const draft = preview ? await getPreview(preview) : null;
-  return draft?.kind === "event" && draft.ref === slug;
+  return draft?.kind === kind && draft.ref === slug;
 }
 
-/** "Come back in a minute" instead of a 404, which would make search engines drop a real event. */
-const tryAgain = (lang: string) =>
+/** "Come back in a minute" instead of a 404, which would make search engines drop a real page. */
+const tryAgain = (lang: string, section: "events" | "projects") =>
   new NextResponse(
     `<!doctype html><html lang="${lang}"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>SAJIWA</title><body style="font:1rem/1.6 sans-serif;display:grid;place-items:center;min-height:90vh;margin:0 1.5rem;text-align:center"><p>${
       lang === "id" ? "Halaman ini sedang tidak bisa dimuat. Silakan coba lagi sebentar lagi." : "This page cannot be loaded right now. Please try again in a moment."
-    }<br><a href="/${lang}/events" style="color:inherit">SAJIWA Events</a></p></body></html>`,
+    }<br><a href="/${lang}/${section}" style="color:inherit">${section === "events" ? "SAJIWA Events" : lang === "id" ? "Proyek SAJIWA" : "SAJIWA Projects"}</a></p></body></html>`,
     { status: 503, headers: { "content-type": "text/html; charset=utf-8", "retry-after": "60", "cache-control": "no-store" } },
   );
 
@@ -58,23 +57,21 @@ export async function proxy(request: NextRequest) {
       request.nextUrl.pathname = `/${product[1]}/materials/${product[2]}/not-found`;
       return NextResponse.rewrite(request.nextUrl);
     }
-    // Brand, event and project pages work the same way (events come from the CMS, so this is the one that reads it).
+    // Brand, event and project pages work the same way (events and projects come from the CMS, so these read it).
     const brand = pathname.match(/^\/([a-z]{2})\/brands\/([^/]+)\/?$/);
     if (brand && !Object.hasOwn(BRAND_ASSETS, brand[2])) {
       request.nextUrl.pathname = `/${brand[1]}/brands/${brand[2]}/not-found`;
       return NextResponse.rewrite(request.nextUrl);
     }
-    const event = pathname.match(/^\/([a-z]{2})\/events\/([^/]+)\/?$/);
-    const exists = !event || (await eventExists(event[2], request.nextUrl.searchParams.get("preview")));
-    if (event && exists === "unknown") return tryAgain(event[1] === "id" ? "id" : "en");
-    if (event && !exists) {
-      request.nextUrl.pathname = `/${event[1]}/events/${event[2]}/not-found`;
-      return NextResponse.rewrite(request.nextUrl);
-    }
-    const project = pathname.match(/^\/([a-z]{2})\/projects\/([^/]+)\/?$/);
-    if (project && !findProject(project[2])) {
-      request.nextUrl.pathname = `/${project[1]}/projects/${project[2]}/not-found`;
-      return NextResponse.rewrite(request.nextUrl);
+    const record = pathname.match(/^\/([a-z]{2})\/(events|projects)\/([^/]+)\/?$/);
+    if (record) {
+      const section = record[2] as "events" | "projects";
+      const exists = await recordExists(section === "events" ? "event" : "project", record[3], request.nextUrl.searchParams.get("preview"));
+      if (exists === "unknown") return tryAgain(record[1] === "id" ? "id" : "en", section);
+      if (!exists) {
+        request.nextUrl.pathname = `/${record[1]}/${section}/${record[3]}/not-found`;
+        return NextResponse.rewrite(request.nextUrl);
+      }
     }
     return;
   }

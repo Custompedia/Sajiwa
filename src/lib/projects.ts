@@ -1,4 +1,8 @@
 /*
+ * The projects that ship with the site, and what the pages make of a project. What visitors see comes from the CMS
+ * (src/lib/cms); PROJECTS and BRAND_MORE below are what it started with (npm run seed in admin/) and what shows while
+ * its database cannot be read. A new project is made in the dashboard, not here.
+ *
  * Completed projects, grouped by brand like the Drive folder "Project Selesai"
  * (one folder per brand, one per project inside it). One entry = one page at
  * /<lang>/projects/<slug>; its copy is `projects.items.<slug>` in the
@@ -27,6 +31,12 @@
  * without a jump).
  */
 import type { VideoSource } from "@/components/ui/video";
+import type { Locale } from "@/i18n/config";
+import { photoPosition, photoSrc, type PhotoSrc } from "@/lib/cms/photo";
+import type { Snapshot } from "@/lib/cms/types";
+import imageManifest from "@/lib/image-manifest.json";
+import { PROJECT_VIDEOS, type Brand } from "@shared/catalogue";
+import type { Photo, ProjectContent } from "@shared/content";
 
 export type ProjectPhoto = { src: string; position?: string };
 
@@ -87,16 +97,6 @@ export const PROJECTS: Project[] = [
   { slug: "residence-50l", brands: [BRAND.daalderop], photos: shots("residence-50l", 4), capacity: 50, products: ["water-heaters"] },
 ];
 
-/** The brands with projects, in the order of `brandList.items` (the order the rest of the site uses). */
-export const PROJECT_BRANDS = [...new Set(PROJECTS.flatMap((p) => p.brands))].sort((a, b) => a - b);
-
-export const projectsOf = (brand: number) => PROJECTS.filter((p) => p.brands.includes(brand));
-
-export const findProject = (slug: string) => PROJECTS.find((p) => p.slug === slug);
-
-/** The photo that stands for a project in `brand`'s chapter. */
-export const coverFor = (p: Project, brand: number) => p.photos[p.cover?.[brand] ?? 0];
-
 export type Loop = { desktop: VideoSource[]; mobile: VideoSource[]; poster: string };
 
 /** The project's silent loop, best-compressed first. */
@@ -124,3 +124,37 @@ export const loopFor = (slug: string): Loop => {
 export const BRAND_MORE: Partial<Record<number, ProjectPhoto[]>> = {
   [BRAND.astral]: shots("astral-more", 7),
 };
+
+// --- what the pages show --------------------------------------------------------------------------------------------
+
+type Media = Snapshot["media"];
+const MANIFEST: Record<string, { w: number; h: number }> = imageManifest;
+
+/** Width and height of a photo; undefined for a file without variants. */
+export const photoSize = (photo: PhotoSrc): { w: number; h: number } | undefined => (typeof photo === "string" ? MANIFEST[photo] : photo);
+
+/** A photo set in rows: with its proportions, and an alt text even when the dashboard has none ("Photo 3, <name>"). */
+export function rowPhoto(photo: Photo, index: number, name: string, lang: Locale, media: Media, altLabel: string) {
+  const src = photoSrc(photo.id, media);
+  const size = photoSize(src);
+  return { src, alt: photo.alt[lang] || altLabel.replace("{n}", String(index + 1)).replace("{project}", name), ratio: size ? size.w / size.h : 1.5 };
+}
+
+/** The photo that stands for a project: its cover, or the one chosen for `brand`'s chapter. */
+export function coverOf(p: ProjectContent, media: Media, brand?: Brand): { src: PhotoSrc; position?: string } {
+  const photo = (brand && p.photos.find((x) => x.id === p.covers[brand])) || p.photos[0];
+  return photo ? { src: photoSrc(photo.id, media), position: photoPosition(photo.focus) } : { src: photoSrc("", media) };
+}
+
+/** The project's silent video, unless it has none or it is switched off. */
+export const videoOf = (p: ProjectContent) => (p.video && PROJECT_VIDEOS.includes(p.slug) ? loopFor(p.slug) : undefined);
+
+/** A project as the cards show it, in one language. */
+export const projectCard = (p: ProjectContent, lang: Locale, media: Media, brand?: Brand) => ({
+  href: `/${lang}/projects/${p.slug}`,
+  name: p.title[lang],
+  scope: p.scope[lang],
+  place: p.place || undefined,
+  image: coverOf(p, media, brand),
+  loop: videoOf(p),
+});

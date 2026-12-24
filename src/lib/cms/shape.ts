@@ -1,4 +1,5 @@
-import { blankCareersPage, blankEvent, blankEventsPage, blankRole, tx, validDate, validWibIso, type CareersPage, type EventContent, type EventsPage, type RoleContent } from "@shared/content";
+import { BRANDS, MATERIALS } from "@shared/catalogue";
+import { blankCareersPage, blankEvent, blankEventsPage, blankProject, blankProjectsPage, blankRole, CENTER, tx, validDate, validWibIso, type CareersPage, type EventContent, type EventsPage, type ProjectContent, type ProjectsPage, type RoleContent } from "@shared/content";
 import { builtin } from "./builtin";
 
 /*
@@ -28,6 +29,8 @@ const CAREERS = (() => {
     departments: [{ key: "", label: tx() }],
   };
 })();
+const PROJECT = { ...blankProject(), photos: [{ ...wide, focus: CENTER }] };
+const PROJECTS_PAGE = { ...blankProjectsPage(), brands: Object.fromEntries(BRANDS.map((b) => [b, { line: tx(), more: [wide] }])) };
 
 type Json = Record<string, unknown>;
 const isObject = (v: unknown): v is Json => typeof v === "object" && v !== null && !Array.isArray(v);
@@ -54,6 +57,13 @@ export function asRole(v: unknown): RoleContent | null {
   if (!isObject(v) || !v.slug || typeof v.posted !== "string" || !validDate(v.posted)) return null;
   return fill(blankRole(), v) as RoleContent;
 }
+/** A brand or piece that has left the catalogue since is left out. */
+export function asProject(v: unknown): ProjectContent | null {
+  if (!isObject(v) || !v.slug) return null;
+  const p = fill(PROJECT, v) as ProjectContent;
+  return { ...p, brands: p.brands.filter((b) => BRANDS.includes(b)), products: p.products.filter((s) => MATERIALS.some((m) => m.slug === s)) };
+}
 /** A text the page does not have yet is the one that ships with the site. */
 export const asCareersPage = (v: unknown) => (isObject(v) ? (fill(CAREERS, v, builtin().careers) as CareersPage) : null);
 export const asEventsPage = (v: unknown) => (isObject(v) ? (fill(blankEventsPage(), v, builtin().eventsPage) as EventsPage) : null);
+export const asProjectsPage = (v: unknown) => (isObject(v) ? (fill(PROJECTS_PAGE, v, builtin().projectsPage) as ProjectsPage) : null);

@@ -8,7 +8,7 @@ import { useContentActions } from '../lib/actions'
 import { ago, dateTime } from '../lib/format'
 import { KINDS } from '../lib/labels'
 import { reveal } from '../lib/reveal'
-import type { Kind, PageRecord } from '../lib/types'
+import type { Kind, PageKey, PageRecord } from '../lib/types'
 import { useState } from 'react'
 import { useConfirm } from './Confirm'
 import { useFieldLang } from './Fields'
@@ -18,8 +18,8 @@ import { useToasts } from './Toaster'
 /*
  * The editor's right-hand panel: where the item stands, Simpan draft / Publish / Preview, and what is still missing
  * (live, from shared/checklist.ts like the Worker's own check): each row goes to its empty field. Publish with
- * something missing opens a short popup instead, and "Tunjukkan" goes to the first one. PublishPanel is for an event
- * or a role; PagePublishPanel for a page's settings (only Simpan draft and Publish).
+ * something missing opens a short popup instead, and "Tunjukkan" goes to the first one. PublishPanel is for an event,
+ * a role or a project; PagePublishPanel for a page's settings (only Simpan draft and Publish).
  */
 
 /** Go to the field of an issue, switching the language tab when the other language is the empty one. */
@@ -294,7 +294,7 @@ export function PagePublishPanel({
   onPublish,
   onPreview,
 }: {
-  pageKey: 'careers' | 'events'
+  pageKey: PageKey
   record: PageRecord<unknown>
   unsaved: boolean
   saving: boolean

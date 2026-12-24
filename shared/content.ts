@@ -1,6 +1,8 @@
+import { BRANDS, type Brand } from './catalogue'
+
 /*
- * The CMS content as the dashboard writes it and the website reads it: events, roles and the settings of the Events
- * and Careers pages. Plain types and small helpers, no dependencies: the admin Worker, the dashboard and (plan 3) the
+ * The CMS content as the dashboard writes it and the website reads it: events, roles, projects and the settings of
+ * the Events, Careers and Projects pages. Plain types and small helpers, no dependencies: the admin Worker, the dashboard and (plan 3) the
  * website all import this file. Field names follow the website's dictionaries (pages.careers.*, pages.events.*,
  * homeEvents, events.items.<slug>) so the seed copies them 1:1. Interface labels stay in the dictionaries.
  */
@@ -240,6 +242,73 @@ export function blankRole(): RoleContent {
   }
 }
 
+// --- projects -----------------------------------------------------------------------------------------------------
+
+/** One finished project (src/lib/projects.ts Project + projects.items.<slug>). */
+export interface ProjectContent {
+  /** /<lang>/projects/<slug>; fixed from the first Publish on */
+  slug: string
+  /** every brand used in it, the leading one first */
+  brands: Brand[]
+  /** the project's name */
+  title: Tx
+  /** what the brand did there, a few words under the name */
+  scope: Tx
+  text: Tx
+  /** what the brand supplied; empty in both languages = not shown */
+  spec: Tx
+  /** town or district; '' = not shown */
+  place: string
+  /** water heater size in litres (Daalderop); 0 = not shown */
+  capacity: number
+  /** catalogue pieces seen in the photos: slugs of MATERIALS */
+  products: string[]
+  /** the first is the cover; only its alt text is required */
+  photos: FramedPhoto[]
+  /** the photo (id) that stands for the project in another brand's chapter, instead of the cover */
+  covers: Partial<Record<Brand, string>>
+  /** in the project list of the home page */
+  featured: boolean
+  /** play the project's silent video, for the slugs in PROJECT_VIDEOS */
+  video: boolean
+  /** the photo (id) beside the video; '' = the first upright one */
+  videoBeside: string
+}
+
+export function blankProject(): ProjectContent {
+  return {
+    slug: '',
+    brands: [],
+    title: tx(),
+    scope: tx(),
+    text: tx(),
+    spec: tx(),
+    place: '',
+    capacity: 0,
+    products: [],
+    photos: [],
+    covers: {},
+    featured: false,
+    video: false,
+    videoBeside: '',
+  }
+}
+
+/** Per brand, its projects in the order of its chapter, the largest first. */
+export type ProjectOrder<K> = Partial<Record<Brand, K[]>>
+
+/** A brand's projects in chapter order; ones the order does not name (new) come last, as they were. */
+export function inBrandOrder<T extends { brands: readonly string[] }, K>(items: T[], brand: Brand, order: ProjectOrder<K>, keyOf: (item: T) => K): T[] {
+  const place = new Map((order[brand] ?? []).map((k, i) => [k, i]))
+  const rank = (item: T) => place.get(keyOf(item)) ?? Infinity
+  return items.filter((p) => p.brands.includes(brand)).sort((a, b) => (rank(a) === rank(b) ? 0 : rank(a) - rank(b)))
+}
+
+/** Every project once, chapter by chapter: the order of the home page, the sitemap and the dashboard's list. */
+export function inSiteOrder<T extends { brands: readonly string[] }, K>(items: T[], order: ProjectOrder<K>, keyOf: (item: T) => K): T[] {
+  return [...new Set([...BRANDS.flatMap((b) => inBrandOrder(items, b, order, keyOf)), ...items])]
+}
+
 // --- page settings ------------------------------------------------------------------------------------------------
 
 export interface TitledText {
@@ -294,6 +363,19 @@ export interface EventsPage {
   home: { title: Tx; description: Tx }
 }
 
+/** Pengaturan Halaman Proyek (pages.key = 'projects'); `home` is the projects part of the home page. */
+export interface ProjectsPage {
+  meta: { title: Tx; description: Tx }
+  hero: { kicker: Tx; title: Tx; description: Tx; photo: FramedPhoto }
+  opening: { kicker: Tx; title: Tx; text: Tx }
+  /** the label over the `more` photos of a brand */
+  moreLabel: Tx
+  /** per brand: a line on what its projects show, and photos of finished work that belongs to no project here */
+  brands: Record<Brand, { line: Tx; more: Photo[] }>
+  /** stat = the words after the number of projects; itemCta = the link under each project */
+  home: { title: Tx; stat: Tx; cta: Tx; itemCta: Tx }
+}
+
 const titled = (): TitledText => ({ title: tx(), text: tx() })
 
 export function blankCareersPage(): CareersPage {
@@ -319,6 +401,17 @@ export function blankEventsPage(): EventsPage {
     docs: { kicker: tx(), title: tx() },
     follow: { kicker: tx(), heading: tx(), message: tx() },
     home: { title: tx(), description: tx() },
+  }
+}
+
+export function blankProjectsPage(): ProjectsPage {
+  return {
+    meta: { title: tx(), description: tx() },
+    hero: { kicker: tx(), title: tx(), description: tx(), photo: framed() },
+    opening: { kicker: tx(), title: tx(), text: tx() },
+    moreLabel: tx(),
+    brands: Object.fromEntries(BRANDS.map((b) => [b, { line: tx(), more: [] }])) as unknown as ProjectsPage['brands'],
+    home: { title: tx(), stat: tx(), cta: tx(), itemCta: tx() },
   }
 }
 

@@ -3,12 +3,13 @@
 import { useRef, useState } from "react";
 import Link from "next/link";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
+import { photoUrl, type PhotoSrc } from "@/lib/cms/photo";
 import { PillButton } from "@/components/ui/PillButton";
 import { Img } from "@/components/ui/Img";
 import { inOrder } from "@/components/motion/queue";
 
 /** `href`: the option's own page (a project), linked under its text. */
-type OptionItem = { name: string; text: string; image: string; href?: string };
+type OptionItem = { name: string; text: string; image: PhotoSrc; href?: string };
 
 type Props = {
   id: string;
@@ -116,7 +117,7 @@ export function OptionsSection({ id, items, title, stat, cta, itemCta, tone = "l
               />
               {items.map((it, i) => (
                 <li
-                  key={it.name}
+                  key={it.href ?? it.name}
                   className="opt-item"
                   onMouseEnter={(e) => {
                     const li = e.currentTarget;
@@ -161,7 +162,7 @@ export function OptionsSection({ id, items, title, stat, cta, itemCta, tone = "l
           */}
           <div className="opt-text mt-10 grid">
             {items.map((it, i) => (
-              <div key={it.name} aria-hidden={i !== active} className={`[grid-area:1/1] ${i === active ? "" : "invisible"}`}>
+              <div key={it.href ?? it.name} aria-hidden={i !== active} className={`[grid-area:1/1] ${i === active ? "" : "invisible"}`}>
                 <p className={`paragraph max-w-sm ${dark ? "text-white/70" : "text-ink/65"}`}>{it.text}</p>
                 {it.href && itemCta && (
                   <Link href={it.href} className={`link mt-6 inline-block ${dark ? "text-white" : "text-ink"}`}>
@@ -188,7 +189,7 @@ export function OptionsSection({ id, items, title, stat, cta, itemCta, tone = "l
         <div className="opt-media relative w-[58%] overflow-hidden max-lg:aspect-[4/3] max-lg:w-full">
           {items.map((it, i) => (
             <div
-              key={it.image + i}
+              key={photoUrl(it.image) + i}
               data-opt={i}
               className="absolute inset-0"
               style={i === 0 ? { zIndex: 1 } : { visibility: "hidden" }}

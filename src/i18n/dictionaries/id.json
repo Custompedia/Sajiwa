@@ -1392,6 +1392,7 @@
         },
         "litres": "{n} liter",
         "photos": "Foto",
+        "photoAlt": "Foto {n}, {project}",
         "video": {"pause": "Jeda video", "play": "Putar video"},
         "gallery": {
           "list": "Foto {project}",

@@ -14,10 +14,10 @@ import { Walkthrough } from "@/components/home/Walkthrough";
 import { LocationMap } from "@/components/home/location/LocationMap";
 import { INSTAGRAM_URL, MAPS_URL, PHONE_E164 } from "@/lib/contact";
 import { OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site";
-import { PROJECTS } from "@/lib/projects";
 import { BRAND_ASSETS, aboutLead } from "@/lib/brands";
 import { brandId } from "@/lib/products";
 import { HomeEvents, HomeEventsFallback } from "@/components/home/HomeEvents";
+import { HomeProjects, HomeProjectsFallback } from "@/components/home/HomeProjects";
 import { HomeTransitions } from "@/components/home/HomeTransitions";
 
 /*
@@ -122,23 +122,9 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           itemCta={t.materialOptions.itemCta}
         />
 
-        <OptionsSection
-          id="ProjectOptions"
-          mediaSide="left"
-          items={PROJECTS.filter((p) => p.featured).map((p) => {
-            const copy = (t.projects.items as Record<string, { name: string; scope: string }>)[p.slug];
-            return {
-              name: copy.name,
-              text: `${p.brands.map((b) => t.brandList.items[b].name).join(" & ")} · ${copy.scope}`,
-              image: p.photos[0].src,
-              href: `/${lang}/projects/${p.slug}`,
-            };
-          })}
-          title={t.projectOptions.bigTitle}
-          stat={{ value: String(PROJECTS.length), label: t.projectOptions.stat.label }}
-          cta={{ href: `/${lang}/projects`, label: t.projectOptions.cta }}
-          itemCta={t.projectOptions.itemCta}
-        />
+        <Suspense fallback={<HomeProjectsFallback />}>
+          <HomeProjects lang={lang} />
+        </Suspense>
 
         <Suspense fallback={<HomeEventsFallback />}>
           <HomeEvents lang={lang} t={t} />

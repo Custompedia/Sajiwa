@@ -8,6 +8,7 @@ import {
   ArrowUp,
   Briefcase,
   Browsers,
+  Buildings,
   CalendarDots,
   House,
   ImagesSquare,
@@ -24,7 +25,7 @@ import { useFetch } from '../lib/useFetch'
 import { stateLabel } from '../components/StateBadge'
 
 /*
- * Ctrl/⌘ K, after Cloudflare's quick search: the dashboard's pages as "Name - kind", then the events and roles
+ * Ctrl/⌘ K, after Cloudflare's quick search: the dashboard's pages as "Name - kind", then the events, projects and roles
  * whose title or address matches, the current row marked with an arrow, keyboard hints at the bottom.
  */
 
@@ -41,6 +42,7 @@ export function SearchPalette({ open, onOpenChange }: { open: boolean; onOpenCha
   const list = useRef<HTMLDivElement>(null)
   // the lists are fetched only while the palette is open (and then come from the cache)
   const events = useFetch<{ items: ListItem[] }>(open ? '/events' : null)
+  const projects = useFetch<{ items: ListItem[] }>(open ? '/projects' : null)
   const roles = useFetch<{ items: ListItem[] }>(open ? '/roles' : null)
 
   useEffect(() => {
@@ -53,6 +55,9 @@ export function SearchPalette({ open, onOpenChange }: { open: boolean; onOpenCha
       { key: 'p:/events', label: 'Events', kind: 'Konten', to: '/events', icon: CalendarDots },
       { key: 'p:/events/new', label: 'Acara baru', kind: 'Events', to: '/events/new', icon: Plus },
       { key: 'p:/events/settings', label: 'Halaman Events', kind: 'Pengaturan halaman', to: '/events/settings', icon: Browsers },
+      { key: 'p:/projects', label: 'Proyek', kind: 'Konten', to: '/projects', icon: Buildings },
+      { key: 'p:/projects/new', label: 'Proyek baru', kind: 'Proyek', to: '/projects/new', icon: Plus },
+      { key: 'p:/projects/settings', label: 'Halaman Proyek', kind: 'Pengaturan halaman', to: '/projects/settings', icon: Browsers },
       { key: 'p:/careers', label: 'Careers', kind: 'Konten', to: '/careers', icon: Briefcase },
       { key: 'p:/careers/new', label: 'Lowongan baru', kind: 'Careers', to: '/careers/new', icon: Plus },
       { key: 'p:/careers/settings', label: 'Halaman Careers', kind: 'Pengaturan halaman', to: '/careers/settings', icon: Browsers },
@@ -69,9 +74,10 @@ export function SearchPalette({ open, onOpenChange }: { open: boolean; onOpenCha
     return [
       { title: 'Halaman', hits: pages.filter((h) => matches(`${h.label} ${h.kind}`, q)) },
       { title: 'Acara', hits: records(events.data?.items, 'Acara', '/events', CalendarDots) },
+      { title: 'Proyek', hits: records(projects.data?.items, 'Proyek', '/projects', Buildings) },
       { title: 'Lowongan', hits: records(roles.data?.items, 'Lowongan', '/careers', Briefcase) },
     ].filter((g) => g.hits.length)
-  }, [q, user, events.data, roles.data])
+  }, [q, user, events.data, projects.data, roles.data])
 
   const flat = groups.flatMap((g) => g.hits)
   useEffect(() => {
@@ -104,7 +110,7 @@ export function SearchPalette({ open, onOpenChange }: { open: boolean; onOpenCha
               if (e.key === 'ArrowUp') (e.preventDefault(), setAt((i) => Math.max(0, i - 1)))
               if (e.key === 'Enter') (e.preventDefault(), go(flat[at]))
             }}
-            placeholder="Cari halaman, acara, atau lowongan…"
+            placeholder="Cari halaman, acara, proyek, atau lowongan…"
             className="h-16 min-w-0 flex-1 bg-transparent text-[16px] outline-none placeholder:text-kumo-placeholder"
           />
           <kbd className="rounded-md border border-kumo-line px-1.5 py-0.5 font-sans text-xs text-kumo-subtle">Esc</kbd>

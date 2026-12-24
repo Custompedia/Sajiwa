@@ -7,10 +7,10 @@ Konten disimpan di Cloudflare **D1**, foto di **R2**. Rencana dan desain: `docs/
 
 | Bagian | Isi |
 | --- | --- |
-| Worker `sajiwa-admin` (folder ini) | Dashboard (React + Kumo UI) + API `/api/*` (login, pengguna, foto, acara, lowongan, pengaturan halaman, preview) + `/media/*` |
+| Worker `sajiwa-admin` (folder ini) | Dashboard (React + Kumo UI) + API `/api/*` (login, pengguna, foto, acara, proyek, lowongan, pengaturan halaman, preview) + `/media/*` |
 | Worker `sajiwa-web` (root repo) | Website; membaca konten tayang dan `/media/*` (hanya membaca) |
 | D1 `sajiwa-auth` | Akun dan sesi login (tidak pernah dibaca website) |
-| D1 `sajiwa-content` | Acara, lowongan, pengaturan halaman (draft + versi tayang) |
+| D1 `sajiwa-content` | Acara, proyek dan urutannya per brand, lowongan, pengaturan halaman (draft + versi tayang) |
 | D1 `sajiwa-media` | Data foto (ukuran, warna, ukuran tersedia) |
 | R2 `sajiwa-media` | Foto WebP 640 / 960 / 1280 / 1920 (`media/{id}-{lebar}.webp`) |
 | R2 `sajiwa-originals` | File asli upload (privat) |
@@ -30,18 +30,20 @@ Tidak ada akun bawaan dan tidak ada password di repo. Akun berikutnya dibuat dar
 
 ## Data awal
 
-`npm run seed` memindahkan konten bawaan website (`src/lib/events.ts`, `src/lib/careers.ts`, kamus, dan fotonya di
-`public/`) ke CMS dalam keadaan tayang: 6 acara, 5 lowongan, Halaman Careers, Halaman Events, dan 19 foto. Perlu
-`npm install` di root repo dulu (pengolah fotonya dari sana).
+`npm run seed` memindahkan konten bawaan website (`src/lib/events.ts`, `src/lib/careers.ts`, `src/lib/projects.ts`, kamus,
+dan fotonya di `public/`) ke CMS dalam keadaan tayang: 6 acara, 5 lowongan, 20 proyek beserta urutannya, Halaman Careers,
+Halaman Events, Halaman Proyek, dan 216 foto (beberapa menit). Perlu `npm install` di root repo dulu (pengolah fotonya
+dari sana).
 
 | Perintah | Yang dilakukan |
 | --- | --- |
 | `npm run seed` | Mengisi database dan bucket lokal |
+| `npm run seed -- --only=projects` | Menambah proyek, urutannya, dan Halaman Proyek ke database yang sudah berisi. Acara, lowongan, halaman lain, dan foto yang ada tidak disentuh. Menolak kalau sudah ada proyek. Bisa digabung dengan `--remote` atau `--dry-run` |
 | `npm run seed -- --dry-run` | Hanya memeriksa konten dan menghitung isi database; tidak menulis apa pun |
 | `npm run seed -- --reset` | **Menghapus** semua konten dan foto lokal, lalu mengisi ulang. Akun tidak disentuh. Hanya lokal |
 | `npm run seed -- --remote` | Mengisi database dan bucket di Cloudflare (setelah `npx wrangler login` dan `npm run db:migrate:remote`) |
 
-Skrip menolak jalan kalau acara, lowongan, halaman, atau foto sudah ada isinya, dan tidak menulis apa pun kalau ada
+Tanpa `--only=projects`, skrip menolak jalan kalau acara, proyek, lowongan, halaman, atau foto sudah ada isinya, dan tidak menulis apa pun kalau ada
 dokumen yang tidak lolos pemeriksaan Publish.
 
 ## Aturan login
@@ -57,8 +59,10 @@ dokumen yang tidak lolos pemeriksaan Publish.
 | Menu | Isi |
 | --- | --- |
 | **Events** (`/events`) | Acara: judul, alamat, jenis, waktu WIB (atau tanggal saja), tempat, teks, poster 4:5 dengan titik fokus, dokumentasi, sesi dan pembicara, penyelenggara, pendaftaran |
+| **Proyek** (`/projects`) | Proyek: nama, alamat, brand (yang pertama memimpin), pekerjaan, deskripsi, lokasi, kapasitas, spesifikasi, material dari katalog, foto dengan titik fokus dan sampul per brand, video (hanya proyek yang sudah punya), Tampil di Beranda. **Atur urutan** mengatur urutan per brand |
 | **Careers** (`/careers`) | Lowongan: posisi, departemen, tipe dan pengaturan kerja, lokasi, tanggal posting, kompetensi utama, ringkasan, tanggung jawab, kualifikasi |
 | **Halaman Events** (`/events/settings`) | SEO, hero, papan acara, dokumentasi, ajakan follow, bagian acara di Beranda |
+| **Halaman Proyek** (`/projects/settings`) | SEO, hero, pembuka, kalimat dan foto karya lain per brand, bagian proyek di Beranda |
 | **Halaman Careers** (`/careers/settings`, tombol di daftar Careers) | SEO, hero, visi & misi, nilai IDEAS dan kompetensinya, benefit, proses rekrutmen, teks daftar lowongan, lamaran terbuka, departemen, cara melamar |
 
 - **Draft → Publish → Turunkan → Trash.** Simpan draft tidak mengubah website. Publish menyalin draft ke versi tayang;
@@ -69,6 +73,11 @@ dokumen yang tidak lolos pemeriksaan Publish.
 - **Alamat terkunci** setelah pertama kali di-publish, supaya link yang sudah dibagikan tidak rusak.
 - **Departemen dan kompetensi** diatur di Halaman Careers dan harus sudah di-publish sebelum dipakai lowongan yang di-publish.
   Yang masih dipakai lowongan (di luar Trash) tidak bisa dihapus.
+- **Urutan proyek** langsung berlaku di website saat disimpan, tanpa Publish. Proyek baru tampil di belakang brandnya
+  sampai diurutkan.
+- **Foto proyek**: teks alternatif wajib hanya untuk sampul; foto lain yang kosong tampil sebagai "Foto 3, nama proyek".
+- **Brand dan material** tidak diubah dari admin. Daftarnya di `shared/catalogue.ts`, dan `npm test` gagal kalau daftar itu
+  tidak sama dengan katalog website.
 - **Preview** membuat link pratinjau draft yang berlaku 1 jam.
 - Setiap Publish, Turunkan, dan Trash dari konten yang tayang mengganti `meta.version`, tanda bagi website untuk memuat ulang konten.
 

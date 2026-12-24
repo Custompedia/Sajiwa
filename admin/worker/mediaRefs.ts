@@ -25,6 +25,8 @@ const FIELD_NAME: [RegExp, (m: RegExpMatchArray) => string][] = [
   [/^gallery\.(\d+)$/, (m) => `dokumentasi ${Number(m[1]) + 1}`],
   [/^hero\.photo$/, () => 'hero'],
   [/^benefits\.photo$/, () => 'benefit'],
+  [/^photos\.(\d+)$/, (m) => `${Number(m[1]) + 1}`],
+  [/^brands\.(\w+)\.more\.(\d+)$/, (m) => `karya lain ${m[1]} ${Number(m[2]) + 1}`],
 ]
 const nameOf = (field: string) => {
   for (const [re, name] of FIELD_NAME) {
@@ -34,15 +36,22 @@ const nameOf = (field: string) => {
   return field
 }
 
+/** D1 allows 100 values per statement. */
+const CHUNK = 90
+
 /** One issue per photo that is no longer in Media; [] when all are there. */
 export async function missingMediaIssues(env: Env, doc: unknown): Promise<Issue[]> {
   const refs = mediaRefs(doc)
   if (!refs.length) return []
   const ids = [...new Set(refs.map((r) => r.id))]
-  const { results } = await env.MEDIA_DB.prepare(`SELECT id FROM media WHERE id IN (${ids.map(() => '?').join(', ')})`)
-    .bind(...ids)
-    .all<{ id: string }>()
-  const present = new Set(results.map((r) => r.id))
+  const present = new Set<string>()
+  for (let i = 0; i < ids.length; i += CHUNK) {
+    const part = ids.slice(i, i + CHUNK)
+    const { results } = await env.MEDIA_DB.prepare(`SELECT id FROM media WHERE id IN (${part.map(() => '?').join(', ')})`)
+      .bind(...part)
+      .all<{ id: string }>()
+    for (const r of results) present.add(r.id)
+  }
   return refs
     .filter((r) => !present.has(r.id))
     .map((r) => {

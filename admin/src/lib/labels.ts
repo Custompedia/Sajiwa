@@ -5,6 +5,7 @@ import type { Kind } from './types'
 export const KINDS: Record<Kind, { api: string; route: string; noun: string; newLabel: string; site: (slug: string) => string }> = {
   event: { api: '/events', route: '/events', noun: 'Acara', newLabel: 'Acara baru', site: (slug) => `/id/events/${slug}` },
   role: { api: '/roles', route: '/careers', noun: 'Lowongan', newLabel: 'Lowongan baru', site: (slug) => `/id/careers#posisi-${slug}` },
+  project: { api: '/projects', route: '/projects', noun: 'Proyek', newLabel: 'Proyek baru', site: (slug) => `/id/projects/${slug}` },
 }
 
 /* The dashboard's own words for the fixed choices (the website's are in its dictionaries). */

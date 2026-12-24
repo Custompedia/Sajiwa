@@ -2,12 +2,14 @@ import en from "@/i18n/dictionaries/en.json";
 import id from "@/i18n/dictionaries/id.json";
 import { APPLY_CHANNELS, APPLY_FORM_URL, BENEFITS_EXAMPLE, CAREERS_EMAIL, ROLE_LOCATION, ROLES } from "@/lib/careers";
 import { getEvents, type EventCopy, type EventEntry } from "@/lib/events";
-import { CENTER, slugify, tx, type CareersPage, type EventContent, type EventsPage, type Focus, type RoleContent, type Tx } from "@shared/content";
+import { BRAND_MORE, PROJECTS, type Project } from "@/lib/projects";
+import { BRANDS } from "@shared/catalogue";
+import { CENTER, slugify, tx, type CareersPage, type EventContent, type EventsPage, type Focus, type ProjectContent, type ProjectOrder, type ProjectsPage, type RoleContent, type Tx } from "@shared/content";
 import type { Snapshot } from "./types";
 
 /*
- * The content that ships with the site (src/lib/events.ts, src/lib/careers.ts and the dictionaries) in the CMS's
- * shape. Two uses: what the website shows while the database cannot be read, and what admin/scripts/seed.mjs puts in
+ * The content that ships with the site (src/lib/events.ts, src/lib/careers.ts, src/lib/projects.ts and the
+ * dictionaries) in the CMS's shape. Two uses: what the website shows while the database cannot be read, and what admin/scripts/seed.mjs puts in
  * the database to start with. A photo's id is its path here ("/home/events/x.webp"); see photo.ts.
  */
 
@@ -176,9 +178,73 @@ function eventsPage(): EventsPage {
   };
 }
 
+type ProjectCopy = { name: string; scope: string; spec?: string; text: string; alts: string[] };
+
+function project(p: Project): ProjectContent {
+  const e = (en.projects.items as Record<string, ProjectCopy>)[p.slug];
+  const i = (id.projects.items as Record<string, ProjectCopy>)[p.slug];
+  if (!e || !i) throw new Error(`Projects: no copy for "${p.slug}"`);
+  return {
+    slug: p.slug,
+    brands: p.brands.map((b) => BRANDS[b]),
+    title: tx(e.name, i.name),
+    scope: tx(e.scope, i.scope),
+    text: tx(e.text, i.text),
+    spec: tx(e.spec, i.spec),
+    place: p.place ?? "",
+    capacity: p.capacity ?? 0,
+    products: p.products ?? [],
+    photos: p.photos.map((photo, n) => ({ id: photo.src, alt: tx(e.alts[n], i.alts[n]), focus: focus(photo.position) })),
+    covers: Object.fromEntries(Object.entries(p.cover ?? {}).map(([b, n]) => [BRANDS[Number(b)], p.photos[n!].src])),
+    featured: Boolean(p.featured),
+    video: Boolean(p.video),
+    videoBeside: p.videoBeside === undefined ? "" : p.photos[p.videoBeside].src,
+  };
+}
+
+/** The order of PROJECTS is the order of every chapter. */
+const projectOrder = (): ProjectOrder<string> => Object.fromEntries(BRANDS.map((b, n) => [b, PROJECTS.filter((p) => p.brands.includes(n)).map((p) => p.slug)]));
+
+function projectsPage(): ProjectsPage {
+  const e = en.pages.projects;
+  const i = id.pages.projects;
+  const t = (field: (d: typeof e) => string): Tx => both(e, i, field);
+  const more = (d: typeof en) => d.projects.more as Record<string, string[]>;
+  return {
+    meta: { title: t((d) => d.meta.title), description: t((d) => d.meta.description) },
+    hero: {
+      kicker: t((d) => d.hero.kicker),
+      title: t((d) => d.hero.title),
+      description: t((d) => d.hero.description),
+      photo: { id: "/home/projects/sun-seeker-house/1.webp", alt: tx(en.projects.items["sun-seeker-house"].alts[0], id.projects.items["sun-seeker-house"].alts[0]), focus: { x: 50, y: 40 } },
+    },
+    opening: { kicker: t((d) => d.opening.kicker), title: t((d) => d.opening.title), text: t((d) => d.opening.text) },
+    moreLabel: t((d) => d.chapters.more),
+    brands: Object.fromEntries(
+      BRANDS.map((b, n) => [b, { line: both(en, id, (d) => d.projects.brands[b]), more: (BRAND_MORE[n] ?? []).map((photo, k) => ({ id: photo.src, alt: tx(more(en)[b][k], more(id)[b][k]) })) }]),
+    ) as ProjectsPage["brands"],
+    home: {
+      title: both(en, id, (d) => d.projectOptions.bigTitle),
+      stat: both(en, id, (d) => d.projectOptions.stat.label),
+      cta: both(en, id, (d) => d.projectOptions.cta),
+      itemCta: both(en, id, (d) => d.projectOptions.itemCta),
+    },
+  };
+}
+
 let made: Snapshot | undefined;
 
 /** The built-in content, made once. */
 export function builtin(): Snapshot {
-  return (made ??= { source: "builtin", events: getEvents().map(event), roles: roles(), careers: careersPage(), eventsPage: eventsPage(), media: {} });
+  return (made ??= {
+    source: "builtin",
+    events: getEvents().map(event),
+    roles: roles(),
+    projects: PROJECTS.map(project),
+    projectOrder: projectOrder(),
+    careers: careersPage(),
+    eventsPage: eventsPage(),
+    projectsPage: projectsPage(),
+    media: {},
+  });
 }
