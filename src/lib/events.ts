@@ -1,11 +1,14 @@
 import type { Locale } from "@/i18n/config";
+import { lines, paragraphs, TIMEZONE, type EventContent } from "@shared/content";
+import { photoPosition, photoSrc, type PhotoSrc } from "./cms/photo";
+import type { Snapshot } from "./cms/types";
 
 /*
- * Talks & Events. One entry per event, shaped after Luma's event object
- * (start_at / end_at / timezone / geo_address / cover_url / url) so a later
- * import from Luma's API or a CMS can fill the same fields. Text that changes
- * per language lives in the dictionaries under `events.items.<slug>`;
- * proper names (sessions, speakers, hosts, venue) stay here.
+ * Talks & Events. The website shows the events of the CMS (src/lib/cms); the helpers at the end of this file turn
+ * them into what the pages need. The entries below are the built-in ones: they filled the CMS to start with
+ * (admin/scripts/seed.mjs) and are shown when its database cannot be read (src/lib/cms/builtin.ts). They are shaped
+ * after Luma's event object (start_at / end_at / timezone / geo_address / cover_url / url); their text lives in the
+ * dictionaries under `events.items.<slug>`, proper names (sessions, speakers, hosts, venue) stay here.
  *
  * Only real events go in EVENTS. EXAMPLE_EVENTS are placeholders for the client
  * pitch, so the Upcoming tab has something to show; SHOW_EXAMPLE_EVENTS turns
@@ -175,26 +178,23 @@ export const EXAMPLE_EVENTS: EventEntry[] = [
   },
 ];
 
+/** The built-in events; the live ones come from getCms() (src/lib/cms). */
 export function getEvents(): EventEntry[] {
   return SHOW_EXAMPLE_EVENTS ? [...EVENTS, ...EXAMPLE_EVENTS] : EVENTS;
-}
-
-export function findEvent(slug: string) {
-  return getEvents().find((e) => e.slug === slug);
 }
 
 const ms = (iso: string) => new Date(iso).getTime();
 const DAY = 24 * 60 * 60 * 1000;
 
 /** Start and end in epoch ms; an event without an end time runs to the end of its day. */
-export function eventSpan(e: EventEntry) {
+export function eventSpan(e: EventContent) {
   const start = ms(e.startsAt);
   const end = e.endsAt && !e.dateOnly ? ms(e.endsAt) : ms(e.startsAt.slice(0, 10) + "T00:00:00" + e.startsAt.slice(19)) + DAY;
   return { start, end };
 }
 
 /** Upcoming soonest first, past most recent first. */
-export function splitEvents(events: EventEntry[], now: number) {
+export function splitEvents(events: EventContent[], now: number) {
   const upcoming = events.filter((e) => eventSpan(e).end > now).sort((a, b) => ms(a.startsAt) - ms(b.startsAt));
   const past = events.filter((e) => eventSpan(e).end <= now).sort((a, b) => ms(b.startsAt) - ms(a.startsAt));
   return { upcoming, past };
@@ -202,32 +202,47 @@ export function splitEvents(events: EventEntry[], now: number) {
 
 const INTL: Record<Locale, string> = { en: "en-GB", id: "id-ID" };
 
-/** Dates and times in the event's own zone, so the server's zone never shifts them. */
-export function eventDates(e: EventEntry, lang: Locale) {
-  const tz = { timeZone: e.timezone };
+/** Dates and times in Semarang's zone (WIB), so the server's zone never shifts them. */
+export function eventDates(e: EventContent, lang: Locale) {
+  const tz = { timeZone: TIMEZONE };
   const start = new Date(e.startsAt);
   const f = (o: Intl.DateTimeFormatOptions, d = start) => new Intl.DateTimeFormat(INTL[lang], { ...tz, ...o }).format(d);
   const time = (iso: string) => f({ hour: "2-digit", minute: "2-digit", hour12: false }, new Date(iso));
   const range = (from: string, to?: string) => (to ? `${time(from)}–${time(to)}` : time(from));
+  // an exhibition over several days shows its first and last day; a night that ends after midnight is still one date
+  const last = !e.dateOnly && e.endsAt && ms(e.endsAt) - ms(e.startsAt) > DAY / 2 && e.endsAt.slice(0, 10) !== e.startsAt.slice(0, 10) ? new Date(e.endsAt) : undefined;
+  // Intl puts thin spaces around the dash of a range; the site's own ranges have none or a normal one
+  const days = (o: Intl.DateTimeFormatOptions) => (last ? new Intl.DateTimeFormat(INTL[lang], { ...tz, ...o }).formatRange(start, last).replace(/[\u2009\u202f]/g, " ") : f(o));
   return {
     month: f({ month: "short" }).replace(".", "").toUpperCase(),
     day: f({ day: "numeric" }),
-    /** "Friday, 23 October 2026" */
-    long: f({ weekday: "long", day: "numeric", month: "long", year: "numeric" }),
-    /** "Fri, 23 Oct 2026" */
-    short: f({ weekday: "short", day: "numeric", month: "short", year: "numeric" }),
+    /** "Friday, 23 October 2026"; first to last day when it runs for more than one. */
+    long: days({ weekday: "long", day: "numeric", month: "long", year: "numeric" }),
+    /** "Fri, 23 Oct 2026", likewise. */
+    short: days({ weekday: "short", day: "numeric", month: "short", year: "numeric" }),
     /** "13:30–18:00 WIB", or undefined when only the date is known. */
     time: e.dateOnly ? undefined : `${range(e.startsAt, e.endsAt)} WIB`,
     range,
+    /** "Fri, 23 Oct" for a session of an event of several days; undefined when all are on one. */
+    sessionDay: (iso: string) => (last ? f({ weekday: "short", day: "numeric", month: "short" }, new Date(iso)) : undefined),
   };
 }
 
-/** An event's text in one language, from `events.items.<slug>` in the dictionary. */
-export function eventCopy(e: EventEntry, lang: Locale, items: Record<string, EventCopy>): EventCopy {
-  const copy = items[e.slug];
-  if (!copy) throw new Error(`Events: no copy for "${e.slug}" in ${lang}`);
-  return copy;
+/** An event's text in one language, split into the paragraphs and list items the page sets. */
+export function eventText(e: EventContent, lang: Locale): EventCopy {
+  const some = (items: string[]) => (items.length ? items : undefined);
+  return {
+    title: e.title[lang],
+    summary: e.summary[lang],
+    about: paragraphs(e.about[lang]),
+    sections: e.sections.map((s) => ({ title: s.title[lang], text: some(paragraphs(s.text[lang])), list: some(lines(s.list[lang])) })),
+    posterAlt: e.poster.alt[lang],
+    galleryAlt: e.gallery.map((p) => p.alt[lang] || e.title[lang]),
+  };
 }
+
+/** An event's documentation photos with their alt text in one language. */
+export const eventPhotos = (e: EventContent, lang: Locale, media: Snapshot["media"]) => e.gallery.map((p) => ({ src: photoSrc(p.id, media), alt: p.alt[lang] || e.title[lang] }));
 
 /** An event as the announcement cards show it, in one language. */
 export type EventCard = {
@@ -242,31 +257,30 @@ export type EventCard = {
   /** "Fri, 23 Oct 2026 · 13:30–18:00 WIB" */
   when: string;
   place: string;
-  poster: string;
+  poster: PhotoSrc;
   posterPosition?: string;
   posterAlt: string;
   start: number;
   end: number;
 };
 
-/** Every shown event as a card, in the order of getEvents(); the client sorts them by its own clock. */
-export function eventCards(lang: Locale, items: Record<string, EventCopy>): EventCard[] {
-  return getEvents().map((e) => {
-    const copy = eventCopy(e, lang, items);
+/** Every live event as a card; the client sorts them by its own clock. */
+export function eventCards(lang: Locale, { events, media }: Pick<Snapshot, "events" | "media">): EventCard[] {
+  return events.map((e) => {
     const d = eventDates(e, lang);
     return {
       slug: e.slug,
       href: `/${lang}/events/${e.slug}`,
       type: e.type,
-      title: copy.title,
-      summary: copy.summary,
+      title: e.title[lang],
+      summary: e.summary[lang],
       month: d.month,
       day: d.day,
       when: d.time ? `${d.short} · ${d.time}` : d.short,
-      place: `${e.venue.name}, ${e.venue.city}`,
-      poster: e.poster,
-      posterPosition: e.posterPosition,
-      posterAlt: copy.posterAlt,
+      place: [e.venue.name, e.venue.city].filter(Boolean).join(", "),
+      poster: photoSrc(e.poster.id, media),
+      posterPosition: photoPosition(e.poster.focus),
+      posterAlt: e.poster.alt[lang],
       ...eventSpan(e),
     };
   });

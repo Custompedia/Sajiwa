@@ -113,9 +113,9 @@ Tamu menyimpan produk dari halaman produk (dan kartu "lainnya") ke moodboard. Da
 
 Event diumumkan di Luma, lalu dicatat di situs. `/<lang>/events` berisi hero, papan pengumuman (tab Mendatang/Lampau dengan jumlahnya, filter jenis yang baru muncul kalau satu tab punya minimal empat acara dengan lebih dari satu jenis, dan kartu poster 4:5, empat per baris dari 1280px, yang seluruhnya bisa diklik; tab Mendatang yang kosong menampilkan ajakan mengikuti @bysajiwa), kolase dokumentasi dua belas foto dari acara lampau (`page/EventCollage.tsx`, foto bisa dibuka besar di `page/Lightbox.tsx`, lightbox yang sama dengan galeri produk dan proyek), lalu pita putih "jadwal baru diumumkan di Instagram". Halaman tiap acara, `/<lang>/events/<slug>`, mengikuti proporsi halaman event Luma (kolom ±56rem, huruf sans): poster dan penyelenggara di kiri; judul, tanggal, lokasi, panel Registration, "About the event" (pembuka, agenda dari data sesi, lalu bagian tambahan), dan Lokasi dengan peta datar situs (`home/location`, tanpa embed Google) di kanan; di ponsel satu kolom dengan judul paling atas. Latarnya gradasi yang bergerak pelan dengan grain halus (`page/EventBackdrop.tsx`, CSS saja, diam saat reduced motion), diwarnai dari warna kunci poster (`c` di `image-manifest.json`, dihitung `npm run images`), diredam supaya teks putih tetap lolos AA. Acara yang sudah lewat menampilkan "Acara ini sudah selesai" dan galeri fotonya; acara mendatang punya tombol "Tambah ke Google Calendar". Halaman acara punya metadata sendiri (poster sebagai gambar share), data terstruktur schema.org `Event`, dan masuk sitemap.
 
-Mendatang atau lampau dihitung dari jam akhir acara: saat build untuk HTML, lalu dicek ulang dengan jam pengunjung di browser (`page/useNow.ts`), jadi acara yang selesai setelah deploy terakhir pindah ke Lampau dengan sendirinya. Situs tetap statis; acara baru tetap perlu deploy.
+Mendatang atau lampau dihitung dari jam akhir acara: saat halaman dibuka, lalu dicek ulang dengan jam pengunjung di browser (`page/useNow.ts`), jadi acara yang selesai pindah ke Lampau dengan sendirinya. Acara ditambah dan diubah di admin (lihat "CMS (admin)"), tanpa deploy.
 
-Untuk menambah acara:
+Langkah di bawah hanya untuk konten bawaan, yang tampil kalau database tidak terbaca dan menjadi isi awal database:
 
 1. Poster 4:5 (1080 × 1350, ukuran feed Instagram) ke `public/home/events/<slug>.webp`. Foto dokumentasi (boleh ada orang, pilih yang rapi: tidak sedang berkedip, mengunyah, atau main HP) ke `public/home/events/<slug>-<n>.webp`, sisi terpanjang 2000px, WebP kualitas 80; aslinya ke `assets-src/fullres/events__<slug>__<n>__<file>`. Lalu `npm run images`.
 2. Tambahkan entri di `EVENTS` (`src/lib/events.ts`): `slug` (jangan diubah setelah dibagikan), `type` (`talk`, `workshop`, `exhibition`, `tour`), `startsAt`/`endsAt` dalam ISO 8601 dengan zona (`2026-10-23T13:30:00+07:00`; `dateOnly: true` kalau jamnya tidak diumumkan), `venue` (nama, alamat, kota, link Maps), `poster`, `sessions` (nama, jam, `offline`/`online`/`hybrid`, pembicara), `speakers`, `hosts`, `lumaUrl` atau `registrationUrl` (tanpa keduanya pendaftaran lewat WhatsApp), `registration` (`soon` kalau pendaftaran belum dibuka: panel hanya menulis "Pendaftaran segera dibuka" tanpa tombol; `open`, `full`, `closed`), dan `gallery` setelah acaranya selesai. Bentuknya mengikuti objek event di API Luma (`start_at`, `end_at`, `timezone`, `cover_url`, `url`), supaya nanti bisa diisi otomatis dari Luma atau CMS.
@@ -123,11 +123,35 @@ Untuk menambah acara:
 
 ### Acara contoh untuk pitch klien
 
-Empat acara mendatang di `EXAMPLE_EVENTS` (`src/lib/events.ts`, masing-masing bertanda `example: true`) adalah karangan, supaya tab Mendatang punya isi saat situs dipresentasikan ke klien: `material-talk-natural-stone` (19 Des 2026), `material-palette-workshop` (23 Jan 2027), `architects-open-house` (20 Feb 2027), dan pameran `surfaces-in-light` (20 Mar 2027). Keempatnya ikut build produksi dan tampil juga di section Events & Activity beranda. **Sebelum situs diluncurkan ke publik, ganti dengan acara sungguhan atau matikan**: set `SHOW_EXAMPLE_EVENTS = false` di `src/lib/events.ts` (halamannya lalu 404 dan kartunya hilang), atau hapus `EXAMPLE_EVENTS`, teksnya di `events.items` kedua kamus, dan posternya di `public/home/events/`.
+Empat acara mendatang di `EXAMPLE_EVENTS` (`src/lib/events.ts`, masing-masing bertanda `example: true`) adalah karangan, supaya tab Mendatang punya isi saat situs dipresentasikan ke klien: `material-talk-natural-stone` (19 Des 2026), `material-palette-workshop` (23 Jan 2027), `architects-open-house` (20 Feb 2027), dan pameran `surfaces-in-light` (20 Mar 2027). Keempatnya ikut build produksi dan tampil juga di section Events & Activity beranda. **Sebelum situs diluncurkan ke publik, ganti dengan acara sungguhan atau turunkan di admin** (Events, lalu Turunkan): halamannya lalu 404 dan kartunya hilang. `SHOW_EXAMPLE_EVENTS` di `src/lib/events.ts` hanya mengatur isi bawaan, yaitu yang dipindahkan `npm run seed` dan yang tampil kalau database belum pernah terbaca; set juga ke `false` saat itu.
 
-Pengamannya selama masih tampil: `registration: "soon"` ("Pendaftaran segera dibuka", tanpa tombol daftar atau WhatsApp), tidak ada pembicara atau mitra dari luar, halaman acaranya `noindex` dan tanpa data terstruktur `Event`, dan tidak masuk sitemap (`sitemap.ts` hanya membaca `EVENTS`). Kalau pengunjung melewati tanggalnya, acara contoh pindah ke tab Lampau seperti acara lain, jadi jangan dibiarkan lewat 19 Desember 2026.
+Pengamannya selama masih tampil: `registration: "soon"` ("Pendaftaran segera dibuka", tanpa tombol daftar atau WhatsApp), tidak ada pembicara atau mitra dari luar, halaman acaranya `noindex` dan tanpa data terstruktur `Event`, dan tidak masuk sitemap (`sitemap.ts` melewati acara bertanda Contoh). Kalau pengunjung melewati tanggalnya, acara contoh pindah ke tab Lampau seperti acara lain, jadi jangan dibiarkan lewat 19 Desember 2026.
 
 Posternya: visual hitam-putih tanpa teks dari model gambar (Codex CLI), lalu teksnya diset dengan font situs (Newsreader, Nunito Sans) di halaman HTML 1080 × 1350 dan dipotret dengan Chrome headless, supaya ejaannya pasti benar. Aslinya di `assets-src/fullres/events__<slug>__poster.png` (jadi) dan `events__<slug>__poster__codex-visual.png` (visual tanpa teks). Teks poster mulai di bawah pojok kiri atas, karena kartu menaruh ubin tanggal di sana.
+
+## CMS (admin)
+
+Dashboard admin ada di folder `admin/` (Worker `sajiwa-admin`, dibangun dari admin Kadanglabo). Cara menjalankan dan
+aturannya ada di `admin/README.md`. Sudah ada: login, pengguna, foto, acara (Events), lowongan (Careers), serta Pengaturan
+Halaman Events dan Careers, dengan alur Draft → Publish → Turunkan → Trash dan checklist dua bahasa.
+
+Website membaca konten yang tayang langsung dari database CMS (`src/lib/cms/`), jadi Publish dan Turunkan terlihat tanpa
+build ulang. Yang memakainya: Events, detail acara, Careers, bagian acara di Beranda, `sitemap.xml`, dan penentu 404 acara
+di `src/proxy.ts`.
+
+- **Cache.** Setiap kunjungan membaca satu nilai kecil, `meta.version`, yang berganti setiap Publish atau Turunkan. Isi
+  lengkapnya disimpan di cache Cloudflare per versi. Kalau bentuk `Snapshot` berubah, naikkan `FORMAT` di `read.ts`.
+- **Kalau database sedang tidak menjawab**, website memakai konten terakhir yang pernah dibaca, atau konten bawaan
+  (`src/lib/events.ts`, `src/lib/careers.ts`, dan kamus) kalau belum pernah ada, dan mencatatnya di log Worker
+  (`CMS: database not readable`). Mengubah berkas itu tidak mengubah konten yang tayang dari CMS.
+- **Preview.** Link `?preview=<token>` dari admin menampilkan draft selama 1 jam, `noindex`, tanpa cache. Hanya link seperti
+  itu yang boleh tampil di dalam bingkai situs lain, dan hanya di alamat admin: `https://admin.sajiwa.co.id` dan
+  `https://sajiwa-admin.hello-aaf.workers.dev`, atau hanya `CMS_ADMIN_ORIGIN` kalau diisi saat build. `npm run dev` juga
+  mengizinkan `http://localhost:5174`.
+- **Foto CMS** (`/media/*`) disajikan `worker.mjs` langsung dari bucket R2; saat `npm run dev` oleh `src/app/media`.
+- **Lokal.** `npm run dev` membaca database dan bucket yang sama dengan admin lokal (`.wrangler/state`).
+- **Data awal.** `npm run seed` di folder `admin/` mengisi database kosong dengan konten bawaan.
+  `npm run seed -- --reset` mengosongkan konten lokal dulu (tidak bisa untuk Cloudflare).
 
 ## Karier
 
@@ -181,10 +205,10 @@ Build berjalan di Cloudflare (Workers Builds), tidak memakai GitHub Actions: set
 | Root directory | `/` |
 | Build variables | `NEXT_PUBLIC_SITE_URL` (alamat situs yang live, tanpa `/` di akhir); `NEXT_PUBLIC_WHATSAPP_NUMBER` opsional (default `6281125263333`, nomor SAJIWA 0811-2526-3333; teks nomor di footer ada di `PHONE_DISPLAY`, `src/lib/contact.ts`) |
 
-Versi Node untuk build dikunci di `.node-version`. Entri Worker adalah `worker.mjs`: Worker OpenNext ditambah jawaban byte range (206) untuk file `.mp4`, karena aset statis Workers selalu mengirim file utuh (200) dan Safari/iOS tidak memutar video tanpa 206. Karena itu `run_worker_first` di `wrangler.jsonc` berisi `/home/*.mp4`; video baru di luar `public/home/` perlu ditambahkan ke pola itu.
+Versi Node untuk build dikunci di `.node-version`. Entri Worker adalah `worker.mjs`: Worker OpenNext ditambah foto CMS (`/media/*`) dan jawaban byte range (206) untuk file `.mp4`, karena aset statis Workers selalu mengirim file utuh (200) dan Safari/iOS tidak memutar video tanpa 206. Karena itu `run_worker_first` di `wrangler.jsonc` berisi `/home/*.mp4`; video baru di luar `public/home/` perlu ditambahkan ke pola itu.
 
-Untuk mengetes sebelum produksi, `npx opennextjs-cloudflare upload` mengunggah versi baru tanpa menggantikan produksi dan memberi URL preview; setelah dicek, `npx wrangler versions deploy <version-id>@100%`. `npm run cf:preview` (wrangler dev lokal) saat ini membalas 500 untuk halaman, juga tanpa `worker.mjs`, sementara build yang sama berjalan normal di Cloudflare, jadi pakai URL preview. Deploy manual dari komputer tetap bisa: `npm run cf:deploy` (perlu `npx wrangler login` ke akun yang sama). Rollback: Workers & Pages > `sajiwa-web` > Deployments, pilih versi sebelumnya > Rollback, atau `npx wrangler rollback`.
+Untuk mengetes sebelum produksi, `npx opennextjs-cloudflare upload` mengunggah versi baru tanpa menggantikan produksi dan memberi URL preview; setelah dicek, `npx wrangler versions deploy <version-id>@100%`. URL preview membaca database CMS yang asli, dan log Worker tidak mencatat kunjungan ke URL itu. `npm run cf:preview` menjalankan build yang sama di komputer dengan database lokal. Deploy manual dari komputer tetap bisa: `npm run cf:deploy` (perlu `npx wrangler login` ke akun yang sama). Rollback: Workers & Pages > `sajiwa-web` > Deployments, pilih versi sebelumnya > Rollback, atau `npx wrangler rollback`.
 
 - Jangan set `NEXT_DIST_DIR` saat build Cloudflare: OpenNext membaca folder `.next`.
 - `NEXT_PUBLIC_SITE_URL` dan `NEXT_PUBLIC_WHATSAPP_NUMBER` dibaca saat **build**, jadi set di tempat build dijalankan (`.env.local` atau variabel CI), bukan sebagai variabel Worker.
-- Build menampilkan dua peringatan dari OpenNext (dukungan `proxy.ts` masih eksperimental, Cache Components belum didukung penuh). Situs ini statis sepenuhnya, jadi keduanya tidak berpengaruh, tetapi cek lagi saat menaikkan versi `@opennextjs/cloudflare` atau Next.js.
+- Build menampilkan dua peringatan dari OpenNext (dukungan `proxy.ts` masih eksperimental, Cache Components belum didukung penuh). Halaman yang membaca CMS dibuat lengkap setiap kali dibuka dan sudah diuji di Worker dengan kedua hal itu, tetapi cek lagi saat menaikkan versi `@opennextjs/cloudflare` atau Next.js.

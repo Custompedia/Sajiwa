@@ -30,7 +30,7 @@ export function CareersProcess({ t }: Props) {
 
           <ol className="relative grid grid-cols-5 gap-x-8 max-lg:grid-cols-1 max-lg:gap-y-12">
             {t.steps.map((step, i) => (
-              <li key={step.title} className="cp-step relative">
+              <li key={i} className="cp-step relative">
                 <span aria-hidden className="cp-dot absolute top-0 left-0 size-2.5 rounded-full bg-terracotta-light max-lg:-left-10" />
                 <p aria-hidden className="pt-10 font-heading text-[3.5rem] leading-none font-light text-white/30 max-lg:pt-0 max-lg:text-[2.75rem]">
                   {String(i + 1).padStart(2, "0")}

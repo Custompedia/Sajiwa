@@ -2,9 +2,10 @@
 
 import { useImperativeHandle, useLayoutEffect, useRef, useState, type Ref } from "react";
 import { Img } from "@/components/ui/Img";
+import type { PhotoSrc } from "@/lib/cms/photo";
 import { useLenis } from "@/components/providers/SmoothScroll";
 
-export type LightboxPhoto = { src: string; alt: string };
+export type LightboxPhoto = { src: PhotoSrc; alt: string };
 
 export type LightboxLabels = {
   /** The dialog's name, e.g. "Photos of the …" */

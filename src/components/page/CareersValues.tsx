@@ -28,9 +28,9 @@ export function CareersValues({ t }: Props) {
         </div>
 
         <ol className="mt-20 border-b border-white/15 max-md:mt-14">
-          {t.items.map((value) => (
+          {t.items.map((value, i) => (
             <li
-              key={value.letter}
+              key={i}
               className="cv-row grid grid-cols-12 gap-x-10 gap-y-6 border-t border-white/15 py-12 max-lg:py-10 max-md:grid-cols-[auto_1fr] max-md:gap-x-5 max-md:py-8"
             >
               <span aria-hidden className="col-span-2 font-heading text-[clamp(4.5rem,9vw,9rem)] leading-[0.8] font-light text-terracotta-light max-md:col-span-1 max-md:text-[4rem]">
@@ -44,8 +44,8 @@ export function CareersValues({ t }: Props) {
                 <div>
                   <p className="kicker text-[0.6875rem] text-neutral-400">{t.behaviour}</p>
                   <ul className="mt-4 flex flex-col gap-3">
-                    {value.behaviours.map((b) => (
-                      <li key={b} className="relative pl-4 text-[0.9375rem] leading-[1.6] text-white/75 before:absolute before:top-[0.72em] before:left-0 before:h-px before:w-2 before:bg-white/40">
+                    {value.behaviours.map((b, j) => (
+                      <li key={j} className="relative pl-4 text-[0.9375rem] leading-[1.6] text-white/75 before:absolute before:top-[0.72em] before:left-0 before:h-px before:w-2 before:bg-white/40">
                         {b}
                       </li>
                     ))}
@@ -54,8 +54,8 @@ export function CareersValues({ t }: Props) {
                 <div>
                   <p className="kicker text-[0.6875rem] text-neutral-400">{t.competencies}</p>
                   <dl className="mt-4 flex flex-col gap-4">
-                    {value.competencies.map((c) => (
-                      <div key={c.name}>
+                    {value.competencies.map((c, j) => (
+                      <div key={j}>
                         <dt className="text-[0.9375rem] leading-snug font-semibold">{c.name}</dt>
                         <dd className="mt-1 text-[0.875rem] leading-[1.55] text-white/65">{c.text}</dd>
                       </div>

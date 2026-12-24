@@ -1,0 +1,71 @@
+import { Suspense, useEffect } from 'react'
+import { lazyPage } from './lib/lazy'
+import { Navigate, Route, Routes } from 'react-router'
+import { Loader } from '@cloudflare/kumo'
+import { useSession } from './lib/session'
+import { Login } from './pages/Login'
+import { Shell } from './layout/Shell'
+import { Overview } from './pages/Overview'
+import { ContentList } from './pages/ContentList'
+
+const pages = {
+  eventEditor: () => import('./pages/EventEditor'),
+  eventsSettings: () => import('./pages/EventsSettings'),
+  roleEditor: () => import('./pages/RoleEditor'),
+  careersSettings: () => import('./pages/CareersSettings'),
+  media: () => import('./pages/Media'),
+  users: () => import('./pages/Users'),
+  profile: () => import('./pages/Profile'),
+}
+const EventEditor = lazyPage(pages.eventEditor)
+const EventsSettings = lazyPage(pages.eventsSettings)
+const RoleEditor = lazyPage(pages.roleEditor)
+const CareersSettings = lazyPage(pages.careersSettings)
+const Media = lazyPage(pages.media)
+const Users = lazyPage(pages.users)
+const Profile = lazyPage(pages.profile)
+
+/** Once signed in, fetch the other pages while the browser has nothing else to do, so opening them is instant. */
+function usePrefetchPages(on: boolean) {
+  useEffect(() => {
+    if (!on) return
+    const run = () => Object.values(pages).forEach((load) => void load().catch(() => {}))
+    const idle = window.requestIdleCallback ?? ((cb: () => void) => setTimeout(cb, 1))
+    const id = setTimeout(() => idle(run, { timeout: 4000 }), 800)
+    return () => clearTimeout(id)
+  }, [on])
+}
+
+export function App() {
+  const { user } = useSession()
+  usePrefetchPages(!!user)
+  if (user === undefined) return <Splash />
+  if (user === null) return <Login />
+  return (
+    <Shell>
+      <Suspense fallback={<Splash inline />}>
+        <Routes>
+          <Route path="/" element={<Overview />} />
+          <Route path="/events" element={<ContentList key="event" kind="event" />} />
+          <Route path="/events/settings" element={<EventsSettings />} />
+          <Route path="/events/:id" element={<EventEditor />} />
+          <Route path="/careers" element={<ContentList key="role" kind="role" />} />
+          <Route path="/careers/settings" element={<CareersSettings />} />
+          <Route path="/careers/:id" element={<RoleEditor />} />
+          <Route path="/media" element={<Media />} />
+          <Route path="/users" element={user.role === 'admin' ? <Users /> : <Navigate to="/" replace />} />
+          <Route path="/profile" element={<Profile />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </Suspense>
+    </Shell>
+  )
+}
+
+function Splash({ inline }: { inline?: boolean }) {
+  return (
+    <div className={`grid place-items-center ${inline ? 'py-32' : 'h-full'}`}>
+      <Loader size="lg" />
+    </div>
+  )
+}

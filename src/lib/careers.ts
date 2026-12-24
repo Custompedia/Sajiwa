@@ -1,13 +1,13 @@
 import { whatsappHref } from "@/lib/contact";
+import type { CareersPage } from "@shared/content";
 
 /*
- * Careers. One entry per open role; the text that changes per language
- * (title, summary, duties, requirements) lives in the dictionaries under
- * `pages.careers.roles.<slug>`.
- *
- * The page is a skeleton for the client (Dec 2026): every role below is an
- * example and shows an "Example" tag. Replace them with real roles, or empty
- * ROLES to show the "no openings" state.
+ * Careers. The website shows the roles and settings of the CMS (src/lib/cms).
+ * What is below is the built-in content: it filled the CMS to start with
+ * (admin/scripts/seed.mjs) and is shown when its database cannot be read
+ * (src/lib/cms/builtin.ts). One entry per role; the text that changes per
+ * language lives in the dictionaries under `pages.careers.roles.<slug>`.
+ * Every role is an example for the client (Dec 2026).
  */
 
 export type Department = "sales" | "partnership" | "project" | "operations" | "design";
@@ -77,19 +77,19 @@ export const BENEFITS_EXAMPLE = true;
 export type ApplyLink = { channel: ApplyChannel; href: string | null; external: boolean };
 
 /** One link per channel, carrying the role (or the open application) in the message. */
-export function applyLinks({ message, subject }: { message: string; subject: string }): ApplyLink[] {
-  return APPLY_CHANNELS.map((channel) => {
+export function applyLinks(apply: Pick<CareersPage["apply"], "channels" | "whatsapp" | "email" | "formUrl">, { message, subject }: { message: string; subject: string }): ApplyLink[] {
+  return apply.channels.map((channel) => {
     switch (channel) {
       case "whatsapp":
-        return { channel, href: whatsappHref(message), external: true };
+        return { channel, href: whatsappHref(message, apply.whatsapp), external: true };
       case "email":
         return {
           channel,
-          href: `mailto:${CAREERS_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`,
+          href: `mailto:${apply.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`,
           external: false,
         };
       case "form":
-        return { channel, href: APPLY_FORM_URL || null, external: true };
+        return { channel, href: apply.formUrl || null, external: true };
     }
   });
 }

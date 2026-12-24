@@ -14,6 +14,8 @@ export const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=Sajiwa+
 export const INSTAGRAM_URL = "https://www.instagram.com/bysajiwa/";
 export const INSTAGRAM_HANDLE = "@bysajiwa";
 
-export function whatsappHref(message: string) {
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+/** A WhatsApp chat with the message filled in. `number`: another number than the site's, as people write it ("0811-2526-3333"). */
+export function whatsappHref(message: string, number = "") {
+  const digits = number.replace(/\D/g, "").replace(/^0/, "62");
+  return `https://wa.me/${digits || WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }

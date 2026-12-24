@@ -1173,6 +1173,11 @@
     "cta": "Explore brands",
     "itemCta": "View brand"
   },
+  "preview": {
+    "draft": "Draft preview",
+    "note": "Only visible through this link",
+    "expired": "This preview link has expired. This is the live page."
+  },
   "homeEvents": {
     "title": "Where people meet around *materials*",
     "description": "Events & Activity is SAJIWA's programme in the showroom: talks, workshops, tours and exhibitions where architects, designers and homeowners see materials up close, hear from the people who make and use them, and meet each other.",

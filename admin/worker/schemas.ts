@@ -1,0 +1,127 @@
+import { z } from 'zod'
+import {
+  APPLY_CHANNELS,
+  ARRANGEMENTS,
+  DATE_ISO,
+  EVENT_FORMATS,
+  EVENT_TYPES,
+  JOB_TYPES,
+  REGISTRATIONS,
+  validDate,
+  validWibIso,
+  WIB_ISO,
+  type CareersPage,
+  type EventContent,
+  type EventsPage,
+  type RoleContent,
+} from '../../shared/content'
+
+/*
+ * What the Worker accepts as a draft. A draft may be incomplete (empty texts, no poster yet): saving never blocks on
+ * that, only Publish does (shared/checklist.ts). These schemas guard the shape, the lengths and the formats. They
+ * live here and not in shared/ because the admin's Workers Build installs only admin/node_modules (zod).
+ */
+
+const str = (max: number) => z.string().max(max)
+const tx = (max: number) => z.object({ en: str(max), id: str(max) })
+const long = tx(8000)
+/** '' or a web address */
+const url = z.string().max(500).regex(/^(https?:\/\/\S+)?$/, 'Link harus diawali https://')
+const mediaId = z.string().regex(/^([a-z0-9-]{1,80})?$/)
+const focus = z.object({ x: z.number().min(0).max(100), y: z.number().min(0).max(100) })
+const photo = z.object({ id: mediaId, alt: tx(300) })
+const framed = z.object({ id: mediaId, alt: tx(300), focus })
+const wib = z
+  .string()
+  .regex(WIB_ISO, 'Tanggal dan jam belum lengkap.')
+  .refine(validWibIso, 'Tanggal atau jam tidak valid (tanggal atau jam itu tidak ada di kalender).')
+const name = str(120).regex(/\S/, 'Nama tidak boleh kosong.')
+const key = z.string().max(60).regex(/^([a-z0-9]+(-[a-z0-9]+)*)?$/, 'Kunci tidak valid.')
+const titled = z.object({ title: tx(200), text: tx(1200) })
+const unique = (keys: string[]) => {
+  const filled = keys.filter(Boolean)
+  return new Set(filled).size === filled.length
+}
+
+export const slug = z
+  .string()
+  .min(1, 'Alamat halaman masih kosong: isi judulnya dulu.')
+  .max(100)
+  .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'Alamat halaman hanya boleh huruf kecil, angka, dan tanda minus.')
+
+export const eventContent: z.ZodType<EventContent> = z.object({
+  slug,
+  type: z.enum(EVENT_TYPES),
+  example: z.boolean(),
+  startsAt: wib,
+  endsAt: z.union([z.literal(''), wib]),
+  dateOnly: z.boolean(),
+  venue: z.object({ name: str(120), address: str(200), city: str(120), mapsUrl: url }),
+  title: tx(160),
+  summary: tx(400),
+  about: long,
+  sections: z.array(z.object({ title: tx(160), text: long, list: long })).max(12),
+  poster: framed,
+  gallery: z.array(photo).max(60),
+  sessions: z.array(z.object({ name: str(160), startsAt: wib, endsAt: wib, format: z.enum(EVENT_FORMATS), speakers: z.array(name).max(20) })).max(12),
+  speakers: z.array(name).max(20),
+  hosts: z.array(z.object({ name: str(120), instagram: url, url })).max(10),
+  registration: z.enum(REGISTRATIONS),
+  lumaUrl: url,
+  registrationUrl: url,
+})
+
+export const roleContent: z.ZodType<RoleContent> = z.object({
+  slug,
+  department: key,
+  type: z.enum(JOB_TYPES),
+  arrangement: z.enum(ARRANGEMENTS),
+  location: str(120),
+  posted: z.string().regex(DATE_ISO, 'Tanggal posting belum diisi.').refine(validDate, 'Tanggal posting tidak valid (tanggal itu tidak ada di kalender).'),
+  competencies: z.array(key.min(1)).max(8).refine(unique, 'Kompetensi dipilih dua kali.'),
+  example: z.boolean(),
+  title: tx(160),
+  summary: tx(600),
+  duties: long,
+  qualifications: long,
+})
+
+export const careersPage: z.ZodType<CareersPage> = z
+  .object({
+    meta: z.object({ title: tx(120), description: tx(300) }),
+    hero: z.object({ kicker: tx(80), title: tx(160), description: tx(400), cta: tx(60), photo: framed }),
+    intro: z.object({ kicker: tx(80), title: tx(200), lead: tx(600), text: tx(1200), missionLabel: tx(80), missions: z.array(titled).max(10), teamLabel: tx(120), teamNote: tx(200) }),
+    values: z.object({
+      kicker: tx(80),
+      title: tx(200),
+      lead: tx(600),
+      items: z.array(z.object({ letter: str(3), title: tx(160), behaviours: long, competencies: z.array(z.object({ key, name: str(80), text: tx(400) })).max(6) })).max(10),
+    }),
+    benefits: z.object({ kicker: tx(80), title: tx(200), lead: tx(600), photo: framed, items: z.array(titled).max(16), note: tx(300), example: z.boolean() }),
+    process: z.object({ kicker: tx(80), title: tx(200), lead: tx(600), steps: z.array(titled).max(10) }),
+    openings: z.object({ kicker: tx(80), title: tx(200), lead: tx(600), empty: titled }),
+    open: z.object({ title: tx(160), text: tx(600), message: tx(400), subject: tx(160) }),
+    departments: z.array(z.object({ key, label: tx(80) })).max(20),
+    apply: z.object({
+      channels: z.array(z.enum(APPLY_CHANNELS)).max(3),
+      whatsapp: z.string().regex(/^(\d{8,15})?$/, 'Nomor WhatsApp: angka saja, diawali kode negara (62…).'),
+      email: z.string().max(200).regex(/^([^\s@]+@[^\s@]+\.[^\s@]+)?$/, 'Email lamaran tidak valid.'),
+      formUrl: url,
+      message: tx(400),
+      subject: tx(160),
+    }),
+  })
+  .superRefine((p, ctx) => {
+    if (!unique(p.departments.map((d) => d.key))) ctx.addIssue({ code: 'custom', path: ['departments'], message: 'Ada kunci departemen yang dobel.' })
+    if (!unique(p.values.items.flatMap((v) => v.competencies.map((c) => c.key)))) ctx.addIssue({ code: 'custom', path: ['values'], message: 'Ada kunci kompetensi yang dobel.' })
+    if (!unique(p.apply.channels)) ctx.addIssue({ code: 'custom', path: ['apply', 'channels'], message: 'Cara melamar dipilih dua kali.' })
+  })
+
+export const eventsPage: z.ZodType<EventsPage> = z.object({
+  meta: z.object({ title: tx(120), description: tx(300) }),
+  hero: z.object({ kicker: tx(80), title: tx(160), description: tx(400), photo: framed }),
+  board: z.object({ kicker: tx(80), title: tx(160), empty: tx(200), emptyNote: tx(300) }),
+  docs: z.object({ kicker: tx(80), title: tx(160) }),
+  follow: z.object({ kicker: tx(80), heading: tx(200), message: tx(400) }),
+  home: z.object({ title: tx(200), description: tx(1200) }),
+})

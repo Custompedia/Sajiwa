@@ -22,5 +22,12 @@
       "service": "sajiwa-web"
     }
   ],
+  // The CMS (admin/): its content and media databases and the image bucket, only read from here. The ids must be the same
+  // as in admin/wrangler.jsonc; preview_database_id is the local copy both use in development.
+  "d1_databases": [
+    { "binding": "CONTENT_DB", "database_name": "sajiwa-content", "database_id": "2870727f-270f-45df-967a-9a95cf8f6164", "preview_database_id": "00000000-0000-0000-0000-00000000c001" },
+    { "binding": "MEDIA_DB", "database_name": "sajiwa-media", "database_id": "22581b1c-28d3-412b-bfd8-fa14405ca3f8", "preview_database_id": "00000000-0000-0000-0000-00000000e001" }
+  ],
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "sajiwa-media" }],
   "observability": { "enabled": true }
 }

@@ -90,7 +90,7 @@ function Card({ e, labels, ended, live }: { e: EventCard; labels: Labels; ended:
  * The announcements: Upcoming and Past, each with its count, an optional type
  * filter, and a centred row of poster cards (the whole card is the link).
  * Which event sits in which view is decided by the visitor's clock (useNow),
- * so an event that ended after the last deploy moves to Past by itself.
+ * so an event that has ended moves to Past by itself.
  * Cards rise in one after another when the board scrolls in and again
  * whenever the view or the filter changes; the selected tab's pill slides.
  */
@@ -98,7 +98,7 @@ export function EventsBoard({ events, serverNow, labels, instagram }: { events: 
   const now = useNow(serverNow);
   const upcoming = events.filter((e) => e.end > now).sort((a, b) => a.start - b.start);
   const past = events.filter((e) => e.end <= now).sort((a, b) => b.start - a.start);
-  const [view, setView] = useState<View>(upcoming.length ? "upcoming" : "past");
+  const [view, setView] = useState<View>(upcoming.length || !past.length ? "upcoming" : "past");
   const [type, setType] = useState<EventType | "all">("all");
   const shown = view === "upcoming" ? upcoming : past;
   const types = [...new Set(shown.map((e) => e.type))];

@@ -1,18 +1,24 @@
-// Entry of the Cloudflare Worker (wrangler.jsonc "main"): the OpenNext worker, plus byte ranges for videos.
+// Entry of the Cloudflare Worker (wrangler.jsonc "main"): the OpenNext worker, plus byte ranges for videos and the
+// photos of the CMS.
 //
 // Workers static assets answer a `Range` request with the whole file and a 200. Safari and iOS
 // first probe a <video> with `Range: bytes=0-1` and only play it when that comes back as a 206,
 // so requests for .mp4 files are routed here first (`run_worker_first` in wrangler.jsonc) and
-// answered with the requested slice. Everything else goes to the OpenNext worker unchanged.
+// answered with the requested slice.
+//
+// /media/* are the photos uploaded in the CMS, straight from the R2 bucket without starting Next.js.
+// Everything else goes to the OpenNext worker unchanged.
 import openNext from "./.open-next/worker.js";
+import { serveMedia } from "./shared/media.ts";
 
 export { DOQueueHandler, DOShardedTagCache, BucketCachePurge } from "./.open-next/worker.js";
 
 const worker = {
   async fetch(request, env, ctx) {
     const { pathname } = new URL(request.url);
-    if (pathname.endsWith(".mp4") && (request.method === "GET" || request.method === "HEAD")) {
-      return video(request, env);
+    if (request.method === "GET" || request.method === "HEAD") {
+      if (pathname.endsWith(".mp4")) return video(request, env);
+      if (pathname.startsWith("/media/")) return serveMedia(env.MEDIA, request, ctx);
     }
     return openNext.fetch(request, env, ctx);
   },

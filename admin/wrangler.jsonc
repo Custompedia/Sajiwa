@@ -1,0 +1,28 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // The SAJIWA CMS: the dashboard (static SPA) and its API, at admin.sajiwa.co.id (until then *.workers.dev).
+  "name": "sajiwa-admin",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-17",
+  "workers_dev": true,
+  "assets": {
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/media/*"]
+  },
+  // One database per concern (auth stays apart from content). database_id: the one on Cloudflare;
+  // preview_database_id keeps local development on its own copy, and the website's wrangler.jsonc uses the same preview ids so both read one local database.
+  "d1_databases": [
+    { "binding": "AUTH_DB", "database_name": "sajiwa-auth", "database_id": "e6ab9216-d91c-40e6-afcb-c3a948948539", "preview_database_id": "00000000-0000-0000-0000-00000000a001", "migrations_dir": "migrations/auth" },
+    { "binding": "CONTENT_DB", "database_name": "sajiwa-content", "database_id": "2870727f-270f-45df-967a-9a95cf8f6164", "preview_database_id": "00000000-0000-0000-0000-00000000c001", "migrations_dir": "migrations/content" },
+    { "binding": "MEDIA_DB", "database_name": "sajiwa-media", "database_id": "22581b1c-28d3-412b-bfd8-fa14405ca3f8", "preview_database_id": "00000000-0000-0000-0000-00000000e001", "migrations_dir": "migrations/media" }
+  ],
+  // Published image sizes (read by the website too), and the uploaded originals (private).
+  "r2_buckets": [
+    { "binding": "MEDIA", "bucket_name": "sajiwa-media" },
+    { "binding": "ORIGINALS", "bucket_name": "sajiwa-originals" }
+  ],
+  // Monday 03:00 UTC: remove images nothing has used for a week (worker/media.ts, cleanupMedia)
+  "triggers": { "crons": ["0 3 * * 1"] },
+  "vars": { "PUBLIC_SITE_URL": "https://sajiwa-web.hello-aaf.workers.dev" },
+  "observability": { "enabled": true }
+}

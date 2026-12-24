@@ -1,12 +1,13 @@
 import type { Dictionary } from "@/i18n/dictionaries";
 import { Img } from "@/components/ui/Img";
+import type { PhotoSrc } from "@/lib/cms/photo";
 import { FRAME_TALL } from "@/components/home/Values.frames";
 import { Kicker, Mixed } from "./About.parts";
 import { AboutMotion } from "./About.motion";
 
 type Props = {
   t: Dictionary["pages"]["careers"]["benefits"];
-  image: { src: string; position?: string };
+  image: { src: PhotoSrc; position?: string };
   /** Show the note that the list is still an example. */
   example: boolean;
 };
@@ -43,7 +44,7 @@ export function CareersBenefits({ t, image, example }: Props) {
 
           <ul className="mt-14 grid grid-cols-2 gap-x-10 gap-y-10 border-t border-ink/15 pt-10 max-md:mt-10 max-md:grid-cols-1 max-md:gap-y-8">
             {t.items.map((item, i) => (
-              <li key={item.title} className="ab-rise">
+              <li key={i} className="ab-rise">
                 <p className="kicker text-[0.75rem] text-neutral-600">{String(i + 1).padStart(2, "0")}</p>
                 <h3 className="detail mt-3">{item.title}</h3>
                 <p className="mt-2 text-[0.9375rem] leading-[1.6] text-ink/70">{item.text}</p>

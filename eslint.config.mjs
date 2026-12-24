@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     ".next-prod/**", // local production preview output
     ".open-next/**", // OpenNext (Cloudflare) build output
     ".wrangler/**",
+    "admin/**", // the CMS dashboard: its own package, type-checked by `npm run build` in admin/
+    "shared/**", // CMS code shared by the dashboard and the site, type-checked with the dashboard
     "assets-src/**",
     "out/**",
     "build/**",

@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { Img } from "@/components/ui/Img";
 import { PillButton } from "@/components/ui/PillButton";
 import { Mixed } from "@/components/page/About.parts";
 import { useNow } from "@/components/page/useNow";
-import { gsap, prefersReducedMotion, useGSAP } from "@/lib/gsap";
+import { inOrder } from "@/components/motion/queue";
+import { gsap, prefersReducedMotion, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import type { EventCard, EventType } from "@/lib/events";
 
 type Labels = {
@@ -56,10 +57,14 @@ export function EventsPreview({ events, serverNow, labels, href, instagram }: { 
         .fromTo(".ev-poster img", { scale: 1.15 }, { scale: 1, duration: 1.8, ease: "power2.out" }, 0)
         .from(".ev-rise", { opacity: 0, y: "1.5rem", duration: 0.9, stagger: 0.08, ease: "power2.out" }, 0.35);
     },
-    // the visitor's clock can show fewer events than the prerender: undo the first set-up's
+    // the visitor's clock can show fewer events than the server's: undo the first set-up's
     // starting states before building it again, or the new entrance starts from opacity 0 and stays there
     { scope, dependencies: [shown.length], revertOnUpdate: true },
   );
+
+  // This section is streamed into a prerendered page and can land after the sections around it were set up: measure
+  // again once it has its real height. Queued, so it comes after any setup still waiting; `true` waits for a scroll to end.
+  useEffect(() => inOrder(() => ScrollTrigger.refresh(true)), []);
 
   if (!first) return null;
   const alone = rest.length === 0;

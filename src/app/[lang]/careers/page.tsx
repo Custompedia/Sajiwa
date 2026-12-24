@@ -3,7 +3,12 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { pageMetadata } from "@/lib/site";
-import { applyLinks, BENEFITS_EXAMPLE, ROLE_LOCATION, ROLES, roleAnchor } from "@/lib/careers";
+import type { Preview } from "@/lib/cms";
+import { careersCopy, competencyNames, departmentLabel } from "@/lib/cms/copy";
+import { photoPosition, photoSrc } from "@/lib/cms/photo";
+import { getView, NO_INDEX } from "@/lib/cms/view";
+import { applyLinks, roleAnchor } from "@/lib/careers";
+import { lines } from "@shared/content";
 import { PageShell } from "@/components/page/PageShell";
 import { PageHero } from "@/components/page/PageHero";
 import { CareersIntro } from "@/components/page/CareersIntro";
@@ -11,12 +16,21 @@ import { CareersValues } from "@/components/page/CareersValues";
 import { CareersBenefits } from "@/components/page/CareersBenefits";
 import { CareersProcess } from "@/components/page/CareersProcess";
 import { CareersOpenings, type OpeningRow } from "@/components/page/CareersOpenings";
+import { PreviewBar } from "@/components/page/PreviewBar";
 
-export async function generateMetadata({ params }: PageProps<"/[lang]/careers">): Promise<Metadata> {
+/** Rendered on every visit from the CMS, like the events page: it waits for the content instead of showing a placeholder. */
+export const instant = false;
+
+/** The drafts this page can preview: its own settings, or one role among the live ones. */
+const shows = (p: Preview) => p.kind === "role" || (p.kind === "page" && p.ref === "careers");
+
+export async function generateMetadata({ params, searchParams }: PageProps<"/[lang]/careers">): Promise<Metadata> {
+  const { snapshot, preview } = await getView(searchParams, shows);
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
-  const { meta } = (await getDictionary(lang)).pages.careers;
-  return pageMetadata({ lang, page: "careers", title: meta.title, description: meta.description });
+  const { meta } = snapshot.careers;
+  const metadata = pageMetadata({ lang, page: "careers", title: meta.title[lang], description: meta.description[lang] });
+  return preview ? { ...metadata, robots: NO_INDEX } : metadata;
 }
 
 /**
@@ -25,40 +39,41 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/careers">)
  * core values (IDEAS) from SAJIWA's own document, alternating white and black:
  * hero → vision and mission (white) → the core values (black) → what you get
  * (white) → how we hire (black) → open roles and the open application
- * (white), then the black footer. Every role is an example for now
- * (src/lib/careers.ts).
+ * (white), then the black footer. Text, photos and roles come from the CMS.
  */
-export default async function CareersPage({ params }: PageProps<"/[lang]/careers">) {
+export default async function CareersPage({ params, searchParams }: PageProps<"/[lang]/careers">) {
+  const { snapshot, preview } = await getView(searchParams, shows);
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const t = await getDictionary(lang);
-  const p = t.pages.careers;
+  const { careers, media } = snapshot;
+  const p = careersCopy(t.pages.careers, careers, lang);
   const o = p.openings;
   const date = new Intl.DateTimeFormat(lang === "id" ? "id-ID" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Jakarta" });
 
-  const roles: OpeningRow[] = [...ROLES]
+  const roles: OpeningRow[] = [...snapshot.roles]
     .sort((a, b) => b.posted.localeCompare(a.posted))
     .map((role) => {
-      const copy = p.roles[role.slug as keyof typeof p.roles];
+      const title = role.title[lang];
       return {
         id: roleAnchor(role.slug),
-        title: copy.title,
-        summary: copy.summary,
-        responsibilities: copy.responsibilities,
-        requirements: copy.requirements,
-        meta: [o.departments[role.department], o.types[role.type], o.arrangements[role.arrangement], ROLE_LOCATION],
-        competencies: role.competencies,
+        title,
+        summary: role.summary[lang],
+        responsibilities: lines(role.duties[lang]),
+        requirements: lines(role.qualifications[lang]),
+        meta: [departmentLabel(careers, role.department, lang), o.types[role.type], o.arrangements[role.arrangement], role.location].filter((m): m is string => Boolean(m)),
+        competencies: competencyNames(careers, role.competencies),
         posted: o.posted.replace("{date}", date.format(new Date(`${role.posted}T12:00:00+07:00`))),
-        example: Boolean(role.example),
-        apply: applyLinks({ message: o.message.replace("{role}", copy.title), subject: o.subject.replace("{role}", copy.title) }),
+        example: role.example,
+        apply: applyLinks(careers.apply, { message: o.message.replace("{role}", title), subject: o.subject.replace("{role}", title) }),
       };
     });
 
   return (
     <PageShell lang={lang} t={t}>
       <PageHero
-        image="/home/showroom/consult-corner.webp"
-        position="50% 60%"
+        image={photoSrc(careers.hero.photo.id, media)}
+        position={photoPosition(careers.hero.photo.focus)}
         shade={0.45}
         kicker={p.hero.kicker}
         title={p.hero.title}
@@ -67,9 +82,10 @@ export default async function CareersPage({ params }: PageProps<"/[lang]/careers
       />
       <CareersIntro t={p.intro} />
       <CareersValues t={p.values} />
-      <CareersBenefits t={p.benefits} image={{ src: "/home/walkthrough/lounge.webp", position: "55% 50%" }} example={BENEFITS_EXAMPLE} />
+      <CareersBenefits t={p.benefits} image={{ src: photoSrc(careers.benefits.photo.id, media), position: photoPosition(careers.benefits.photo.focus) }} example={careers.benefits.example} />
       <CareersProcess t={p.process} />
-      <CareersOpenings t={o} roles={roles} open={applyLinks({ message: o.open.message, subject: o.open.subject })} />
+      <CareersOpenings t={o} roles={roles} open={applyLinks(careers.apply, { message: o.open.message, subject: o.open.subject })} />
+      <PreviewBar preview={preview} t={t.preview} />
     </PageShell>
   );
 }

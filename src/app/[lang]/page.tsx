@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -16,9 +17,7 @@ import { OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site";
 import { PROJECTS } from "@/lib/projects";
 import { BRAND_ASSETS, aboutLead } from "@/lib/brands";
 import { brandId } from "@/lib/products";
-import { eventCards } from "@/lib/events";
-import { renderTime } from "@/lib/now";
-import { EventsPreview } from "@/components/home/EventsPreview";
+import { HomeEvents, HomeEventsFallback } from "@/components/home/HomeEvents";
 import { HomeTransitions } from "@/components/home/HomeTransitions";
 
 /*
@@ -44,8 +43,7 @@ const HERO_VIDEO_MOBILE = [
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
-  const [t, now] = await Promise.all([getDictionary(lang), renderTime()]);
-  const ev = t.pages.events;
+  const t = await getDictionary(lang);
 
   const brands = t.brandList.items.map((b) => {
     const id = brandId(b.name);
@@ -142,21 +140,9 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           itemCta={t.projectOptions.itemCta}
         />
 
-        <EventsPreview
-          events={eventCards(lang, t.events.items)}
-          serverNow={now}
-          href={`/${lang}/events`}
-          instagram={INSTAGRAM_URL}
-          labels={{
-            ...t.homeEvents,
-            kicker: t.nav.events,
-            types: ev.board.types,
-            type: ev.board.type,
-            ended: ev.board.ended,
-            all: ev.detail.back,
-            follow: ev.follow.cta,
-          }}
-        />
+        <Suspense fallback={<HomeEventsFallback />}>
+          <HomeEvents lang={lang} t={t} />
+        </Suspense>
         <HomeTransitions />
       </main>
       <Footer lang={lang} nav={t.nav} t={t.footer} waMessage={t.whatsapp.message} bookLabel={t.whatsapp.label} />

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ComponentProps, CSSProperties, ReactNode } from "react";
 import { Img } from "@/components/ui/Img";
+import type { PhotoSrc } from "@/lib/cms/photo";
 import { MAP_SIZE, MAP_TEXTURE, SITE } from "@/components/home/location/data";
 import { EventBackdrop } from "./EventBackdrop";
 import { EventCollage } from "./EventCollage";
@@ -12,9 +13,10 @@ type Props = {
   /** "# Talk", the tag under the hosts. */
   tag: string;
   title: string;
-  poster: { src: string; alt: string; position?: string };
+  poster: { src: PhotoSrc; alt: string; position?: string };
   date: { month: string; day: string; long: string; time?: string };
-  venue: { name: string; address: string; city: string; mapsUrl: string; mapsLabel: string };
+  /** `here`: at SAJIWA, so the small map (drawn around the building) belongs to it. */
+  venue: { name: string; address: string; city: string; mapsUrl: string; mapsLabel: string; here: boolean };
   hosts: { label: string; items: { name: string; instagram?: string; url?: string }[] };
   registration: ComponentProps<typeof EventRegistration>;
   about: {
@@ -104,8 +106,8 @@ export function EventDetail({ back, tag, title, poster, date, venue, hosts, regi
                 <section>
                   <h2 className={LABEL}>{hosts.label}</h2>
                   <ul className="mt-3 flex flex-col gap-2">
-                    {hosts.items.map((h) => (
-                      <li key={h.name} className="flex items-center gap-2.5">
+                    {hosts.items.map((h, i) => (
+                      <li key={i} className="flex items-center gap-2.5">
                         <span aria-hidden className="grid size-6 shrink-0 place-items-center rounded-full bg-white/15 text-[0.5625rem] font-bold">
                           {initials(h.name)}
                         </span>
@@ -155,10 +157,14 @@ export function EventDetail({ back, tag, title, poster, date, venue, hosts, regi
                       <Glyph d={PIN} />
                     </Tile>
                     <span className="leading-snug">
-                      <a href={venue.mapsUrl} target="_blank" rel="noopener noreferrer" aria-label={`${venue.name}, ${venue.city} · ${venue.mapsLabel}`} className="inline-flex items-center gap-1.5 text-[1rem] font-semibold underline-offset-4 hover:underline">
-                        {venue.name}
-                        <Out />
-                      </a>
+                      {venue.mapsUrl ? (
+                        <a href={venue.mapsUrl} target="_blank" rel="noopener noreferrer" aria-label={`${venue.name}, ${venue.city} · ${venue.mapsLabel}`} className="inline-flex items-center gap-1.5 text-[1rem] font-semibold underline-offset-4 hover:underline">
+                          {venue.name}
+                          <Out />
+                        </a>
+                      ) : (
+                        <span className="text-[1rem] font-semibold">{venue.name}</span>
+                      )}
                       <span className="block text-[0.875rem] text-white/80">{venue.city}</span>
                     </span>
                   </li>
@@ -172,21 +178,21 @@ export function EventDetail({ back, tag, title, poster, date, venue, hosts, regi
               <section className="ed-rise order-4">
                 <h2 className={LABEL}>{about.label}</h2>
                 <div className="mt-3 flex flex-col gap-3 text-[0.9375rem] leading-relaxed text-white/90">
-                  {about.paragraphs.map((p) => (
-                    <p key={p}>{p}</p>
+                  {about.paragraphs.map((p, i) => (
+                    <p key={i}>{p}</p>
                   ))}
-                  {about.sections.map((s) => (
-                    <div key={s.title} className="mt-1.5">
+                  {about.sections.map((s, i) => (
+                    <div key={i} className="mt-1.5">
                       <h3 className="font-semibold text-white">{s.title}</h3>
-                      {s.text?.map((p) => (
-                        <p key={p} className="mt-1">
+                      {s.text?.map((p, j) => (
+                        <p key={j} className="mt-1">
                           {p}
                         </p>
                       ))}
                       {s.list && (
                         <ul className="mt-1.5 flex list-disc flex-col gap-1 pl-5 marker:text-white/60">
-                          {s.list.map((item) => (
-                            <li key={item}>{item}</li>
+                          {s.list.map((item, j) => (
+                            <li key={j}>{item}</li>
                           ))}
                         </ul>
                       )}
@@ -199,25 +205,27 @@ export function EventDetail({ back, tag, title, poster, date, venue, hosts, regi
                 <h2 className={LABEL}>{location}</h2>
                 <p className="mt-3 text-[1rem] font-semibold">{venue.name}</p>
                 <p className="text-[0.875rem] text-white/80">{venue.address}</p>
-                <a
-                  href={venue.mapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={venue.mapsLabel}
-                  className="group relative mt-3 block aspect-[2/1] overflow-hidden border border-white/12 bg-white [container-type:inline-size]"
-                >
-                  {/* PhotoWarmup may switch `loading` to eager before this part hydrates (as in Img) */}
-                  {/* eslint-disable-next-line @next/next/no-img-element -- static texture shared with the home page's map */}
-                  <img suppressHydrationWarning src={MAP_TEXTURE} alt="" loading="lazy" decoding="async" className="absolute aspect-square max-w-none" style={MAP_STYLE} />
-                  <span aria-hidden className="absolute top-1/2 left-1/2 flex -translate-x-1/2 -translate-y-[calc(100%-0.375rem)] flex-col items-center">
-                    <span className="mb-1.5 rounded-full border border-neutral-400/50 bg-white px-2.5 py-0.5 text-[0.6875rem] font-bold tracking-[0.12em] text-ink shadow-[0_4px_12px_-4px_rgb(0_0_0/0.35)]">{venue.name}</span>
-                    <span className="size-3 rounded-full border-2 border-white bg-charcoal shadow-[0_0_0_6px_rgb(159_87_56/0.25)]" />
-                  </span>
-                  <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-md bg-charcoal/75 px-2 py-1 text-[0.75rem] font-medium text-white backdrop-blur-sm">
-                    {venue.mapsLabel}
-                    <Out />
-                  </span>
-                </a>
+                {venue.here && venue.mapsUrl && (
+                  <a
+                    href={venue.mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={venue.mapsLabel}
+                    className="group relative mt-3 block aspect-[2/1] overflow-hidden border border-white/12 bg-white [container-type:inline-size]"
+                  >
+                    {/* PhotoWarmup may switch `loading` to eager before this part hydrates (as in Img) */}
+                    {/* eslint-disable-next-line @next/next/no-img-element -- static texture shared with the home page's map */}
+                    <img suppressHydrationWarning src={MAP_TEXTURE} alt="" loading="lazy" decoding="async" className="absolute aspect-square max-w-none" style={MAP_STYLE} />
+                    <span aria-hidden className="absolute top-1/2 left-1/2 flex -translate-x-1/2 -translate-y-[calc(100%-0.375rem)] flex-col items-center">
+                      <span className="mb-1.5 rounded-full border border-neutral-400/50 bg-white px-2.5 py-0.5 text-[0.6875rem] font-bold tracking-[0.12em] text-ink shadow-[0_4px_12px_-4px_rgb(0_0_0/0.35)]">{venue.name}</span>
+                      <span className="size-3 rounded-full border-2 border-white bg-charcoal shadow-[0_0_0_6px_rgb(159_87_56/0.25)]" />
+                    </span>
+                    <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-md bg-charcoal/75 px-2 py-1 text-[0.75rem] font-medium text-white backdrop-blur-sm">
+                      {venue.mapsLabel}
+                      <Out />
+                    </span>
+                  </a>
+                )}
               </section>
             </div>
 

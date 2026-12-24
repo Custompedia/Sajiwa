@@ -83,14 +83,18 @@ export function CareersOpenings({ t, roles, open }: Props) {
                 <div className="grid grid-cols-12 gap-x-10 gap-y-10 pb-14 max-lg:grid-cols-1 max-md:pb-10">
                   <div className="col-span-6 max-lg:col-span-1">
                     <p className="heading-3 max-w-[28ch] font-light max-md:text-[1.375rem]">{role.summary}</p>
-                    <p className="mt-8 text-[0.875rem] leading-[1.4] font-semibold">{t.competencies}</p>
-                    <ul className="mt-3 flex flex-wrap gap-2">
-                      {role.competencies.map((c) => (
-                        <li key={c} className="rounded-full border border-ink/20 px-3 py-1 text-[0.8125rem] leading-snug text-ink/80">
-                          {c}
-                        </li>
-                      ))}
-                    </ul>
+                    {role.competencies.length > 0 && (
+                      <>
+                        <p className="mt-8 text-[0.875rem] leading-[1.4] font-semibold">{t.competencies}</p>
+                        <ul className="mt-3 flex flex-wrap gap-2">
+                          {role.competencies.map((c, i) => (
+                            <li key={i} className="rounded-full border border-ink/20 px-3 py-1 text-[0.8125rem] leading-snug text-ink/80">
+                              {c}
+                            </li>
+                          ))}
+                        </ul>
+                      </>
+                    )}
                     <p className="small mt-8 text-neutral-600">{role.posted}</p>
                   </div>
                   <div className="col-span-6 grid grid-cols-2 gap-x-10 gap-y-8 max-lg:col-span-1 max-md:grid-cols-1">
@@ -130,8 +134,8 @@ function List({ title, items }: { title: string; items: string[] }) {
     <div>
       <h4 className="text-[0.875rem] leading-[1.4] font-semibold">{title}</h4>
       <ul className="mt-4 flex flex-col gap-2.5">
-        {items.map((item) => (
-          <li key={item} className="relative pl-4 text-[0.9375rem] leading-[1.55] text-ink/75 before:absolute before:top-[0.68em] before:left-0 before:h-px before:w-2 before:bg-ink/40">
+        {items.map((item, i) => (
+          <li key={i} className="relative pl-4 text-[0.9375rem] leading-[1.55] text-ink/75 before:absolute before:top-[0.68em] before:left-0 before:h-px before:w-2 before:bg-ink/40">
             {item}
           </li>
         ))}

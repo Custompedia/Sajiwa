@@ -1,9 +1,10 @@
 import { PillButton } from "@/components/ui/PillButton";
 import { Img } from "@/components/ui/Img";
+import type { PhotoSrc } from "@/lib/cms/photo";
 import { PageHeroMotion } from "./PageHero.motion";
 
 type Props = {
-  image: string;
+  image: PhotoSrc;
   /** CSS object-position for the photo, e.g. "50% 70%". */
   position?: string;
   kicker?: string;

@@ -1,0 +1,114 @@
+# SAJIWA CMS (admin.sajiwa.co.id)
+
+Dashboard untuk mengelola konten website SAJIWA. Kerangkanya diadaptasi dari admin Kadanglabo.
+Konten disimpan di Cloudflare **D1**, foto di **R2**. Rencana dan desain: `docs/superpowers/specs/2026-12-21-admin-cms-design.md`.
+
+## Arsitektur
+
+| Bagian | Isi |
+| --- | --- |
+| Worker `sajiwa-admin` (folder ini) | Dashboard (React + Kumo UI) + API `/api/*` (login, pengguna, foto, acara, lowongan, pengaturan halaman, preview) + `/media/*` |
+| Worker `sajiwa-web` (root repo) | Website; membaca konten tayang dan `/media/*` (hanya membaca) |
+| D1 `sajiwa-auth` | Akun dan sesi login (tidak pernah dibaca website) |
+| D1 `sajiwa-content` | Acara, lowongan, pengaturan halaman (draft + versi tayang) |
+| D1 `sajiwa-media` | Data foto (ukuran, warna, ukuran tersedia) |
+| R2 `sajiwa-media` | Foto WebP 640 / 960 / 1280 / 1920 (`media/{id}-{lebar}.webp`) |
+| R2 `sajiwa-originals` | File asli upload (privat) |
+
+## Menjalankan di laptop
+
+```sh
+cd admin
+npm install
+npm run db:migrate:local      # sekali: buat tabel di D1 lokal (../.wrangler/state, dipakai bersama website)
+npm run create-admin          # sekali: buat akun Admin pertama (username, nama, password ditanyakan)
+npm run seed                  # sekali: isi konten dengan yang sekarang tampil di website (lihat Data awal)
+npm run dev                   # dashboard di http://localhost:5174
+```
+
+Tidak ada akun bawaan dan tidak ada password di repo. Akun berikutnya dibuat dari menu **Pengguna**.
+
+## Data awal
+
+`npm run seed` memindahkan konten bawaan website (`src/lib/events.ts`, `src/lib/careers.ts`, kamus, dan fotonya di
+`public/`) ke CMS dalam keadaan tayang: 6 acara, 5 lowongan, Halaman Careers, Halaman Events, dan 19 foto. Perlu
+`npm install` di root repo dulu (pengolah fotonya dari sana).
+
+| Perintah | Yang dilakukan |
+| --- | --- |
+| `npm run seed` | Mengisi database dan bucket lokal |
+| `npm run seed -- --dry-run` | Hanya memeriksa konten dan menghitung isi database; tidak menulis apa pun |
+| `npm run seed -- --reset` | **Menghapus** semua konten dan foto lokal, lalu mengisi ulang. Akun tidak disentuh. Hanya lokal |
+| `npm run seed -- --remote` | Mengisi database dan bucket di Cloudflare (setelah `npx wrangler login` dan `npm run db:migrate:remote`) |
+
+Skrip menolak jalan kalau acara, lowongan, halaman, atau foto sudah ada isinya, dan tidak menulis apa pun kalau ada
+dokumen yang tidak lolos pemeriksaan Publish.
+
+## Aturan login
+
+- Masuk dengan username dan password; tidak ada pendaftaran, semua akun dibuat admin.
+- **5 kali salah password → akun terkunci.** Admin membuka kunci atau mereset password dari menu ⋯ di halaman
+  Pengguna. Reset password juga mengeluarkan akun itu dari semua perangkat.
+- Peran **Admin**: konten + kelola pengguna. **Editor**: konten saja. Admin aktif terakhir tidak bisa diturunkan atau dihapus.
+- Password minimal 8 karakter, disimpan sebagai hash PBKDF2-SHA256; sesi berlaku 14 hari (cookie HttpOnly, Secure, SameSite=Strict).
+
+## Konten
+
+| Menu | Isi |
+| --- | --- |
+| **Events** (`/events`) | Acara: judul, alamat, jenis, waktu WIB (atau tanggal saja), tempat, teks, poster 4:5 dengan titik fokus, dokumentasi, sesi dan pembicara, penyelenggara, pendaftaran |
+| **Careers** (`/careers`) | Lowongan: posisi, departemen, tipe dan pengaturan kerja, lokasi, tanggal posting, kompetensi utama, ringkasan, tanggung jawab, kualifikasi |
+| **Halaman Events** (`/events/settings`) | SEO, hero, papan acara, dokumentasi, ajakan follow, bagian acara di Beranda |
+| **Halaman Careers** (`/careers/settings`, tombol di daftar Careers) | SEO, hero, visi & misi, nilai IDEAS dan kompetensinya, benefit, proses rekrutmen, teks daftar lowongan, lamaran terbuka, departemen, cara melamar |
+
+- **Draft → Publish → Turunkan → Trash.** Simpan draft tidak mengubah website. Publish menyalin draft ke versi tayang;
+  mengedit konten yang tayang membuat status "Tayang · ada perubahan" sampai di-publish lagi. Turunkan menyembunyikan dari
+  website tanpa menghapus (lowongan yang sudah terisi cukup diturunkan). Trash bisa dipulihkan; hapus permanen hanya dari Trash.
+- **Dua bahasa wajib.** Publish ditolak selama ada teks wajib yang kosong di Bahasa Indonesia atau English. Panel Publikasi
+  menampilkan daftarnya; klik satu baris untuk langsung ke field-nya (tab bahasa ikut pindah).
+- **Alamat terkunci** setelah pertama kali di-publish, supaya link yang sudah dibagikan tidak rusak.
+- **Departemen dan kompetensi** diatur di Halaman Careers dan harus sudah di-publish sebelum dipakai lowongan yang di-publish.
+  Yang masih dipakai lowongan (di luar Trash) tidak bisa dihapus.
+- **Preview** membuat link pratinjau draft yang berlaku 1 jam.
+- Setiap Publish, Turunkan, dan Trash dari konten yang tayang mengganti `meta.version`, tanda bagi website untuk memuat ulang konten.
+
+## Foto
+
+Foto diperkecil di browser sebelum diunggah (WebP 640/960/1280/1920 + file asli), jadi tidak perlu Cloudflare Images.
+Foto yang masih dipakai (termasuk oleh konten di Trash) tidak bisa dihapus. Foto yang 7 hari tidak dipakai dihapus otomatis
+tiap Senin.
+
+## Di Cloudflare
+
+Akun yang sama dengan `sajiwa-web`. Dashboard: `https://sajiwa-admin.hello-aaf.workers.dev` (nanti `admin.sajiwa.co.id`).
+ID database ada di `wrangler.jsonc` folder ini dan di root repo; keduanya harus sama. `preview_database_id` hanya untuk
+database lokal.
+
+| Perlu | Perintah (di folder `admin/`, setelah `npx wrangler login`) |
+| --- | --- |
+| Tabel baru atau berubah (`migrations/`) | `npm run db:migrate:remote`, **sebelum** push kode yang memakainya |
+| Akun Admin tanpa lewat dashboard | `npm run create-admin -- --remote` |
+| Deploy dari komputer | `npm run deploy` |
+
+Deploy otomatis (Workers Builds, dasbor > Workers & Pages > `sajiwa-admin` > Settings > Build):
+
+| Setelan | Nilai |
+| --- | --- |
+| Git repository | `Custompedia/Sajiwa`, branch produksi `main` |
+| Root directory | `admin` |
+| Build command | `npm run build` |
+| Deploy command | `npx wrangler deploy` |
+| Build watch paths | Include `admin/*`, `shared/*` |
+
+Di `sajiwa-web`, isi Build watch paths > Exclude dengan `admin/*` supaya perubahan admin saja tidak membangun ulang website.
+
+Website yang dibuka dari dashboard (tautan dan Preview) adalah `PUBLIC_SITE` di `src/layout/Shell.tsx`. Ganti ke
+`https://sajiwa.co.id` setelah domain itu memakai website ini.
+
+## Pemeriksaan
+
+```sh
+cd admin
+npm test          # Worker asli di SQLite memori + bucket memori; tidak menyentuh .wrangler atau production
+npm run build     # type-check + build dashboard
+```

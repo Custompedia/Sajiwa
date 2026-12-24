@@ -2,10 +2,11 @@
 
 import { useRef, type CSSProperties } from "react";
 import { Img } from "@/components/ui/Img";
+import type { PhotoSrc } from "@/lib/cms/photo";
 import { gsap, prefersReducedMotion, useGSAP } from "@/lib/gsap";
 import { Lightbox, fillCount as fill, type LightboxHandle } from "./Lightbox";
 
-export type CollagePhoto = { src: string; alt: string };
+export type CollagePhoto = { src: PhotoSrc; alt: string };
 
 type Labels = {
   /** "Photos from …" */
@@ -101,7 +102,7 @@ export function EventCollage({
       >
         {photos.map((p, i) => (
           <li
-            key={p.src}
+            key={i}
             className={`ec-tile ${collage ? "[grid-area:var(--a-n)] lg:[grid-area:var(--a-w)]" : "aspect-[3/2]"}`}
             style={collage ? ({ "--a-n": NARROW_AREAS[i].area, "--a-w": WIDE_AREAS[i].area } as CSSProperties) : undefined}
           >
