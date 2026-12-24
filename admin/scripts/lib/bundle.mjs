@@ -18,7 +18,6 @@ export async function loadCms() {
         export * as schemas from './worker/schemas.ts';
         export { bumpVersion } from './worker/version.ts';
         export * as checklist from '../shared/checklist.ts';
-        export { BRANDS } from '../shared/catalogue.ts';
       `,
       loader: 'ts',
     },

@@ -1,10 +1,11 @@
-import { useState, type ReactNode } from 'react'
+import { useCallback, useState } from 'react'
 import { useNavigate, useParams } from 'react-router'
 import { Empty, LinkButton, Loader, Switch } from '@cloudflare/kumo'
 import { ArrowLeft } from '@phosphor-icons/react'
-import { BRAND_NAME, BRANDS, MATERIALS, PROJECT_VIDEOS, type Brand } from '../../../shared/catalogue'
+import { PROJECT_VIDEOS } from '../../../shared/catalogue'
 import { blankProject, CENTER, slugify, tx, type Lang, type Photo, type ProjectContent, type Tx } from '../../../shared/content'
 import { projectIssues } from '../../../shared/checklist'
+import { Chip } from '../components/Chip'
 import { EditLangProvider, FieldShell, LangTabs, Section, SlugField, TextField, TxField } from '../components/Fields'
 import { LeaveDialog } from '../components/LeaveDialog'
 import { SuggestContext } from '../components/MediaPicker'
@@ -14,6 +15,7 @@ import { StateBadge } from '../components/StateBadge'
 import { Thumb } from '../components/Thumb'
 import { Page } from '../layout/Page'
 import { PUBLIC_SITE } from '../layout/Shell'
+import { useBrands, useMaterials } from '../lib/catalogue'
 import { mutate } from '../lib/useFetch'
 import { useRecordEditor } from '../lib/useRecordEditor'
 
@@ -28,14 +30,18 @@ function tidy(p: ProjectContent): ProjectContent {
   const has = (id: string | undefined) => p.photos.some((x) => x.id === id)
   return {
     ...p,
-    covers: Object.fromEntries(Object.entries(p.covers).filter(([b, id]) => p.brands.includes(b as Brand) && has(id))),
+    covers: Object.fromEntries(Object.entries(p.covers).filter(([b, id]) => p.brands.includes(b) && has(id))),
     videoBeside: has(p.videoBeside) ? p.videoBeside : '',
   }
 }
 
 function ProjectEditor({ id }: { id: string | undefined }) {
   const navigate = useNavigate()
-  const e = useRecordEditor<ProjectContent>('project', id, blankProject, projectIssues)
+  const brands = useBrands()
+  const materials = useMaterials()
+  const { ready, liveSlugs } = brands
+  const check = useCallback((p: ProjectContent) => projectIssues(p, ready ? liveSlugs : p.brands), [ready, liveSlugs])
+  const e = useRecordEditor<ProjectContent>('project', id, blankProject, check)
   const [lang, setLang] = useState<Lang>('id')
   const [slugTouched, setSlugTouched] = useState(!e.isNew)
   const d = e.draft
@@ -59,8 +65,8 @@ function ProjectEditor({ id }: { id: string | undefined }) {
   const name = d.title.id || d.title.en
   // the address follows the name until it is set by hand, and never once published
   const setTitle = (t: Tx) => e.update((x) => ({ ...x, title: t, ...(slugTouched || locked ? {} : { slug: slugify(t.id || t.en) }) }))
-  const toggleBrand = (b: Brand) => e.update((x) => tidy({ ...x, brands: x.brands.includes(b) ? x.brands.filter((y) => y !== b) : [...x.brands, b] }))
-  const setCover = (b: Brand, photo: string) =>
+  const toggleBrand = (b: string) => e.update((x) => tidy({ ...x, brands: x.brands.includes(b) ? x.brands.filter((y) => y !== b) : [...x.brands, b] }))
+  const setCover = (b: string, photo: string) =>
     e.update((x) => {
       const { [b]: _, ...rest } = x.covers
       return { ...x, covers: photo ? { ...rest, [b]: photo } : rest }
@@ -114,9 +120,10 @@ function ProjectEditor({ id }: { id: string | undefined }) {
               />
               <FieldShell field="brands" label="Brand" required hint="Proyek tampil di bab setiap brand yang dipilih. Yang dipilih pertama menjadi brand utama.">
                 <div className="flex flex-wrap gap-2">
-                  {BRANDS.map((b) => (
+                  {brands.choices(d.brands).map(({ slug: b, title, state }) => (
                     <Chip key={b} on={d.brands.includes(b)} onClick={() => toggleBrand(b)}>
-                      {BRAND_NAME[b]}
+                      {title}
+                      {state !== 'published' && <span className="opacity-70"> · tidak tayang</span>}
                       {d.brands.length > 1 && d.brands[0] === b && <span className="opacity-70"> · utama</span>}
                     </Chip>
                   ))}
@@ -143,13 +150,14 @@ function ProjectEditor({ id }: { id: string | undefined }) {
                 />
               </div>
               <TxField field="spec" label="Spesifikasi" max={300} hint="Misalnya jenis veneer atau finishing. Isi kedua bahasa, atau kosongkan keduanya." value={d.spec} onChange={(v) => set('spec', v)} />
-              <FieldShell field="products" label="Material yang dipakai" hint="Pilih dari katalog Brand & Material, kalau memang terlihat di foto.">
+              <FieldShell field="products" label="Material yang dipakai" hint="Pilih kalau memang terlihat di foto. Material yang tidak tayang tidak ditampilkan di website.">
                 <div className="flex flex-wrap gap-2">
-                  {MATERIALS.map((m) => {
+                  {materials.choices(d.products).map((m) => {
                     const on = d.products.includes(m.slug)
                     return (
                       <Chip key={m.slug} small on={on} onClick={() => set('products', on ? d.products.filter((s) => s !== m.slug) : [...d.products, m.slug])}>
-                        {m.name}
+                        {m.title}
+                        {m.state !== 'published' && <span className="opacity-70"> · tidak tayang</span>}
                       </Chip>
                     )
                   })}
@@ -175,7 +183,7 @@ function ProjectEditor({ id }: { id: string | undefined }) {
               {d.brands.length > 1 &&
                 d.photos.length > 1 &&
                 d.brands.map((b) => (
-                  <PhotoChoice key={b} label={`Sampul di bab ${BRAND_NAME[b]}`} auto="Sampul utama" photos={d.photos} value={d.covers[b] ?? ''} onChange={(photo) => setCover(b, photo)} />
+                  <PhotoChoice key={b} label={`Sampul di bab ${brands.nameOf(b)}`} auto="Sampul utama" photos={d.photos} value={d.covers[b] ?? ''} onChange={(photo) => setCover(b, photo)} />
                 ))}
             </Section>
 
@@ -190,20 +198,6 @@ function ProjectEditor({ id }: { id: string | undefined }) {
         </Page>
       </SuggestContext.Provider>
     </EditLangProvider>
-  )
-}
-
-/** One choice of several, on or off. */
-function Chip({ on, onClick, small, children }: { on: boolean; onClick: () => void; small?: boolean; children: ReactNode }) {
-  return (
-    <button
-      type="button"
-      aria-pressed={on}
-      onClick={onClick}
-      className={`rounded-full ring-1 transition ${small ? 'px-3 py-1 text-[13px]' : 'px-3.5 py-1.5 text-sm'} ${on ? 'bg-kumo-contrast text-kumo-inverse ring-transparent' : 'text-kumo-default ring-kumo-line hover:bg-kumo-tint'}`}
-    >
-      {children}
-    </button>
   )
 }
 

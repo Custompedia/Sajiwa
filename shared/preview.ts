@@ -4,8 +4,8 @@
  */
 
 export interface PreviewRecord {
-  kind: 'event' | 'role' | 'project' | 'page'
-  /** the event, role or project slug, or the page key */
+  kind: 'event' | 'role' | 'project' | 'material' | 'brand' | 'page'
+  /** the record's slug, or the page key */
   ref: string
   content: unknown
   expires_at: string

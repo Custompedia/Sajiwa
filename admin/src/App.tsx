@@ -13,6 +13,9 @@ const pages = {
   eventsSettings: () => import('./pages/EventsSettings'),
   roleEditor: () => import('./pages/RoleEditor'),
   careersSettings: () => import('./pages/CareersSettings'),
+  materialEditor: () => import('./pages/MaterialEditor'),
+  brandEditor: () => import('./pages/BrandEditor'),
+  materialsSettings: () => import('./pages/MaterialsSettings'),
   projectEditor: () => import('./pages/ProjectEditor'),
   projectsSettings: () => import('./pages/ProjectsSettings'),
   media: () => import('./pages/Media'),
@@ -23,6 +26,9 @@ const EventEditor = lazyPage(pages.eventEditor)
 const EventsSettings = lazyPage(pages.eventsSettings)
 const RoleEditor = lazyPage(pages.roleEditor)
 const CareersSettings = lazyPage(pages.careersSettings)
+const MaterialEditor = lazyPage(pages.materialEditor)
+const BrandEditor = lazyPage(pages.brandEditor)
+const MaterialsSettings = lazyPage(pages.materialsSettings)
 const ProjectEditor = lazyPage(pages.projectEditor)
 const ProjectsSettings = lazyPage(pages.projectsSettings)
 const Media = lazyPage(pages.media)
@@ -50,6 +56,11 @@ export function App() {
       <Suspense fallback={<Splash inline />}>
         <Routes>
           <Route path="/" element={<Overview />} />
+          <Route path="/materials" element={<ContentList key="material" kind="material" />} />
+          <Route path="/materials/settings" element={<MaterialsSettings />} />
+          <Route path="/materials/:id" element={<MaterialEditor />} />
+          <Route path="/brands" element={<ContentList key="brand" kind="brand" />} />
+          <Route path="/brands/:id" element={<BrandEditor />} />
           <Route path="/events" element={<ContentList key="event" kind="event" />} />
           <Route path="/events/settings" element={<EventsSettings />} />
           <Route path="/events/:id" element={<EventEditor />} />

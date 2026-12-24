@@ -30,7 +30,7 @@ type Props = {
     kicker: string;
     items: { name: string; category: string; line: string; link: Action }[];
     /** Catalogue pieces seen in the photos. */
-    used?: { label: string; items: { href: string; name: string; src: string; position?: string }[] };
+    used?: { label: string; items: { href: string; name: string; src: PhotoSrc; position?: string }[] };
   };
 };
 

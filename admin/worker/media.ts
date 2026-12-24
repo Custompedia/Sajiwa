@@ -6,13 +6,15 @@ import { firstError } from './validate'
 /*
  * Images. The dashboard resizes every upload in the browser (WebP at 640 / 960 / 1280 / 1920, never wider than the
  * original) and sends the sizes together with the original. They are stored in R2 as media/{id}-{width}.webp and served
- * at /media/{id}-{width}.webp (shared/media.ts) by this Worker and the website's.
+ * at /media/{id}-{width}.webp (shared/media.ts) by this Worker and the website's. PDFs (the brands' e-catalogues) go in
+ * as they are, as media/{id}.pdf, listed in `files`.
  */
 
 export const MEDIA_WIDTHS = [640, 960, 1280, 1920]
 const MAX_WIDTH = MEDIA_WIDTHS[MEDIA_WIDTHS.length - 1] // the widest size the dashboard ever makes
 const MAX_ORIGINAL = 40 * 1024 * 1024
 const MAX_VARIANT = 8 * 1024 * 1024
+const MAX_PDF = 25 * 1024 * 1024
 
 export const mediaApi = new Hono<AppEnv>()
 
@@ -22,19 +24,24 @@ function slugify(name: string) {
 }
 const shortId = () => Array.from(crypto.getRandomValues(new Uint8Array(4)), (b) => b.toString(36).padStart(2, '0')).join('').slice(0, 6)
 
-export type Use = { title: string; group: 'Events' | 'Careers' | 'Proyek'; kind: 'event' | 'role' | 'project' | 'page' }
-const PAGE_GROUP: Record<string, Use['group']> = { events: 'Events', careers: 'Careers', projects: 'Proyek' }
+export type Use = { title: string; group: 'Material' | 'Brand' | 'Events' | 'Careers' | 'Proyek'; kind: 'event' | 'role' | 'project' | 'brand' | 'material' | 'page' }
+const PAGE_GROUP: Record<string, Use['group']> = { events: 'Events', careers: 'Careers', projects: 'Proyek', materials: 'Material' }
+const TABLES: { table: string; group: Use['group']; kind: Use['kind'] }[] = [
+  { table: 'materials', group: 'Material', kind: 'material' },
+  { table: 'brands', group: 'Brand', kind: 'brand' },
+  { table: 'events', group: 'Events', kind: 'event' },
+  { table: 'roles', group: 'Careers', kind: 'role' },
+  { table: 'projects', group: 'Proyek', kind: 'project' },
+]
 
 /**
- * Where every media id is used: { id: [{ title: 'Grand Opening', group: 'Events', kind: 'event' }, ...] }.
+ * Where every media or file id is used: { id: [{ title: 'Grand Opening', group: 'Events', kind: 'event' }, ...] }.
  * Draft and published copies both count, Trash included: a restorable record keeps its photos until it is deleted for good.
  */
 export async function mediaUsage(env: Env) {
-  const [events, roles, projects, pages] = await env.CONTENT_DB.batch<{ title?: string; key?: string; draft: string; published: string | null }>([
-    env.CONTENT_DB.prepare('SELECT title, draft, published FROM events'),
-    env.CONTENT_DB.prepare('SELECT title, draft, published FROM roles'),
-    env.CONTENT_DB.prepare('SELECT title, draft, published FROM projects'),
+  const [pages, ...records] = await env.CONTENT_DB.batch<{ title?: string; key?: string; draft: string; published: string | null }>([
     env.CONTENT_DB.prepare('SELECT key, draft, published FROM pages'),
+    ...TABLES.map((t) => env.CONTENT_DB.prepare(`SELECT title, draft, published FROM ${t.table}`)),
   ])
   const used = new Map<string, Use[]>()
   const add = (id: string, use: Use) => {
@@ -45,9 +52,9 @@ export async function mediaUsage(env: Env) {
   const scan = (json: string | null, use: Use) => {
     if (json) for (const m of json.matchAll(/"([a-z0-9-]{1,80})"/g)) add(m[1], use)
   }
-  for (const r of events.results) for (const json of [r.draft, r.published]) scan(json, { title: r.title ?? '', group: 'Events', kind: 'event' })
-  for (const r of roles.results) for (const json of [r.draft, r.published]) scan(json, { title: r.title ?? '', group: 'Careers', kind: 'role' })
-  for (const r of projects.results) for (const json of [r.draft, r.published]) scan(json, { title: r.title ?? '', group: 'Proyek', kind: 'project' })
+  TABLES.forEach(({ group, kind }, i) => {
+    for (const r of records[i].results) for (const json of [r.draft, r.published]) scan(json, { title: r.title ?? '', group, kind })
+  })
   for (const r of pages.results) {
     const group = PAGE_GROUP[r.key ?? ''] ?? 'Events'
     for (const json of [r.draft, r.published]) scan(json, { title: `Halaman ${group}`, group, kind: 'page' })
@@ -121,6 +128,28 @@ mediaApi.post('/', async (c) => {
   return c.json({ id, w: m.w, h: m.h, c: m.color.toLowerCase(), s: m.sizes }, 201)
 })
 
+/** One PDF (form field `file`), stored as it is. */
+mediaApi.post('/files', async (c) => {
+  const form = await c.req.formData().catch(() => null)
+  const file = form?.get('file')
+  if (!(file instanceof File)) return c.json({ error: 'invalid', message: 'Upload tidak terbaca.' }, 400)
+  if (file.size > MAX_PDF) return c.json({ error: 'too_large', message: 'File PDF lebih dari 25 MB. Kecilkan dulu, misalnya dengan “Compress PDF”.' }, 413)
+  // the name proves nothing: every PDF starts with these bytes
+  if ((await file.slice(0, 5).text()) !== '%PDF-') return c.json({ error: 'invalid', message: 'File ini bukan PDF.' }, 400)
+  const name = file.name.slice(0, 200) || 'katalog.pdf'
+  let id = `${slugify(name)}-${shortId()}`
+  while (await c.env.MEDIA_DB.prepare('SELECT 1 FROM files WHERE id = ?').bind(id).first()) id = `${slugify(name)}-${shortId()}`
+  const key = `media/${id}.pdf`
+  await c.env.MEDIA.put(key, file, { httpMetadata: { contentType: 'application/pdf', cacheControl: 'public, max-age=31536000, immutable' } })
+  try {
+    await c.env.MEDIA_DB.prepare('INSERT INTO files (id, filename, bytes, created_by) VALUES (?, ?, ?, ?)').bind(id, name, file.size, c.get('user').username).run()
+  } catch (e) {
+    await c.env.MEDIA.delete(key).catch(() => {})
+    throw e
+  }
+  return c.json({ id, name, bytes: file.size }, 201)
+})
+
 mediaApi.delete('/:id', async (c) => {
   const id = c.req.param('id')
   const row = await c.env.MEDIA_DB.prepare('SELECT sizes, original_key FROM media WHERE id = ?').bind(id).first<{ sizes: string; original_key: string | null }>()
@@ -135,25 +164,34 @@ mediaApi.delete('/:id', async (c) => {
 
 const UNUSED_DAYS = 7
 
+type Stored = { table: 'media' | 'files'; id: string; keys: string[]; original_key: string | null; created_at: string; unused_since: string | null }
+
+/** Everything uploaded, with its files in the media bucket. */
+async function stored(env: Env): Promise<Stored[]> {
+  const [media, files] = await env.MEDIA_DB.batch<{ id: string; sizes: string; original_key: string | null; created_at: string; unused_since: string | null }>([
+    env.MEDIA_DB.prepare('SELECT id, sizes, original_key, created_at, unused_since FROM media'),
+    env.MEDIA_DB.prepare("SELECT id, '[]' AS sizes, NULL AS original_key, created_at, unused_since FROM files"),
+  ])
+  return [
+    ...media.results.map((m) => ({ ...m, table: 'media' as const, keys: (JSON.parse(m.sizes) as number[]).map((w) => `media/${m.id}-${w}.webp`) })),
+    ...files.results.map((f) => ({ ...f, table: 'files' as const, keys: [`media/${f.id}.pdf`] })),
+  ]
+}
+
 /**
- * Delete every image nothing has used for a week. The weekly run records what it sees: an image in use gets
- * unused_since cleared, an unused one gets it set (the first time), and only an image that has been unused since before
- * the cutoff AND was uploaded before it is removed. So a photo is never deleted on the run that first finds it unused.
+ * Delete every image and PDF nothing has used for a week. The weekly run records what it sees: one in use gets
+ * unused_since cleared, an unused one gets it set (the first time), and only one that has been unused since before
+ * the cutoff AND was uploaded before it is removed. So nothing is ever deleted on the run that first finds it unused.
  */
 export async function cleanupMedia(env: Env) {
   const used = await mediaUsage(env)
-  const { results } = await env.MEDIA_DB.prepare('SELECT id, sizes, original_key, created_at, unused_since FROM media').all<{
-    id: string
-    sizes: string
-    original_key: string | null
-    created_at: string
-    unused_since: string | null
-  }>()
-  if (!results.length) return 0
+  const items = await stored(env)
+  if (!items.length) return 0
 
   if (!used.size) {
     // Nothing used at all is what a misconfigured (empty) content database looks like: never delete on that evidence.
-    const content = await env.CONTENT_DB.prepare('SELECT (SELECT COUNT(*) FROM events) + (SELECT COUNT(*) FROM roles) + (SELECT COUNT(*) FROM projects) + (SELECT COUNT(*) FROM pages) AS n').first<{ n: number }>()
+    const tables = [...TABLES.map((t) => t.table), 'pages']
+    const content = await env.CONTENT_DB.prepare(`SELECT ${tables.map((t) => `(SELECT COUNT(*) FROM ${t})`).join(' + ')} AS n`).first<{ n: number }>()
     if (!content?.n) {
       console.warn('media cleanup skipped: the content database is empty but media rows exist')
       return 0
@@ -162,13 +200,13 @@ export async function cleanupMedia(env: Env) {
 
   const at = now()
   const before = new Date(Date.now() - UNUSED_DAYS * 864e5).toISOString()
-  const due: typeof results = []
-  for (const m of results) {
+  const mark = (m: Stored, value: string | null) => env.MEDIA_DB.prepare(`UPDATE ${m.table} SET unused_since = ? WHERE id = ?`).bind(value, m.id).run()
+  const due: Stored[] = []
+  for (const m of items) {
     if (used.has(m.id)) {
-      if (m.unused_since) await env.MEDIA_DB.prepare('UPDATE media SET unused_since = NULL WHERE id = ?').bind(m.id).run()
-    } else if (!m.unused_since) {
-      await env.MEDIA_DB.prepare('UPDATE media SET unused_since = ? WHERE id = ?').bind(at, m.id).run()
-    } else if (m.unused_since < before && m.created_at < before) due.push(m)
+      if (m.unused_since) await mark(m, null)
+    } else if (!m.unused_since) await mark(m, at)
+    else if (m.unused_since < before && m.created_at < before) due.push(m)
   }
   if (!due.length) return 0
 
@@ -176,9 +214,9 @@ export async function cleanupMedia(env: Env) {
   let n = 0
   for (const m of due) {
     if (again.has(m.id)) continue
-    await env.MEDIA.delete((JSON.parse(m.sizes) as number[]).map((w) => `media/${m.id}-${w}.webp`))
+    await env.MEDIA.delete(m.keys)
     if (m.original_key) await env.ORIGINALS.delete(m.original_key)
-    await env.MEDIA_DB.prepare('DELETE FROM media WHERE id = ?').bind(m.id).run()
+    await env.MEDIA_DB.prepare(`DELETE FROM ${m.table} WHERE id = ?`).bind(m.id).run()
     n++
   }
   return n

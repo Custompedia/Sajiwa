@@ -1,5 +1,21 @@
-import { BRAND_NAME, BRANDS, MATERIALS } from './catalogue'
-import { competencyKeys, LANGS, type CareersPage, type EventContent, type EventsPage, type Lang, type ProjectContent, type ProjectsPage, type RoleContent, type TitledText, type Tx } from './content'
+import {
+  competencyKeys,
+  LANGS,
+  SPEC_KEYS,
+  type BrandContent,
+  type CareersPage,
+  type EventContent,
+  type EventsPage,
+  type Lang,
+  type MaterialContent,
+  type MaterialsPage,
+  type ProjectContent,
+  type ProjectsPage,
+  type RoleContent,
+  type SpecKey,
+  type TitledText,
+  type Tx,
+} from './content'
 
 /*
  * What still stops Publish: the same list in the dashboard (live, as the user types) and in the Worker (the real
@@ -38,12 +54,16 @@ function collect() {
       text(`${field}.${i}.text`, `${label} ${i + 1}: isi`, it.text)
     })
   }
-  /** a template that must name the role */
-  const roleTag = (field: string, label: string, t: Tx) => {
-    const langs = LANGS.filter((l) => t[l].trim() && !t[l].includes('{role}'))
-    if (langs.length) out.push({ field, label, langs, text: `${label} ${langNames(langs)}: tulis {role} di tempat nama posisi` })
+  /** a text that may stay empty, but not in one language only */
+  const both = (field: string, label: string, t: Tx) => {
+    if (emptyIn(t).length === 1) text(field, label, t)
   }
-  return { out, text, need, titled, roleTag }
+  /** a template that must hold `tag`, which the website fills in with `what` */
+  const tag = (field: string, label: string, t: Tx, tag: string, what: string) => {
+    const langs = LANGS.filter((l) => t[l].trim() && !t[l].includes(tag))
+    if (langs.length) out.push({ field, label, langs, text: `${label} ${langNames(langs)}: tulis ${tag} di tempat ${what}` })
+  }
+  return { out, text, both, need, titled, tag }
 }
 
 /** "Judul: EN belum diisi", "Ringkasan: ID & EN belum diisi", "Poster belum dipilih". */
@@ -165,9 +185,9 @@ export function careersPageIssues(p: CareersPage): Issue[] {
   c.need('apply.channels', 'Cara melamar: aktifkan minimal satu', p.apply.channels.length)
   if (p.apply.channels.includes('email')) c.need('apply.email', 'Email lamaran belum diisi', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.apply.email))
   c.text('apply.message', 'Pesan lamaran', p.apply.message)
-  c.roleTag('apply.message', 'Pesan lamaran', p.apply.message)
+  c.tag('apply.message', 'Pesan lamaran', p.apply.message, '{role}', 'nama posisi')
   c.text('apply.subject', 'Subjek email lamaran', p.apply.subject)
-  c.roleTag('apply.subject', 'Subjek email lamaran', p.apply.subject)
+  c.tag('apply.subject', 'Subjek email lamaran', p.apply.subject, '{role}', 'nama posisi')
   return c.out
 }
 
@@ -194,22 +214,22 @@ export function eventsPageIssues(p: EventsPage): Issue[] {
   return c.out
 }
 
-export function projectIssues(p: ProjectContent): Issue[] {
+/** `brands` are the slugs of the brands that are live. */
+export function projectIssues(p: ProjectContent, brands: readonly string[]): Issue[] {
   const c = collect()
   c.text('title', 'Nama proyek', p.title)
   c.need('brands', 'Brand belum dipilih', p.brands.length)
+  c.need('brands', 'Ada brand yang tidak tayang: publish dulu brand-nya, atau lepaskan', p.brands.every((b) => brands.includes(b)))
   c.text('scope', 'Pekerjaan', p.scope)
   c.text('text', 'Deskripsi', p.text)
-  // optional, but not in one language only
-  if (emptyIn(p.spec).length === 1) c.text('spec', 'Spesifikasi', p.spec)
-  const known = new Set(MATERIALS.map((m) => m.slug))
-  c.need('products', 'Ada material yang sudah tidak ada di katalog', p.products.every((s) => known.has(s)))
+  c.both('spec', 'Spesifikasi', p.spec)
   c.need('photos', 'Foto belum ada: tambahkan minimal satu', p.photos.length)
   if (p.photos.length) c.text('photos.0.alt', 'Foto sampul: teks alternatif', p.photos[0].alt)
   return c.out
 }
 
-export function projectsPageIssues(p: ProjectsPage): Issue[] {
+/** `names`: how to call each brand (by slug) in the list. */
+export function projectsPageIssues(p: ProjectsPage, names: Record<string, string> = {}): Issue[] {
   const c = collect()
   c.text('meta.title', 'SEO: judul halaman', p.meta.title)
   c.text('meta.description', 'SEO: deskripsi', p.meta.description)
@@ -221,11 +241,85 @@ export function projectsPageIssues(p: ProjectsPage): Issue[] {
   c.text('opening.kicker', 'Pembuka: label kecil', p.opening.kicker)
   c.text('opening.title', 'Pembuka: judul', p.opening.title)
   c.text('opening.text', 'Pembuka: paragraf', p.opening.text)
-  for (const b of BRANDS) c.text(`brands.${b}.line`, `${BRAND_NAME[b]}: kalimat pembuka`, p.brands[b].line)
-  if (BRANDS.some((b) => p.brands[b].more.length)) c.text('moreLabel', 'Label foto karya lain', p.moreLabel)
+  for (const [b, part] of Object.entries(p.brands)) c.both(`brands.${b}.line`, `${names[b] ?? b}: kalimat pembuka`, part.line)
+  if (Object.values(p.brands).some((part) => part.more.length)) c.text('moreLabel', 'Label foto karya lain', p.moreLabel)
   c.text('home.title', 'Beranda: judul bagian proyek', p.home.title)
   c.text('home.stat', 'Beranda: teks setelah jumlah proyek', p.home.stat)
   c.text('home.cta', 'Beranda: teks tombol', p.home.cta)
   c.text('home.itemCta', 'Beranda: teks link per proyek', p.home.itemCta)
+  return c.out
+}
+
+/** What a brand and a material share: a group that is live on the Brands & Materials page (`page`, null until its first Publish). */
+function groupIssue(c: ReturnType<typeof collect>, group: string, page: MaterialsPage | null) {
+  if (!page) return c.need('group', 'Halaman Brand & Material belum pernah di-publish: publish dulu supaya kelompok materialnya tampil', false)
+  c.need('group', group ? 'Kelompok material ini belum di-publish di Halaman Brand & Material' : 'Kelompok material belum dipilih', group && page.groups.some((g) => g.key === group))
+}
+
+export function brandIssues(b: BrandContent, page: MaterialsPage | null): Issue[] {
+  const c = collect()
+  c.need('name', 'Nama brand belum diisi', b.name.trim())
+  groupIssue(c, b.group, page)
+  c.text('category', 'Kategori', b.category)
+  c.text('about', 'Penjelasan', b.about)
+  c.both('origin', 'Asal', b.origin)
+  c.both('collections', 'Seri', b.collections)
+  c.need('photo', 'Foto brand belum dipilih', b.photo.id)
+  c.both('photo.alt', 'Teks alternatif foto brand', b.photo.alt)
+  b.swatches.forEach((s, i) => c.text(`swatches.${i}.alt`, `Contoh material ${i + 1}: nama`, s.alt))
+  c.both('more', 'Catatan contoh material', b.more)
+  b.catalogues.forEach((k, i) => {
+    c.need(`catalogues.${i}`, `E-katalog ${i + 1}: file belum diunggah`, k.file)
+    if (b.catalogues.length > 1) c.text(`catalogues.${i}.label`, `E-katalog ${i + 1}: nama`, k.label)
+    else c.both(`catalogues.${i}.label`, 'Nama e-katalog', k.label)
+  })
+  return c.out
+}
+
+export const SPEC_LABEL: Record<SpecKey, string> = { finish: 'Finishing', size: 'Ukuran', variants: 'Varian', technical: 'Teknis' }
+
+/** `page`: the live Brands & Materials page; `brands`: the slugs of the brands that are live. */
+export function materialIssues(m: MaterialContent, page: MaterialsPage | null, brands: readonly string[]): Issue[] {
+  const c = collect()
+  c.text('title', 'Nama material', m.title)
+  c.need('brand', 'Brand yang dipilih tidak tayang: publish dulu brand-nya, atau pilih yang lain', !m.brand || brands.includes(m.brand))
+  groupIssue(c, m.group, page)
+  c.text('text', 'Deskripsi singkat', m.text)
+  c.both('story', 'Cerita lengkap', m.story)
+  for (const k of SPEC_KEYS) c.both(`specs.${k}`, SPEC_LABEL[k], m.specs[k])
+  c.need('photos', 'Foto belum ada: tambahkan minimal satu', m.photos.length)
+  if (m.photos.length) c.text('photos.0.alt', 'Foto sampul: teks alternatif', m.photos[0].alt)
+  return c.out
+}
+
+export function materialsPageIssues(p: MaterialsPage): Issue[] {
+  const c = collect()
+  c.text('meta.title', 'SEO: judul halaman', p.meta.title)
+  c.text('meta.description', 'SEO: deskripsi', p.meta.description)
+  c.text('title', 'Judul', p.title)
+  c.text('text', 'Paragraf pembuka', p.text)
+  c.text('closing.title', 'Penutup: judul', p.closing.title)
+  c.text('closing.text', 'Penutup: teks', p.closing.text)
+  c.text('closing.cta', 'Penutup: teks tombol', p.closing.cta)
+  c.need('groups', 'Kelompok material: belum ada', p.groups.length)
+  p.groups.forEach((g, i) => {
+    c.text(`groups.${i}.label`, `Kelompok material ${i + 1}`, g.label)
+    c.need(`groups.${i}.key`, `Kelompok material ${i + 1}: kunci belum ada (simpan halaman dulu)`, g.key)
+  })
+  c.text('onRequest', 'Teks saat belum ada spesifikasi', p.onRequest)
+  c.text('messages.catalogue', 'Pesan minta e-katalog', p.messages.catalogue)
+  const message = (key: 'product' | 'sample' | 'visit' | 'brand' | 'brandCatalogue', label: string, tag: string, what: string) => {
+    c.text(`messages.${key}`, label, p.messages[key])
+    c.tag(`messages.${key}`, label, p.messages[key], tag, what)
+  }
+  message('product', 'Pesan tanya material', '{product}', 'nama material')
+  message('sample', 'Pesan minta sampel', '{product}', 'nama material')
+  message('visit', 'Pesan jadwalkan kunjungan', '{product}', 'nama material')
+  message('brand', 'Pesan tanya brand', '{brand}', 'nama brand')
+  message('brandCatalogue', 'Pesan minta e-katalog brand', '{brand}', 'nama brand')
+  c.text('home.title', 'Beranda: judul bagian brand', p.home.title)
+  c.text('home.stat', 'Beranda: teks setelah jumlah brand', p.home.stat)
+  c.text('home.cta', 'Beranda: teks tombol', p.home.cta)
+  c.text('home.itemCta', 'Beranda: teks link per brand', p.home.itemCta)
   return c.out
 }

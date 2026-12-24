@@ -17,16 +17,19 @@ import {
   ArrowsDownUp,
   Plus,
   RocketLaunch,
+  Swatches,
+  Tag,
   Trash,
 } from '@phosphor-icons/react'
-import { BRAND_NAME, BRANDS, type Brand } from '../../../shared/catalogue'
-import { inBrandOrder, inSiteOrder, wibDate, wibTime, type CareersPage, type ProjectOrder } from '../../../shared/content'
+import { inBrandOrder, inOrder, inSiteOrder, wibDate, wibTime, type CareersPage, type ProjectOrder } from '../../../shared/content'
+import { CatalogueOrderDialog } from '../components/CatalogueOrderDialog'
 import { ProjectOrderDialog, type ProjectItem } from '../components/ProjectOrderDialog'
 import { StateBadge } from '../components/StateBadge'
 import { Thumb } from '../components/Thumb'
 import { Page } from '../layout/Page'
 import { PUBLIC_SITE } from '../layout/Shell'
 import { useContentActions } from '../lib/actions'
+import { useBrands, useGroups } from '../lib/catalogue'
 import { ago, date, matches } from '../lib/format'
 import { EVENT_TYPE_LABEL, JOB_TYPE_LABEL, KINDS } from '../lib/labels'
 import type { Kind, ListItem, PageRecord } from '../lib/types'
@@ -70,6 +73,26 @@ const LISTS = {
     search: 'Cari posisi atau departemen',
     sorts: { 'date:desc': 'Diposting terbaru', 'date:asc': 'Diposting terlama' },
   },
+  material: {
+    title: 'Material',
+    page: 'Brand & Material',
+    path: 'materials',
+    noun: 'material',
+    icon: Swatches,
+    description: 'Material di showroom, masing-masing dengan halaman detailnya. Tampil di halaman brand dan di moodboard.',
+    search: 'Cari nama, brand, atau kelompok',
+    sorts: { 'order:asc': 'Urutan di website' },
+  },
+  brand: {
+    title: 'Brand',
+    page: 'Brand & Material',
+    path: 'materials',
+    noun: 'brand',
+    icon: Tag,
+    description: 'Brand di halaman Brand & Material, halaman brand, halaman Proyek, dan Beranda.',
+    search: 'Cari nama atau kategori',
+    sorts: { 'order:asc': 'Urutan di website' },
+  },
   project: {
     title: 'Proyek',
     page: 'Proyek',
@@ -82,21 +105,26 @@ const LISTS = {
   },
 } as const
 
-/* Events, roles or projects: status tabs, a search card, then the list (after Kadanglabo's ContentList). */
+/* One kind of record: status tabs, a search card, then the list (after Kadanglabo's ContentList). */
 export function ContentList({ kind }: { kind: Kind }) {
   const isEvent = kind === 'event'
   const isProject = kind === 'project'
+  const isCatalogue = kind === 'brand' || kind === 'material'
+  const hasBrands = isProject || kind === 'material'
   const list = LISTS[kind]
   const k = KINDS[kind]
   const navigate = useNavigate()
   const { data, loading, reload } = useFetch<{ items: ListItem[] }>(k.api)
   const careers = useFetch<PageRecord<CareersPage>>(kind === 'role' ? '/pages/careers' : null)
   const order = useFetch<{ order: ProjectOrder<number> }>(isProject ? '/projects/order' : null)
+  const catalogueOrder = useFetch<{ ids: number[] }>(isCatalogue ? `${k.api}/order` : null)
+  const brands = useBrands()
+  const groups = useGroups()
   const actions = useContentActions(kind)
   const [q, setQ] = useState('')
   const [tab, setTab] = useState('active')
   const [sort, setSort] = useState<string>(Object.keys(list.sorts)[0])
-  const [brand, setBrand] = useState<Brand | 'all'>('all')
+  const [brand, setBrand] = useState('all')
   const [ordering, setOrdering] = useState(false)
   const [page, setPage] = useState(1)
 
@@ -105,19 +133,32 @@ export function ContentList({ kind }: { kind: Kind }) {
     return (key?: string | null) => (key ? (names.get(key) ?? key) : 'Tanpa departemen')
   }, [careers.data])
 
-  // projects come in the order of the website; the other lists as the server sorted them
-  const projects = useMemo<ProjectItem[]>(() => (isProject ? (data?.items ?? []).map((i) => ({ ...i, brands: JSON.parse(String(i.brands ?? '[]')) as Brand[] })) : []), [data, isProject])
+  // projects, brands and materials come in the order of the website; the other lists as the server sorted them
+  const projects = useMemo<ProjectItem[]>(() => (isProject ? (data?.items ?? []).map((i) => ({ ...i, brands: JSON.parse(String(i.brands ?? '[]')) as string[] })) : []), [data, isProject])
   const items = useMemo<(ListItem | ProjectItem)[]>(() => {
+    if (isCatalogue) return inOrder([...(data?.items ?? [])].sort((a, b) => a.id - b.id), catalogueOrder.data?.ids ?? [], (i) => i.id).filter((i) => brand === 'all' || i.brand === brand)
     if (!isProject) return data?.items ?? []
     // by id first: ones without a place in the order then stand as on the website
     const byId = [...projects].sort((a, b) => a.id - b.id)
     const saved = order.data?.order ?? {}
-    return brand === 'all' ? inSiteOrder(byId, saved, (p) => p.id) : inBrandOrder(byId, brand, saved, (p) => p.id)
-  }, [data, projects, order.data, brand, isProject])
+    return brand === 'all' ? inSiteOrder(byId, brands.items.map((b) => b.slug), saved, (p) => p.id) : inBrandOrder(byId, brand, saved, (p) => p.id)
+  }, [data, projects, order.data, catalogueOrder.data, brands.items, brand, isProject, isCatalogue])
+  const brandNames = (i: ListItem | ProjectItem) => (Array.isArray(i.brands) ? i.brands.map(brands.nameOf).join(' & ') : '')
+  /** what stands under the title, and is searched */
+  const about = (i: ListItem | ProjectItem) =>
+    isEvent
+      ? [when(i.starts_at), labelOf(EVENT_TYPE_LABEL, i.type)]
+      : isProject
+        ? [brandNames(i), i.place]
+        : kind === 'material'
+          ? [i.brand ? brands.nameOf(i.brand) : 'Tanpa brand', groups.labelOf(i.grp)]
+          : kind === 'brand'
+            ? [i.category, groups.labelOf(i.grp)]
+            : [deptLabel(i.department), labelOf(JOB_TYPE_LABEL, i.type), i.posted ? `diposting ${date(i.posted)}` : '']
 
-  const rows = useMemo(() => {
+  const rows = (() => {
     let r = items.filter((i) => inTab(i, tab))
-    if (q.trim()) r = r.filter((i) => matches(`${i.title} ${i.slug} ${kind === 'role' ? deptLabel(i.department) : isProject ? `${brandNames(i)} ${i.place ?? ''}` : ''}`, q))
+    if (q.trim()) r = r.filter((i) => matches(`${i.title} ${i.slug} ${isEvent ? '' : about(i).join(' ')}`, q))
     if (sort === 'order:asc') return r
     const [key, dir] = sort.split(':')
     // ascending comparisons; 'desc' flips them
@@ -128,7 +169,7 @@ export function ContentList({ kind }: { kind: Kind }) {
     }
     const f = by[key] ?? by.date
     return [...r].sort((a, b) => (dir === 'asc' ? f(a, b) : f(b, a)))
-  }, [items, tab, q, sort, kind, isProject, deptLabel])
+  })()
 
   const pageRows = rows.slice((page - 1) * PER_PAGE, page * PER_PAGE)
   const all = items
@@ -155,12 +196,12 @@ export function ContentList({ kind }: { kind: Kind }) {
       description={list.description}
       actions={
         <>
-          {isProject && (
-            <Button icon={ArrowsDownUp} disabled={!data || !order.data} onClick={() => setOrdering(true)}>
+          {(isProject || isCatalogue) && (
+            <Button icon={ArrowsDownUp} disabled={!data || !(isProject ? order.data : catalogueOrder.data)} onClick={() => setOrdering(true)}>
               Atur urutan
             </Button>
           )}
-          <Button icon={GearSix} onClick={() => navigate(`${k.route}/settings`)}>
+          <Button icon={GearSix} onClick={() => navigate(isCatalogue ? '/materials/settings' : `${k.route}/settings`)}>
             Pengaturan halaman
           </Button>
           <Button variant="primary" icon={Plus} onClick={() => navigate(`${k.route}/new`)}>
@@ -193,14 +234,14 @@ export function ContentList({ kind }: { kind: Kind }) {
             <InputGroup.Input placeholder={list.search} aria-label="Cari" value={q} onChange={(e) => (setQ(e.target.value), reset())} />
           </InputGroup>
           <Divider />
-          {isProject && (
+          {hasBrands && (
             <>
               <Select
                 aria-label="Brand"
                 className="w-auto min-w-36 rounded-none border-0 shadow-none ring-0"
                 value={brand}
-                onValueChange={(v) => (setBrand(v as Brand | 'all'), reset())}
-                items={{ all: 'Semua brand', ...Object.fromEntries(BRANDS.map((b) => [b, BRAND_NAME[b]])) }}
+                onValueChange={(v) => (setBrand(String(v)), reset())}
+                items={{ all: 'Semua brand', ...Object.fromEntries(brands.items.map((b) => [b.slug, b.title])) }}
               />
               <Divider />
             </>
@@ -210,10 +251,10 @@ export function ContentList({ kind }: { kind: Kind }) {
             className="w-auto min-w-44 rounded-none border-0 shadow-none ring-0"
             value={sort}
             onValueChange={(v) => setSort(String(v))}
-            items={{ ...list.sorts, 'updated:desc': 'Terakhir diubah', 'title:asc': isProject ? 'Nama A-Z' : 'Judul A-Z' }}
+            items={{ ...list.sorts, 'updated:desc': 'Terakhir diubah', 'title:asc': isProject || isCatalogue ? 'Nama A-Z' : 'Judul A-Z' }}
           />
           <Divider />
-          <button onClick={() => (void reload(), isProject && void order.reload())} className="grid w-11 shrink-0 place-items-center text-kumo-subtle transition hover:bg-kumo-tint" aria-label="Muat ulang">
+          <button onClick={() => (void reload(), void order.reload(), void catalogueOrder.reload())} className="grid w-11 shrink-0 place-items-center text-kumo-subtle transition hover:bg-kumo-tint" aria-label="Muat ulang">
             <ArrowClockwise size={16} className={loading ? 'animate-spin' : ''} />
           </button>
         </div>
@@ -250,7 +291,7 @@ export function ContentList({ kind }: { kind: Kind }) {
               {pageRows.map((r) => (
                 <li key={r.id} className="admin-content-row flex cursor-pointer items-center gap-3 px-5 py-3 transition hover:bg-kumo-tint" onClick={() => navigate(`${k.route}/${r.id}`)}>
                   {kind !== 'role' ? (
-                    <Thumb id={r.poster} className={`h-12 rounded-md ${isProject ? 'w-16' : 'w-10'}`} />
+                    <Thumb id={r.poster} className={`h-12 rounded-md ${isProject || kind === 'brand' ? 'w-16' : 'w-10'}`} />
                   ) : (
                     <span className="grid size-10 shrink-0 place-items-center rounded-md bg-kumo-recessed text-kumo-subtle">
                       <Briefcase size={18} />
@@ -265,11 +306,7 @@ export function ContentList({ kind }: { kind: Kind }) {
                       {!!r.featured && <Badge variant="outline">Beranda</Badge>}
                     </span>
                     <span className="block truncate text-xs text-kumo-subtle">
-                      {isEvent
-                        ? [when(r.starts_at), labelOf(EVENT_TYPE_LABEL, r.type)].filter(Boolean).join(' · ')
-                        : isProject
-                          ? [brandNames(r), r.place].filter(Boolean).join(' · ')
-                          : [deptLabel(r.department), labelOf(JOB_TYPE_LABEL, r.type), r.posted ? `diposting ${date(r.posted)}` : ''].filter(Boolean).join(' · ')}
+                      {about(r).filter(Boolean).join(' · ')}
                       {kind !== 'role' && !r.poster && r.state !== 'trashed' && <span className="text-kumo-warning"> · belum ada {isEvent ? 'poster' : 'foto'}</span>}
                     </span>
                   </span>
@@ -296,13 +333,19 @@ export function ContentList({ kind }: { kind: Kind }) {
         </div>
       )}
       {actions.dialog}
-      {isProject && <ProjectOrderDialog open={ordering} onOpenChange={setOrdering} items={projects.filter((p) => p.state !== 'trashed').sort((a, b) => a.id - b.id)} order={order.data?.order ?? {}} />}
+      {isProject && <ProjectOrderDialog open={ordering} onOpenChange={setOrdering} items={projects.filter((p) => p.state !== 'trashed').sort((a, b) => a.id - b.id)} order={order.data?.order ?? {}} brands={brands.items.map((b) => ({ key: b.slug, label: b.title }))} />}
+      {isCatalogue && (
+        <CatalogueOrderDialog
+          kind={kind}
+          open={ordering}
+          onOpenChange={setOrdering}
+          items={inOrder((data?.items ?? []).filter((i) => i.state !== 'trashed').sort((a, b) => a.id - b.id), catalogueOrder.data?.ids ?? [], (i) => i.id)}
+          brands={kind === 'material' ? brands.items.map((b) => ({ key: b.slug, label: b.title })) : []}
+        />
+      )}
     </Page>
   )
 }
-
-/** "Astral & Smartwood" */
-const brandNames = (i: ListItem | ProjectItem) => (Array.isArray(i.brands) ? i.brands.map((b) => BRAND_NAME[b]).join(' & ') : '')
 
 const Divider = () => <span className="hidden w-px shrink-0 bg-kumo-line sm:block" />
 

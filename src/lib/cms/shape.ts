@@ -1,5 +1,4 @@
-import { BRANDS, MATERIALS } from "@shared/catalogue";
-import { blankCareersPage, blankEvent, blankEventsPage, blankProject, blankProjectsPage, blankRole, CENTER, tx, validDate, validWibIso, type CareersPage, type EventContent, type EventsPage, type ProjectContent, type ProjectsPage, type RoleContent } from "@shared/content";
+import { blankBrand, blankCareersPage, blankEvent, blankEventsPage, blankMaterial, blankMaterialsPage, blankProject, blankProjectsPage, blankRole, CENTER, tx, validDate, validWibIso, type BrandContent, type CareersPage, type EventContent, type EventsPage, type MaterialContent, type MaterialsPage, type ProjectContent, type ProjectsPage, type RoleContent } from "@shared/content";
 import { builtin } from "./builtin";
 
 /*
@@ -30,7 +29,10 @@ const CAREERS = (() => {
   };
 })();
 const PROJECT = { ...blankProject(), photos: [{ ...wide, focus: CENTER }] };
-const PROJECTS_PAGE = { ...blankProjectsPage(), brands: Object.fromEntries(BRANDS.map((b) => [b, { line: tx(), more: [wide] }])) };
+const BRAND_PART = { line: tx(), more: [wide] };
+const BRAND = { ...blankBrand(), swatches: [wide], catalogues: [{ file: "", name: "", label: tx() }] };
+const MATERIAL = { ...blankMaterial(), photos: [{ ...wide, focus: CENTER }] };
+const MATERIALS_PAGE = { ...blankMaterialsPage(), groups: [{ key: "", label: tx() }] };
 
 type Json = Record<string, unknown>;
 const isObject = (v: unknown): v is Json => typeof v === "object" && v !== null && !Array.isArray(v);
@@ -57,13 +59,16 @@ export function asRole(v: unknown): RoleContent | null {
   if (!isObject(v) || !v.slug || typeof v.posted !== "string" || !validDate(v.posted)) return null;
   return fill(blankRole(), v) as RoleContent;
 }
-/** A brand or piece that has left the catalogue since is left out. */
-export function asProject(v: unknown): ProjectContent | null {
-  if (!isObject(v) || !v.slug) return null;
-  const p = fill(PROJECT, v) as ProjectContent;
-  return { ...p, brands: p.brands.filter((b) => BRANDS.includes(b)), products: p.products.filter((s) => MATERIALS.some((m) => m.slug === s)) };
-}
+export const asProject = (v: unknown) => (isObject(v) && v.slug ? (fill(PROJECT, v) as ProjectContent) : null);
+export const asBrand = (v: unknown) => (isObject(v) && v.slug ? (fill(BRAND, v) as BrandContent) : null);
+export const asMaterial = (v: unknown) => (isObject(v) && v.slug ? (fill(MATERIAL, v) as MaterialContent) : null);
 /** A text the page does not have yet is the one that ships with the site. */
 export const asCareersPage = (v: unknown) => (isObject(v) ? (fill(CAREERS, v, builtin().careers) as CareersPage) : null);
 export const asEventsPage = (v: unknown) => (isObject(v) ? (fill(blankEventsPage(), v, builtin().eventsPage) as EventsPage) : null);
-export const asProjectsPage = (v: unknown) => (isObject(v) ? (fill(PROJECTS_PAGE, v, builtin().projectsPage) as ProjectsPage) : null);
+export const asMaterialsPage = (v: unknown) => (isObject(v) ? (fill(MATERIALS_PAGE, v, builtin().materialsPage) as MaterialsPage) : null);
+export function asProjectsPage(v: unknown): ProjectsPage | null {
+  if (!isObject(v)) return null;
+  const brands = isObject(v.brands) ? v.brands : builtin().projectsPage.brands;
+  // one part per brand, whichever brands there are
+  return { ...(fill(blankProjectsPage(), v, builtin().projectsPage) as ProjectsPage), brands: Object.fromEntries(Object.entries(brands).map(([b, part]) => [b, fill(BRAND_PART, part)])) as ProjectsPage["brands"] };
+}

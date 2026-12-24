@@ -2,21 +2,22 @@ import { Hono, type Context } from 'hono'
 import type { z } from 'zod'
 import { now, type AppEnv, type Env } from './env'
 import { firstError } from './validate'
-import { careersPage, eventsPage, projectsPage } from './schemas'
+import { careersPage, eventsPage, materialsPage, projectsPage } from './schemas'
 import { bumpVersion } from './version'
 import { createPreview, langOf } from './preview'
 import { missingMediaIssues } from './mediaRefs'
-import { careersPageIssues, eventsPageIssues, issuesMessage, projectsPageIssues, type Issue } from '../../shared/checklist'
-import { assignKeys, blankCareersPage, blankEventsPage, blankProjectsPage, competencyKeys, type CareersPage, type EventsPage, type ProjectsPage, type RoleContent } from '../../shared/content'
+import { careersPageIssues, eventsPageIssues, issuesMessage, materialsPageIssues, projectsPageIssues, type Issue } from '../../shared/checklist'
+import { assignGroupKeys, assignKeys, blankCareersPage, blankEventsPage, blankMaterialsPage, blankProjectsPage, competencyKeys, type CareersPage, type EventsPage, type MaterialsPage, type ProjectsPage, type RoleContent } from '../../shared/content'
 
 /*
- * The settings of the Events, Careers and Projects pages: one document each in `pages`, with a draft and a published copy like
+ * The settings of the Events, Careers, Projects and Brands & Materials pages: one document each in `pages`, with a draft and a published copy like
  * events and roles, but only Simpan and Publish (no Turunkan, no Trash). A page never saved reads as the blank one.
- * Careers defines the departments and competencies roles point at by key: one still in use cannot be removed.
+ * Careers defines the departments and competencies roles point at by key, Brands & Materials the groups of materials
+ * that brands and materials point at: one still in use cannot be removed.
  */
 
-export type PageKey = 'careers' | 'events' | 'projects'
-type PageDoc = CareersPage | EventsPage | ProjectsPage
+export type PageKey = 'careers' | 'events' | 'projects' | 'materials'
+type PageDoc = CareersPage | EventsPage | ProjectsPage | MaterialsPage
 interface PageRow {
   key: PageKey
   draft: string
@@ -27,12 +28,13 @@ interface PageRow {
   published_at: string | null
 }
 
-const BLANK: Record<PageKey, () => PageDoc> = { careers: blankCareersPage, events: blankEventsPage, projects: blankProjectsPage }
-const SCHEMA = { careers: careersPage, events: eventsPage, projects: projectsPage } as Record<PageKey, z.ZodType<PageDoc>>
+const BLANK: Record<PageKey, () => PageDoc> = { careers: blankCareersPage, events: blankEventsPage, projects: blankProjectsPage, materials: blankMaterialsPage }
+const SCHEMA = { careers: careersPage, events: eventsPage, projects: projectsPage, materials: materialsPage } as Record<PageKey, z.ZodType<PageDoc>>
 const ISSUES: Record<PageKey, (p: PageDoc) => Issue[]> = {
   careers: (p) => careersPageIssues(p as CareersPage),
   events: (p) => eventsPageIssues(p as EventsPage),
   projects: (p) => projectsPageIssues(p as ProjectsPage),
+  materials: (p) => materialsPageIssues(p as MaterialsPage),
 }
 
 const pageRow = (env: Env, key: PageKey) => env.CONTENT_DB.prepare('SELECT * FROM pages WHERE key = ?').bind(key).first<PageRow>()
@@ -97,6 +99,24 @@ function missingInUse(next: CareersPage, usage: Usage, names: CareersPage | null
   return null
 }
 
+/**
+ * The first group of materials that a brand or material uses and `next` no longer has, as the message to show; as
+ * missingInUse: `before` (the previous draft) limits a save to groups it had, a Publish (`liveOnly`) checks what is live.
+ */
+async function missingGroup(env: Env, next: MaterialsPage, before: MaterialsPage | null, liveOnly: boolean) {
+  const part = (table: string) =>
+    liveOnly
+      ? `SELECT title, json_extract(published, '$.group') AS grp FROM ${table} WHERE state = 'published'`
+      : `SELECT title, json_extract(draft, '$.group') AS grp FROM ${table} WHERE state != 'trashed' UNION SELECT title, json_extract(published, '$.group') FROM ${table} WHERE state != 'trashed' AND published IS NOT NULL`
+  const { results } = await env.CONTENT_DB.prepare(`${part('brands')} UNION ${part('materials')}`).all<{ title: string; grp: string | null }>()
+  const has = (p: MaterialsPage | null, key: string) => !!p?.groups.some((g) => g.key === key)
+  const gone = results.find((r) => r.grp && !has(next, r.grp) && (liveOnly || has(before, r.grp)))?.grp
+  if (!gone) return null
+  const label = before?.groups.find((g) => g.key === gone)?.label
+  const titles = [...new Set(results.filter((r) => r.grp === gone).map((r) => r.title))]
+  return `Kelompok “${label?.id || label?.en || gone}” masih dipakai: ${titles.slice(0, 4).join(', ')}${titles.length > 4 ? ` dan ${titles.length - 4} lainnya` : ''}. Pindahkan dulu ke kelompok lain.`
+}
+
 export const pagesApi = new Hono<AppEnv>()
 
 const keyOf = (c: Context<AppEnv>): PageKey | null => {
@@ -127,6 +147,12 @@ pagesApi.put('/:key', async (c) => {
     if (blocked) return c.json({ error: 'in_use', message: blocked }, 409)
     doc = next
   }
+  if (key === 'materials') {
+    const next = assignGroupKeys(doc as MaterialsPage)
+    const blocked = await missingGroup(c.env, next, row ? (JSON.parse(row.draft) as MaterialsPage) : null, false)
+    if (blocked) return c.json({ error: 'in_use', message: blocked }, 409)
+    doc = next
+  }
   const json = JSON.stringify(doc)
   const dirty = row?.published === json ? 0 : 1
   const at = now()
@@ -149,6 +175,10 @@ pagesApi.post('/:key/publish', async (c) => {
   if (key === 'careers') {
     const names = row.published ? (JSON.parse(row.published) as CareersPage) : (doc as CareersPage)
     const blocked = missingInUse(doc as CareersPage, await roleUsage(c.env, true), names, 'lowongan yang tayang')
+    if (blocked) return c.json({ error: 'in_use', message: blocked }, 409)
+  }
+  if (key === 'materials') {
+    const blocked = await missingGroup(c.env, doc as MaterialsPage, row.published ? (JSON.parse(row.published) as MaterialsPage) : null, true)
     if (blocked) return c.json({ error: 'in_use', message: blocked }, 409)
   }
   const at = now()

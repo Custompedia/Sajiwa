@@ -10,9 +10,9 @@ import type { PageKey, PageRecord } from './types'
 import { mutate, useFetch } from './useFetch'
 
 /*
- * The settings of one website page (Careers, Events or Projects): one document, Simpan draft and Publish only. Like the
+ * The settings of one website page (Careers, Events, Projects or Brands & Materials): one document, Simpan draft and Publish only. Like the
  * record editor, nothing is saved behind the user's back and leaving with unsaved changes is held. A save answers
- * with the draft as stored (new departments and competencies get their keys there), which replaces the form unless
+ * with the draft as stored (new departments, competencies and groups of materials get their keys there), which replaces the form unless
  * the user typed meanwhile.
  */
 export function usePageEditor<T>(key: PageKey, check: (p: T) => Issue[]) {

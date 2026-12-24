@@ -1,4 +1,4 @@
-import type { CareersPage, EventContent, EventsPage, MediaMeta, ProjectContent, ProjectOrder, ProjectsPage, RoleContent } from "@shared/content";
+import type { BrandContent, CareersPage, EventContent, EventsPage, MaterialContent, MaterialsPage, MediaMeta, ProjectContent, ProjectOrder, ProjectsPage, RoleContent } from "@shared/content";
 
 /** Everything the website shows from the CMS: the published copies only. */
 export type Snapshot = {
@@ -12,9 +12,14 @@ export type Snapshot = {
   projects: ProjectContent[];
   /** Per brand, the slugs of its projects in the order of its chapter. */
   projectOrder: ProjectOrder<string>;
+  /** In the order of the site. */
+  brands: BrandContent[];
+  /** In the order of the site: a piece's place is the number on its card. */
+  materials: MaterialContent[];
   careers: CareersPage;
   eventsPage: EventsPage;
   projectsPage: ProjectsPage;
+  materialsPage: MaterialsPage;
   /** Size, colour and widths of every library photo the content uses, by media id. */
   media: Record<string, MediaMeta>;
 };

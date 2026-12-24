@@ -2,13 +2,11 @@ import type { MetadataRoute } from "next";
 import { connection } from "next/server";
 import { locales } from "@/i18n/config";
 import { PAGES, SITE_URL, languageAlternates, pagePath } from "@/lib/site";
-import { PRODUCTS } from "@/lib/products";
-import { BRAND_ASSETS } from "@/lib/brands";
 import { getCms } from "@/lib/cms";
 
 /**
- * Every page, brand, product, event and project page in every language, each listing its translations (hreflang).
- * Events and projects come from the CMS as they are now, events without the examples made for a pitch.
+ * Every page, brand, material, event and project page in every language, each listing its translations (hreflang).
+ * All but the fixed pages come from the CMS as they are now, events without the examples made for a pitch.
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   await connection();
@@ -16,8 +14,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const events = cms.events.filter((e) => !e.example);
   const pages: string[] = [
     ...PAGES,
-    ...Object.keys(BRAND_ASSETS).map((id) => `brands/${id}`),
-    ...PRODUCTS.map((p) => `materials/${p.slug}`),
+    ...cms.brands.map((b) => `brands/${b.slug}`),
+    ...cms.materials.map((m) => `materials/${m.slug}`),
     ...events.map((e) => `events/${e.slug}`),
     ...cms.projects.map((p) => `projects/${p.slug}`),
   ];

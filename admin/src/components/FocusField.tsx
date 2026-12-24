@@ -74,6 +74,7 @@ export function FramedPhotoField({
   onChange,
   crop,
   slot = 'aspect-[4/3]',
+  altOptional,
 }: {
   field: string
   label: string
@@ -82,6 +83,8 @@ export function FramedPhotoField({
   onChange: (v: FramedPhoto) => void
   crop: string
   slot?: string
+  /** what the website uses when the alt text stays empty, as the hint */
+  altOptional?: string
 }) {
   // an upload finishes long after the drop: build the change from the newest value, so alt text and focus typed meanwhile survive
   const latest = useRef(value)
@@ -98,9 +101,9 @@ export function FramedPhotoField({
         <TxField
           field={`${field}.alt`}
           label="Teks alternatif foto"
-          required
+          required={!altOptional}
           max={300}
-          hint="Apa yang terlihat di foto, untuk pembaca layar dan Google."
+          hint={altOptional ?? 'Apa yang terlihat di foto, untuk pembaca layar dan Google.'}
           value={value.alt}
           onChange={(alt) => change({ alt })}
         />

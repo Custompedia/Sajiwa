@@ -3,25 +3,26 @@ import type { z } from 'zod'
 import { now, type AppEnv, type Env } from './env'
 import { isUniqueError } from './auth'
 import { firstError } from './validate'
-import { eventContent, projectContent, projectOrder, roleContent } from './schemas'
+import { brandContent, catalogueOrder, eventContent, materialContent, projectContent, projectOrder, roleContent } from './schemas'
 import { bumpVersion } from './version'
 import { createPreview, langOf } from './preview'
 import { missingMediaIssues } from './mediaRefs'
 import { readPage } from './pages'
-import { eventIssues, issuesMessage, projectIssues, roleIssues, type Issue } from '../../shared/checklist'
-import type { CareersPage, EventContent, ProjectContent, ProjectOrder, RecordState, RoleContent } from '../../shared/content'
+import { brandIssues, eventIssues, issuesMessage, materialIssues, projectIssues, roleIssues, type Issue } from '../../shared/checklist'
+import type { BrandContent, CareersPage, EventContent, MaterialContent, MaterialsPage, ProjectContent, ProjectOrder, RecordState, RoleContent } from '../../shared/content'
 
 /*
- * Events, roles and projects share one life (spec "Alur konten"):
+ * Events, roles, projects, brands and materials share one life (spec "Alur konten"):
  *   Draft ──Publish──► Tayang ──Turunkan──► Diturunkan ──Publish──► Tayang;  any ──► Trash ──► Pulihkan / Hapus permanen
  * Saving changes only `draft`. Publish copies it to `published` and changes meta.version in one D1 batch, so a
  * failure halfway leaves both as they were. The address (slug) is fixed from the first Publish on, so a shared link
  * never breaks. Events sort by start and roles by the date they were posted;
- * projects have an order per brand (orderRoutes), which is live as soon as it is saved.
+ * projects have an order per brand (orderRoutes), brands and materials one each (catalogueOrderRoutes), which are live
+ * as soon as they are saved. A brand cannot leave the website while something live names it.
  */
 
-export type Kind = 'event' | 'role' | 'project'
-type Content = EventContent | RoleContent | ProjectContent
+export type Kind = 'event' | 'role' | 'project' | 'brand' | 'material'
+type Content = EventContent | RoleContent | ProjectContent | BrandContent | MaterialContent
 
 interface Row {
   id: number
@@ -65,10 +66,53 @@ const CONFIG = {
     orderOf: (c: Content) => JSON.stringify((c as ProjectContent).brands),
     cols: "brands, json_extract(draft, '$.photos[0].id') AS poster, json_extract(draft, '$.place') AS place, json_extract(draft, '$.featured') AS featured",
   },
+  brand: {
+    table: 'brands',
+    noun: 'Brand',
+    schema: brandContent as z.ZodType<Content>,
+    order: 'category',
+    orderOf: (c: Content) => (c as BrandContent).category.id.trim(),
+    cols: "category, json_extract(draft, '$.photo.id') AS poster, json_extract(draft, '$.group') AS grp",
+  },
+  material: {
+    table: 'materials',
+    noun: 'Material',
+    schema: materialContent as z.ZodType<Content>,
+    order: 'brand',
+    orderOf: (c: Content) => (c as MaterialContent).brand,
+    cols: "brand, json_extract(draft, '$.photos[0].id') AS poster, json_extract(draft, '$.group') AS grp",
+  },
 }
 
-/** The Indonesian title, for lists and search. */
-const titleOf = (c: Content) => c.title.id.trim() || c.title.en.trim() || 'Tanpa judul'
+/** The Indonesian title (a brand's name), for lists and search. */
+const titleOf = (c: Content) => ('name' in c ? c.name.trim() : c.title.id.trim() || c.title.en.trim()) || 'Tanpa judul'
+
+/** The addresses of the brands on the website. */
+async function liveBrands(env: Env) {
+  const { results } = await env.CONTENT_DB.prepare("SELECT slug FROM brands WHERE state = 'published'").all<{ slug: string }>()
+  return results.map((r) => r.slug)
+}
+const page = async <T,>(env: Env, key: 'careers' | 'materials') => (await readPage(env, key)).published as T | null
+
+async function checklistOf(env: Env, kind: Kind, content: Content): Promise<Issue[]> {
+  if (kind === 'event') return eventIssues(content as EventContent)
+  if (kind === 'project') return projectIssues(content as ProjectContent, await liveBrands(env))
+  if (kind === 'brand') return brandIssues(content as BrandContent, await page<MaterialsPage>(env, 'materials'))
+  if (kind === 'material') return materialIssues(content as MaterialContent, ...(await Promise.all([page<MaterialsPage>(env, 'materials'), liveBrands(env)])))
+  return roleIssues(content as RoleContent, await page<CareersPage>(env, 'careers'))
+}
+
+/** What on the website still names this brand, as the message to show; null when it may leave. */
+async function brandInUse(env: Env, slug: string) {
+  const [materials, projects] = await env.CONTENT_DB.batch<{ title: string }>([
+    env.CONTENT_DB.prepare("SELECT title FROM materials WHERE state = 'published' AND json_extract(published, '$.brand') = ? ORDER BY title").bind(slug),
+    env.CONTENT_DB.prepare("SELECT title FROM projects WHERE state = 'published' AND EXISTS (SELECT 1 FROM json_each(published, '$.brands') WHERE value = ?) ORDER BY title").bind(slug),
+  ])
+  const some = (what: string, rows: { title: string }[]) =>
+    rows.length ? [`${rows.length} ${what} (${rows.slice(0, 3).map((r) => r.title).join(', ')}${rows.length > 3 ? ', ...' : ''})`] : []
+  const used = [...some('material', materials.results), ...some('proyek', projects.results)]
+  return used.length ? `Brand ini masih dipakai ${used.join(' dan ')} yang tayang. Ganti brand-nya atau turunkan dulu.` : null
+}
 
 export function contentRoutes(kind: Kind) {
   const { table, noun, schema, order, orderOf, cols } = CONFIG[kind]
@@ -82,14 +126,12 @@ export function contentRoutes(kind: Kind) {
   const taken = (c: Context<AppEnv>, slug: string) => c.json({ error: 'taken', message: `Alamat “${slug}” sudah dipakai ${noun.toLowerCase()} lain. Ganti alamatnya.` }, 409)
   const parse = async (c: Context<AppEnv>) => schema.safeParse(((await c.req.json().catch(() => null)) as { content?: unknown } | null)?.content)
   const slugTaken = async (env: Env, slug: string, id: number | null) => !!(await env.CONTENT_DB.prepare(`SELECT 1 FROM ${table} WHERE slug = ? AND id IS NOT ?`).bind(slug, id).first())
-  const issuesOf = async (env: Env, content: Content): Promise<Issue[]> => [
-    ...(kind === 'event'
-      ? eventIssues(content as EventContent)
-      : kind === 'project'
-        ? projectIssues(content as ProjectContent)
-        : roleIssues(content as RoleContent, (await readPage(env, 'careers')).published as CareersPage | null)),
-    ...(await missingMediaIssues(env, content)),
-  ]
+  const issuesOf = async (env: Env, content: Content) => (await Promise.all([checklistOf(env, kind, content), missingMediaIssues(env, content)])).flat()
+  /** The refusal when a live brand is still named by something live. */
+  const heldBy = async (c: Context<AppEnv>, r: Row) => {
+    const message = kind === 'brand' && r.state === 'published' ? await brandInUse(c.env, r.slug) : null
+    return message ? c.json({ error: 'in_use', message }, 409) : null
+  }
   /** Statements of a batch: did the guarded UPDATE (always the first) touch its row? */
   const applied = (results: { meta?: { changes?: number } }[]) => (results[0]?.meta?.changes ?? 0) > 0
 
@@ -176,6 +218,8 @@ export function contentRoutes(kind: Kind) {
     const r = await load(c.env, c.req.param('id'))
     if (!r) return notFound(c)
     if (r.state !== 'published') return c.json({ error: 'not_live', message: `Hanya ${noun.toLowerCase()} yang sedang tayang yang bisa diturunkan.` }, 400)
+    const held = await heldBy(c, r)
+    if (held) return held
     const done = await c.env.CONTENT_DB.batch([
       c.env.CONTENT_DB.prepare(`UPDATE ${table} SET state = 'taken_down' WHERE id = ? AND state = 'published'`).bind(r.id),
       bumpVersion(c.env),
@@ -188,6 +232,8 @@ export function contentRoutes(kind: Kind) {
     const r = await load(c.env, c.req.param('id'))
     if (!r) return notFound(c)
     if (r.state === 'trashed') return c.json({ state: 'trashed' })
+    const held = await heldBy(c, r)
+    if (held) return held
     const statements = [c.env.CONTENT_DB.prepare(`UPDATE ${table} SET state = 'trashed', trashed_at = ? WHERE id = ? AND state = ?`).bind(now(), r.id, r.state)]
     if (r.state === 'published') statements.push(bumpVersion(c.env)) // it leaves the website
     if (!applied(await c.env.CONTENT_DB.batch(statements))) return changed(c)
@@ -239,3 +285,22 @@ orderRoutes.put('/', async (c) => {
   ])
   return c.json({ ok: true })
 })
+
+/** The order of the brands or the materials on the website (/api/brands/order, /api/materials/order). */
+export function catalogueOrderRoutes(kind: 'brand' | 'material') {
+  const app = new Hono<AppEnv>()
+  app.get('/', async (c) => {
+    const r = await c.env.CONTENT_DB.prepare('SELECT ids FROM catalogue_order WHERE kind = ?').bind(kind).first<{ ids: string }>()
+    return c.json({ ids: r ? (JSON.parse(r.ids) as number[]) : [] })
+  })
+  app.put('/', async (c) => {
+    const p = catalogueOrder.safeParse(await c.req.json().catch(() => null))
+    if (!p.success) return c.json({ error: 'invalid', message: firstError(p.error) }, 400)
+    await c.env.CONTENT_DB.batch([
+      c.env.CONTENT_DB.prepare('INSERT INTO catalogue_order (kind, ids) VALUES (?, ?) ON CONFLICT(kind) DO UPDATE SET ids = excluded.ids').bind(kind, JSON.stringify(p.data.ids)),
+      bumpVersion(c.env),
+    ])
+    return c.json({ ok: true })
+  })
+  return app
+}

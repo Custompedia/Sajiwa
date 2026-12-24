@@ -13,32 +13,34 @@ import { inOrder } from "@/components/motion/queue";
  * done before the section reaches the top. Whatever the clip leaves open shows
  * what is behind the section: the page's white, the colour of the section above.
  */
-const SHAPES: { id: string; from: string; to: string }[] = [
-  { id: "Values", from: "inset(0% 7vw 0% 7vw round 2.5rem)", to: "inset(0% 0vw 0% 0vw round 0rem)" },
-  { id: "MaterialOptions", from: "polygon(0% 38%, 100% 10%, 100% 100%, 0% 100%)", to: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)" },
-];
+const SHAPES = {
+  Values: { from: "inset(0% 7vw 0% 7vw round 2.5rem)", to: "inset(0% 0vw 0% 0vw round 0rem)" },
+  MaterialOptions: { from: "polygon(0% 38%, 100% 10%, 100% 100%, 0% 100%)", to: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)" },
+};
 
-/** Rendered after the last section, so its setup is queued after theirs (positions below the pinned Walkthrough count its pin). */
-export function HomeTransitions() {
+/**
+ * Rendered after its section, so its setup is queued after the section's own; one from the CMS brings its transition
+ * along, because it may arrive after the rest of the page.
+ */
+export function HomeTransition({ id }: { id: keyof typeof SHAPES }) {
   useGSAP((context) => {
     if (prefersReducedMotion()) return;
     return inOrder(() =>
       context.add(() => {
-        for (const { id, from, to } of SHAPES) {
-          const section = document.getElementById(id);
-          if (!section) continue;
-          gsap.fromTo(
-            section,
-            { clipPath: from },
-            {
-              clipPath: to,
-              ease: "none",
-              scrollTrigger: { trigger: section, start: "top bottom", end: "top 12%", scrub: 0.6 },
-              // fully open: drop the clip, so the section (and the map's canvas) is not drawn through a mask any more
-              onComplete: () => void (section.style.clipPath = "none"),
-            },
-          );
-        }
+        const { from, to } = SHAPES[id];
+        const section = document.getElementById(id);
+        if (!section) return;
+        gsap.fromTo(
+          section,
+          { clipPath: from },
+          {
+            clipPath: to,
+            ease: "none",
+            scrollTrigger: { trigger: section, start: "top bottom", end: "top 12%", scrub: 0.6 },
+            // fully open: drop the clip, so the section (and the map's canvas) is not drawn through a mask any more
+            onComplete: () => void (section.style.clipPath = "none"),
+          },
+        );
       }),
     );
   });

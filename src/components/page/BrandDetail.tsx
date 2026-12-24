@@ -7,12 +7,13 @@ import { ProductCard, type ProductCardData } from "./ProductCard";
 import { BrandsRowsMotion, BrandsTitleMotion } from "./Brands.motion";
 import { fitTitle } from "./BrandsList";
 import { BrandLogo } from "@/components/brand/BrandLogo";
+import type { Logo } from "@/lib/catalogue";
+import { photoUrl, type PhotoSrc } from "@/lib/cms/photo";
 
 type Action = { href: string; label: string };
 
 type Props = {
-  /** brandId(): "forise-living". */
-  id: string;
+  logo?: Logo;
   name: string;
   category: string;
   about: string;
@@ -23,9 +24,9 @@ type Props = {
   /** Material, origin where known, pieces on display. */
   facts: { label: string; value: string }[];
   /** What its e-catalogue shows: swatches, or its ranges by name, and what else the catalogue holds. */
-  materials: { label: string; swatches: { name: string; src: string }[]; collections?: string; more?: string };
+  materials: { label: string; swatches: { name: string; src: PhotoSrc }[]; collections?: string; more?: string };
   /** E-catalogues to download; empty when the brand has none here. */
-  catalogues: Action[];
+  catalogues: (Action & { file: string })[];
   /** WhatsApp: a question about the brand, or a request for its e-catalogue when there is no PDF. */
   ask: Action;
   products?: { label: string; items: ProductCardData[]; save: { save: string; remove: string } };
@@ -56,7 +57,7 @@ function Block({ title, children }: { title: string; children: ReactNode }) {
  * its product page), and the way back to all brands. Blocks a brand has
  * nothing for are left out.
  */
-export function BrandDetail({ id, name, category, about, photos, galleryLabels, breadcrumb, facts, materials, catalogues, ask, products, back }: Props) {
+export function BrandDetail({ logo, name, category, about, photos, galleryLabels, breadcrumb, facts, materials, catalogues, ask, products, back }: Props) {
   const label = (s: string, product: string) => s.replace("{product}", product);
   return (
     <>
@@ -97,7 +98,7 @@ export function BrandDetail({ id, name, category, about, photos, galleryLabels, 
         <div className="wrapper">
           <div className="mx-auto max-w-[72rem]">
             <div className="br-row mx-auto max-w-[40rem]">
-              <BrandLogo id={id} name={name} decorative className="[--logo:2.5rem]" />
+              <BrandLogo logo={logo} name={name} decorative className="[--logo:2.5rem]" />
               <p className="mt-8 text-[1.0625rem] leading-[1.7] text-ink/85">{about}</p>
               <dl className="mt-10 border-t border-neutral-400/30 max-md:mt-8">
                 {facts.map((f) => (
@@ -109,7 +110,7 @@ export function BrandDetail({ id, name, category, about, photos, galleryLabels, 
               </dl>
               <div className="mt-8 flex flex-wrap items-baseline gap-x-8 gap-y-4">
                 {catalogues.map((c) => (
-                  <a key={c.href} href={c.href} download className="link text-ink">
+                  <a key={c.href} href={c.href} download={c.file} className="link text-ink">
                     {c.label}
                     <span className="small ml-2 text-neutral-600">PDF</span>
                   </a>
@@ -127,7 +128,7 @@ export function BrandDetail({ id, name, category, about, photos, galleryLabels, 
                   <>
                     <ul className="mt-8 grid grid-cols-8 gap-x-5 gap-y-8 max-lg:grid-cols-4 max-md:grid-cols-3 max-md:gap-x-4 max-md:gap-y-6">
                       {materials.swatches.map((sw) => (
-                        <li key={sw.name}>
+                        <li key={photoUrl(sw.src)}>
                           <Img sizes="(max-width: 767px) 28vw, (max-width: 1023px) 20vw, 120px" src={sw.src} alt="" className="aspect-square w-full bg-neutral-100 object-cover ring-1 ring-ink/10" />
                           <p className="small mt-3 leading-[1.35] text-ink/80">{sw.name}</p>
                         </li>

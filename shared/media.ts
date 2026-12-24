@@ -1,10 +1,10 @@
 /*
- * Uploaded images: GET /media/{id}-{width}.webp from the R2 bucket. Served by the dashboard's Worker and by the
+ * Uploads: images at GET /media/{id}-{width}.webp and PDFs at /media/{id}.pdf, from the R2 bucket. Served by the dashboard's Worker and by the
  * website's (worker.mjs; src/app/media in `next dev`). A file never changes under its name (every upload gets a new
  * id), so the edge keeps it for a year.
  */
 
-export const MEDIA_PATH = /^\/media\/[a-z0-9-]+-\d+\.webp$/
+export const MEDIA_PATH = /^\/media\/[a-z0-9-]+(-\d+\.webp|\.pdf)$/
 
 export async function serveMedia(bucket: R2Bucket, req: Request, ctx: ExecutionContext): Promise<Response> {
   const { pathname } = new URL(req.url)
@@ -19,7 +19,7 @@ export async function serveMedia(bucket: R2Bucket, req: Request, ctx: ExecutionC
   }
   const obj = await bucket.get(pathname.slice(1))
   if (!obj) return new Response('Not found', { status: 404 })
-  const headers = new Headers({ 'content-type': 'image/webp', 'cache-control': 'public, max-age=31536000, immutable', etag: obj.httpEtag, 'x-content-type-options': 'nosniff' })
+  const headers = new Headers({ 'content-type': pathname.endsWith('.pdf') ? 'application/pdf' : 'image/webp', 'cache-control': 'public, max-age=31536000, immutable', etag: obj.httpEtag, 'x-content-type-options': 'nosniff' })
   const res = new Response(obj.body, { headers })
   if (cache) ctx.waitUntil(cache.put(key, res.clone()))
   return res

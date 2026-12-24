@@ -204,6 +204,21 @@ for (const id of ['in-draft', 'in-published', 'in-trash', 'used-again']) assert.
 assert.ok(unusedSince(env, 'never-marked'), 'first run only marks it')
 assert.ok(unusedSince(env, 'fresh-unused'))
 assert.equal(await cleanupMedia(env), 0) // marked just now: still not a week
+// PDFs go the same way
+const oldDay = '2020-01-01T00:00:00.000Z'
+const putFile = async (id, unused) => {
+  env.MEDIA_DB.db.prepare('INSERT INTO files (id, filename, bytes, created_at, unused_since) VALUES (?, ?, 1, ?, ?)').run(id, id, oldDay, unused)
+  await env.MEDIA.put(`media/${id}.pdf`, new Uint8Array([1]))
+}
+await putFile('pdf-dipakai', oldDay)
+await putFile('pdf-lama', oldDay)
+await putFile('pdf-baru', null)
+env.CONTENT_DB.db.prepare("INSERT INTO brands (slug, state, title, category, draft) VALUES ('b', 'draft', 'B', '', ?)").run(JSON.stringify({ catalogues: [{ file: 'pdf-dipakai' }] }))
+assert.equal(await cleanupMedia(env), 1)
+const fileRow = (id) => env.MEDIA_DB.db.prepare('SELECT unused_since FROM files WHERE id = ?').get(id)
+assert.deepEqual([fileRow('pdf-lama'), fileRow('pdf-dipakai').unused_since, !!fileRow('pdf-baru').unused_since], [undefined, null, true])
+assert.deepEqual(['pdf-lama', 'pdf-dipakai', 'pdf-baru'].map((id) => env.MEDIA.objects.has(`media/${id}.pdf`)), [false, true, true])
+check('the weekly cleanup treats PDFs like photos')
 check('weekly cleanup keeps used photos (draft, published, Trash), marks unused ones and removes them only after a week')
 
 const empty = await makeEnv()

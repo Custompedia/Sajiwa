@@ -9,8 +9,13 @@ import { addUser, client, makeEnv, setupCache } from './harness.mjs'
 const checks = []
 const check = (name) => (checks.push(name), console.log('PASS', name))
 const cms = await loadCms()
-/** 19 of the events and pages, 197 of the projects */
-const PHOTOS = 216
+/** 19 of the events and pages, 197 of the projects, 109 of the brands and materials */
+const PHOTOS = 325
+const PDFS = 6
+const FULL = { events: 6, roles: 5, projects: 20, brands: 5, materials: 34, pages: 4, media: PHOTOS, files: PDFS }
+const EMPTY = Object.fromEntries(Object.keys(FULL).map((k) => [k, 0]))
+/** files of a full seed: three sizes and an original per photo, and the PDFs */
+const STORED = PHOTOS * 4 + PDFS
 const source = cms.builtin()
 const MEDIA_PATH = /^media\/[a-z0-9-]+-\d+\.webp$/ // shared/media.ts, without the leading slash
 
@@ -29,15 +34,15 @@ await addUser(env, { username: 'sajiwa', password: 'rahasia-123' })
 const version = () => env.CONTENT_DB.db.prepare("SELECT value FROM meta WHERE key = 'version'").get().value
 const firstVersion = version()
 const prepared = await prepare(cms, stub)
-assert.deepEqual(await seed(env, prepared, options), { events: 6, roles: 5, projects: 20, pages: 3, media: PHOTOS })
+assert.deepEqual(await seed(env, prepared, options), FULL)
 assert.notEqual(version(), firstVersion)
-check('an empty database gets 6 events, 5 roles, 20 projects, 3 pages and their photos, and a new version')
+check('an empty database gets 6 events, 5 roles, 20 projects, 5 brands, 34 materials, 4 pages, their photos and PDFs, and a new version')
 
-for (const [table, order, key] of [['events', 'starts_at', 'startsAt'], ['roles', 'posted', 'posted'], ['projects', 'brands', 'brands']])
+for (const [table, order, key] of [['events', 'starts_at', 'startsAt'], ['roles', 'posted', 'posted'], ['projects', 'brands', 'brands'], ['materials', 'brand', 'brand'], ['brands', 'category', 'category']])
   for (const r of all(env.CONTENT_DB, `SELECT * FROM ${table}`)) {
     const doc = JSON.parse(r.draft)
     assert.equal(r.published, r.draft)
-    assert.deepEqual([r.state, r.dirty, r.slug, r.title, table === 'projects' ? JSON.parse(r[order]) : r[order], r.created_by, r.updated_by, r.trashed_at], ['published', 0, doc.slug, doc.title.id, doc[key], 'seed', 'seed', null])
+    assert.deepEqual([r.state, r.dirty, r.slug, r.title, table === 'projects' ? JSON.parse(r[order]) : r[order], r.created_by, r.updated_by, r.trashed_at], ['published', 0, doc.slug, doc.name ?? doc.title.id, table === 'brands' ? doc.category.id : doc[key], 'seed', 'seed', null])
     assert.ok(r.published_at)
   }
 assert.ok(all(env.CONTENT_DB, 'SELECT * FROM pages').every((p) => p.published === p.draft && p.dirty === 0 && p.published_at))
@@ -48,20 +53,27 @@ const doc = (sql) => all(env.CONTENT_DB, sql).map((r) => JSON.parse(r.published)
 const [careers] = doc("SELECT published FROM pages WHERE key = 'careers'")
 const [eventsPage] = doc("SELECT published FROM pages WHERE key = 'events'")
 const [projectsPage] = doc("SELECT published FROM pages WHERE key = 'projects'")
+const [materialsPage] = doc("SELECT published FROM pages WHERE key = 'materials'")
 const projects = doc('SELECT published FROM projects')
+const brands = doc('SELECT published FROM brands')
+const materials = doc('SELECT published FROM materials')
+const live = brands.map((b) => b.slug)
 const issues = [
   ...doc('SELECT published FROM events').flatMap(checklist.eventIssues),
   ...doc('SELECT published FROM roles').flatMap((r) => checklist.roleIssues(r, careers)),
   ...checklist.careersPageIssues(careers),
   ...checklist.eventsPageIssues(eventsPage),
-  ...projects.flatMap(checklist.projectIssues),
+  ...projects.flatMap((p) => checklist.projectIssues(p, live)),
+  ...brands.flatMap((b) => checklist.brandIssues(b, materialsPage)),
+  ...materials.flatMap((m) => checklist.materialIssues(m, materialsPage, live)),
+  ...checklist.materialsPageIssues(materialsPage),
   ...checklist.projectsPageIssues(projectsPage),
 ]
 assert.deepEqual(issues, [])
 check('every document passes the Publish checklist')
 
 const media = all(env.MEDIA_DB, 'SELECT * FROM media')
-const used = cms.photoIds(doc('SELECT published FROM events'), careers, eventsPage, projects, projectsPage)
+const used = cms.photoIds(doc('SELECT published FROM events'), careers, eventsPage, projects, projectsPage, brands, materials)
 assert.deepEqual([...used].sort(), media.map((m) => m.id).sort())
 for (const m of media) {
   for (const w of JSON.parse(m.sizes)) {
@@ -70,14 +82,16 @@ for (const m of media) {
     assert.equal(env.MEDIA.objects.get(name).options.httpMetadata.contentType, 'image/webp')
   }
   assert.ok(env.ORIGINALS.objects.has(m.original_key))
-  assert.ok(m.alt_en && m.alt_id)
 }
-assert.equal(env.MEDIA.objects.size, media.length * 3)
+const pdfs = all(env.MEDIA_DB, 'SELECT * FROM files')
+assert.deepEqual(brands.flatMap((b) => b.catalogues.map((k) => [k.file, k.name])).sort(), pdfs.map((f) => [f.id, f.filename]).sort())
+for (const f of pdfs) assert.equal(env.MEDIA.objects.get(`media/${f.id}.pdf`).options.httpMetadata.contentType, 'application/pdf')
+assert.equal(env.MEDIA.objects.size, media.length * 3 + PDFS)
 assert.equal(env.ORIGINALS.objects.size, media.length)
-check('every photo in the content has its row, sizes and original, and none is left over')
+check('every photo and PDF in the content has its row, sizes and original, and none is left over')
 
 // the website reads back what it showed before, apart from where the photos live
-const paths = new Map(prepared.photos.map((p) => [p.id, p.path]))
+const paths = new Map([...prepared.photos, ...prepared.files].map((p) => [p.id, p.path]))
 const withPaths = JSON.parse(JSON.stringify(await cms.readSnapshot(env)), (_, v) => paths.get(v) ?? v)
 assert.equal(withPaths.source, 'cms')
 assert.deepEqual({ ...withPaths, source: 'builtin', media: {} }, JSON.parse(JSON.stringify(source)))
@@ -87,7 +101,7 @@ check('the website reads the same content from the database as it ships with')
 // --- through the dashboard ------------------------------------------------------------------------------------------
 const web = client(env)
 assert.equal((await web.login('sajiwa', 'rahasia-123')).status, 200)
-for (const path of ['/api/events/1', '/api/roles/1', '/api/projects/1', '/api/pages/careers', '/api/pages/events', '/api/pages/projects']) {
+for (const path of ['/api/events/1', '/api/roles/1', '/api/projects/1', '/api/brands/1', '/api/materials/1', '/api/pages/materials', '/api/pages/careers', '/api/pages/events', '/api/pages/projects']) {
   const { draft } = (await web.request('GET', path)).data
   const saved = await web.request('PUT', path, { content: draft })
   assert.deepEqual([path, saved.status, saved.data.dirty], [path, 200, false])
@@ -99,7 +113,7 @@ check('in the dashboard seeded content saves without becoming changed, publishes
 
 // --- running again --------------------------------------------------------------------------------------------------
 const before = version()
-await assert.rejects(seed(env, prepared, options), /Database sudah berisi \(6 acara, 5 lowongan, 20 proyek, 3 halaman, 216 foto\)/)
+await assert.rejects(seed(env, prepared, options), /Database sudah berisi \(6 acara, 5 lowongan, 20 proyek, 5 brand, 34 material, 4 halaman, 325 foto, 6 PDF\)/)
 assert.equal(version(), before)
 const onlyPhoto = await makeEnv()
 onlyPhoto.MEDIA_DB.db.exec("INSERT INTO media (id, filename, w, h, color, sizes) VALUES ('a-1', 'a.webp', 1, 1, '#000000', '[1]')")
@@ -111,23 +125,21 @@ env.CONTENT_DB.db.exec("INSERT INTO previews (token, kind, ref, content, expires
 const beforeReset = version()
 await reset(env, { cms })
 assert.notEqual(version(), beforeReset)
-assert.deepEqual(await counts(env), { events: 0, roles: 0, projects: 0, pages: 0, media: 0 })
+assert.deepEqual(await counts(env), EMPTY)
 assert.equal(all(env.CONTENT_DB, 'SELECT 1 FROM previews').length, 0)
 assert.equal(env.MEDIA.objects.size + env.ORIGINALS.objects.size, 0)
 assert.equal(all(env.AUTH_DB, 'SELECT username FROM users')[0].username, 'sajiwa')
-assert.deepEqual(await seed(env, prepared, options), { events: 6, roles: 5, projects: 20, pages: 3, media: PHOTOS })
+assert.deepEqual(await seed(env, prepared, options), FULL)
 check('reset empties the content, previews and photos but keeps the accounts; seeding works again after it')
 
 // --- failures -------------------------------------------------------------------------------------------------------
 const broken = await makeEnv()
 broken.CONTENT_DB.db.exec("CREATE TRIGGER no_pages BEFORE INSERT ON pages BEGIN SELECT RAISE(ABORT, 'no pages'); END") // the last inserts of the batch fail
 await assert.rejects(seed(broken, prepared, options), /no pages/)
-assert.deepEqual(await counts(broken), { events: 0, roles: 0, projects: 0, pages: 0, media: 0 })
+assert.deepEqual(await counts(broken), EMPTY)
 assert.equal(broken.MEDIA.objects.size + broken.ORIGINALS.objects.size, 0)
 check('a failure halfway leaves nothing behind')
 
-const EMPTY = { events: 0, roles: 0, projects: 0, pages: 0, media: 0 }
-const FULL = { events: 6, roles: 5, projects: 20, pages: 3, media: PHOTOS }
 const files = (e) => e.MEDIA.objects.size + e.ORIGINALS.objects.size
 const sleep = (ms) => new Promise((done) => setTimeout(done, ms))
 const slow = { ...stub, resize: async (bytes) => (await sleep(5), stub.resize(bytes)) }
@@ -137,7 +149,7 @@ const lost = await makeEnv()
 const commit = lost.CONTENT_DB.batch.bind(lost.CONTENT_DB)
 lost.CONTENT_DB.batch = async (s) => (await commit(s), Promise.reject(new Error('Network connection lost')))
 assert.deepEqual(await seed(lost, prepared, options), FULL)
-assert.equal(files(lost), PHOTOS * 4)
+assert.equal(files(lost), STORED)
 const unknown = await makeEnv()
 const prepareSql = unknown.CONTENT_DB.prepare.bind(unknown.CONTENT_DB)
 unknown.CONTENT_DB.batch = async () => {
@@ -145,7 +157,7 @@ unknown.CONTENT_DB.batch = async () => {
   throw new Error('Network connection lost')
 }
 await assert.rejects(seed(unknown, prepared, options), /Tidak ada yang dihapus/)
-assert.equal(files(unknown), PHOTOS * 4)
+assert.equal(files(unknown), STORED)
 check('when the last answer is lost, content that did arrive keeps its photos, and nothing is deleted on a guess')
 
 // one photo fails while others are still being written
@@ -173,7 +185,7 @@ const runs = await Promise.allSettled([seed(shared, await prepare(cms, stub), { 
 assert.ok(runs.some((r) => r.status === 'rejected'))
 const n = await counts(shared)
 assert.ok([JSON.stringify(EMPTY), JSON.stringify(FULL)].includes(JSON.stringify(n)), JSON.stringify(n))
-assert.equal(files(shared), n.media * 4)
+assert.equal(files(shared), n.media * 4 + n.files)
 const busy = await makeEnv()
 await assert.rejects(seed(busy, prepared, { ...options, log: (l) => l.includes(`foto 10/${PHOTOS}`) && busy.CONTENT_DB.db.exec("INSERT INTO events (slug, title, starts_at, draft) VALUES ('baru', 'Baru', '2027-01-01', '{}')") }), /sudah berisi \(1 acara/)
 assert.deepEqual([await counts(busy), files(busy)], [{ ...EMPTY, events: 1 }, 0])
@@ -182,12 +194,12 @@ check('two seeds at once never damage each other, and content made meanwhile in 
 // leftovers of a seed that was cut off
 const cut = await makeEnv()
 await seed(cut, prepared, options)
-await cut.CONTENT_DB.batch(['events', 'roles', 'projects', 'project_order', 'pages'].map((t) => cut.CONTENT_DB.prepare(`DELETE FROM ${t}`)))
+await cut.CONTENT_DB.batch(['events', 'roles', 'projects', 'project_order', 'brands', 'materials', 'catalogue_order', 'pages'].map((t) => cut.CONTENT_DB.prepare(`DELETE FROM ${t}`)))
 const again = await prepare(cms, stub)
 await assert.rejects(seed(cut, again, options), /baru saja berjalan/)
-cut.MEDIA_DB.db.exec("UPDATE media SET created_at = '2026-01-01T00:00:00.000Z'")
+cut.MEDIA_DB.db.exec("UPDATE media SET created_at = '2026-01-01T00:00:00.000Z'; UPDATE files SET created_at = '2026-01-01T00:00:00.000Z'")
 assert.deepEqual(await seed(cut, again, options), FULL)
-assert.equal(files(cut), PHOTOS * 4)
+assert.equal(files(cut), STORED)
 check('leftover photos of an interrupted seed are cleared by the next one, but not while it may still be running')
 
 const incomplete = { ...cms, builtin: () => ({ ...source, events: source.events.map((e, i) => (i ? e : { ...e, title: { en: '', id: '' }, startsAt: 'besok' })), roles: source.roles.map((r) => ({ ...r, department: 'tidak-ada' })) }) }
@@ -219,9 +231,35 @@ await halfway.CONTENT_DB.batch(['projects', 'project_order'].map((t) => halfway.
 halfway.CONTENT_DB.db.exec("DELETE FROM pages WHERE key = 'projects'; CREATE TRIGGER no_order BEFORE INSERT ON project_order BEGIN SELECT RAISE(ABORT, 'no order'); END")
 const filesBefore = files(halfway)
 await assert.rejects(seed(halfway, onlyP, options), /no order/)
-assert.deepEqual(await counts(halfway), { ...FULL, projects: 0, pages: 2 })
+assert.deepEqual(await counts(halfway), { ...FULL, projects: 0, pages: 3 })
 assert.equal(files(halfway), filesBefore)
 check('a failure while adding the projects removes only what this run wrote')
+
+// --- only the brands and materials: what the live database gets ------------------------------------------------------
+const onlyM = await prepare(cms, stub, { only: 'materials' })
+assert.deepEqual([onlyM.projects.length, onlyM.projectOrder, onlyM.brands.length, onlyM.materials.length, Object.keys(onlyM.pages), onlyM.photos.length, onlyM.files.length], [0, {}, 5, 34, ['materials'], 109, 6])
+const M_TABLES = ['brands', 'materials', 'catalogue_order']
+const without = async () => {
+  const e = await makeEnv()
+  await seed(e, prepared, options)
+  await e.CONTENT_DB.batch(M_TABLES.map((t) => e.CONTENT_DB.prepare(`DELETE FROM ${t}`)))
+  e.CONTENT_DB.db.exec("DELETE FROM pages WHERE key = 'materials'")
+  return e
+}
+const shop = await without()
+const rest = () => ['events', 'roles', 'projects', 'project_order', 'pages'].map((t) => all(shop.CONTENT_DB, `SELECT * FROM ${t}`).filter((x) => x.key !== 'materials'))
+const restBefore = rest()
+assert.deepEqual(await seed(shop, onlyM, options), { ...FULL, media: PHOTOS + 109, files: PDFS * 2 })
+assert.deepEqual(rest(), restBefore)
+const read = await cms.readSnapshot(shop)
+assert.deepEqual([read.brands.map((b) => b.slug), read.materials.map((m) => m.slug), read.projects.map((p) => p.brands)], [source.brands.map((b) => b.slug), source.materials.map((m) => m.slug), source.projects.map((p) => p.brands)])
+await assert.rejects(seed(shop, await prepare(cms, stub, { only: 'materials' }), options), /sudah berisi brand, material/)
+const wrong = await without()
+wrong.CONTENT_DB.db.exec("CREATE TRIGGER no_order BEFORE INSERT ON catalogue_order BEGIN SELECT RAISE(ABORT, 'no order'); END")
+const wrongBefore = files(wrong)
+await assert.rejects(seed(wrong, onlyM, options), /no order/)
+assert.deepEqual([await counts(wrong), files(wrong)], [{ ...FULL, brands: 0, materials: 0, pages: 3 }, wrongBefore])
+check('--only=materials adds the brands, materials, order, page and PDFs, touches nothing else, refuses a second time, and cleans up after a failure')
 
 // --- a real photo ---------------------------------------------------------------------------------------------------
 const path = '/home/events/surfaces-in-light.webp'

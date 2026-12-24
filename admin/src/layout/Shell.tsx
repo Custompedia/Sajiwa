@@ -2,7 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import type { Icon } from '@phosphor-icons/react'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { DropdownMenu, Sidebar, useSidebar } from '@cloudflare/kumo'
-import { ArrowSquareOut, Briefcase, Browsers, Buildings, CalendarDots, CaretDown, GearSix, House, ImagesSquare, MagnifyingGlass, List, SignOut, User, UserCircle, UsersThree } from '@phosphor-icons/react'
+import { ArrowSquareOut, Briefcase, Browsers, Buildings, CalendarDots, CaretDown, GearSix, House, ImagesSquare, Swatches, Tag, MagnifyingGlass, List, SignOut, User, UserCircle, UsersThree } from '@phosphor-icons/react'
 import { useSession } from '../lib/session'
 import { SearchPalette } from './SearchPalette'
 
@@ -50,9 +50,12 @@ export function Shell({ children }: { children: ReactNode }) {
           <Sidebar.Group>
             <Sidebar.GroupLabel>Konten</Sidebar.GroupLabel>
             <Sidebar.Menu>
+              <NavItem icon={Swatches} to="/materials" active={at('/materials') && !at('/materials/settings')} label="Material" />
+              <NavItem icon={Tag} to="/brands" active={at('/brands')} label="Brand" />
               <NavItem icon={CalendarDots} to="/events" active={at('/events') && !at('/events/settings')} label="Events" />
               <NavItem icon={Buildings} to="/projects" active={at('/projects') && !at('/projects/settings')} label="Proyek" />
               <NavItem icon={Briefcase} to="/careers" active={at('/careers')} label="Careers" />
+              <NavItem icon={Browsers} to="/materials/settings" active={at('/materials/settings')} label="Halaman Brand & Material" />
               <NavItem icon={Browsers} to="/events/settings" active={at('/events/settings')} label="Halaman Events" />
               <NavItem icon={Browsers} to="/projects/settings" active={at('/projects/settings')} label="Halaman Proyek" />
               <NavItem icon={ImagesSquare} to="/media" active={at('/media')} label="Media" />

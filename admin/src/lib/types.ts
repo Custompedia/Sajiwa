@@ -1,15 +1,14 @@
-import type { Brand } from '../../../shared/catalogue'
 import type { RecordState } from '../../../shared/content'
 
-export type Kind = 'event' | 'role' | 'project'
-export type PageKey = 'careers' | 'events' | 'projects'
+export type Kind = 'event' | 'role' | 'project' | 'brand' | 'material'
+export type PageKey = 'careers' | 'events' | 'projects' | 'materials'
 
-/** GET /api/events, /api/roles or /api/projects: one row of the list. */
+/** GET /api/events, /api/roles, /api/projects, /api/brands or /api/materials: one row of the list. */
 export interface ListItem {
   id: number
   slug: string
   state: RecordState
-  /** the Indonesian title */
+  /** the Indonesian title, or a brand's name */
   title: string
   dirty: number
   updated_by: string | null
@@ -20,20 +19,26 @@ export interface ListItem {
   example: number | null
   /** events */
   starts_at?: string
-  /** events: the poster; projects: the cover */
+  /** events: the poster; projects and materials: the cover; brands: the photo */
   poster?: string | null
   /** roles */
   posted?: string
   department?: string | null
   /** roles: the competency keys of the draft, as JSON text */
   competencies?: string | null
-  /** projects: the brand keys of the draft, as JSON text; the list page reads them into an array */
-  brands?: string | Brand[]
+  /** projects: the brand slugs of the draft, as JSON text; the list page reads them into an array */
+  brands?: string | string[]
   place?: string | null
   featured?: number | null
+  /** materials: the brand's slug, '' for none */
+  brand?: string
+  /** brands: the Indonesian category */
+  category?: string
+  /** brands and materials: the key of their group of materials */
+  grp?: string | null
 }
 
-/** GET /api/events/:id, /api/roles/:id or /api/projects/:id */
+/** GET /api/events/:id and the same of the other kinds */
 export interface ContentRecord<T> {
   id: number
   slug: string
@@ -72,7 +77,7 @@ export interface MediaItem {
   original_bytes: number
   created_by: string | null
   created_at: string
-  usedIn: { title: string; group: string; kind: 'event' | 'role' | 'project' | 'page' }[]
+  usedIn: { title: string; group: string; kind: Kind | 'page' }[]
 }
 
 /** How many records stand where; `changed` = live with changes not yet published. */
@@ -85,6 +90,10 @@ export interface Storage {
   events: Counts
   roles: Counts
   projects: Counts
+  brands: Counts
+  materials: Counts
+  /** photos in the library */
+  photos: number
   pages: { key: PageKey; saved: boolean; live: boolean; dirty: boolean }[]
   /** bytes the total is measured against (R2's free 10 GB) */
   quota: number

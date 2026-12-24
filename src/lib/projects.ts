@@ -35,7 +35,7 @@ import type { Locale } from "@/i18n/config";
 import { photoPosition, photoSrc, type PhotoSrc } from "@/lib/cms/photo";
 import type { Snapshot } from "@/lib/cms/types";
 import imageManifest from "@/lib/image-manifest.json";
-import { PROJECT_VIDEOS, type Brand } from "@shared/catalogue";
+import { PROJECT_VIDEOS } from "@shared/catalogue";
 import type { Photo, ProjectContent } from "@shared/content";
 
 export type ProjectPhoto = { src: string; position?: string };
@@ -141,7 +141,7 @@ export function rowPhoto(photo: Photo, index: number, name: string, lang: Locale
 }
 
 /** The photo that stands for a project: its cover, or the one chosen for `brand`'s chapter. */
-export function coverOf(p: ProjectContent, media: Media, brand?: Brand): { src: PhotoSrc; position?: string } {
+export function coverOf(p: ProjectContent, media: Media, brand?: string): { src: PhotoSrc; position?: string } {
   const photo = (brand && p.photos.find((x) => x.id === p.covers[brand])) || p.photos[0];
   return photo ? { src: photoSrc(photo.id, media), position: photoPosition(photo.focus) } : { src: photoSrc("", media) };
 }
@@ -150,7 +150,7 @@ export function coverOf(p: ProjectContent, media: Media, brand?: Brand): { src: 
 export const videoOf = (p: ProjectContent) => (p.video && PROJECT_VIDEOS.includes(p.slug) ? loopFor(p.slug) : undefined);
 
 /** A project as the cards show it, in one language. */
-export const projectCard = (p: ProjectContent, lang: Locale, media: Media, brand?: Brand) => ({
+export const projectCard = (p: ProjectContent, lang: Locale, media: Media, brand?: string) => ({
   href: `/${lang}/projects/${p.slug}`,
   name: p.title[lang],
   scope: p.scope[lang],

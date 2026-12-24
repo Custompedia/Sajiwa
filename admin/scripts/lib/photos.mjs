@@ -1,5 +1,5 @@
 /*
- * The website's own photos (public/) in the sizes the dashboard makes of an upload (admin/src/lib/image.ts): fit
+ * The website's own files (public/): its photos in the sizes the dashboard makes of an upload (admin/src/lib/image.ts): fit
  * inside 1920 × 1920, never enlarged, WebP at 640 / 960 / 1280 / 1920 below the master width plus the master itself,
  * and the dominant colour. sharp comes from the website's packages.
  */
@@ -32,7 +32,7 @@ export const publicPhotos = {
         bytes: size === width && format === 'webp' ? bytes : await sharp(bytes).rotate().resize(size, Math.round((h * size) / w), { fit: 'fill' }).webp({ quality: QUALITY }).toBuffer(),
       })),
     )
-    const tiny = await sharp(bytes).rotate().removeAlpha().toColourspace('srgb').resize(24, 24, { fit: 'fill' }).raw().toBuffer()
+    const tiny = await sharp(bytes).rotate().flatten({ background: '#fff' }).toColourspace('srgb').resize(24, 24, { fit: 'fill' }).raw().toBuffer()
     const sum = [0, 0, 0]
     for (let i = 0; i < tiny.length; i++) sum[i % 3] += tiny[i]
     const color = '#' + sum.map((v) => Math.round(v / (tiny.length / 3)).toString(16).padStart(2, '0')).join('')

@@ -1,4 +1,7 @@
 /*
+ * The brands that ship with the site: what the CMS started with and what shows while its database cannot be read. A new
+ * brand is made in the dashboard, not here.
+ *
  * The five brands SAJIWA carries (Drive "Project Selesai": one folder each), in
  * the order of `brandList.items`, and what the site holds for each, keyed by brandId()
  * ("forise-living"). Sources: Drive "Logo Brand" and the brands' own PDFs in
@@ -84,6 +87,9 @@ export const BRAND_ASSETS: Record<string, BrandAssets> = {
   },
 };
 
+/** The brands' ids, in site order: the order of `brandList.items` too. */
+export const BRAND_IDS = Object.keys(BRAND_ASSETS);
+
 /**
  * The opening sentences of a brand's `about`, for places too small for the
  * paragraph: the meta description (one) and the maker block on a product page
@@ -91,10 +97,3 @@ export const BRAND_ASSETS: Record<string, BrandAssets> = {
  * abbreviate with one ("PT Surya", not "PT. Surya").
  */
 export const aboutLead = (about: string, sentences = 1) => about.split(/(?<=\.) /).slice(0, sentences).join(" ");
-
-/** A brand's PDFs, each with its label from the copy when the copy names them. */
-export const catalogueLinks = (id: string, labels?: string[]) =>
-  (BRAND_ASSETS[id]?.catalogues ?? []).map((file, i) => ({ href: `/catalogues/${file}`, label: labels?.[i] }));
-
-export const brandSwatches = (id: string) =>
-  (BRAND_ASSETS[id]?.swatches ?? []).map(({ name, slug }) => ({ name, src: `/brands/swatches/${id}/${slug}.webp` }));

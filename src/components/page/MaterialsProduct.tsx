@@ -1,5 +1,6 @@
 import type { ComponentProps } from "react";
 import Link from "next/link";
+import type { Logo } from "@/lib/catalogue";
 import { MaterialsListen } from "./MaterialsListen";
 import { ProductActions } from "./ProductActions";
 import { ProductGallery, type Photo } from "./ProductGallery";
@@ -24,13 +25,13 @@ type Props = {
   onRequest: string;
   /** The brand behind the piece, when known: logo, its facts, its own page, its e-catalogues. */
   maker?: {
-    id: string;
+    logo?: Logo;
     name: string;
     origin?: string;
     about: string;
     label: string;
     more: Action;
-    catalogues: Action[];
+    catalogues: (Action & { file: string })[];
   };
   listen: Omit<ComponentProps<typeof MaterialsListen>, "parts" | "lang">;
   lang: "en" | "id";
@@ -142,7 +143,7 @@ export function MaterialsProduct({ photos, galleryLabels, name, breadcrumb, lede
                   {maker.more.label}
                 </Link>
                 {maker.catalogues.map((c) => (
-                  <a key={c.href} href={c.href} download className="link text-ink/80">
+                  <a key={c.href} href={c.href} download={c.file} className="link text-ink/80">
                     <span className="sr-only">{maker.name}: </span>
                     {c.label}
                     <span className="small ml-2 text-neutral-600">PDF</span>

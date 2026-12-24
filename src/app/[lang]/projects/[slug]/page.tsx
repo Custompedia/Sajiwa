@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale, type Locale } from "@/i18n/config";
-import { getDictionary, type Dictionary } from "@/i18n/dictionaries";
+import { getDictionary } from "@/i18n/dictionaries";
 import { SITE_URL, pageMetadata } from "@/lib/site";
 import type { Preview, Snapshot } from "@/lib/cms";
 import { photoPosition, photoSrc, photoUrl } from "@/lib/cms/photo";
 import { getView, NO_INDEX } from "@/lib/cms/view";
-import { PRODUCTS, productIndex } from "@/lib/products";
+import { aboutLead } from "@/lib/brands";
+import { materialCover } from "@/lib/catalogue";
 import { photoSize, projectCard, rowPhoto, videoOf } from "@/lib/projects";
-import { BRANDS } from "@shared/catalogue";
 import type { ProjectContent } from "@shared/content";
 import { PageShell } from "@/components/page/PageShell";
 import { PreviewBar } from "@/components/page/PreviewBar";
@@ -78,11 +78,13 @@ function projectJsonLd(project: ProjectContent, media: Snapshot["media"], lang: 
   };
 }
 
-/** The catalogue pieces seen in the photos, each linked to its page. */
-const usedPieces = (slugs: string[], lang: Locale, t: Dictionary) =>
-  slugs.map((slug) => {
-    const i = productIndex(slug);
-    return { href: `/${lang}/materials/${slug}`, name: t.products.items[i].name, src: PRODUCTS[i].image, position: PRODUCTS[i].position };
+/** The catalogue pieces seen in the photos that are live, each linked to its page. */
+const usedPieces = (slugs: string[], { materials, media }: Snapshot, lang: Locale) =>
+  slugs.flatMap((slug) => {
+    const m = materials.find((x) => x.slug === slug);
+    if (!m) return [];
+    const { src, position } = materialCover(m, media, lang);
+    return [{ href: `/${lang}/materials/${slug}`, name: m.title[lang], src, position }];
   });
 
 /** One project: brand and title, the cover, the description and facts, the other photos, the brand behind it, then more projects. */
@@ -96,10 +98,10 @@ export default async function ProjectPage(props: PageProps<"/[lang]/projects/[sl
   const name = project.title[lang];
   const scope = project.scope[lang];
   const spec = project.spec[lang];
-  const brands = project.brands.map((id) => ({ ...t.brandList.items[BRANDS.indexOf(id)], id }));
+  const brands = snapshot.brands.filter((b) => project.brands.includes(b.slug)).sort((a, b) => project.brands.indexOf(a.slug) - project.brands.indexOf(b.slug));
   const list = `/${lang}/projects`;
   const { cards, sameBrand } = more(project, snapshot, lang);
-  const used = usedPieces(project.products, lang, t);
+  const used = usedPieces(project.products, snapshot, lang);
   const loop = videoOf(project);
   const beside = project.photos.findIndex((p) => p.id === project.videoBeside);
   // a draft without photos yet still opens: one grey tile
@@ -111,7 +113,7 @@ export default async function ProjectPage(props: PageProps<"/[lang]/projects/[sl
       <ProjectDetail
         breadcrumb={{
           label: d.breadcrumb,
-          items: [{ href: list, label: t.nav.projects }, ...brands.map((b) => ({ href: `${list}#brand-${b.id}`, label: b.name }))],
+          items: [{ href: list, label: t.nav.projects }, ...brands.map((b) => ({ href: `${list}#brand-${b.slug}`, label: b.name }))],
         }}
         name={name}
         meta={[scope, project.place].filter(Boolean).join(" · ")}
@@ -121,7 +123,7 @@ export default async function ProjectPage(props: PageProps<"/[lang]/projects/[sl
         lede={project.text[lang]}
         facts={[
           { label: brands.length > 1 ? d.facts.brands : d.facts.brand, value: brands.map((b) => b.name).join(", ") },
-          { label: d.facts.material, value: brands.map((b) => b.category).join(", ") },
+          { label: d.facts.material, value: brands.map((b) => b.category[lang]).join(", ") },
           ...(project.place ? [{ label: d.facts.location, value: project.place }] : []),
           ...(project.capacity ? [{ label: d.facts.capacity, value: d.litres.replace("{n}", String(project.capacity)) }] : []),
           ...(spec ? [{ label: d.facts.spec, value: spec }] : []),
@@ -130,9 +132,9 @@ export default async function ProjectPage(props: PageProps<"/[lang]/projects/[sl
           kicker: d.brandKicker,
           items: brands.map((b) => ({
             name: b.name,
-            category: b.category,
-            line: projectsPage.brands[b.id].line[lang],
-            link: { href: `/${lang}/brands/${b.id}`, label: d.brandLink.replace("{brand}", b.name) },
+            category: b.category[lang],
+            line: projectsPage.brands[b.slug]?.line[lang] || aboutLead(b.about[lang]),
+            link: { href: `/${lang}/brands/${b.slug}`, label: d.brandLink.replace("{brand}", b.name) },
           })),
           used: used.length ? { label: d.used, items: used } : undefined,
         }}

@@ -2,10 +2,11 @@
 
 import { useRef, useState } from "react";
 import { Img } from "@/components/ui/Img";
+import { photoUrl, type PhotoSrc } from "@/lib/cms/photo";
 import { prefersReducedMotion } from "@/lib/gsap";
 import { Lightbox, fillCount as fill, type LightboxHandle } from "./Lightbox";
 
-export type Photo = { src: string; alt: string; position?: string };
+export type Photo = { src: PhotoSrc; alt: string; position?: string };
 
 type Labels = {
   /** "Photos of the …" */
@@ -58,7 +59,7 @@ export function ProductGallery({ photos, labels, className = "" }: Props) {
         className={`flex h-full ${many ? "snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none]" : ""}`}
       >
         {photos.map((p, i) => (
-          <li key={p.src} className="h-full w-full shrink-0 snap-start overflow-hidden">
+          <li key={photoUrl(p.src)} className="h-full w-full shrink-0 snap-start overflow-hidden">
             <button type="button" onClick={() => lightbox.current?.open(i)} aria-label={fill(labels.enlarge, i + 1, total)} className="block h-full w-full cursor-zoom-in focus-visible:-outline-offset-4 focus-visible:outline-white">
               <Img
                 sizes="(max-width: 1279px) 100vw, 90vw"
@@ -87,7 +88,7 @@ export function ProductGallery({ photos, labels, className = "" }: Props) {
           <div className="absolute right-5 bottom-5 flex gap-2 max-lg:hidden">
             {photos.map((p, i) => (
               <button
-                key={p.src}
+                key={photoUrl(p.src)}
                 type="button"
                 onClick={() => goTo(i)}
                 aria-label={fill(labels.count, i + 1, total)}

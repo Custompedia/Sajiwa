@@ -1,16 +1,18 @@
 /*
  * Data awal: moves what the website shows without the CMS (src/lib/events.ts, src/lib/careers.ts,
- * src/lib/projects.ts, the dictionaries and their photos) into the CMS as published content.
+ * src/lib/projects.ts, src/lib/brands.ts, src/lib/products.ts, the dictionaries, their photos and PDFs) into the CMS as published content.
  *
  *   npm run seed                    local database and buckets (../.wrangler/state, what `npm run dev` uses)
  *   npm run seed -- --dry-run       check the content and count what the database holds; writes nothing
  *   npm run seed -- --reset         local only: empty the content and photos first (the accounts stay)
  *   npm run seed -- --remote        the databases and buckets on Cloudflare (after `npx wrangler login`)
  *
- *   npm run seed -- --only=projects  add just the projects, their order and the projects page to a database that already
- *                                   has the rest (with --remote or --dry-run too); nothing that is there is touched
+ *   npm run seed -- --only=materials  add just the brands, the materials, their order and the Brands & Materials page
+ *   npm run seed -- --only=projects   add just the projects, their order and the projects page
+ *                                   (both to a database that already has the rest, with --remote or --dry-run too;
+ *                                   nothing that is there is touched)
  *
- * It refuses to run on a database that already holds content (with --only=projects: projects). Ctrl+C stops it and removes the photos it wrote.
+ * It refuses to run on a database that already holds content (with --only: of that part). Ctrl+C stops it and removes the files it wrote.
  */
 import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
@@ -19,11 +21,12 @@ import { fileURLToPath } from 'node:url'
 import { getPlatformProxy, unstable_readConfig } from 'wrangler'
 import { loadCms } from './lib/bundle.mjs'
 import { publicPhotos } from './lib/photos.mjs'
-import { counts, prepare, reset, seed } from './lib/seed-core.mjs'
+import { counts, PARTS, prepare, reset, say, seed } from './lib/seed-core.mjs'
 
-const FLAGS = ['--remote', '--reset', '--dry-run', '--only=projects']
+const FLAGS = ['--remote', '--reset', '--dry-run', ...Object.keys(PARTS).map((p) => `--only=${p}`)]
 const args = process.argv.slice(2)
-const [remote, wipe, dry, onlyProjects] = FLAGS.map((f) => args.includes(f))
+const [remote, wipe, dry] = FLAGS.map((f) => args.includes(f))
+const parts = Object.keys(PARTS).filter((p) => args.includes(`--only=${p}`))
 
 const configPath = fileURLToPath(new URL('../wrangler.jsonc', import.meta.url))
 const BINDINGS = ['CONTENT_DB', 'MEDIA_DB', 'MEDIA', 'ORIGINALS']
@@ -70,7 +73,6 @@ async function open() {
   }
 }
 
-const say = (n) => `${n.events} acara, ${n.roles} lowongan, ${n.projects} proyek, ${n.pages} halaman, ${n.media} foto`
 const where = remote ? 'Cloudflare' : 'lokal'
 
 async function main() {
@@ -82,12 +84,13 @@ async function main() {
     return !args.includes(f) && process.env[`npm_config_${name.replace('-', '_')}`] === value
   })
   if (swallowed.length) throw new Error(`Pilihan harus ditulis setelah "--": npm run seed -- ${swallowed.join(' ')}`)
-  if (wipe && onlyProjects) throw new Error('--reset mengosongkan semua konten, tidak bisa bersama --only=projects.')
+  if (parts.length > 1) throw new Error('Pilih satu --only.')
+  if (wipe && parts.length) throw new Error('--reset mengosongkan semua konten, tidak bisa bersama --only.')
   if (remote && wipe) throw new Error('--reset hanya untuk database lokal, tidak bisa bersama --remote.')
 
   const cms = await loadCms()
-  const prepared = await prepare(cms, publicPhotos, { only: onlyProjects ? 'projects' : undefined })
-  console.log(`Data awal lolos pemeriksaan: ${say({ events: prepared.events.length, roles: prepared.roles.length, projects: prepared.projects.length, pages: Object.keys(prepared.pages).length, media: prepared.photos.length })}.`)
+  const prepared = await prepare(cms, publicPhotos, { only: parts[0] })
+  console.log(`Data awal lolos pemeriksaan: ${say({ ...Object.fromEntries(['events', 'roles', 'projects', 'brands', 'materials', 'files'].map((k) => [k, prepared[k].length])), pages: Object.keys(prepared.pages).length, media: prepared.photos.length })}.`)
 
   const { stores, close } = await open()
   try {

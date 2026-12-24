@@ -10,7 +10,7 @@ Atas permintaan klien (Des 2026): dua warna saja, hitam dan putih, section berse
 
 ## Merek
 
-SAJIWA membawa lima merek, sesuai folder Drive "Project Selesai": Astral, Primestone, Smartwood, SKAYU (dengan produknya, Wepece) dan Daalderop. Hanya kelimanya yang ada di `brandList.items` dan `BRAND_ASSETS` (`src/lib/brands.ts`); bagian lain README yang masih menyebut merek lain sudah tidak berlaku. Brand & Material memakai foto showroom (barang yang dipajang, per merek); portofolio proyek hanya ada di halaman Proyek. Setiap barang showroom mengikuti merek materialnya (aturan pemilik, lihat komentar di `src/lib/products.ts`); pembagian itu perlu dikonfirmasi klien.
+SAJIWA membawa lima merek, sesuai folder Drive "Project Selesai": Astral, Primestone, Smartwood, SKAYU (dengan produknya, Wepece) dan Daalderop. Brand dan materialnya diatur di admin (lihat "CMS (admin)"); isi bawaannya ada di `brandList.items` dan `BRAND_ASSETS` (`src/lib/brands.ts`). Bagian lain README yang masih menyebut merek lain sudah tidak berlaku. Brand & Material memakai foto showroom (barang yang dipajang, per merek); portofolio proyek hanya ada di halaman Proyek. Setiap barang showroom mengikuti merek materialnya (aturan pemilik, lihat komentar di `src/lib/products.ts`); pembagian itu perlu dikonfirmasi klien.
 
 ## Perintah
 
@@ -46,7 +46,7 @@ NEXT_DIST_DIR=.next-prod npx next build && NEXT_DIST_DIR=.next-prod npx next sta
 
 ## Halaman material (NFC / QR)
 
-Setiap produk yang dipajang punya halaman sendiri di `/<lang>/materials/<slug>`; URL inilah yang dicetak di stiker NFC dan QR, jadi `slug` di `src/lib/products.ts` tidak boleh diubah setelah dicetak. Produk tampil di halaman brandnya (`/<lang>/brands/<brand>`, kalau kolom `brand` di `PRODUCTS` terisi), di "lainnya" pada halaman produk lain, dan di sitemap; produk tanpa brand tetap bisa dibuka lewat URL-nya. Tidak ada lagi grid katalog di `/<lang>/materials`.
+Setiap produk yang dipajang punya halaman sendiri di `/<lang>/materials/<slug>`; URL inilah yang dicetak di stiker NFC dan QR, jadi alamatnya dikunci di admin setelah di-publish, dan `slug` di `src/lib/products.ts` tidak boleh diubah. Produk tampil di halaman brandnya (`/<lang>/brands/<brand>`, kalau kolom `brand` di `PRODUCTS` terisi), di "lainnya" pada halaman produk lain, dan di sitemap; produk tanpa brand tetap bisa dibuka lewat URL-nya. Tidak ada lagi grid katalog di `/<lang>/materials`.
 
 Halaman produk (`page/MaterialsProduct.tsx`) disusun seperti artikel di satu latar putih, dibuat dulu untuk HP yang dipegang di depan materialnya:
 
@@ -58,32 +58,34 @@ Halaman produk (`page/MaterialsProduct.tsx`) disusun seperti artikel di satu lat
 
 "Dengarkan ceritanya" (`MaterialsListen.tsx`) melayang di tengah bawah layar sebagai panel kaca gelap. Kalau produk punya `audio`, file itu yang diputar; kalau tidak, browser membacakan judul, deskripsi, dan `story` (Web Speech API) per kalimat dengan suara paling natural untuk bahasa halaman, dan paragraf yang sedang dibaca ditandai. Ada tombol kecepatan (1×, 1,25×, 1,5×, 2×) dan menu pilihan suara; keduanya diingat di browser. Kalau browser tidak punya suara untuk bahasa itu, pemutar menyatakannya dan tidak membaca dengan bahasa lain. Di bawah 1024px pemutar mengisi tepi bawah dan tombol Book a Visit menjadi bulatan di sebelahnya.
 
-Untuk menambah produk:
+Produk ditambah dan diubah di admin (menu Material), tanpa deploy: foto tanpa orang (termasuk yang kecil atau terpantul di kaca), seluruh bingkai bersih, dan spesifikasi hanya dari SAJIWA atau label produknya.
+
+Langkah di bawah hanya untuk konten bawaan, yang tampil kalau database tidak terbaca dan menjadi isi awal database:
 
 1. Foto tanpa orang (pemilik tidak mau ada orang di foto produk, termasuk yang kecil atau terpantul di kaca). Sampul ke `public/home/showroom/products/<slug>.webp`, foto tambahan ke `public/home/materials/gallery/<slug>-<n>.webp` (n mulai 2, maksimal tiga foto tambahan), sisi terpanjang 2000px, WebP kualitas 80, lalu jalankan `npm run images`. Kartu katalog memotong sampul ke 4:5 dan halaman produk ke bingkai yang lebih lebar, dan foto bisa dibuka utuh, jadi seluruh bingkai harus bersih.
 2. Tambahkan entri di `PRODUCTS` (`src/lib/products.ts`) di kelompok materialnya: `slug`, `image`, `family`, `brand` (hanya kalau label brand terlihat di foto, brand itu satu-satunya untuk materialnya, atau katalog brand itu sendiri menyebut produk ini, seperti portofolio Smartwood untuk pintu ukir di pintu masuk SAJIWA; buktinya dicatat di komentar atas `products.ts`), dan `position` kalau potongan 4:5 perlu digeser.
-3. Tambahkan teksnya (`name`, `text`, `alt`) di urutan yang sama di `products.items` kedua kamus, dan foto tambahannya di `GALLERY` (`src/app/[lang]/materials/[slug]/page.tsx`) dengan `galleryAlt` di kamus.
+3. Tambahkan teksnya (`name`, `text`, `alt`) di urutan yang sama di `products.items` kedua kamus, dan foto tambahannya di `GALLERY` (`src/lib/products.ts`) dengan `galleryAlt` di kamus.
 
 Kolom opsional per produk di kamus, blok di halaman hanya tampil kalau diisi:
 
 - `story`: teks lengkap, satu string per paragraf. Tanpa `story`, artikel hanya berisi deskripsi singkat.
 - `specs`: `finish`, `size`, `variants`, `technical` (teks bebas, isi hanya dengan data dari SAJIWA atau yang terbaca di label produk pada foto).
 - `audio`: path narasi "Dengarkan ceritanya" untuk bahasa itu, misalnya `/audio/id/water-heaters.mp3` (file di `public/`). Tanpa `audio`, browser membacakan teksnya.
-- `galleryAlt`: teks alt foto tambahan; fotonya didaftarkan di `GALLERY` dalam `src/app/[lang]/materials/[slug]/page.tsx`.
+- `galleryAlt`: teks alt foto tambahan; fotonya didaftarkan di `GALLERY` dalam `src/lib/products.ts`.
 
 ## Brand
 
-Data brand ada di tiga tempat, semuanya urut dan bernama sama dengan `brandList.items` di kamus (id brand = nama huruf kecil dengan tanda hubung, `brandId()`):
+Brand ditambah dan diubah di admin (menu Brand), tanpa deploy: teksnya hanya dari e-katalog brand itu sendiri, foto dan contoh material tanpa orang, e-katalog PDF paling besar 25 MB. Brand tanpa PDF tetap punya tombol minta e-katalog via WhatsApp.
+
+Data brand bawaan (tampil kalau database tidak terbaca, dan menjadi isi awal database) ada di tiga tempat, semuanya urut dan bernama sama dengan `brandList.items` di kamus (id brand = nama huruf kecil dengan tanda hubung, `brandId()`):
 
 - `brandList.items` (kedua kamus): `name`, `category`, dan teks dari e-katalog brand itu sendiri: `origin` (siapa dan di mana, hanya kalau tertulis), `about` (satu paragraf fakta, sekitar 70–110 kata; kalimat pertamanya harus bisa berdiri sendiri sebagai ringkasan brand karena `aboutLead()` di `src/lib/brands.ts` memakainya untuk meta description halaman brand, dan dua kalimat pertama untuk blok "The maker" di halaman produk; jangan menulis singkatan bertitik seperti "PT." di tengah kalimat), `collections` (nama seri, untuk brand tanpa swatch), `more` (isi katalog di luar swatch yang ditampilkan), `catalogues` (label PDF, urut sama dengan file-nya, kalau perlu label). Isi hanya dengan yang tertulis di katalog; sumbernya dicatat di `src/lib/brands.ts`.
 - `src/lib/brands.ts` (`BRAND_ASSETS`): daftar PDF e-katalog, swatch (nama seperti tertulis di katalog), `family` (kelompok material, indeks `FAMILY_IDS`), dan `photo` (satu foto karya brand itu sendiri, opsional).
 - File: swatch di `public/brands/swatches/<brand>/<nama>.webp`, e-katalog di `public/catalogues/<file>.pdf`.
 
-Brand tidak ditampilkan dengan logonya (permintaan klien, Des 2026): namanya ditulis sebagai teks.
+Judul brand selalu ditulis sebagai teks, bukan logo (permintaan klien, Des 2026); logonya hanya tampil kecil di atas deskripsinya, dalam satu warna.
 
-Daftar brand dan nama produk juga ada di `shared/catalogue.ts` (pilihan di admin). Setelah menambah brand atau produk, sesuaikan di sana, lalu jalankan `npm test` di `admin/`: tes gagal kalau daftarnya tidak sama.
-
-Untuk menambah brand:
+Untuk menambah brand bawaan:
 
 1. Tambahkan `name` dan `category` di `brandList.items` kedua kamus (urutan ini dipakai di seluruh situs, termasuk indeks `brand` di `PRODUCTS` dan `PROJECTS`, jadi tambahkan di akhir), plus `origin`/`about`/`collections` dari e-katalognya, dan entri di `BRAND_ASSETS` (`src/lib/brands.ts`) dengan `family` dan, kalau ada, `photo`. Halaman `/<lang>/brands/<brand>` dan entri sitemap-nya dibuat dari `BRAND_ASSETS`.
 2. E-katalog: PDF ke `public/catalogues/`, maksimal ±15 MB per file. File yang lebih besar disimpan ulang dengan foto 110–150 dpi, misalnya `gs -sDEVICE=pdfwrite -dPDFSETTINGS=/ebook -dColorImageResolution=150 -dDownsampleColorImages=true -o out.pdf in.pdf`, lalu dicek halamannya masih terbaca. Brand tanpa PDF tetap punya tombol minta e-katalog via WhatsApp.
@@ -95,7 +97,7 @@ E-katalog yang ada di Drive "e-catalog" tetapi tidak dipasang: presentasi Astral
 
 Proyek yang sudah selesai disusun **per brand**, mengikuti folder Drive "Project Selesai" (satu folder per brand, di dalamnya satu folder per proyek). Proyek, urutannya per brand, foto, kalimat per brand, dan teks halamannya diatur di admin (menu Proyek dan Halaman Proyek, lihat "CMS (admin)"), tanpa deploy.
 
-`/<lang>/projects`: hero, pembuka hitam dengan indeks brand (nomor, nama, material, jumlah proyek; tiap baris melompat ke babnya), lalu satu bab per brand (`page/ProjectsBrands.tsx`, id `brand-<brand>`, urutan sama dengan `brandList.items`), bergantian putih dan hitam; dengan lima brand bab terakhir putih, jadi tidak bersambung dengan footer yang hitam. Tiap bab dibuka sama (nomor dan jumlah proyek, nama brand besar, materialnya, kalimat brand, tautan ke halaman brand `/<lang>/brands/<brand>`), lalu proyeknya dalam tata letak sendiri yang dipilih di `LAYOUTS` (`src/app/[lang]/projects/page.tsx`): `feature` (proyek utama lebar, sisanya sebaris di bawahnya), `tower` (proyek utama tinggi, sisanya bertingkat di sampingnya), `mosaic` (proyek utama di samping grid), `split` (proyek utama di samping tumpukan dua), `ledger` (baris ringkas dengan foto kecil dan kapasitas; untuk banyak proyek kecil seperti Daalderop). Brand baru perlu entri di `LAYOUTS`; `feature` juga cocok untuk satu proyek. Foto brand yang tidak masuk folder proyek mana pun (misalnya foto lepas di folder Astral) tampil di akhir babnya sebagai "Karya lain yang sudah selesai" (Halaman Proyek di admin), tanpa nama atau lokasi; fotonya bisa dibuka besar tetapi bukan tautan. Di desktop, rel di tepi kiri (`page/ChapterRail.tsx`) menandai brand yang sedang dilihat. Seluruh kartu adalah tautan ke halaman proyek, yang dibuka dari atas; kartu proyek yang punya video memutar loop-nya saat kursor di atasnya (hanya perangkat dengan pointer halus; video baru diunduh saat itu).
+`/<lang>/projects`: hero, pembuka hitam dengan indeks brand (nomor, nama, material, jumlah proyek; tiap baris melompat ke babnya), lalu satu bab per brand (`page/ProjectsBrands.tsx`, id `brand-<brand>`, urutan sama dengan `brandList.items`), bergantian putih dan hitam; dengan lima brand bab terakhir putih, jadi tidak bersambung dengan footer yang hitam. Tiap bab dibuka sama (nomor dan jumlah proyek, nama brand besar, materialnya, kalimat brand, tautan ke halaman brand `/<lang>/brands/<brand>`), lalu proyeknya dalam tata letak sendiri yang dipilih di `LAYOUTS` (`src/app/[lang]/projects/page.tsx`): `feature` (proyek utama lebar, sisanya sebaris di bawahnya), `tower` (proyek utama tinggi, sisanya bertingkat di sampingnya), `mosaic` (proyek utama di samping grid), `split` (proyek utama di samping tumpukan dua), `ledger` (baris ringkas dengan foto kecil dan kapasitas; untuk banyak proyek kecil seperti Daalderop). Brand baru dari admin mendapat tata letak bergiliran (`NEXT_LAYOUTS`). Foto brand yang tidak masuk folder proyek mana pun (misalnya foto lepas di folder Astral) tampil di akhir babnya sebagai "Karya lain yang sudah selesai" (Halaman Proyek di admin), tanpa nama atau lokasi; fotonya bisa dibuka besar tetapi bukan tautan. Di desktop, rel di tepi kiri (`page/ChapterRail.tsx`) menandai brand yang sedang dilihat. Seluruh kartu adalah tautan ke halaman proyek, yang dibuka dari atas; kartu proyek yang punya video memutar loop-nya saat kursor di atasnya (hanya perangkat dengan pointer halus; video baru diunduh saat itu).
 
 `/<lang>/projects/<slug>` (`page/ProjectDetail.tsx`) disusun seperti artikel di satu latar putih: breadcrumb (Proyek / brand), judul di tengah dan cakupan pekerjaannya, sampul besar (dua foto tegak berdampingan kalau sampulnya tegak), deskripsi dan fakta (brand, material, lokasi dan kapasitas kalau ada), foto lain dalam baris yang tingginya disamakan, brand di balik proyek (dengan tautan ke halaman brandnya dan "Material yang dipakai" kalau ada), lalu proyek lain dari brand yang sama. Setiap foto bisa dibuka besar (`page/Lightbox.tsx`). Proyek yang punya video (dan tidak dimatikan di admin) membuka sampulnya dengan loop tanpa suara di samping foto tegak pertamanya (`page/LoopVideo.tsx`): diputar hanya selama terlihat, berhenti di luar layar, punya tombol jeda, dan di reduced motion hanya menampilkan poster; ponsel memuat versi 576×720. Halaman proyek punya metadata sendiri (sampul sebagai gambar share), data terstruktur schema.org `CreativeWork` (halaman daftar: `CollectionPage` dengan `ItemList`), masuk sitemap, dan slug yang tidak dikenal mendapat 404 sungguhan (`src/proxy.ts`). Bagian Projects di halaman utama menampilkan proyek yang ditandai Tampil di Beranda, masing-masing dengan tautan ke halamannya.
 
@@ -136,23 +138,23 @@ Posternya: visual hitam-putih tanpa teks dari model gambar (Codex CLI), lalu tek
 ## CMS (admin)
 
 Dashboard admin ada di folder `admin/` (Worker `sajiwa-admin`, dibangun dari admin Kadanglabo). Cara menjalankan dan
-aturannya ada di `admin/README.md`. Sudah ada: login, pengguna, foto, acara (Events), proyek, lowongan (Careers), serta Pengaturan
-Halaman Events, Proyek, dan Careers, dengan alur Draft → Publish → Turunkan → Trash dan checklist dua bahasa.
+aturannya ada di `admin/README.md`. Sudah ada: login, pengguna, foto, brand, material, acara (Events), proyek, lowongan (Careers), serta
+Pengaturan Halaman Brand & Material, Events, Proyek, dan Careers, dengan alur Draft → Publish → Turunkan → Trash dan checklist dua bahasa.
 
 Website membaca konten yang tayang langsung dari database CMS (`src/lib/cms/`), jadi Publish dan Turunkan terlihat tanpa
-build ulang. Yang memakainya: Events, detail acara, Proyek, detail proyek, Careers, bagian acara dan proyek di Beranda,
-`sitemap.xml`, dan penentu 404 acara dan proyek di `src/proxy.ts`.
+build ulang. Yang memakainya: Brand & Material, halaman brand, detail material, moodboard, Events, detail acara,
+Proyek, detail proyek, Careers, bagian brand, acara, dan proyek di Beranda, `sitemap.xml`, dan penentu 404 di `src/proxy.ts`.
 
 - **Cache.** Setiap kunjungan membaca satu nilai kecil, `meta.version`, yang berganti setiap Publish atau Turunkan. Isi
   lengkapnya disimpan di cache Cloudflare per versi. Kalau bentuk `Snapshot` berubah, naikkan `FORMAT` di `read.ts`.
 - **Kalau database sedang tidak menjawab**, website memakai konten terakhir yang pernah dibaca, atau konten bawaan
-  (`src/lib/events.ts`, `src/lib/careers.ts`, `src/lib/projects.ts`, dan kamus) kalau belum pernah ada, dan mencatatnya di log Worker
+  (`src/lib/events.ts`, `src/lib/careers.ts`, `src/lib/projects.ts`, `src/lib/brands.ts`, `src/lib/products.ts`, dan kamus) kalau belum pernah ada, dan mencatatnya di log Worker
   (`CMS: database not readable`). Mengubah berkas itu tidak mengubah konten yang tayang dari CMS.
 - **Preview.** Link `?preview=<token>` dari admin menampilkan draft selama 1 jam, `noindex`, tanpa cache. Hanya link seperti
   itu yang boleh tampil di dalam bingkai situs lain, dan hanya di alamat admin: `https://admin.sajiwa.co.id` dan
   `https://sajiwa-admin.hello-aaf.workers.dev`, atau hanya `CMS_ADMIN_ORIGIN` kalau diisi saat build. `npm run dev` juga
   mengizinkan `http://localhost:5174`.
-- **Foto CMS** (`/media/*`) disajikan `worker.mjs` langsung dari bucket R2; saat `npm run dev` oleh `src/app/media`.
+- **Foto dan PDF CMS** (`/media/*`) disajikan `worker.mjs` langsung dari bucket R2; saat `npm run dev` oleh `src/app/media`.
 - **Lokal.** `npm run dev` membaca database dan bucket yang sama dengan admin lokal (`.wrangler/state`).
 - **Data awal.** `npm run seed` di folder `admin/` mengisi database kosong dengan konten bawaan.
   `npm run seed -- --reset` mengosongkan konten lokal dulu (tidak bisa untuk Cloudflare).

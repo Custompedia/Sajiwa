@@ -4,58 +4,75 @@ import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { pageMetadata } from "@/lib/site";
 import { whatsappHref } from "@/lib/contact";
-import { PRODUCTS, brandId } from "@/lib/products";
-import { BRAND_ASSETS, brandSwatches, type BrandCopy } from "@/lib/brands";
+import { brandPhoto, brandSwatches, groupLabel, logoOf } from "@/lib/catalogue";
+import type { Preview } from "@/lib/cms";
+import { getView, NO_INDEX } from "@/lib/cms/view";
 import { PageShell } from "@/components/page/PageShell";
+import { PreviewBar } from "@/components/page/PreviewBar";
 import { BrandsList } from "@/components/page/BrandsList";
 
-export async function generateMetadata({ params }: PageProps<"/[lang]/materials">): Promise<Metadata> {
+/*
+ * Rendered on every visit from the CMS, so a Publish shows at once. The page waits for that content rather than
+ * showing a placeholder first (a few milliseconds), so it opts out of the instant-navigation check.
+ */
+export const instant = false;
+
+/** The drafts this page can preview: its own settings. */
+const shows = (p: Preview) => p.kind === "page" && p.ref === "materials";
+
+export async function generateMetadata({ params, searchParams }: PageProps<"/[lang]/materials">): Promise<Metadata> {
+  const { snapshot, preview } = await getView(searchParams, shows);
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
-  const { meta } = (await getDictionary(lang)).pages.materials;
-  return pageMetadata({ lang, page: "materials", title: meta.title, description: meta.description });
+  const { meta } = snapshot.materialsPage;
+  const metadata = pageMetadata({ lang, page: "materials", title: meta.title[lang], description: meta.description[lang] });
+  return preview ? { ...metadata, robots: NO_INDEX } : metadata;
 }
 
 /**
  * Brands & Materials: the index of every brand, on white. Each row opens the
- * brand's own page (/brands/<id>), where its materials, pieces and
+ * brand's own page (/brands/<slug>), where its materials, pieces and
  * e-catalogue are.
  */
-export default async function MaterialsPage({ params }: PageProps<"/[lang]/materials">) {
+export default async function MaterialsPage({ params, searchParams }: PageProps<"/[lang]/materials">) {
+  const { snapshot, preview } = await getView(searchParams, shows);
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const t = await getDictionary(lang);
   const p = t.pages.materials;
+  const { materialsPage: page, media } = snapshot;
 
-  const brands = (t.brandList.items as BrandCopy[]).map((item, i) => {
-    const id = brandId(item.name);
-    const pieces = PRODUCTS.filter((product) => product.brand === i).length;
+  const brands = snapshot.brands.map((b) => {
+    const pieces = snapshot.materials.filter((m) => m.brand === b.slug).length;
+    const fact = (label: string, value: string | undefined) => (value ? [{ label, value }] : []);
     return {
-      id,
-      name: item.name,
-      about: item.about,
+      id: b.slug,
+      name: b.name,
+      logo: logoOf(b, media),
+      about: b.about[lang],
       facts: [
-        { label: p.facts.material, value: t.materials.items[BRAND_ASSETS[id].family].name },
-        ...(item.origin ? [{ label: p.facts.origin, value: item.origin }] : []),
-        ...(item.collections ? [{ label: p.facts.range, value: item.collections }] : []),
-        ...(pieces ? [{ label: p.facts.onDisplay, value: pieces === 1 ? t.products.countOne : t.products.count.replace("{n}", String(pieces)) }] : []),
+        ...fact(p.facts.material, groupLabel(snapshot, b.group, lang)),
+        ...fact(p.facts.origin, b.origin[lang]),
+        ...fact(p.facts.range, b.collections[lang]),
+        ...fact(p.facts.onDisplay, pieces ? (pieces === 1 ? t.products.countOne : t.products.count.replace("{n}", String(pieces))) : ""),
       ],
-      swatches: brandSwatches(id),
-      photo: BRAND_ASSETS[id].photo,
-      href: `/${lang}/brands/${id}`,
+      swatches: brandSwatches(b, media, lang),
+      photo: b.photo.id ? brandPhoto(b, media) : undefined,
+      href: `/${lang}/brands/${b.slug}`,
     };
   });
 
   return (
     <PageShell lang={lang} t={t}>
       <BrandsList
-        title={p.title}
-        text={p.text}
+        title={page.title[lang]}
+        text={page.text[lang]}
         rail={p.rail}
         view={p.view}
         brands={brands}
-        closing={{ ...p.closing, href: whatsappHref(t.brandList.message) }}
+        closing={{ title: page.closing.title[lang], text: page.closing.text[lang], cta: page.closing.cta[lang], href: whatsappHref(page.messages.catalogue[lang]) }}
       />
+      <PreviewBar preview={preview} t={t.preview} />
     </PageShell>
   );
 }

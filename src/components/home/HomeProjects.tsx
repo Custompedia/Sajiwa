@@ -2,13 +2,13 @@ import type { Locale } from "@/i18n/config";
 import { getCms } from "@/lib/cms";
 import { visitTime } from "@/lib/cms/view";
 import { coverOf } from "@/lib/projects";
-import { BRAND_NAME } from "@shared/catalogue";
 import { OptionsSection } from "./OptionsSection";
 
 /** The home page's projects ("Tampil di Beranda" in the CMS), read on every visit. Goes in a <Suspense>. */
 export async function HomeProjects({ lang }: { lang: Locale }) {
   await visitTime();
-  const { projects, projectsPage, media } = await getCms();
+  const { projects, projectsPage, brands, media } = await getCms();
+  const nameOf = (slug: string) => brands.find((b) => b.slug === slug)?.name;
   const { home } = projectsPage;
   const featured = projects.filter((p) => p.featured);
   if (!featured.length) return null;
@@ -18,7 +18,7 @@ export async function HomeProjects({ lang }: { lang: Locale }) {
       mediaSide="left"
       items={featured.map((p) => ({
         name: p.title[lang],
-        text: `${p.brands.map((b) => BRAND_NAME[b]).join(" & ")} · ${p.scope[lang]}`,
+        text: `${p.brands.map(nameOf).join(" & ")} · ${p.scope[lang]}`,
         image: coverOf(p, media).src,
         href: `/${lang}/projects/${p.slug}`,
       }))}

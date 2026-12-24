@@ -20,6 +20,7 @@ type ListPhoto = Photo & { focus?: Focus }
  *   make          a new photo from its media id, when it needs more than an alt text
  *   first         a tag on the first photo ("Sampul")
  *   optionalAlt   alt texts may stay empty, except the first when it is tagged: the website then names the photo itself
+ *   named         the text under each photo is its name, one for both languages (a brand's samples), not an alt text
  * A photo with a `focus` also gets a button for its focal point.
  */
 export function PhotoList<T extends ListPhoto>({
@@ -30,6 +31,7 @@ export function PhotoList<T extends ListPhoto>({
   noun = 'foto dokumentasi',
   first,
   optionalAlt,
+  named,
 }: {
   value: T[]
   onChange: (v: T[]) => void
@@ -38,6 +40,7 @@ export function PhotoList<T extends ListPhoto>({
   noun?: string
   first?: string
   optionalAlt?: boolean
+  named?: boolean
 }) {
   const [lang] = useFieldLang()
   const [picker, setPicker] = useState(false)
@@ -74,10 +77,11 @@ export function PhotoList<T extends ListPhoto>({
                   field={`${field}.${i}`}
                   lang={lang}
                   tag={i === 0 ? first : undefined}
-                  altHint={optionalAlt && !(first && i === 0) ? 'opsional' : 'apa yang terlihat di foto'}
+                  label={named ? `Nama contoh material ${i + 1}` : `Teks alternatif foto ${i + 1} (${lang.toUpperCase()})`}
+                  placeholder={named ? 'Nama, misalnya Calacatta Gold' : `Alt ${lang.toUpperCase()}: ${optionalAlt && !(first && i === 0) ? 'opsional' : 'apa yang terlihat di foto'}`}
                   onMove={(by) => move(i, i + by)}
                   onRemove={() => onChange(value.filter((x) => x.id !== p.id))}
-                  onAlt={(text) => patch(p.id, { alt: { ...p.alt, [lang]: text } })}
+                  onAlt={(text) => patch(p.id, { alt: named ? tx(text, text) : { ...p.alt, [lang]: text } })}
                   onFocus={p.focus && (() => setFocusing(p.id))}
                 />
               ))}
@@ -127,7 +131,8 @@ function PhotoItem({
   field,
   lang,
   tag,
-  altHint,
+  label,
+  placeholder,
   onMove,
   onRemove,
   onAlt,
@@ -139,7 +144,8 @@ function PhotoItem({
   field: string
   lang: Lang
   tag?: string
-  altHint: string
+  label: string
+  placeholder: string
   onMove: (by: number) => void
   onRemove: () => void
   onAlt: (text: string) => void
@@ -171,9 +177,9 @@ function PhotoItem({
         data-field={`${field}.alt`}
         lang={lang}
         maxLength={300}
-        aria-label={`Teks alternatif foto ${n} (${lang.toUpperCase()})`}
+        aria-label={label}
         value={photo.alt[lang]}
-        placeholder={`Alt ${lang.toUpperCase()}: ${altHint}`}
+        placeholder={placeholder}
         onChange={(e) => onAlt(e.target.value)}
         className="h-9 w-full rounded-md bg-kumo-base px-2.5 text-sm text-kumo-default ring-1 ring-kumo-line outline-none placeholder:text-kumo-placeholder focus:ring-[1.5px] focus:ring-kumo-focus/60"
       />

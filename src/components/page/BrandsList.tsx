@@ -1,20 +1,23 @@
 import Link from "next/link";
 import { Img } from "@/components/ui/Img";
 import { BrandLogo } from "@/components/brand/BrandLogo";
+import type { Logo } from "@/lib/catalogue";
+import { photoUrl, type PhotoSrc } from "@/lib/cms/photo";
 import { Mixed } from "./About.parts";
 import { ChapterRail } from "./ChapterRail";
 import { BrandsRowsMotion, BrandsTitleMotion } from "./Brands.motion";
 
 export type BrandRow = {
-  /** brandId(): "forise-living". */
+  /** BrandContent.slug */
   id: string;
   name: string;
+  logo?: Logo;
   /** What it makes, as its catalogue says. */
   about: string;
   /** Two or three small facts: material, origin, pieces on display. */
   facts: { label: string; value: string }[];
-  swatches: { name: string; src: string }[];
-  photo?: { src: string; position?: string };
+  swatches: { name: string; src: PhotoSrc }[];
+  photo?: { src: PhotoSrc; position?: string };
   /** The brand's own page. */
   href: string;
 };
@@ -98,7 +101,7 @@ export function BrandsList({ title, text, rail, view, brands, closing }: Props) 
 
                   <div className={`mt-20 flex items-start justify-center gap-x-[7.5vw] gap-y-10 max-lg:mt-14 max-lg:flex-col max-md:mt-10 ${i % 2 ? "lg:flex-row-reverse" : ""}`}>
                     <div className="w-[21rem] shrink-0 max-lg:w-full max-lg:max-w-[28rem]">
-                      <BrandLogo id={b.id} name={b.name} decorative className="[--logo:2.25rem]" />
+                      <BrandLogo logo={b.logo} name={b.name} decorative className="[--logo:2.25rem]" />
                       <p className={`mt-8 ${LEDE}`}>{b.about}</p>
                       <p className="mt-5">
                         <Link href={b.href} className="link text-ink">
@@ -117,7 +120,7 @@ export function BrandsList({ title, text, rail, view, brands, closing }: Props) 
                       {b.photo && b.swatches.length > 0 && (
                         <ul className="mt-9 flex flex-wrap gap-2.5">
                           {b.swatches.map((sw) => (
-                            <li key={sw.name}>
+                            <li key={photoUrl(sw.src)}>
                               <Img sizes="44px" src={sw.src} alt={sw.name} className="size-11 rounded-full bg-neutral-100 object-cover ring-1 ring-ink/10" />
                             </li>
                           ))}
@@ -139,7 +142,7 @@ export function BrandsList({ title, text, rail, view, brands, closing }: Props) 
                     {tiles.length > 0 && (
                       <ul className={`grid grid-cols-4 grid-rows-2 gap-2 bg-white ${FRAME}`}>
                         {tiles.map((sw) => (
-                          <li key={sw.name} className="min-h-0">
+                          <li key={photoUrl(sw.src)} className="min-h-0">
                             <Img sizes="(max-width: 1023px) 23vw, 10vw" src={sw.src} alt={sw.name} className="h-full w-full object-cover" />
                           </li>
                         ))}

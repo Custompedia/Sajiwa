@@ -17,7 +17,7 @@ export function incompleteIssues(e: unknown): Issue[] | null {
 }
 
 /*
- * What can be done to an event, a role or a project, from its list row or its editor, with the confirmations and toasts that
+ * What can be done to one record of any kind, from its list row or its editor, with the confirmations and toasts that
  * go with it. Each returns the server's answer when it went through, null or false when not.
  */
 /** `onIncomplete` gets the Worker's checklist when Publish is refused for missing items (else a toast says why). */

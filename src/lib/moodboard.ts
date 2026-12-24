@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useSyncExternalStore } from "react";
-import { productIndex } from "@/lib/products";
 
 /*
  * The guest's moodboard: product slugs saved from the catalogue, the product
@@ -18,8 +17,7 @@ function read(): string[] {
   if (cache) return cache;
   try {
     const parsed: unknown = JSON.parse(localStorage.getItem(KEY) ?? "[]");
-    // drop anything that is no longer a product (a slug removed from the catalogue)
-    cache = Array.isArray(parsed) ? parsed.filter((s): s is string => typeof s === "string" && productIndex(s) >= 0) : [];
+    cache = Array.isArray(parsed) ? parsed.filter((s): s is string => typeof s === "string") : [];
   } catch {
     cache = [];
   }
@@ -57,6 +55,11 @@ export function useMoodboard() {
   const has = useCallback((slug: string) => slugs.includes(slug), [slugs]);
   const toggle = useCallback((slug: string) => write(read().includes(slug) ? read().filter((s) => s !== slug) : [...read(), slug]), []);
   const remove = useCallback((slug: string) => write(read().filter((s) => s !== slug)), []);
+  /** Drops the pieces that are not among `live`. */
+  const keep = useCallback((live: string[]) => {
+    const kept = read().filter((s) => live.includes(s));
+    if (kept.length < read().length) write(kept);
+  }, []);
   const clear = useCallback(() => write([]), []);
-  return { slugs, has, toggle, remove, clear };
+  return { slugs, has, toggle, remove, clear, keep };
 }

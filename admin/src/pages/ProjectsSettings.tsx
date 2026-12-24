@@ -1,8 +1,7 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { Empty, LinkButton, Loader } from '@cloudflare/kumo'
 import { ArrowLeft } from '@phosphor-icons/react'
-import { BRAND_NAME, BRANDS, type Brand } from '../../../shared/catalogue'
-import type { Lang, ProjectsPage } from '../../../shared/content'
+import { tx, type Lang, type ProjectsPage } from '../../../shared/content'
 import { projectsPageIssues } from '../../../shared/checklist'
 import { EditLangProvider, FieldShell, LangTabs, Section, TxField } from '../components/Fields'
 import { FramedPhotoField } from '../components/FocusField'
@@ -14,12 +13,15 @@ import { PagePublishPanel } from '../components/PublishPanel'
 import { SaveBar } from '../components/SaveBar'
 import { Page } from '../layout/Page'
 import { PUBLIC_SITE } from '../layout/Shell'
+import { useBrands } from '../lib/catalogue'
 import { ago } from '../lib/format'
 import { usePageEditor } from '../lib/usePageEditor'
 
 /* Pengaturan Halaman Proyek: SEO, hero, the opening, each brand's line and extra photos, and the projects part of the home page. */
 export default function ProjectsSettings() {
-  const p = usePageEditor<ProjectsPage>('projects', projectsPageIssues)
+  const { live, nameOf } = useBrands()
+  const check = useCallback((x: ProjectsPage) => projectsPageIssues(x, Object.fromEntries(Object.keys(x.brands).map((b) => [b, nameOf(b)]))), [nameOf])
+  const p = usePageEditor<ProjectsPage>('projects', check)
   const [lang, setLang] = useState<Lang>('id')
 
   if (p.error && !p.record)
@@ -39,7 +41,8 @@ export default function ProjectsSettings() {
   const meta = (v: Partial<ProjectsPage['meta']>) => p.update((x) => ({ ...x, meta: { ...x.meta, ...v } }))
   const hero = (v: Partial<ProjectsPage['hero']>) => p.update((x) => ({ ...x, hero: { ...x.hero, ...v } }))
   const opening = (v: Partial<ProjectsPage['opening']>) => p.update((x) => ({ ...x, opening: { ...x.opening, ...v } }))
-  const brand = (b: Brand, v: Partial<ProjectsPage['brands'][Brand]>) => p.update((x) => ({ ...x, brands: { ...x.brands, [b]: { ...x.brands[b], ...v } } }))
+  const partOf = (x: ProjectsPage, b: string) => x.brands[b] ?? { line: tx(), more: [] }
+  const brand = (b: string, v: Partial<ProjectsPage['brands'][string]>) => p.update((x) => ({ ...x, brands: { ...x.brands, [b]: { ...partOf(x, b), ...v } } }))
   const home = (v: Partial<ProjectsPage['home']>) => p.update((x) => ({ ...x, home: { ...x.home, ...v } }))
   const site = `${PUBLIC_SITE}/id/projects`
 
@@ -90,17 +93,17 @@ export default function ProjectsSettings() {
             <Section
               n={4}
               title="Per brand"
-              description="Satu kalimat pembuka per brand, dan foto karya lain yang tidak punya halaman proyek sendiri. Brand tanpa proyek yang tayang tidak ditampilkan."
+              description="Satu kalimat pembuka per brand, dan foto karya lain yang tidak punya halaman proyek sendiri. Brand baru muncul di sini setelah tayang. Brand tanpa proyek yang tayang tidak ditampilkan."
               where="Bab setiap brand"
               href={site}
             >
               <TxField field="moreLabel" label="Label foto karya lain" max={80} value={d.moreLabel} onChange={(moreLabel) => p.update((x) => ({ ...x, moreLabel }))} />
-              {BRANDS.map((b) => (
+              {live.map(({ slug: b, title }) => (
                 <div key={b} className="grid gap-4 border-t border-kumo-hairline pt-5">
-                  <h3 className="text-sm font-semibold text-kumo-strong">{BRAND_NAME[b]}</h3>
-                  <TxField field={`brands.${b}.line`} label="Kalimat pembuka" required multiline max={400} hint="Juga tampil di halaman detail proyek brand ini." value={d.brands[b].line} onChange={(line) => brand(b, { line })} />
+                  <h3 className="text-sm font-semibold text-kumo-strong">{title}</h3>
+                  <TxField field={`brands.${b}.line`} label="Kalimat pembuka" multiline max={400} hint="Juga tampil di halaman detail proyek brand ini. Kosong = kalimat pertama dari penjelasan brand." value={partOf(d, b).line} onChange={(line) => brand(b, { line })} />
                   <FieldShell label="Foto karya lain" hint="Opsional. Teks alternatif yang kosong diisi otomatis.">
-                    <PhotoList field={`brands.${b}.more`} noun={`foto karya lain ${BRAND_NAME[b]}`} optionalAlt value={d.brands[b].more} onChange={(more) => brand(b, { more })} />
+                    <PhotoList field={`brands.${b}.more`} noun={`foto karya lain ${title}`} optionalAlt value={partOf(d, b).more} onChange={(more) => brand(b, { more })} />
                   </FieldShell>
                 </div>
               ))}

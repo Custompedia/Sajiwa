@@ -7,8 +7,8 @@ import type { Preview } from "@/lib/cms";
 import { projectsCopy } from "@/lib/cms/copy";
 import { photoPosition, photoSrc } from "@/lib/cms/photo";
 import { getView, NO_INDEX } from "@/lib/cms/view";
+import { aboutLead } from "@/lib/brands";
 import { projectCard, rowPhoto } from "@/lib/projects";
-import { BRANDS, type Brand } from "@shared/catalogue";
 import { inBrandOrder } from "@shared/content";
 import { PageShell } from "@/components/page/PageShell";
 import { PageHero } from "@/components/page/PageHero";
@@ -34,43 +34,43 @@ export async function generateMetadata({ params, searchParams }: PageProps<"/[la
   return preview ? { ...metadata, robots: NO_INDEX } : metadata;
 }
 
-/** Each brand's chapter has a layout of its own so the five read apart (see ProjectsBrands). */
-const LAYOUTS: Record<Brand, ChapterLayout> = {
+/** Each brand's chapter has a layout of its own so they read apart (see ProjectsBrands); a newer brand takes the next of NEXT_LAYOUTS. */
+const LAYOUTS: Record<string, ChapterLayout> = {
   astral: "feature",
   primestone: "tower",
   smartwood: "mosaic",
   skayu: "split",
   daalderop: "ledger",
 };
+const NEXT_LAYOUTS: ChapterLayout[] = ["feature", "tower", "mosaic", "split"];
 
 /**
  * Projects, brand by brand: hero → the opening and the index of brands
- * (black) → one chapter per brand with projects, white and black in turn (all
- * five, so the last is white) → footer (black).
+ * (black) → one chapter per brand with projects, white and black in turn → footer (black).
  */
 export default async function ProjectsPage({ params, searchParams }: PageProps<"/[lang]/projects">) {
   const { snapshot, preview } = await getView(searchParams, shows);
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const t = await getDictionary(lang);
-  const { projects, projectOrder, projectsPage, media } = snapshot;
+  const { projects, projectOrder, projectsPage, brands, media } = snapshot;
   const p = projectsCopy(t.pages.projects, projectsPage, lang);
   const hero = projectsPage.hero.photo;
   const count = (n: number) => (n === 1 ? p.opening.countOne : p.opening.count.replace("{n}", String(n)));
 
-  const chapters: BrandChapter[] = BRANDS.flatMap((id, i) => {
+  const chapters: BrandChapter[] = brands.flatMap((brand, i) => {
+    const { slug: id, name } = brand;
     const own = inBrandOrder(projects, id, projectOrder, (x) => x.slug);
     if (!own.length) return [];
-    const { name, category } = t.brandList.items[i];
-    const { line, more } = projectsPage.brands[id];
+    const { line, more } = projectsPage.brands[id] ?? { line: { en: "", id: "" }, more: [] };
     return {
       id,
       name,
-      category,
-      line: line[lang],
+      category: brand.category[lang],
+      line: line[lang] || aboutLead(brand.about[lang]),
       href: `/${lang}/brands/${id}`,
       count: count(own.length),
-      layout: LAYOUTS[id],
+      layout: LAYOUTS[id] ?? NEXT_LAYOUTS[i % NEXT_LAYOUTS.length],
       projects: own.map((project) => ({ ...projectCard(project, lang, media, id), capacity: project.capacity || undefined })),
       more: more.length
         ? {

@@ -5,6 +5,8 @@ import type { Kind } from './types'
 export const KINDS: Record<Kind, { api: string; route: string; noun: string; newLabel: string; site: (slug: string) => string }> = {
   event: { api: '/events', route: '/events', noun: 'Acara', newLabel: 'Acara baru', site: (slug) => `/id/events/${slug}` },
   role: { api: '/roles', route: '/careers', noun: 'Lowongan', newLabel: 'Lowongan baru', site: (slug) => `/id/careers#posisi-${slug}` },
+  brand: { api: '/brands', route: '/brands', noun: 'Brand', newLabel: 'Brand baru', site: (slug) => `/id/brands/${slug}` },
+  material: { api: '/materials', route: '/materials', noun: 'Material', newLabel: 'Material baru', site: (slug) => `/id/materials/${slug}` },
   project: { api: '/projects', route: '/projects', noun: 'Proyek', newLabel: 'Proyek baru', site: (slug) => `/id/projects/${slug}` },
 }
 

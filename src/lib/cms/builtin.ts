@@ -3,13 +3,14 @@ import id from "@/i18n/dictionaries/id.json";
 import { APPLY_CHANNELS, APPLY_FORM_URL, BENEFITS_EXAMPLE, CAREERS_EMAIL, ROLE_LOCATION, ROLES } from "@/lib/careers";
 import { getEvents, type EventCopy, type EventEntry } from "@/lib/events";
 import { BRAND_MORE, PROJECTS, type Project } from "@/lib/projects";
-import { BRANDS } from "@shared/catalogue";
-import { CENTER, slugify, tx, type CareersPage, type EventContent, type EventsPage, type Focus, type ProjectContent, type ProjectOrder, type ProjectsPage, type RoleContent, type Tx } from "@shared/content";
+import { GALLERY, FAMILY_IDS, PRODUCTS, type Product } from "@/lib/products";
+import { BRAND_ASSETS, BRAND_IDS, type BrandCopy } from "@/lib/brands";
+import { CENTER, slugify, SPEC_KEYS, tx, type BrandContent, type CareersPage, type EventContent, type EventsPage, type Focus, type MaterialContent, type MaterialsPage, type ProjectContent, type ProjectOrder, type ProjectsPage, type RoleContent, type Tx } from "@shared/content";
 import type { Snapshot } from "./types";
 
 /*
- * The content that ships with the site (src/lib/events.ts, src/lib/careers.ts, src/lib/projects.ts and the
- * dictionaries) in the CMS's shape. Two uses: what the website shows while the database cannot be read, and what admin/scripts/seed.mjs puts in
+ * The content that ships with the site (src/lib/events.ts, src/lib/careers.ts, src/lib/projects.ts, src/lib/brands.ts,
+ * src/lib/products.ts and the dictionaries) in the CMS's shape. Two uses: what the website shows while the database cannot be read, and what admin/scripts/seed.mjs puts in
  * the database to start with. A photo's id is its path here ("/home/events/x.webp"); see photo.ts.
  */
 
@@ -186,7 +187,7 @@ function project(p: Project): ProjectContent {
   if (!e || !i) throw new Error(`Projects: no copy for "${p.slug}"`);
   return {
     slug: p.slug,
-    brands: p.brands.map((b) => BRANDS[b]),
+    brands: p.brands.map((b) => BRAND_IDS[b]),
     title: tx(e.name, i.name),
     scope: tx(e.scope, i.scope),
     text: tx(e.text, i.text),
@@ -195,7 +196,7 @@ function project(p: Project): ProjectContent {
     capacity: p.capacity ?? 0,
     products: p.products ?? [],
     photos: p.photos.map((photo, n) => ({ id: photo.src, alt: tx(e.alts[n], i.alts[n]), focus: focus(photo.position) })),
-    covers: Object.fromEntries(Object.entries(p.cover ?? {}).map(([b, n]) => [BRANDS[Number(b)], p.photos[n!].src])),
+    covers: Object.fromEntries(Object.entries(p.cover ?? {}).map(([b, n]) => [BRAND_IDS[Number(b)], p.photos[n!].src])),
     featured: Boolean(p.featured),
     video: Boolean(p.video),
     videoBeside: p.videoBeside === undefined ? "" : p.photos[p.videoBeside].src,
@@ -203,13 +204,14 @@ function project(p: Project): ProjectContent {
 }
 
 /** The order of PROJECTS is the order of every chapter. */
-const projectOrder = (): ProjectOrder<string> => Object.fromEntries(BRANDS.map((b, n) => [b, PROJECTS.filter((p) => p.brands.includes(n)).map((p) => p.slug)]));
+const projectOrder = (): ProjectOrder<string> => Object.fromEntries(BRAND_IDS.map((b, n) => [b, PROJECTS.filter((p) => p.brands.includes(n)).map((p) => p.slug)]));
 
 function projectsPage(): ProjectsPage {
   const e = en.pages.projects;
   const i = id.pages.projects;
   const t = (field: (d: typeof e) => string): Tx => both(e, i, field);
   const more = (d: typeof en) => d.projects.more as Record<string, string[]>;
+  const line = (d: typeof en, b: string) => (d.projects.brands as Record<string, string>)[b];
   return {
     meta: { title: t((d) => d.meta.title), description: t((d) => d.meta.description) },
     hero: {
@@ -221,13 +223,83 @@ function projectsPage(): ProjectsPage {
     opening: { kicker: t((d) => d.opening.kicker), title: t((d) => d.opening.title), text: t((d) => d.opening.text) },
     moreLabel: t((d) => d.chapters.more),
     brands: Object.fromEntries(
-      BRANDS.map((b, n) => [b, { line: both(en, id, (d) => d.projects.brands[b]), more: (BRAND_MORE[n] ?? []).map((photo, k) => ({ id: photo.src, alt: tx(more(en)[b][k], more(id)[b][k]) })) }]),
-    ) as ProjectsPage["brands"],
+      BRAND_IDS.map((b, n) => [b, { line: tx(line(en, b), line(id, b)), more: (BRAND_MORE[n] ?? []).map((photo, k) => ({ id: photo.src, alt: tx(more(en)[b][k], more(id)[b][k]) })) }]),
+    ),
     home: {
       title: both(en, id, (d) => d.projectOptions.bigTitle),
       stat: both(en, id, (d) => d.projectOptions.stat.label),
       cta: both(en, id, (d) => d.projectOptions.cta),
       itemCta: both(en, id, (d) => d.projectOptions.itemCta),
+    },
+  };
+}
+
+/** A field of both copies of a brand or piece; '' where a copy has none. */
+const field = <T,>(e: T, i: T, of: (c: T) => string | undefined) => tx(of(e), of(i));
+
+function brand(slug: string, n: number): BrandContent {
+  const e = en.brandList.items[n] as BrandCopy;
+  const i = id.brandList.items[n] as BrandCopy;
+  const a = BRAND_ASSETS[slug];
+  return {
+    slug,
+    name: e.name,
+    group: FAMILY_IDS[a.family],
+    category: tx(e.category, i.category),
+    origin: field(e, i, (c) => c.origin),
+    about: tx(e.about, i.about),
+    collections: field(e, i, (c) => c.collections),
+    more: field(e, i, (c) => c.more),
+    logo: { id: `/brands/logos/${slug}.png`, alt: tx() },
+    photo: { id: a.photo?.src ?? "", alt: tx(), focus: focus(a.photo?.position) },
+    swatches: (a.swatches ?? []).map((sw) => ({ id: `/brands/swatches/${slug}/${sw.slug}.webp`, alt: tx(sw.name, sw.name) })),
+    catalogues: a.catalogues.map((file, k) => ({ file: `/catalogues/${file}`, name: file, label: field(e, i, (c) => c.catalogues?.[k]) })),
+  };
+}
+
+/** One piece in `products.items`; beyond name, text and alt every field is optional. */
+type ProductCopy = { name: string; text: string; alt: string; galleryAlt?: string[]; story?: string[]; specs?: Partial<Record<(typeof SPEC_KEYS)[number], string>> };
+
+function material(p: Product, n: number): MaterialContent {
+  const e: ProductCopy = en.products.items[n];
+  const i: ProductCopy = id.products.items[n];
+  return {
+    slug: p.slug,
+    brand: p.brand === undefined ? "" : BRAND_IDS[p.brand],
+    group: FAMILY_IDS[p.family],
+    title: tx(e.name, i.name),
+    text: tx(e.text, i.text),
+    story: paragraphs(e.story, i.story),
+    specs: Object.fromEntries(SPEC_KEYS.map((k) => [k, field(e, i, (c) => c.specs?.[k])])) as MaterialContent["specs"],
+    photos: [
+      { id: p.image, alt: tx(e.alt, i.alt), focus: focus(p.position) },
+      ...(GALLERY[p.slug] ?? []).map((src, k) => ({ id: src, alt: tx(e.galleryAlt?.[k] ?? e.alt, i.galleryAlt?.[k] ?? i.alt), focus: { ...CENTER } })),
+    ],
+  };
+}
+
+function materialsPage(): MaterialsPage {
+  const t = (of: (d: typeof en) => string): Tx => both(en, id, of);
+  return {
+    meta: { title: t((d) => d.pages.materials.meta.title), description: t((d) => d.pages.materials.meta.description) },
+    title: t((d) => d.pages.materials.title),
+    text: t((d) => d.pages.materials.text),
+    closing: { title: t((d) => d.pages.materials.closing.title), text: t((d) => d.pages.materials.closing.text), cta: t((d) => d.pages.materials.closing.cta) },
+    groups: FAMILY_IDS.map((key, n) => ({ key, label: t((d) => d.materials.items[n].name) })),
+    onRequest: t((d) => d.products.onRequest),
+    messages: {
+      catalogue: t((d) => d.brandList.message),
+      product: t((d) => d.products.message),
+      sample: t((d) => d.products.sampleMessage),
+      visit: t((d) => d.products.visitMessage),
+      brand: t((d) => d.brandList.askMessage),
+      brandCatalogue: t((d) => d.brandList.itemMessage),
+    },
+    home: {
+      title: t((d) => d.materialOptions.bigTitle),
+      stat: t((d) => d.materialOptions.stat.label),
+      cta: t((d) => d.materialOptions.cta),
+      itemCta: t((d) => d.materialOptions.itemCta),
     },
   };
 }
@@ -242,9 +314,12 @@ export function builtin(): Snapshot {
     roles: roles(),
     projects: PROJECTS.map(project),
     projectOrder: projectOrder(),
+    brands: BRAND_IDS.map(brand),
+    materials: PRODUCTS.map(material),
     careers: careersPage(),
     eventsPage: eventsPage(),
     projectsPage: projectsPage(),
+    materialsPage: materialsPage(),
     media: {},
   });
 }

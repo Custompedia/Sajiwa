@@ -4,7 +4,7 @@ import { auth, pruneAuth, requireUser, sameOrigin } from './auth'
 import { users } from './users'
 import { cleanupMedia, mediaApi } from './media'
 import { storageApi } from './storage'
-import { contentRoutes, orderRoutes } from './content'
+import { catalogueOrderRoutes, contentRoutes, orderRoutes } from './content'
 import { pagesApi } from './pages'
 import { publicApi } from './preview'
 import { serveMedia } from '../../shared/media'
@@ -22,7 +22,7 @@ api.use('*', async (c, next) => {
 })
 api.route('/auth', auth)
 api.route('/public', publicApi)
-for (const path of ['/media/*', '/storage/*', '/users/*', '/events/*', '/roles/*', '/projects/*', '/pages/*']) api.use(path, requireUser)
+for (const path of ['/media/*', '/storage/*', '/users/*', '/events/*', '/roles/*', '/projects/*', '/brands/*', '/materials/*', '/pages/*']) api.use(path, requireUser)
 api.route('/media', mediaApi)
 api.route('/storage', storageApi)
 api.route('/users', users)
@@ -30,6 +30,10 @@ api.route('/events', contentRoutes('event'))
 api.route('/roles', contentRoutes('role'))
 api.route('/projects/order', orderRoutes)
 api.route('/projects', contentRoutes('project'))
+api.route('/brands/order', catalogueOrderRoutes('brand'))
+api.route('/brands', contentRoutes('brand'))
+api.route('/materials/order', catalogueOrderRoutes('material'))
+api.route('/materials', contentRoutes('material'))
 api.route('/pages', pagesApi)
 api.notFound((c) => c.json({ error: 'not_found', message: 'Tidak ditemukan.' }, 404))
 api.onError((err, c) => {
@@ -44,7 +48,7 @@ export default {
     if (pathname.startsWith('/api/')) return api.fetch(req, env, ctx)
     return env.ASSETS.fetch(req)
   },
-  // Monday 03:00 UTC (wrangler.jsonc): images nothing has used for a week leave R2, and expired sessions and old failed sign-ins are swept
+  // Monday 03:00 UTC (wrangler.jsonc): uploads nothing has used for a week leave R2, and expired sessions and old failed sign-ins are swept
   async scheduled(_event, env, ctx) {
     ctx.waitUntil(Promise.all([cleanupMedia(env).then((n) => console.log(`media cleanup: ${n} removed`)), pruneAuth(env)]))
   },

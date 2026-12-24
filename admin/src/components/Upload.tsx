@@ -3,13 +3,28 @@ import { useToasts } from './Toaster'
 import { ACCEPT, uploadImage, type Uploaded } from '../lib/image'
 
 /*
- * Drag-and-drop for image files, and the upload queue that goes with it. Files dropped (or picked) are resized and
- * uploaded one after another; each reports its own progress.
+ * Drag-and-drop for files, and the upload queue that goes with it. Files dropped (or picked) are uploaded one after
+ * another, images resized first; each reports its own progress.
  */
 
 export type Job = { key: string; name: string; progress: number; error?: string }
 
-export function useUploads(onDone: (u: Uploaded, file: File) => void) {
+/** What a drop area takes and how one file goes up; `refuse` is said when nothing dropped fits. */
+export type Uploader<U> = { takes: (f: File) => boolean; send: (f: File, onProgress: (share: number) => void) => Promise<U>; noun: string; refuse: string }
+export const IMAGES: Uploader<Uploaded> = {
+  takes: (f) => f.type.startsWith('image/') || /\.(jpe?g|png|webp|avif|heic)$/i.test(f.name),
+  send: uploadImage,
+  noun: 'foto',
+  refuse: 'Pilih file gambar: JPG, PNG, atau WebP.',
+}
+
+export function useUploads(onDone: (u: Uploaded, file: File) => void): ReturnType<typeof useUploadsOf<Uploaded>>
+export function useUploads<U>(onDone: (u: U, file: File) => void, uploader: Uploader<U>): ReturnType<typeof useUploadsOf<U>>
+export function useUploads(onDone: (u: never, file: File) => void, uploader: Uploader<unknown> = IMAGES) {
+  return useUploadsOf(onDone as (u: unknown, file: File) => void, uploader)
+}
+
+function useUploadsOf<U>(onDone: (u: U, file: File) => void, uploader: Uploader<U>) {
   const toasts = useToasts()
   const [jobs, setJobs] = useState<Job[]>([])
   // a file can finish long after it was dropped: report to the newest callback, not the one from the drop
@@ -17,14 +32,17 @@ export function useUploads(onDone: (u: Uploaded, file: File) => void) {
   done.current = onDone
 
   async function add(files: File[]) {
-    const list = files.filter((f) => f.type.startsWith('image/') || /\.(jpe?g|png|webp|avif|heic)$/i.test(f.name))
-    if (!list.length) return
+    const list = files.filter(uploader.takes)
+    if (!list.length) {
+      if (files.length) toasts.add({ title: 'File ini tidak bisa dipakai', description: uploader.refuse, variant: 'error' })
+      return
+    }
     const queued = list.map((f, i) => ({ key: `${Date.now()}-${i}-${f.name}`, name: f.name, progress: 0, file: f }))
     setJobs((j) => [...j, ...queued.map(({ file: _, ...job }) => job)])
     let ok = 0
     for (const q of queued) {
       try {
-        const u = await uploadImage(q.file, (p) => setJobs((j) => j.map((x) => (x.key === q.key ? { ...x, progress: p } : x))))
+        const u = await uploader.send(q.file, (p) => setJobs((j) => j.map((x) => (x.key === q.key ? { ...x, progress: p } : x))))
         done.current(u, q.file)
         ok++
         setJobs((j) => j.filter((x) => x.key !== q.key))
@@ -35,13 +53,13 @@ export function useUploads(onDone: (u: Uploaded, file: File) => void) {
         setTimeout(() => setJobs((j) => j.filter((x) => x.key !== q.key)), 6000)
       }
     }
-    if (ok > 1) toasts.add({ title: `${ok} foto terunggah`, variant: 'success' })
+    if (ok > 1) toasts.add({ title: `${ok} ${uploader.noun} terunggah`, variant: 'success' })
   }
   return { jobs, add }
 }
 
-/** Wraps any area so image files can be dropped on it; `active` while a file is dragged over. */
-export function DropArea({ onFiles, children, className = '', disabled }: { onFiles: (f: File[]) => void; children: (active: boolean, pick: () => void) => ReactNode; className?: string; disabled?: boolean }) {
+/** Wraps any area so files can be dropped on it (`accept`: what the file window offers, images by default); `active` while a file is dragged over. */
+export function DropArea({ onFiles, children, className = '', disabled, accept = ACCEPT }: { onFiles: (f: File[]) => void; children: (active: boolean, pick: () => void) => ReactNode; className?: string; disabled?: boolean; accept?: string }) {
   const [active, setActive] = useState(false)
   const depth = useRef(0)
   const input = useRef<HTMLInputElement>(null)
@@ -75,7 +93,7 @@ export function DropArea({ onFiles, children, className = '', disabled }: { onFi
       <input
         ref={input}
         type="file"
-        accept={ACCEPT}
+        accept={accept}
         multiple
         hidden
         onChange={(e) => {

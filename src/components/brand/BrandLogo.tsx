@@ -1,9 +1,9 @@
 import type { CSSProperties } from "react";
-import { BRAND_ASSETS } from "@/lib/brands";
+import type { Logo } from "@/lib/catalogue";
 
 type Props = {
-  /** brandId(): "forise-living". */
-  id: string;
+  /** Nothing is drawn for a brand without one. */
+  logo: Logo | undefined;
   /** The brand's name: the logo's accessible name, unless `decorative`. */
   name: string;
   /** Next to the brand's name in text: hidden from assistive technology. */
@@ -19,12 +19,10 @@ type Props = {
  * `--logo` (e.g. `[--logo:2.5rem]`) is the height of a square logo; a wide
  * one is lower and a tall one taller, by aspect^0.4.
  */
-export function BrandLogo({ id, name, decorative = false, className = "" }: Props) {
-  const assets = BRAND_ASSETS[id];
-  if (!assets) return null;
-  const [w, h] = assets.logo;
-  const aspect = w / h;
-  const mask = `url(/brands/logos/${id}.png)`;
+export function BrandLogo({ logo, name, decorative = false, className = "" }: Props) {
+  if (!logo) return null;
+  const aspect = logo.w / logo.h;
+  const mask = `url(${logo.src})`;
   const style = {
     width: `calc(var(--logo) * ${(aspect ** 0.6).toFixed(3)})`,
     height: `calc(var(--logo) / ${(aspect ** 0.4).toFixed(3)})`,

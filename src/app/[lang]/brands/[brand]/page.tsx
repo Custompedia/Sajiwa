@@ -4,78 +4,73 @@ import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { pageMetadata } from "@/lib/site";
 import { whatsappHref } from "@/lib/contact";
-import { PRODUCTS, brandId } from "@/lib/products";
-import { BRAND_ASSETS, aboutLead, brandSwatches, catalogueLinks, type BrandCopy } from "@/lib/brands";
+import { aboutLead } from "@/lib/brands";
+import { brandGallery, brandSwatches, catalogueLinks, groupLabel, logoOf, materialCard } from "@/lib/catalogue";
+import type { Preview } from "@/lib/cms";
+import { getView, NO_INDEX } from "@/lib/cms/view";
 import { PageShell } from "@/components/page/PageShell";
-import { productCardData } from "@/components/page/ProductCard";
+import { PreviewBar } from "@/components/page/PreviewBar";
 import { BrandDetail } from "@/components/page/BrandDetail";
 
 /*
- * Like the product page: `brand` is read at the top and unknown ids get
- * notFound() (the 404 status itself is set in src/proxy.ts). Every brand is
- * prerendered, so a navigation here only waits for a static payload, and we
- * opt out of the instant-navigation check that top-level read trips.
+ * Rendered on every visit from the CMS, like the project pages: a new brand has its page as soon as it is published.
+ * It calls notFound() for unknown brands (the 404 status itself is set in src/proxy.ts), so it opts out of the
+ * instant-navigation check. No generateStaticParams on purpose: see events/[slug]/page.tsx.
  */
 export const instant = false;
 
-/** Every locale × brand is prerendered; the locales come from the [lang] layout. */
-export function generateStaticParams() {
-  return Object.keys(BRAND_ASSETS).map((brand) => ({ brand }));
+async function load({ params, searchParams }: PageProps<"/[lang]/brands/[brand]">) {
+  const { lang, brand: slug } = await params;
+  const { snapshot, preview } = await getView(searchParams, (p: Preview) => p.kind === "brand" && p.ref === slug);
+  const brand = snapshot.brands.find((b) => b.slug === slug);
+  if (!hasLocale(lang) || !brand) return null;
+  return { lang, brand, snapshot, preview };
 }
 
-async function load(params: PageProps<"/[lang]/brands/[brand]">["params"]) {
-  const { lang, brand: id } = await params;
-  if (!hasLocale(lang)) return null;
-  const t = await getDictionary(lang);
-  const index = t.brandList.items.findIndex((item) => brandId(item.name) === id);
-  if (index < 0) return null;
-  return { lang, id, index, t, copy: t.brandList.items[index] as BrandCopy };
-}
-
-export async function generateMetadata({ params }: PageProps<"/[lang]/brands/[brand]">): Promise<Metadata> {
-  const data = await load(params);
+export async function generateMetadata(props: PageProps<"/[lang]/brands/[brand]">): Promise<Metadata> {
+  const data = await load(props);
   if (!data) return {};
-  const { lang, id, copy } = data;
-  return pageMetadata({ lang, page: `brands/${id}`, title: `${copy.name} - SAJIWA`, description: `${copy.category}. ${aboutLead(copy.about)}` });
+  const { lang, brand, preview } = data;
+  const metadata = pageMetadata({ lang, page: `brands/${brand.slug}`, title: `${brand.name} - SAJIWA`, description: `${brand.category[lang]}. ${aboutLead(brand.about[lang])}` });
+  return preview ? { ...metadata, robots: NO_INDEX } : metadata;
 }
 
 /** One brand: what it makes, its materials, its pieces in the showroom, its e-catalogue. */
-export default async function BrandPage({ params }: PageProps<"/[lang]/brands/[brand]">) {
-  const data = await load(params);
+export default async function BrandPage(props: PageProps<"/[lang]/brands/[brand]">) {
+  const data = await load(props);
   if (!data) notFound();
-  const { lang, id, index, t, copy } = data;
+  const { lang, brand, snapshot, preview } = data;
+  const { media, materialsPage } = snapshot;
+  const t = await getDictionary(lang);
   const p = t.pages.materials;
   const b = t.brandList;
-  const fill = (s: string) => s.replace("{brand}", copy.name);
-
-  const pieces = PRODUCTS.flatMap((product, i) => (product.brand === index ? [productCardData(t, lang, i)] : []));
-  const catalogues = catalogueLinks(id, copy.catalogues).map((c) => ({ href: c.href, label: c.label ? `${b.download} · ${c.label}` : b.download }));
+  const pieces = snapshot.materials.filter((m) => m.brand === brand.slug);
+  const catalogues = catalogueLinks(brand, lang, b.download);
+  const ask = (message: string) => whatsappHref(message.replace("{brand}", brand.name));
+  const fact = (label: string, value: string | undefined) => (value ? [{ label, value }] : []);
 
   return (
     <PageShell lang={lang} t={t}>
       <BrandDetail
-        id={id}
-        name={copy.name}
-        category={copy.category}
-        about={copy.about}
-        photos={[
-          ...(BRAND_ASSETS[id].photo ? [{ ...BRAND_ASSETS[id].photo!, alt: copy.name }] : []),
-          // the brand's photo is often one of its pieces' covers: show that photo once
-          ...pieces.filter((piece) => piece.image !== BRAND_ASSETS[id].photo?.src).map((piece) => ({ src: piece.image, alt: piece.alt, position: piece.position })),
-        ]}
-        galleryLabels={{ list: t.products.galleryLabel.replace("{product}", copy.name), count: t.products.gallery, enlarge: t.products.enlarge, close: t.products.close, prev: t.products.prev, next: t.products.next }}
+        logo={logoOf(brand, media)}
+        name={brand.name}
+        category={brand.category[lang]}
+        about={brand.about[lang]}
+        photos={brandGallery(brand, pieces, media, lang)}
+        galleryLabels={{ list: t.products.galleryLabel.replace("{product}", brand.name), count: t.products.gallery, enlarge: t.products.enlarge, close: t.products.close, prev: t.products.prev, next: t.products.next }}
         breadcrumb={{ label: p.detail.breadcrumb, list: { href: `/${lang}/materials`, label: t.nav.materials } }}
         facts={[
-          { label: p.facts.material, value: t.materials.items[BRAND_ASSETS[id].family].name },
-          ...(copy.origin ? [{ label: p.facts.origin, value: copy.origin }] : []),
-          ...(pieces.length ? [{ label: p.facts.onDisplay, value: pieces.length === 1 ? t.products.countOne : t.products.count.replace("{n}", String(pieces.length)) }] : []),
+          ...fact(p.facts.material, groupLabel(snapshot, brand.group, lang)),
+          ...fact(p.facts.origin, brand.origin[lang]),
+          ...fact(p.facts.onDisplay, pieces.length ? (pieces.length === 1 ? t.products.countOne : t.products.count.replace("{n}", String(pieces.length))) : ""),
         ]}
-        materials={{ label: b.fromCatalogue, swatches: brandSwatches(id), collections: copy.collections, more: copy.more }}
+        materials={{ label: b.fromCatalogue, swatches: brandSwatches(brand, media, lang), collections: brand.collections[lang], more: brand.more[lang] }}
         catalogues={catalogues}
-        ask={catalogues.length ? { href: whatsappHref(fill(b.askMessage)), label: b.ask } : { href: whatsappHref(fill(b.itemMessage)), label: b.itemCta }}
-        products={pieces.length ? { label: b.onDisplay, items: pieces, save: { save: t.products.saveCard, remove: t.products.unsaveCard } } : undefined}
+        ask={catalogues.length ? { href: ask(materialsPage.messages.brand[lang]), label: b.ask } : { href: ask(materialsPage.messages.brandCatalogue[lang]), label: b.itemCta }}
+        products={pieces.length ? { label: b.onDisplay, items: pieces.map((m) => materialCard(snapshot, lang, m)), save: { save: t.products.saveCard, remove: t.products.unsaveCard } } : undefined}
         back={{ href: `/${lang}/materials`, label: p.detail.back }}
       />
+      <PreviewBar preview={preview} t={t.preview} />
     </PageShell>
   );
 }

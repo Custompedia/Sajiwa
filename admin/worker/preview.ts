@@ -16,6 +16,8 @@ const HOUR = 3600e3
 export function previewPath(kind: PreviewRecord['kind'], ref: string, token: string, lang: Lang) {
   if (kind === 'event') return `/${lang}/events/${ref}?preview=${token}`
   if (kind === 'project') return `/${lang}/projects/${ref}?preview=${token}`
+  if (kind === 'material') return `/${lang}/materials/${ref}?preview=${token}`
+  if (kind === 'brand') return `/${lang}/brands/${ref}?preview=${token}`
   if (kind === 'role') return `/${lang}/careers?preview=${token}#posisi-${ref}`
   return `/${lang}/${ref}?preview=${token}`
 }

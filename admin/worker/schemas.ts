@@ -1,5 +1,4 @@
 import { z } from 'zod'
-import { BRANDS, MATERIALS } from '../../shared/catalogue'
 import {
   APPLY_CHANNELS,
   ARRANGEMENTS,
@@ -8,12 +7,16 @@ import {
   EVENT_TYPES,
   JOB_TYPES,
   REGISTRATIONS,
+  SPEC_KEYS,
   validDate,
   validWibIso,
   WIB_ISO,
+  type BrandContent,
   type CareersPage,
   type EventContent,
   type EventsPage,
+  type MaterialContent,
+  type MaterialsPage,
   type ProjectContent,
   type ProjectsPage,
   type RoleContent,
@@ -89,24 +92,54 @@ export const roleContent: z.ZodType<RoleContent> = z.object({
   qualifications: long,
 })
 
-const brand = z.enum(BRANDS)
+/** a brand's or a material's address, as another record names it */
+const ref = slug
 export const projectContent: z.ZodType<ProjectContent> = z.object({
   slug,
-  brands: z.array(brand).max(BRANDS.length).refine(unique, 'Brand dipilih dua kali.'),
+  brands: z.array(ref).max(12, 'Paling banyak 12 brand per proyek.').refine(unique, 'Brand dipilih dua kali.'),
   title: tx(120),
   scope: tx(160),
   text: tx(1200),
   spec: tx(300),
   place: str(120),
   capacity: z.number('Kapasitas harus berupa angka.').int('Kapasitas: angka bulat.').min(0).max(9999, 'Kapasitas paling besar 9999 liter.'),
-  products: z.array(z.enum(MATERIALS.map((m) => m.slug), 'Material tidak ada di katalog.')).max(12).refine(unique, 'Material dipilih dua kali.'),
+  products: z.array(ref).max(12, 'Paling banyak 12 material per proyek.').refine(unique, 'Material dipilih dua kali.'),
   photos: z.array(framed.refine((p) => p.id, 'Ada foto yang kosong.')).max(60, 'Paling banyak 60 foto per proyek.').refine((list) => unique(list.map((p) => p.id)), 'Ada foto yang dobel.'),
-  covers: z.partialRecord(brand, mediaId),
+  covers: z.record(ref, mediaId),
   featured: z.boolean(),
   video: z.boolean(),
   videoBeside: mediaId,
 })
-export const projectOrder = z.object({ brand, ids: z.array(z.number().int().positive()).max(500).refine((ids) => new Set(ids).size === ids.length, 'Ada proyek yang dobel.') })
+const ids = z.array(z.number().int().positive()).max(500).refine((list) => new Set(list).size === list.length, 'Ada yang dobel di urutan ini.')
+export const projectOrder = z.object({ brand: ref, ids })
+export const catalogueOrder = z.object({ ids })
+
+const distinctPhotos = (list: { id: string }[]) => unique(list.map((p) => p.id))
+export const brandContent: z.ZodType<BrandContent> = z.object({
+  slug,
+  name: str(60),
+  group: key,
+  category: tx(80),
+  origin: tx(120),
+  about: tx(2000),
+  collections: tx(400),
+  more: tx(300),
+  logo: photo,
+  photo: framed,
+  swatches: z.array(photo.refine((p) => p.id, 'Ada foto yang kosong.')).max(40, 'Paling banyak 40 contoh material.').refine(distinctPhotos, 'Ada contoh material yang dobel.'),
+  catalogues: z.array(z.object({ file: mediaId, name: str(200), label: tx(80) })).max(6, 'Paling banyak 6 e-katalog.'),
+})
+
+export const materialContent: z.ZodType<MaterialContent> = z.object({
+  slug,
+  brand: z.union([z.literal(''), ref]),
+  group: key,
+  title: tx(120),
+  text: tx(600),
+  story: long,
+  specs: z.object(Object.fromEntries(SPEC_KEYS.map((k) => [k, tx(400)])) as Record<(typeof SPEC_KEYS)[number], ReturnType<typeof tx>>),
+  photos: z.array(framed.refine((p) => p.id, 'Ada foto yang kosong.')).max(20, 'Paling banyak 20 foto per material.').refine(distinctPhotos, 'Ada foto yang dobel.'),
+})
 
 export const careersPage: z.ZodType<CareersPage> = z
   .object({
@@ -154,6 +187,21 @@ export const projectsPage: z.ZodType<ProjectsPage> = z.object({
   hero: z.object({ kicker: tx(80), title: tx(160), description: tx(400), photo: framed }),
   opening: z.object({ kicker: tx(80), title: tx(160), text: tx(600) }),
   moreLabel: tx(80),
-  brands: z.record(brand, brandPart),
+  brands: z.record(ref, brandPart),
   home: z.object({ title: tx(80), stat: tx(80), cta: tx(60), itemCta: tx(60) }),
 })
+
+export const materialsPage: z.ZodType<MaterialsPage> = z
+  .object({
+    meta: z.object({ title: tx(120), description: tx(300) }),
+    title: tx(80),
+    text: tx(600),
+    closing: z.object({ title: tx(160), text: tx(600), cta: tx(60) }),
+    groups: z.array(z.object({ key, label: tx(80) })).max(20),
+    onRequest: tx(400),
+    messages: z.object({ catalogue: tx(400), product: tx(400), sample: tx(400), visit: tx(400), brand: tx(400), brandCatalogue: tx(400) }),
+    home: z.object({ title: tx(80), stat: tx(80), cta: tx(60), itemCta: tx(60) }),
+  })
+  .superRefine((p, ctx) => {
+    if (!unique(p.groups.map((g) => g.key))) ctx.addIssue({ code: 'custom', path: ['groups'], message: 'Ada kunci kelompok material yang dobel.' })
+  })

@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { build } from 'esbuild'
-import { addUser, assignKeys, blankEvent, blankProject, blankRole, careersPageIssues, CENTER, client, eventIssues, eventsPageIssues, imageForm, makeEnv, projectIssues, projectsPageIssues, roleIssues, root, setupCache } from './harness.mjs'
+import { addUser, assignKeys, blankEvent, blankProject, blankRole, brandIssues, careersPageIssues, CENTER, client, eventIssues, eventsPageIssues, fullBrand, fullMaterial, imageForm, makeEnv, materialIssues, materialsPageIssues, projectIssues, projectsPageIssues, roleIssues, root, setupCache } from './harness.mjs'
 
 const checks = []
 const check = (name) => (checks.push(name), console.log('PASS', name))
@@ -20,7 +20,9 @@ const compiled = await build({
       export { photoIds, readMedia, readPreviewSnapshot, readSnapshot } from './src/lib/cms/read.ts';
       export { photoPosition, photoSrc } from './src/lib/cms/photo.ts';
       export { coverOf, projectCard, rowPhoto, videoOf } from './src/lib/projects.ts';
-      export { PRODUCTS, brandId } from './src/lib/products.ts';
+      export { PRODUCTS } from './src/lib/products.ts';
+      export { BRAND_ASSETS, BRAND_IDS } from './src/lib/brands.ts';
+      export { brandGallery, catalogueLinks, logoOf, materialCard } from './src/lib/catalogue.ts';
       export * as catalogue from './shared/catalogue.ts';
       export { default as en } from './src/i18n/dictionaries/en.json';
       export { default as id } from './src/i18n/dictionaries/id.json';
@@ -61,7 +63,12 @@ assert.deepEqual(eventsPageIssues(base.eventsPage), [])
 for (const r of base.roles) assert.deepEqual(roleIssues(r, base.careers), [], r.slug)
 assert.deepEqual(assignKeys(base.careers), base.careers)
 assert.equal(base.projects.length, 20)
-for (const p of base.projects) assert.deepEqual(projectIssues(p), [], p.slug)
+const slugsLive = base.brands.map((b) => b.slug)
+for (const p of base.projects) assert.deepEqual(projectIssues(p, slugsLive), [], p.slug)
+assert.deepEqual([base.brands.length, base.materials.length], [5, 34])
+assert.deepEqual(materialsPageIssues(base.materialsPage), [])
+for (const b of base.brands) assert.deepEqual(brandIssues(b, base.materialsPage), [], b.slug)
+for (const m of base.materials) assert.deepEqual(materialIssues(m, base.materialsPage, slugsLive), [], m.slug)
 assert.deepEqual(projectsPageIssues(base.projectsPage), [])
 check('the built-in content passes every publish checklist, in both languages')
 
@@ -79,14 +86,26 @@ assert.equal(none.lines.length, 1) // a missing photo is worth a log line; a dra
 check('photos: a file, a library photo with its widths, and a grey tile when there is none')
 
 // --- projects: the lists shared with the dashboard, and what the pages make of a project ----------------------------
-const { BRANDS, BRAND_NAME, MATERIALS, PROJECT_VIDEOS } = cms.catalogue
-for (const d of [cms.en, cms.id]) {
-  assert.deepEqual(d.brandList.items.map((b) => [cms.brandId(b.name), b.name]), BRANDS.map((b) => [b, BRAND_NAME[b]]))
-  assert.deepEqual(Object.keys(d.projects.brands).sort(), [...BRANDS].sort())
-}
-assert.deepEqual(MATERIALS.map((m) => [m.slug, m.name]), cms.PRODUCTS.map((p, n) => [p.slug, cms.id.products.items[n].name]))
+const { PROJECT_VIDEOS } = cms.catalogue
+for (const d of [cms.en, cms.id]) assert.deepEqual(Object.keys(d.projects.brands).sort(), [...cms.BRAND_IDS].sort())
 assert.deepEqual(base.projects.filter((p) => p.video).map((p) => p.slug).sort(), [...PROJECT_VIDEOS])
-check('shared/catalogue.ts matches the website: brands, materials and videos')
+check('shared/catalogue.ts matches the website: the videos')
+
+const [astral0] = base.brands
+const card = cms.materialCard(base, 'id', base.materials[0])
+assert.deepEqual([card.number, card.href, card.name], [1, `/id/materials/${cms.PRODUCTS[0].slug}`, cms.id.products.items[0].name])
+assert.equal(cms.materialCard({ ...base, brands: [] }, 'id', { ...base.materials[0], group: 'tidak-ada' }).meta, '')
+assert.deepEqual(cms.logoOf(astral0, {}), { src: '/brands/logos/astral.png', w: cms.BRAND_ASSETS.astral.logo[0], h: cms.BRAND_ASSETS.astral.logo[1] })
+assert.deepEqual(cms.logoOf({ ...astral0, logo: { id: 'logo-1' } }, { 'logo-1': { w: 700, h: 200, c: '#fff', s: [640, 700] } }), { src: '/media/logo-1-700.webp', w: 700, h: 200 })
+assert.equal(cms.logoOf({ ...astral0, logo: { id: '' } }, {}), undefined)
+assert.deepEqual(cms.catalogueLinks({ catalogues: [{ file: '/catalogues/a.pdf', name: 'a.pdf', label: T('') }, { file: 'b-123', name: 'B besar.pdf', label: T('Portfolio', 'Portofolio') }, { file: '', name: '', label: T('') }] }, 'id', 'Unduh'), [
+  { href: '/catalogues/a.pdf', file: 'a.pdf', label: 'Unduh' },
+  { href: '/media/b-123.pdf', file: 'B besar.pdf', label: 'Unduh · Portofolio' },
+])
+const same = { ...base.materials[0], photos: [{ id: astral0.photo.id, alt: T('x'), focus: CENTER }] }
+const gallery = cms.brandGallery(astral0, [same, base.materials[1]], {}, 'id')
+assert.deepEqual(gallery.map((p) => p.alt), ['Astral', base.materials[1].photos[0].alt.id])
+check('a brand and a piece as the pages show them: number, logo, PDF links, and no photo twice')
 
 const sun = base.projects.find((p) => p.slug === 'sun-seeker-house')
 assert.equal(cms.coverOf(sun, {}).src, '/home/projects/sun-seeker-house/1.webp')
@@ -124,7 +143,8 @@ const cached = () => [...cacheEntries.keys()].filter((k) => k.includes('/live?')
 
 const empty = await read()
 assert.equal(empty.source, 'cms')
-assert.deepEqual([empty.events, empty.roles, empty.projects, empty.projectOrder], [[], [], [], {}])
+assert.deepEqual([empty.events, empty.roles, empty.projects, empty.projectOrder, empty.brands, empty.materials], [[], [], [], {}, [], []])
+assert.deepEqual(empty.materialsPage, base.materialsPage)
 assert.deepEqual(empty.projectsPage, base.projectsPage)
 assert.deepEqual(empty.careers, base.careers)
 assert.deepEqual(empty.eventsPage, base.eventsPage)
@@ -211,6 +231,39 @@ for (const token of [pv.token, 'x'.repeat(43), '', "' OR 1=1 --"]) assert.equal(
 assert.equal(await cms.readPreviewSnapshot(null, pv.token, live), null)
 check('an expired, unknown or malformed preview link gives nothing')
 
+// --- brands and materials from the dashboard -------------------------------------------------------------------------
+await hit('PUT', '/api/pages/materials', { content: base.materialsPage })
+await hit('POST', '/api/pages/materials/publish')
+const put1 = async (path, content, publish = true) => {
+  const { id } = await hit('POST', path, { content }, 201)
+  if (publish) await hit('POST', `${path}/${id}/publish`)
+  return id
+}
+const group = base.materialsPage.groups[0].key
+const bAstral = await put1('/api/brands', fullBrand('astral', photo, { group }))
+const bSmart = await put1('/api/brands', fullBrand('smartwood', photo, { group }))
+const bBaru = await put1('/api/brands', fullBrand('baru', photo, { group }), false)
+const m1 = await put1('/api/materials', fullMaterial('jendela', photo, { group, brand: 'astral' }))
+const m2 = await put1('/api/materials', fullMaterial('pintu', photo, { group, brand: 'smartwood' }))
+const names = (list) => list.map((x) => x.slug)
+let shop = await read()
+assert.deepEqual([names(shop.brands), names(shop.materials)], [['astral', 'smartwood'], ['jendela', 'pintu']])
+await hit('PUT', '/api/brands/order', { ids: [bBaru, bSmart, bAstral] })
+await hit('PUT', '/api/materials/order', { ids: [m2, m1] })
+shop = await read()
+assert.deepEqual([names(shop.brands), names(shop.materials)], [['smartwood', 'astral'], ['pintu', 'jendela']])
+check('brands and materials: only the published ones, in the order of the dashboard')
+
+const seeing = async (path) => (await cms.readPreviewSnapshot(env, (await hit('POST', `${path}/preview`, {})).token, shop)).snapshot
+assert.deepEqual(names((await seeing(`/api/brands/${bBaru}`)).brands), ['smartwood', 'astral', 'baru'])
+await hit('PUT', `/api/materials/${m2}`, { content: { ...fullMaterial('pintu', photo, { group, brand: 'smartwood' }), title: T('Draft door', 'Pintu rancangan') } })
+assert.deepEqual((await seeing(`/api/materials/${m2}`)).materials.map((m) => m.title.id), ['Pintu rancangan', 'jendela'])
+await hit('PUT', '/api/pages/materials', { content: { ...base.materialsPage, title: T('Draft title') } })
+assert.equal((await seeing('/api/pages/materials')).materialsPage.title.en, 'Draft title')
+assert.deepEqual((await read()).materialsPage, base.materialsPage)
+await hit('PUT', '/api/brands/order', { ids: [bAstral, bSmart] })
+check('previews of a new brand (last), a changed material (in its place) and the page settings')
+
 // --- projects from the dashboard --------------------------------------------------------------------------------------
 const pic = { id: photo, alt: T('Cover', 'Sampul'), focus: CENTER }
 const make = async (slug, brands, publish = true) => {
@@ -238,11 +291,11 @@ assert.deepEqual(pageDraft.snapshot.eventsPage, ordered.eventsPage)
 assert.deepEqual((await read()).projectsPage, base.projectsPage)
 check('previews of a new project and of the projects page settings')
 
-// a row from an older release lacks newer fields; a brand or piece no longer in the code is left out
-env.CONTENT_DB.db.prepare('UPDATE projects SET published = ? WHERE id = ?').run(JSON.stringify({ slug: 'a', title: T('A'), brands: ['astral', 'lama'], products: ['water-heaters', 'lama'], photos: [{ id: photo, alt: T('x') }] }), a)
+// a row from an older release lacks newer fields; a brand that is not live is left out (the page skips such a piece itself)
+env.CONTENT_DB.db.prepare('UPDATE projects SET published = ? WHERE id = ?').run(JSON.stringify({ slug: 'a', title: T('A'), brands: ['astral', 'lama'], products: ['pintu', 'lama'], photos: [{ id: photo, alt: T('x') }] }), a)
 env.CONTENT_DB.db.exec("UPDATE meta SET value = 'lama' WHERE key = 'version'")
 const older = (await read()).projects.find((p) => p.slug === 'a')
-assert.deepEqual(older, { ...blankProject(), slug: 'a', title: T('A'), brands: ['astral'], products: ['water-heaters'], photos: [{ id: photo, alt: T('x'), focus: CENTER }] })
+assert.deepEqual(older, { ...blankProject(), slug: 'a', title: T('A'), brands: ['astral'], products: ['pintu', 'lama'], photos: [{ id: photo, alt: T('x'), focus: CENTER }] })
 check('an older or partly outdated project is completed, not dropped')
 
 // --- when something is wrong ----------------------------------------------------------------------------------------

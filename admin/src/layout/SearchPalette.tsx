@@ -14,6 +14,8 @@ import {
   ImagesSquare,
   MagnifyingGlass,
   Plus,
+  Swatches,
+  Tag,
   UserCircle,
   UsersThree,
   type Icon,
@@ -25,7 +27,7 @@ import { useFetch } from '../lib/useFetch'
 import { stateLabel } from '../components/StateBadge'
 
 /*
- * Ctrl/⌘ K, after Cloudflare's quick search: the dashboard's pages as "Name - kind", then the events, projects and roles
+ * Ctrl/⌘ K, after Cloudflare's quick search: the dashboard's pages as "Name - kind", then the records
  * whose title or address matches, the current row marked with an arrow, keyboard hints at the bottom.
  */
 
@@ -41,6 +43,8 @@ export function SearchPalette({ open, onOpenChange }: { open: boolean; onOpenCha
   const [at, setAt] = useState(0)
   const list = useRef<HTMLDivElement>(null)
   // the lists are fetched only while the palette is open (and then come from the cache)
+  const materials = useFetch<{ items: ListItem[] }>(open ? '/materials' : null)
+  const brands = useFetch<{ items: ListItem[] }>(open ? '/brands' : null)
   const events = useFetch<{ items: ListItem[] }>(open ? '/events' : null)
   const projects = useFetch<{ items: ListItem[] }>(open ? '/projects' : null)
   const roles = useFetch<{ items: ListItem[] }>(open ? '/roles' : null)
@@ -52,6 +56,11 @@ export function SearchPalette({ open, onOpenChange }: { open: boolean; onOpenCha
   const groups = useMemo<Group[]>(() => {
     const pages: Hit[] = [
       { key: 'p:/', label: 'Ringkasan', kind: 'Halaman', to: '/', icon: House },
+      { key: 'p:/materials', label: 'Material', kind: 'Konten', to: '/materials', icon: Swatches },
+      { key: 'p:/materials/new', label: 'Material baru', kind: 'Material', to: '/materials/new', icon: Plus },
+      { key: 'p:/brands', label: 'Brand', kind: 'Konten', to: '/brands', icon: Tag },
+      { key: 'p:/brands/new', label: 'Brand baru', kind: 'Brand', to: '/brands/new', icon: Plus },
+      { key: 'p:/materials/settings', label: 'Halaman Brand & Material', kind: 'Pengaturan halaman', to: '/materials/settings', icon: Browsers },
       { key: 'p:/events', label: 'Events', kind: 'Konten', to: '/events', icon: CalendarDots },
       { key: 'p:/events/new', label: 'Acara baru', kind: 'Events', to: '/events/new', icon: Plus },
       { key: 'p:/events/settings', label: 'Halaman Events', kind: 'Pengaturan halaman', to: '/events/settings', icon: Browsers },
@@ -73,11 +82,13 @@ export function SearchPalette({ open, onOpenChange }: { open: boolean; onOpenCha
         .map((i) => ({ key: `${route}/${i.id}`, label: i.title || 'Tanpa judul', kind: `${noun} · ${stateLabel[i.state]}`, to: `${route}/${i.id}`, icon }))
     return [
       { title: 'Halaman', hits: pages.filter((h) => matches(`${h.label} ${h.kind}`, q)) },
+      { title: 'Material', hits: records(materials.data?.items, 'Material', '/materials', Swatches) },
+      { title: 'Brand', hits: records(brands.data?.items, 'Brand', '/brands', Tag) },
       { title: 'Acara', hits: records(events.data?.items, 'Acara', '/events', CalendarDots) },
       { title: 'Proyek', hits: records(projects.data?.items, 'Proyek', '/projects', Buildings) },
       { title: 'Lowongan', hits: records(roles.data?.items, 'Lowongan', '/careers', Briefcase) },
     ].filter((g) => g.hits.length)
-  }, [q, user, events.data, projects.data, roles.data])
+  }, [q, user, materials.data, brands.data, events.data, projects.data, roles.data])
 
   const flat = groups.flatMap((g) => g.hits)
   useEffect(() => {
@@ -110,7 +121,7 @@ export function SearchPalette({ open, onOpenChange }: { open: boolean; onOpenCha
               if (e.key === 'ArrowUp') (e.preventDefault(), setAt((i) => Math.max(0, i - 1)))
               if (e.key === 'Enter') (e.preventDefault(), go(flat[at]))
             }}
-            placeholder="Cari halaman, acara, proyek, atau lowongan…"
+            placeholder="Cari halaman, material, brand, acara, proyek, atau lowongan…"
             className="h-16 min-w-0 flex-1 bg-transparent text-[16px] outline-none placeholder:text-kumo-placeholder"
           />
           <kbd className="rounded-md border border-kumo-line px-1.5 py-0.5 font-sans text-xs text-kumo-subtle">Esc</kbd>

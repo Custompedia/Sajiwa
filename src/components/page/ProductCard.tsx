@@ -1,36 +1,21 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import type { Dictionary } from "@/i18n/dictionaries";
 import { Img } from "@/components/ui/Img";
-import { PRODUCTS } from "@/lib/products";
+import type { PhotoSrc } from "@/lib/cms/photo";
 
 export type ProductCardData = {
   href: string;
   slug: string;
-  /** Position in PRODUCTS, 1-based; shown as "03". */
+  /** Position in the catalogue, 1-based; shown as "03". */
   number: number;
   name: string;
   /** Small caps line under the name: material, and the brand when it is known. */
   meta: string;
-  image: string;
+  image: PhotoSrc;
   alt: string;
   /** object-position for crops that cut the 4:5 photo. */
   position?: string;
 };
-
-/** "Astral · Aluminium", or just the material when the brand is not known. */
-const productMeta = (t: Dictionary, index: number) => {
-  const { family, brand } = PRODUCTS[index];
-  const material = t.materials.items[family].name;
-  return brand === undefined ? material : `${t.brandList.items[brand].name} · ${material}`;
-};
-
-/** Card data for the product at `index` in PRODUCTS. */
-export function productCardData(t: Dictionary, lang: string, index: number): ProductCardData {
-  const { slug, image, position } = PRODUCTS[index];
-  const { name, alt } = t.products.items[index];
-  return { href: `/${lang}/materials/${slug}`, slug, number: index + 1, name, meta: productMeta(t, index), image, alt, position };
-}
 
 type Props = ProductCardData & {
   sizes: string;

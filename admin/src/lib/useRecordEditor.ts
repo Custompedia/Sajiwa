@@ -11,7 +11,7 @@ import { mutate } from './useFetch'
 type Meta<T> = Omit<ContentRecord<T>, 'draft'>
 
 /*
- * The editing life of one event or role (adapted from Kadanglabo).
+ * The editing life of one record of any kind (adapted from Kadanglabo).
  * - Changes stay on the page until "Simpan draft" or "Publish" (saved, then put live). Nothing is saved behind the
  *   user's back.
  * - Leaving with unsaved changes is held: the leave dialog offers to stay, discard, save as draft or save and publish.

@@ -1,7 +1,7 @@
-import { inSiteOrder, type MediaMeta, type ProjectContent, type ProjectOrder } from "@shared/content";
+import { inOrder, inSiteOrder, type BrandContent, type MediaMeta, type ProjectContent, type ProjectOrder } from "@shared/content";
 import { readPreview, type PreviewRecord } from "@shared/preview";
 import { builtin } from "./builtin";
-import { asCareersPage, asEvent, asEventsPage, asProject, asProjectsPage, asRole } from "./shape";
+import { asBrand, asCareersPage, asEvent, asEventsPage, asMaterial, asMaterialsPage, asProject, asProjectsPage, asRole } from "./shape";
 import type { Snapshot } from "./types";
 
 /*
@@ -23,7 +23,7 @@ export type ReadOptions = {
 };
 
 /** Raise when the shape of Snapshot changes: a copy cached by an older deploy is then never read. */
-const FORMAT = 2;
+const FORMAT = 3;
 const TIMEOUT = 4000;
 const DAY = 86400;
 /** After a failure, how long this isolate leaves the database alone: visitors then do not wait for the timeout each. */
@@ -79,16 +79,28 @@ export async function readMedia(db: D1Database, ids: string[]): Promise<Record<s
 }
 
 const asIds = (v: unknown) => (Array.isArray(v) ? (v as number[]) : null);
-const inOrder = (projects: ProjectContent[], order: ProjectOrder<string>) => inSiteOrder(projects, order, (p) => p.slug);
+/** The projects in the order of the site, each with only the brands that are there. */
+const linked = (projects: ProjectContent[], brands: BrandContent[], order: ProjectOrder<string>) => {
+  const slugs = brands.map((b) => b.slug);
+  return inSiteOrder(
+    projects.map((p) => ({ ...p, brands: p.brands.filter((b) => slugs.includes(b)) })),
+    slugs,
+    order,
+    (p) => p.slug,
+  );
+};
 
 async function readAll(db: CmsDb): Promise<Snapshot> {
   type Row = { id: number; slug: string; published: string | null };
-  const live = (table: "events" | "roles" | "projects") => db.CONTENT_DB.prepare(`SELECT id, slug, published FROM ${table} WHERE state = 'published' AND published IS NOT NULL ORDER BY id`).all<Row>();
-  const [events, roles, projects, orders, pages] = await Promise.all([
+  const live = (table: "events" | "roles" | "projects" | "brands" | "materials") => db.CONTENT_DB.prepare(`SELECT id, slug, published FROM ${table} WHERE state = 'published' AND published IS NOT NULL ORDER BY id`).all<Row>();
+  const [events, roles, projects, brandRows, materialRows, orders, places, pages] = await Promise.all([
     live("events"),
     live("roles"),
     live("projects"),
+    live("brands"),
+    live("materials"),
     db.CONTENT_DB.prepare("SELECT brand, ids FROM project_order").all<{ brand: string; ids: string }>(),
+    db.CONTENT_DB.prepare("SELECT kind, ids FROM catalogue_order").all<{ kind: string; ids: string }>(),
     db.CONTENT_DB.prepare("SELECT key, published FROM pages").all<{ key: string; published: string | null }>(),
   ]);
   const page = <T>(key: string, as: (v: unknown) => T | null) => parse(pages.results.find((p) => p.key === key)?.published ?? null, `page ${key}`, as);
@@ -97,15 +109,24 @@ async function readAll(db: CmsDb): Promise<Snapshot> {
   const projectOrder: ProjectOrder<string> = Object.fromEntries(
     orders.results.map((o) => [o.brand, (parse(o.ids, `order ${o.brand}`, asIds) ?? []).map((id) => slugs.get(id)).filter((s) => s !== undefined)]),
   );
+  /** The content of these rows, in the order set in the dashboard. */
+  const placed = <T>(kind: "brand" | "material", rows: Row[], as: (v: unknown) => T | null) =>
+    inOrder(rows, parse(places.results.find((o) => o.kind === kind)?.ids ?? null, `order of ${kind}`, asIds) ?? [], (r) => r.id)
+      .map((r) => parse(r.published, `${kind} ${r.slug}`, as))
+      .filter((x) => x !== null);
+  const brands = placed("brand", brandRows.results, asBrand);
   const content = {
     events: events.results.map((r) => parse(r.published, `event ${r.slug}`, asEvent)).filter((e) => e !== null),
     roles: roles.results.map((r) => parse(r.published, `role ${r.slug}`, asRole)).filter((r) => r !== null),
-    projects: inOrder(projects.results.map((r) => parse(r.published, `project ${r.slug}`, asProject)).filter((p) => p !== null), projectOrder),
+    projects: linked(projects.results.map((r) => parse(r.published, `project ${r.slug}`, asProject)).filter((p) => p !== null), brands, projectOrder),
     projectOrder,
+    brands,
+    materials: placed("material", materialRows.results, asMaterial),
     // a page never published from the CMS keeps the text that ships with the site
     careers: page("careers", asCareersPage) ?? builtin().careers,
     eventsPage: page("events", asEventsPage) ?? builtin().eventsPage,
     projectsPage: page("projects", asProjectsPage) ?? builtin().projectsPage,
+    materialsPage: page("materials", asMaterialsPage) ?? builtin().materialsPage,
   };
   return { source: "cms", ...content, media: await readMedia(db.MEDIA_DB, photoIds(content)) };
 }
@@ -188,11 +209,16 @@ export async function readPreviewSnapshot(db: Partial<CmsDb> | null, token: stri
           return value;
         };
         const replace = <T extends { slug: string }>(items: T[], item: T) => [...items.filter((x) => x.slug !== p.ref), item];
+        /** in the place of the live copy; a new one comes last */
+        const inPlace = <T extends { slug: string }>(items: T[], item: T) => (items.some((x) => x.slug === p.ref) ? items.map((x) => (x.slug === p.ref ? item : x)) : [...items, item]);
         if (p.kind === "event") snapshot.events = replace(live.events, usable(asEvent(draft)));
         else if (p.kind === "role") snapshot.roles = replace(live.roles, usable(asRole(draft)));
-        else if (p.kind === "project") snapshot.projects = inOrder(replace(live.projects, usable(asProject(draft))), live.projectOrder);
+        else if (p.kind === "project") snapshot.projects = linked(replace(live.projects, usable(asProject(draft))), live.brands, live.projectOrder);
+        else if (p.kind === "brand") snapshot.brands = inPlace(live.brands, usable(asBrand(draft)));
+        else if (p.kind === "material") snapshot.materials = inPlace(live.materials, usable(asMaterial(draft)));
         else if (p.ref === "careers") snapshot.careers = usable(asCareersPage(p.content));
         else if (p.ref === "projects") snapshot.projectsPage = usable(asProjectsPage(p.content));
+        else if (p.ref === "materials") snapshot.materialsPage = usable(asMaterialsPage(p.content));
         else snapshot.eventsPage = usable(asEventsPage(p.content));
         const missing = photoIds(p.content).filter((id) => !live.media[id]);
         snapshot.media = { ...live.media, ...(await readMedia(MEDIA_DB, missing)) };

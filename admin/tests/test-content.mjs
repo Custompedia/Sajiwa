@@ -1,24 +1,36 @@
 import assert from 'node:assert/strict'
 import {
   addUser,
+  assignGroupKeys,
   assignKeys,
+  blankBrand,
   blankCareersPage,
   blankEvent,
   blankEventsPage,
+  blankMaterial,
+  blankMaterialsPage,
   blankProject,
   blankProjectsPage,
   blankRole,
+  brandIssues,
   careersPageIssues,
   CENTER,
   client,
   eventIssues,
   eventsPageIssues,
+  fillTx,
+  fullBrand,
+  fullMaterial,
   imageForm,
   inBrandOrder,
   inSiteOrder,
   issuesMessage,
   issueText,
   makeEnv,
+  materialIssues,
+  materialsPageFull,
+  materialsPageIssues,
+  pdfForm,
   projectIssues,
   projectsPageIssues,
   roleIssues,
@@ -30,16 +42,6 @@ import {
 const checks = []
 const check = (name) => (checks.push(name), console.log('PASS', name))
 const T = (en, id = en) => ({ en, id })
-/** Every empty text of a draft filled in both languages: a complete record without spelling out each field. */
-const fillTx = (v) => {
-  if (Array.isArray(v)) return v.map(fillTx)
-  if (v && typeof v === 'object') {
-    const keys = Object.keys(v)
-    if (keys.length === 2 && 'en' in v && 'id' in v) return { en: v.en || 'Isi EN', id: v.id || 'Isi ID' }
-    return Object.fromEntries(keys.map((k) => [k, fillTx(v[k])]))
-  }
-  return v
-}
 const fields = (issues) => issues.map((i) => i.field)
 
 // --- checklist ----------------------------------------------------------------------------------------------------
@@ -115,31 +117,63 @@ check('events page checklist')
 
 // --- projects: checklist and order ----------------------------------------------------------------------------------
 const framed = (id, alt = T('')) => ({ id, alt, focus: { ...CENTER } })
+const LIVE = ['astral', 'smartwood', 'skayu']
 const fullProject = (slug, brands, photos = [framed('sampul-abc123', T('Cover', 'Sampul'))]) => ({ ...blankProject(), slug, brands, title: T(slug), scope: T('Doors', 'Pintu'), text: T('Text', 'Teks'), photos })
-assert.deepEqual(projectIssues(fullProject('rumah-a', ['astral'])), [])
-assert.deepEqual(fields(projectIssues(blankProject())), ['title', 'brands', 'scope', 'text', 'photos'])
-assert.deepEqual(projectIssues(fullProject('rumah-a', ['astral'], [framed('a-1', T('Cover', '')), framed('a-2')])).map((i) => [i.field, i.langs]), [['photos.0.alt', ['en', 'id'].slice(1)]])
-assert.deepEqual(projectIssues({ ...fullProject('rumah-a', ['astral']), spec: T('Oak', '') }).map((i) => [i.field, i.langs]), [['spec', ['id']]])
-assert.deepEqual(fields(projectIssues({ ...fullProject('rumah-a', ['astral']), products: ['tidak-ada'] })), ['products'])
-check('project checklist: texts, a brand, a photo; only the cover needs an alt text, and the specification is optional')
+assert.deepEqual(projectIssues(fullProject('rumah-a', ['astral']), LIVE), [])
+assert.deepEqual(fields(projectIssues(blankProject(), LIVE)), ['title', 'brands', 'scope', 'text', 'photos'])
+assert.deepEqual(projectIssues(fullProject('rumah-a', ['astral'], [framed('a-1', T('Cover', '')), framed('a-2')]), LIVE).map((i) => [i.field, i.langs]), [['photos.0.alt', ['en', 'id'].slice(1)]])
+assert.deepEqual(projectIssues({ ...fullProject('rumah-a', ['astral']), spec: T('Oak', '') }, LIVE).map((i) => [i.field, i.langs]), [['spec', ['id']]])
+assert.deepEqual(fields(projectIssues(fullProject('rumah-a', ['astral', 'turun']), LIVE)), ['brands'])
+check('project checklist: texts, a brand that is live, a photo; only the cover needs an alt text, and the specification is optional')
 
 const pr1 = [{ id: 1, brands: ['astral', 'smartwood'] }, { id: 2, brands: ['smartwood'] }, { id: 3, brands: ['astral'] }, { id: 4, brands: ['skayu'] }, { id: 5, brands: [] }]
 const idsOf = (list) => list.map((x) => x.id)
 const orderA = { astral: [3, 1, 99], smartwood: [2] }
 assert.deepEqual(idsOf(inBrandOrder(pr1, 'astral', orderA, (x) => x.id)), [3, 1])
 assert.deepEqual(idsOf(inBrandOrder(pr1, 'smartwood', orderA, (x) => x.id)), [2, 1])
-assert.deepEqual(idsOf(inSiteOrder(pr1, orderA, (x) => x.id)), [3, 1, 2, 4, 5])
-assert.deepEqual(idsOf(inSiteOrder(pr1, {}, (x) => x.id)), [1, 3, 2, 4, 5])
+assert.deepEqual(idsOf(inSiteOrder(pr1, LIVE, orderA, (x) => x.id)), [3, 1, 2, 4, 5])
+assert.deepEqual(idsOf(inSiteOrder(pr1, ['skayu', 'smartwood'], orderA, (x) => x.id)), [4, 2, 1, 3, 5])
+assert.deepEqual(idsOf(inSiteOrder(pr1, LIVE, {}, (x) => x.id)), [1, 3, 2, 4, 5])
 check('order per brand: unknown ids are ignored, a project the order does not name comes last, and every project appears once overall')
 
-const pp0 = blankProjectsPage()
-assert.ok(fields(projectsPageIssues(pp0)).includes('brands.skayu.line'))
+const pp0 = { ...blankProjectsPage(), brands: Object.fromEntries(['astral', 'primestone', 'smartwood', 'skayu', 'daalderop'].map((b) => [b, { line: T(''), more: [] }])) }
 const projectsPageFull = (hero) => ({ ...fillTx(pp0), hero: { ...fillTx(pp0.hero), photo: framed(hero, T('Hero')) } })
 assert.deepEqual(projectsPageIssues(projectsPageFull('hero-abc123')), [])
 const noLabel = { ...projectsPageFull('hero-abc123'), moreLabel: T('') }
 assert.deepEqual(projectsPageIssues(noLabel), [])
 assert.deepEqual(fields(projectsPageIssues({ ...noLabel, brands: { ...noLabel.brands, astral: { line: T('x'), more: [{ id: 'm-1', alt: T('') }] } } })), ['moreLabel'])
-check('projects page checklist; the label of the extra photos is needed only when a brand has some')
+const halfLine = projectsPageIssues({ ...noLabel, brands: { skayu: { line: T('x', ''), more: [] } } }, { skayu: 'SKAYU' })
+assert.deepEqual(halfLine.map((i) => [i.field, i.langs]), [['brands.skayu.line', ['id']]])
+assert.match(issueText(halfLine[0]), /^SKAYU:/)
+assert.deepEqual(projectsPageIssues({ ...noLabel, brands: { skayu: { line: T(''), more: [] } } }), [])
+check('projects page checklist; a brand line in one language only is refused, none at all is fine; the label of the extra photos is needed only when a brand has some')
+
+// --- brands and materials: checklist --------------------------------------------------------------------------------
+const mp = materialsPageFull()
+assert.deepEqual(materialsPageIssues(mp), [])
+assert.ok(fields(materialsPageIssues(blankMaterialsPage())).includes('groups'))
+assert.deepEqual(materialsPageIssues({ ...mp, messages: { ...mp.messages, brand: T('Hi {brand}', 'Halo') } }).map((i) => [i.field, i.langs]), [['messages.brand', ['id']]])
+const regrouped = assignGroupKeys({ ...mp, groups: [...mp.groups, { key: '', label: T('Wood') }, { key: '', label: T('???') }] })
+assert.deepEqual(regrouped.groups.map((g) => g.key), ['aluminium', 'wood', 'wood-2', 'group-1'])
+assert.deepEqual(assignGroupKeys(regrouped), regrouped)
+check('brands and materials page checklist: texts, groups, {product} and {brand} in the messages; new groups get their own key')
+
+const br = fullBrand('astral', 'foto-abc123')
+assert.deepEqual(brandIssues(br, mp), [])
+assert.deepEqual(brandIssues({ ...br, origin: T(''), collections: T(''), more: T('') }, mp), [])
+assert.deepEqual(fields(brandIssues(blankBrand(), mp)), ['name', 'group', 'category', 'about', 'photo'])
+assert.deepEqual(fields(brandIssues(br, null)), ['group'])
+assert.deepEqual(fields(brandIssues({ ...br, group: 'batu' }, mp)), ['group'])
+assert.deepEqual(fields(brandIssues({ ...br, swatches: [{ id: 's-1', alt: T('') }], catalogues: [{ file: '', name: '', label: T('') }] }, mp)), ['swatches.0.alt', 'catalogues.0'])
+const pdf = (label) => ({ file: 'k-1', name: 'k.pdf', label })
+assert.deepEqual(brandIssues({ ...br, catalogues: [pdf(T(''))] }, mp), [])
+assert.deepEqual(fields(brandIssues({ ...br, catalogues: [pdf(T('A')), pdf(T(''))] }, mp)), ['catalogues.1.label'])
+const ma = fullMaterial('jendela', 'foto-abc123', { brand: 'astral' })
+assert.deepEqual(materialIssues(ma, mp, LIVE), [])
+assert.deepEqual(materialIssues({ ...ma, brand: '', story: T(''), specs: blankMaterial().specs }, mp, LIVE), [])
+assert.deepEqual(fields(materialIssues(blankMaterial(), mp, LIVE)), ['title', 'group', 'text', 'photos'])
+assert.deepEqual(fields(materialIssues({ ...ma, brand: 'turun', group: 'batu', specs: { ...ma.specs, size: T('1 m', '') } }, mp, LIVE)), ['brand', 'group', 'specs.size'])
+check('brand and material checklists: only what the pages cannot do without is required, and brand and group must be live')
 
 // --- API ----------------------------------------------------------------------------------------------------------
 setupCache()
@@ -344,11 +378,12 @@ assert.equal(s.events.taken_down, 1)
 assert.equal(s.roles.published, 1)
 assert.equal(s.roles.changed, 1)
 assert.deepEqual(s.pages, [
+  { key: 'materials', saved: false, live: false, dirty: false },
   { key: 'careers', saved: true, live: true, dirty: true },
   { key: 'events', saved: true, live: true, dirty: false },
   { key: 'projects', saved: false, live: false, dirty: false },
 ])
-check('the overview counts each state, live records with unpublished changes, and the two pages')
+check('the overview counts each state, live records with unpublished changes, and the pages')
 
 const { id: edEvent } = await hit(ed, 'POST', '/api/events', { content: { ...complete, slug: 'tur-editor' } }, 201)
 await hit(ed, 'POST', `/api/events/${edEvent}/publish`)
@@ -497,6 +532,93 @@ check('the address stays locked after Trash and Pulihkan')
 for (const path of [`/api/events/${evRe}/publish`, `/api/events/${evRe}/preview`]) assert.equal((await admin.request('POST', path, undefined, { auth: false })).status, 401, path)
 check('Publish and Preview need a session')
 
+// --- brands and materials: API ----------------------------------------------------------------------------------------
+for (const path of ['/api/brands', '/api/brands/order', '/api/materials', '/api/materials/order', '/api/pages/materials']) assert.equal((await admin.request('GET', path, undefined, { auth: false })).status, 401, path)
+const cPhoto = await upload('katalog-foto.jpg')
+const { id: astral } = await hit(admin, 'POST', '/api/brands', { content: fullBrand('astral', cPhoto) }, 201)
+assert.match((await admin.request('POST', `/api/brands/${astral}/publish`)).data.message, /belum pernah di-publish/)
+await hit(admin, 'PUT', '/api/pages/materials', { content: mp })
+await hit(admin, 'POST', '/api/pages/materials/publish')
+await hit(admin, 'POST', `/api/brands/${astral}/publish`)
+const { id: smartwood } = await hit(admin, 'POST', '/api/brands', { content: fullBrand('smartwood', cPhoto, { group: 'wood' }) }, 201)
+const aRow = (await hit(admin, 'GET', '/api/brands')).items.find((i) => i.id === astral)
+assert.deepEqual([aRow.title, aRow.state, aRow.category, aRow.poster, aRow.grp], ['astral', 'published', 'Isi ID', cPhoto, 'aluminium'])
+assert.equal((await admin.request('PUT', `/api/brands/${astral}`, { content: fullBrand('lain', cPhoto) })).data.error, 'slug_locked')
+assert.match((await hit(admin, 'POST', `/api/brands/${astral}/preview`, { lang: 'id' })).path, /^\/id\/brands\/astral\?preview=/)
+check('a brand needs the page with the groups live first; then it is published, listed by name, previewed, and its address locked')
+
+const window1 = fullMaterial('jendela', cPhoto, { brand: 'astral' })
+const { id: mat } = await hit(admin, 'POST', '/api/materials', { content: window1 }, 201)
+assert.deepEqual((await hit(admin, 'GET', `/api/materials/${mat}`)).draft, window1)
+await hit(admin, 'POST', `/api/materials/${mat}/publish`)
+const { id: mat2 } = await hit(admin, 'POST', '/api/materials', { content: fullMaterial('pintu', cPhoto, { brand: 'smartwood', group: 'wood' }) }, 201)
+assert.deepEqual((await admin.request('POST', `/api/materials/${mat2}/publish`)).data.issues.map((i) => i.field), ['brand'])
+await hit(admin, 'POST', `/api/brands/${smartwood}/publish`)
+await hit(admin, 'POST', `/api/materials/${mat2}/publish`)
+const mRow = (await hit(admin, 'GET', '/api/materials')).items.find((i) => i.id === mat)
+assert.deepEqual([mRow.title, mRow.brand, mRow.poster, mRow.grp], ['jendela', 'astral', cPhoto, 'aluminium'])
+assert.match((await hit(admin, 'POST', `/api/materials/${mat}/preview`, { lang: 'en' })).path, /^\/en\/materials\/jendela\?preview=/)
+for (const extra of [{ photos: [window1.photos[0], window1.photos[0]] }, { brand: 'Bukan Slug' }, { slug: 'A B' }]) assert.equal((await admin.request('POST', '/api/materials', { content: { ...window1, slug: 'salah', ...extra } })).status, 400)
+check('a material is published once its brand is live, listed with brand, group and cover, and previewed at its own address')
+
+const held = await admin.request('POST', `/api/brands/${astral}/takedown`)
+assert.deepEqual([held.status, held.data.error], [409, 'in_use'])
+assert.match(held.data.message, /1 material \(jendela\)/)
+assert.equal((await admin.request('POST', `/api/brands/${astral}/trash`)).status, 409)
+assert.equal(row('brands', astral).state, 'published')
+await hit(admin, 'POST', `/api/materials/${mat}/takedown`)
+await hit(admin, 'POST', `/api/brands/${astral}/takedown`)
+assert.equal((await admin.request('POST', `/api/materials/${mat}/publish`)).status, 400)
+await hit(admin, 'POST', `/api/brands/${astral}/publish`)
+await hit(admin, 'POST', `/api/materials/${mat}/publish`)
+check('a brand cannot leave the website while something live names it; a material can')
+
+for (const kind of ['brands', 'materials']) {
+  const ids = kind === 'brands' ? [smartwood, astral] : [mat2, mat]
+  assert.deepEqual((await hit(admin, 'GET', `/api/${kind}/order`)).ids, [])
+  const v = version()
+  await hit(admin, 'PUT', `/api/${kind}/order`, { ids })
+  assert.notEqual(version(), v)
+  assert.deepEqual((await hit(admin, 'GET', `/api/${kind}/order`)).ids, ids)
+  for (const body of [{ ids: [ids[0], ids[0]] }, { ids: ['x'] }, null]) assert.equal((await admin.request('PUT', `/api/${kind}/order`, body)).status, 400)
+}
+check('the order of brands and of materials is saved, live at once, and nonsense is refused')
+
+const noWood = { ...mp, groups: mp.groups.slice(0, 1) }
+const kept1 = await admin.request('PUT', '/api/pages/materials', { content: noWood })
+assert.deepEqual([kept1.status, kept1.data.error], [409, 'in_use'])
+assert.match(kept1.data.message, /Kayu.*(pintu|smartwood)/)
+const grown = await hit(admin, 'PUT', '/api/pages/materials', { content: { ...mp, groups: [...mp.groups, { key: '', label: T('Stone', 'Batu') }] } })
+assert.deepEqual(grown.draft.groups.map((g) => g.key), ['aluminium', 'wood', 'stone'])
+await hit(admin, 'PUT', '/api/pages/materials', { content: mp }) // nothing uses the new one
+check('a group of materials in use cannot be removed; a new one gets its key, and an unused one can go')
+
+const file = await hit(admin, 'POST', '/api/media/files', pdfForm('Katalog Astral 2026.pdf'), 201)
+assert.match(file.id, /^katalog-astral-2026-[a-z0-9]+$/)
+assert.equal(file.name, 'Katalog Astral 2026.pdf')
+const served = await admin.request('GET', `/media/${file.id}.pdf`, undefined, { auth: false })
+assert.deepEqual([served.status, served.res.headers.get('content-type')], [200, 'application/pdf'])
+assert.equal((await admin.request('POST', '/api/media/files', pdfForm('gambar.pdf', 'bukan pdf'))).status, 400)
+assert.equal((await admin.request('POST', '/api/media/files', new FormData())).status, 400)
+assert.equal((await admin.request('POST', '/api/media/files', pdfForm('besar.pdf', '%PDF-' + 'x'.repeat(25 * 1024 * 1024)))).status, 413)
+assert.equal((await admin.request('POST', '/api/media/files', pdfForm(), { auth: false })).status, 401)
+const withFile = (id) => fullBrand('astral', cPhoto, { catalogues: [{ file: id, name: 'k.pdf', label: T('') }] })
+await hit(admin, 'PUT', `/api/brands/${astral}`, { content: withFile('hilang-123') })
+const noFile = await admin.request('POST', `/api/brands/${astral}/publish`)
+assert.deepEqual(noFile.data.issues.map((i) => i.field), ['catalogues.0'])
+assert.match(noFile.data.message, /File PDF 1 sudah tidak ada/)
+await hit(admin, 'PUT', `/api/brands/${astral}`, { content: withFile(file.id) })
+await hit(admin, 'POST', `/api/brands/${astral}/publish`)
+check('a PDF is uploaded, served and checked (type, size, session), and Publish refuses a brand whose file is gone')
+
+const cUse = (await hit(admin, 'GET', '/api/media')).items.find((m) => m.id === cPhoto).usedIn
+assert.deepEqual(cUse.map((u) => `${u.group}/${u.kind}/${u.title}`).sort(), ['Brand/brand/astral', 'Brand/brand/smartwood', 'Material/material/jendela', 'Material/material/pintu'])
+const cs = await hit(admin, 'GET', '/api/storage')
+assert.deepEqual([cs.brands.published, cs.materials.published, cs.pages[0]], [2, 2, { key: 'materials', saved: true, live: true, dirty: false }])
+assert.equal(cs.photos, env.MEDIA_DB.db.prepare('SELECT COUNT(*) AS n FROM media').get().n)
+assert.equal(cs.buckets[0].objects, cs.photos + 1)
+check('photos of brands and materials are in use, and the overview counts both and the PDFs')
+
 // --- projects: API ----------------------------------------------------------------------------------------------------
 const pCover = await upload('proyek-sampul.jpg')
 const pSecond = await upload('proyek-dua.jpg')
@@ -515,8 +637,8 @@ check('a project is saved, published, listed with its brands and cover, and prev
 
 for (const [bad, pattern] of [
   [{ brands: ['astral', 'astral'] }, /Brand dipilih dua kali/],
-  [{ brands: ['merek-lain'] }, /./],
-  [{ products: ['tidak-ada'] }, /katalog/],
+  [{ brands: ['Merek Lain'] }, /./],
+  [{ products: ['Tidak Ada'] }, /./],
   [{ photos: [twoPhotos[0], twoPhotos[0]] }, /dobel/],
   [{ photos: [framed('')] }, /kosong/],
   [{ capacity: -1 }, /./],
@@ -526,7 +648,14 @@ for (const [bad, pattern] of [
   assert.equal(r.status, 400, JSON.stringify(bad))
   assert.match(r.data.message, pattern)
 }
-check('a repeated or unknown brand, an unknown material, a repeated or empty photo and a wrong capacity are refused')
+const { id: pjOff } = await hit(admin, 'POST', '/api/projects', { content: { ...project, slug: 'merek-lain', brands: ['merek-lain'], covers: {} } }, 201)
+assert.deepEqual((await admin.request('POST', `/api/projects/${pjOff}/publish`)).data.issues.map((i) => i.field), ['brands'])
+await hit(admin, 'POST', `/api/projects/${pjOff}/trash`)
+await hit(admin, 'POST', `/api/materials/${mat}/takedown`)
+assert.match((await admin.request('POST', `/api/brands/${astral}/takedown`)).data.message, /1 proyek \(rumah-danau\)/)
+await hit(admin, 'POST', `/api/materials/${mat}/publish`)
+check('a project with a brand that is not live cannot be published, and a live project holds its brand')
+check('a repeated brand, a brand or material that cannot be an address, a repeated or empty photo and a wrong capacity are refused')
 
 const { id: pj2 } = await hit(admin, 'POST', '/api/projects', { content: { ...project, slug: 'rumah-bukit', covers: {}, videoBeside: '' } }, 201)
 const vOrder = version()
@@ -535,7 +664,7 @@ assert.notEqual(version(), vOrder)
 await hit(admin, 'PUT', '/api/projects/order', { brand: 'smartwood', ids: [pj, pj2] })
 await hit(admin, 'PUT', '/api/projects/order', { brand: 'astral', ids: [pj, pj2] })
 assert.deepEqual((await hit(admin, 'GET', '/api/projects/order')).order, { astral: [pj, pj2], smartwood: [pj, pj2] })
-for (const body of [{ brand: 'lain', ids: [pj] }, { brand: 'astral', ids: [pj, pj] }, { brand: 'astral', ids: ['x'] }, null]) assert.equal((await admin.request('PUT', '/api/projects/order', body)).status, 400)
+for (const body of [{ brand: 'Bukan Slug', ids: [pj] }, { brand: 'astral', ids: [pj, pj] }, { brand: 'astral', ids: ['x'] }, null]) assert.equal((await admin.request('PUT', '/api/projects/order', body)).status, 400)
 check('the order of a brand is saved on its own, is live at once (the version changes), and nonsense is refused')
 
 const pageStart = await hit(admin, 'GET', '/api/pages/projects')
@@ -545,8 +674,10 @@ ppFull.brands.astral.more = [{ id: pMore, alt: T('') }]
 await hit(admin, 'PUT', '/api/pages/projects', { content: ppFull })
 await hit(admin, 'POST', '/api/pages/projects/publish')
 const { skayu: _, ...fourBrands } = ppFull.brands
-assert.equal((await admin.request('PUT', '/api/pages/projects', { content: { ...ppFull, brands: fourBrands } })).status, 400)
-check('the projects page settings: save and Publish; a brand cannot be missing')
+await hit(admin, 'PUT', '/api/pages/projects', { content: { ...ppFull, brands: { ...fourBrands, baru: { line: T(''), more: [] } } } })
+assert.equal((await admin.request('PUT', '/api/pages/projects', { content: { ...ppFull, brands: { 'Bukan Slug': ppFull.brands.astral } } })).status, 400)
+await hit(admin, 'PUT', '/api/pages/projects', { content: ppFull })
+check('the projects page settings: save and Publish, whichever brands there are')
 
 const photoUse = Object.fromEntries((await hit(admin, 'GET', '/api/media')).items.map((m) => [m.id, m.usedIn]))
 assert.deepEqual(photoUse[pMore], [{ title: 'Halaman Proyek', group: 'Proyek', kind: 'page' }])
@@ -554,7 +685,7 @@ assert.deepEqual(photoUse[pSecond].map((u) => [u.group, u.kind]), [['Proyek', 'p
 assert.equal((await admin.request('DELETE', `/api/media/${pSecond}`)).status, 409)
 const counted = await hit(admin, 'GET', '/api/storage')
 assert.deepEqual([counted.projects.published, counted.projects.draft], [1, 1])
-assert.deepEqual(counted.pages[2], { key: 'projects', saved: true, live: true, dirty: false })
+assert.deepEqual(counted.pages[3], { key: 'projects', saved: true, live: true, dirty: false })
 check('photos of projects and their page are in use, and the overview counts projects')
 
 // more photos than D1 takes values in one statement
@@ -584,5 +715,13 @@ assert.deepEqual(dump(), kept)
 old.exec("INSERT INTO pages (key, draft) VALUES ('projects', '{}'); INSERT INTO previews VALUES ('u', 'project', 'r', '{}', '2099')")
 assert.throws(() => old.exec("INSERT INTO pages (key, draft) VALUES ('lain', '{}')"), /CHECK/)
 check('migration 0002 keeps every row of a database in use and allows projects')
+
+const keptAgain = () => ['pages', 'previews', 'events', 'projects', 'meta'].map((t) => old.prepare(`SELECT * FROM ${t}`).all())
+old.exec("INSERT INTO projects (slug, title, brands, draft) VALUES ('p', 'P', '[]', '{}')")
+const before3 = keptAgain()
+old.exec(await sqlOf('0003_brands_materials.sql'))
+assert.deepEqual(keptAgain(), before3)
+old.exec("INSERT INTO pages (key, draft) VALUES ('materials', '{}'); INSERT INTO previews VALUES ('v', 'brand', 'r', '{}', '2099')")
+check('migration 0003 keeps every row too and allows the new page and previews')
 
 console.log(`\n${checks.length} checks passed`)

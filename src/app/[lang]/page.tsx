@@ -8,17 +8,15 @@ import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { MoodboardButton } from "@/components/moodboard/MoodboardButton";
 import { Hero } from "@/components/home/Hero";
 import { Introduction } from "@/components/home/Introduction";
-import { OptionsSection } from "@/components/home/OptionsSection";
 import { Values } from "@/components/home/Values";
 import { Walkthrough } from "@/components/home/Walkthrough";
 import { LocationMap } from "@/components/home/location/LocationMap";
 import { INSTAGRAM_URL, MAPS_URL, PHONE_E164 } from "@/lib/contact";
 import { OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site";
-import { BRAND_ASSETS, aboutLead } from "@/lib/brands";
-import { brandId } from "@/lib/products";
+import { HomeBrands, HomeBrandsFallback } from "@/components/home/HomeBrands";
 import { HomeEvents, HomeEventsFallback } from "@/components/home/HomeEvents";
 import { HomeProjects, HomeProjectsFallback } from "@/components/home/HomeProjects";
-import { HomeTransitions } from "@/components/home/HomeTransitions";
+import { HomeTransition } from "@/components/home/HomeTransitions";
 
 /*
  * Hero intro video (sketch → white model → real facade), 15.6 s, built from the
@@ -44,11 +42,6 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const t = await getDictionary(lang);
-
-  const brands = t.brandList.items.map((b) => {
-    const id = brandId(b.name);
-    return { name: b.name, text: aboutLead(b.about), image: BRAND_ASSETS[id].photo!.src, href: `/${lang}/brands/${id}` };
-  });
 
   // Structured data for search engines and maps: who and where the showroom is.
   const jsonLd = {
@@ -108,19 +101,14 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         {/* cream behind the card: Values opens out of the map's cream ground (see HomeTransitions) */}
         <div className="bg-cream">
           <Values lang={lang} t={t.values} />
+          <HomeTransition id="Values" />
         </div>
 
         <Walkthrough t={t.walkthrough} />
 
-        <OptionsSection
-          id="MaterialOptions"
-          tone="dark"
-          items={brands}
-          title={t.materialOptions.bigTitle}
-          stat={{ value: String(brands.length), label: t.materialOptions.stat.label }}
-          cta={{ href: `/${lang}/materials`, label: t.materialOptions.cta }}
-          itemCta={t.materialOptions.itemCta}
-        />
+        <Suspense fallback={<HomeBrandsFallback />}>
+          <HomeBrands lang={lang} />
+        </Suspense>
 
         <Suspense fallback={<HomeProjectsFallback />}>
           <HomeProjects lang={lang} />
@@ -129,7 +117,6 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         <Suspense fallback={<HomeEventsFallback />}>
           <HomeEvents lang={lang} t={t} />
         </Suspense>
-        <HomeTransitions />
       </main>
       <Footer lang={lang} nav={t.nav} t={t.footer} waMessage={t.whatsapp.message} bookLabel={t.whatsapp.label} />
       <WhatsAppButton label={t.whatsapp.label} message={t.whatsapp.message} />

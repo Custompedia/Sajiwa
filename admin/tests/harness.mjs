@@ -17,8 +17,8 @@ const compiled = await build({
       export { pruneAuth } from './worker/auth.ts';
       export { hashPassword } from './worker/crypto.ts';
       export { insertUserSql } from './worker/accounts.ts';
-      export { assignKeys, blankCareersPage, blankEvent, blankEventsPage, blankProject, blankProjectsPage, blankRole, CENTER, inBrandOrder, inSiteOrder } from '../shared/content.ts';
-      export { careersPageIssues, eventIssues, eventsPageIssues, issuesMessage, issueText, projectIssues, projectsPageIssues, roleIssues } from '../shared/checklist.ts';
+      export { assignGroupKeys, assignKeys, blankBrand, blankCareersPage, blankEvent, blankEventsPage, blankMaterial, blankMaterialsPage, blankProject, blankProjectsPage, blankRole, CENTER, inBrandOrder, inSiteOrder } from '../shared/content.ts';
+      export { brandIssues, careersPageIssues, eventIssues, eventsPageIssues, issuesMessage, issueText, materialIssues, materialsPageIssues, projectIssues, projectsPageIssues, roleIssues } from '../shared/checklist.ts';
     `,
     loader: 'ts',
   },
@@ -35,21 +35,28 @@ export const {
   pruneAuth,
   hashPassword,
   insertUserSql,
+  assignGroupKeys,
   assignKeys,
+  blankBrand,
   blankCareersPage,
   blankEvent,
   blankEventsPage,
+  blankMaterial,
+  blankMaterialsPage,
   blankProject,
   blankProjectsPage,
   blankRole,
   CENTER,
   inBrandOrder,
   inSiteOrder,
+  brandIssues,
   careersPageIssues,
   eventIssues,
   eventsPageIssues,
   issuesMessage,
   issueText,
+  materialIssues,
+  materialsPageIssues,
   projectIssues,
   projectsPageIssues,
   roleIssues,
@@ -188,3 +195,32 @@ export function imageForm(filename = 'poster.jpg', meta = {}, widths = [640]) {
   form.append('original', new File([new Uint8Array([255, 216, 255])], filename, { type: 'image/jpeg' }))
   return form
 }
+
+/** Every empty text of a draft filled in both languages: a complete record without spelling out each field. */
+export const fillTx = (v) => {
+  if (Array.isArray(v)) return v.map(fillTx)
+  if (v && typeof v === 'object') {
+    const keys = Object.keys(v)
+    if (keys.length === 2 && 'en' in v && 'id' in v) return { en: v.en || 'Isi EN', id: v.id || 'Isi ID' }
+    return Object.fromEntries(keys.map((k) => [k, fillTx(v[k])]))
+  }
+  return v
+}
+
+/** A PDF as the dashboard sends it. */
+export function pdfForm(filename = 'katalog.pdf', text = '%PDF-1.7 isi') {
+  const form = new FormData()
+  form.append('file', new File([text], filename, { type: 'application/pdf' }))
+  return form
+}
+
+/** Complete Brands & Materials settings with two groups. */
+export function materialsPageFull() {
+  const p = fillTx(blankMaterialsPage())
+  const say = (tag) => ({ en: `About ${tag}`, id: `Tentang ${tag}` })
+  const { catalogue } = p.messages
+  const groups = [{ key: 'aluminium', label: { en: 'Aluminium', id: 'Aluminium' } }, { key: 'wood', label: { en: 'Wood', id: 'Kayu' } }]
+  return { ...p, groups, messages: { catalogue, product: say('{product}'), sample: say('{product}'), visit: say('{product}'), brand: say('{brand}'), brandCatalogue: say('{brand}') } }
+}
+export const fullBrand = (slug, photo, extra = {}) => ({ ...fillTx(blankBrand()), slug, name: slug, group: 'aluminium', photo: { id: photo, alt: { en: '', id: '' }, focus: { ...CENTER } }, ...extra })
+export const fullMaterial = (slug, photo, extra = {}) => ({ ...fillTx(blankMaterial()), slug, title: { en: slug, id: slug }, group: 'aluminium', photos: [{ id: photo, alt: { en: 'Cover', id: 'Sampul' }, focus: { ...CENTER } }], ...extra })

@@ -1,8 +1,6 @@
-import { BRANDS, type Brand } from './catalogue'
-
 /*
- * The CMS content as the dashboard writes it and the website reads it: events, roles, projects and the settings of
- * the Events, Careers and Projects pages. Plain types and small helpers, no dependencies: the admin Worker, the dashboard and (plan 3) the
+ * The CMS content as the dashboard writes it and the website reads it: events, roles, projects, brands, materials and
+ * the settings of the Events, Careers, Projects and Brands & Materials pages. Plain types and small helpers, no dependencies: the admin Worker, the dashboard and (plan 3) the
  * website all import this file. Field names follow the website's dictionaries (pages.careers.*, pages.events.*,
  * homeEvents, events.items.<slug>) so the seed copies them 1:1. Interface labels stay in the dictionaries.
  */
@@ -248,8 +246,8 @@ export function blankRole(): RoleContent {
 export interface ProjectContent {
   /** /<lang>/projects/<slug>; fixed from the first Publish on */
   slug: string
-  /** every brand used in it, the leading one first */
-  brands: Brand[]
+  /** every brand used in it (BrandContent.slug), the leading one first */
+  brands: string[]
   /** the project's name */
   title: Tx
   /** what the brand did there, a few words under the name */
@@ -261,12 +259,12 @@ export interface ProjectContent {
   place: string
   /** water heater size in litres (Daalderop); 0 = not shown */
   capacity: number
-  /** catalogue pieces seen in the photos: slugs of MATERIALS */
+  /** catalogue pieces seen in the photos (MaterialContent.slug) */
   products: string[]
   /** the first is the cover; only its alt text is required */
   photos: FramedPhoto[]
   /** the photo (id) that stands for the project in another brand's chapter, instead of the cover */
-  covers: Partial<Record<Brand, string>>
+  covers: Record<string, string>
   /** in the project list of the home page */
   featured: boolean
   /** play the project's silent video, for the slugs in PROJECT_VIDEOS */
@@ -295,18 +293,88 @@ export function blankProject(): ProjectContent {
 }
 
 /** Per brand, its projects in the order of its chapter, the largest first. */
-export type ProjectOrder<K> = Partial<Record<Brand, K[]>>
+export type ProjectOrder<K> = Record<string, K[]>
 
-/** A brand's projects in chapter order; ones the order does not name (new) come last, as they were. */
-export function inBrandOrder<T extends { brands: readonly string[] }, K>(items: T[], brand: Brand, order: ProjectOrder<K>, keyOf: (item: T) => K): T[] {
-  const place = new Map((order[brand] ?? []).map((k, i) => [k, i]))
+/** `items` in the order of `keys`; ones it does not name (new) come last, as they were. */
+export function inOrder<T, K>(items: T[], keys: readonly K[], keyOf: (item: T) => K): T[] {
+  const place = new Map(keys.map((k, i) => [k, i]))
   const rank = (item: T) => place.get(keyOf(item)) ?? Infinity
-  return items.filter((p) => p.brands.includes(brand)).sort((a, b) => (rank(a) === rank(b) ? 0 : rank(a) - rank(b)))
+  return [...items].sort((a, b) => (rank(a) === rank(b) ? 0 : rank(a) - rank(b)))
 }
 
-/** Every project once, chapter by chapter: the order of the home page, the sitemap and the dashboard's list. */
-export function inSiteOrder<T extends { brands: readonly string[] }, K>(items: T[], order: ProjectOrder<K>, keyOf: (item: T) => K): T[] {
-  return [...new Set([...BRANDS.flatMap((b) => inBrandOrder(items, b, order, keyOf)), ...items])]
+/** A brand's projects in chapter order. */
+export const inBrandOrder = <T extends { brands: readonly string[] }, K>(items: T[], brand: string, order: ProjectOrder<K>, keyOf: (item: T) => K): T[] =>
+  inOrder(items.filter((p) => p.brands.includes(brand)), order[brand] ?? [], keyOf)
+
+/** Every project once, chapter by chapter (`brands` in site order): the order of the home page, the sitemap and the dashboard's list. */
+export function inSiteOrder<T extends { brands: readonly string[] }, K>(items: T[], brands: readonly string[], order: ProjectOrder<K>, keyOf: (item: T) => K): T[] {
+  return [...new Set([...brands.flatMap((b) => inBrandOrder(items, b, order, keyOf)), ...items])]
+}
+
+// --- brands and materials -----------------------------------------------------------------------------------------
+
+/** An uploaded PDF: `file` is its id (served at /media/<id>.pdf), `name` the file name a visitor saves it under. */
+export interface Catalogue {
+  file: string
+  name: string
+  /** tells several apart; one alone needs none */
+  label: Tx
+}
+
+/** One brand SAJIWA carries (src/lib/brands.ts + brandList.items). */
+export interface BrandContent {
+  /** /<lang>/brands/<slug>, and how projects and materials name it; fixed from the first Publish on */
+  slug: string
+  name: string
+  /** a key of MaterialsPage.groups: the material it stands for */
+  group: string
+  /** a few words under the name */
+  category: Tx
+  /** who and where; empty = not shown */
+  origin: Tx
+  /** a paragraph whose first sentence sums the brand up on its own (the home page, search results) */
+  about: Tx
+  /** its ranges by name, shown on the list and, without swatches, on its page; may be empty */
+  collections: Tx
+  /** what else its catalogue holds beyond the swatches; may be empty */
+  more: Tx
+  /** a transparent image: the website paints its shape in the text colour. No alt text (the name stands beside it) */
+  logo: Photo
+  /** the alt text may stay empty: the website then says the brand's name */
+  photo: FramedPhoto
+  /** materials as its catalogue prints them; alt = the material's name */
+  swatches: Photo[]
+  catalogues: Catalogue[]
+}
+
+export function blankBrand(): BrandContent {
+  return { slug: '', name: '', group: '', category: tx(), origin: tx(), about: tx(), collections: tx(), more: tx(), logo: { id: '', alt: tx() }, photo: framed(), swatches: [], catalogues: [] }
+}
+
+export const SPEC_KEYS = ['finish', 'size', 'variants', 'technical'] as const
+export type SpecKey = (typeof SPEC_KEYS)[number]
+
+/** One piece in the showroom (src/lib/products.ts + products.items). */
+export interface MaterialContent {
+  /** /<lang>/materials/<slug>, printed on the piece's NFC sticker and QR code; fixed from the first Publish on */
+  slug: string
+  /** BrandContent.slug; '' = none of the brands */
+  brand: string
+  /** a key of MaterialsPage.groups */
+  group: string
+  title: Tx
+  /** the short description that opens the page */
+  text: Tx
+  /** the full text, paragraphs; may be empty */
+  story: Tx
+  /** the ones left empty are not shown */
+  specs: Record<SpecKey, Tx>
+  /** the first is the cover; only its alt text is required */
+  photos: FramedPhoto[]
+}
+
+export function blankMaterial(): MaterialContent {
+  return { slug: '', brand: '', group: '', title: tx(), text: tx(), story: tx(), specs: { finish: tx(), size: tx(), variants: tx(), technical: tx() }, photos: [] }
 }
 
 // --- page settings ------------------------------------------------------------------------------------------------
@@ -370,9 +438,30 @@ export interface ProjectsPage {
   opening: { kicker: Tx; title: Tx; text: Tx }
   /** the label over the `more` photos of a brand */
   moreLabel: Tx
-  /** per brand: a line on what its projects show, and photos of finished work that belongs to no project here */
-  brands: Record<Brand, { line: Tx; more: Photo[] }>
+  /** per brand (slug): a line on what its projects show (empty = the first sentence of its `about`), and photos of finished work that belongs to no project here */
+  brands: Record<string, { line: Tx; more: Photo[] }>
   /** stat = the words after the number of projects; itemCta = the link under each project */
+  home: { title: Tx; stat: Tx; cta: Tx; itemCta: Tx }
+}
+
+/** A kind of material (stone, wood, ...). Brands and materials point at its key. */
+export interface GroupDef {
+  key: string
+  label: Tx
+}
+
+/** Pengaturan Halaman Brand & Material (pages.key = 'materials'); `home` is the brands part of the home page. */
+export interface MaterialsPage {
+  meta: { title: Tx; description: Tx }
+  title: Tx
+  text: Tx
+  closing: { title: Tx; text: Tx; cta: Tx }
+  groups: GroupDef[]
+  /** on a material's page while it has no specifications */
+  onRequest: Tx
+  /** WhatsApp texts: {product} stands for the material's name, {brand} for the brand's */
+  messages: { catalogue: Tx; product: Tx; sample: Tx; visit: Tx; brand: Tx; brandCatalogue: Tx }
+  /** stat = the words after the number of brands; itemCta = the link under each brand */
   home: { title: Tx; stat: Tx; cta: Tx; itemCta: Tx }
 }
 
@@ -410,7 +499,20 @@ export function blankProjectsPage(): ProjectsPage {
     hero: { kicker: tx(), title: tx(), description: tx(), photo: framed() },
     opening: { kicker: tx(), title: tx(), text: tx() },
     moreLabel: tx(),
-    brands: Object.fromEntries(BRANDS.map((b) => [b, { line: tx(), more: [] }])) as unknown as ProjectsPage['brands'],
+    brands: {},
+    home: { title: tx(), stat: tx(), cta: tx(), itemCta: tx() },
+  }
+}
+
+export function blankMaterialsPage(): MaterialsPage {
+  return {
+    meta: { title: tx(), description: tx() },
+    title: tx(),
+    text: tx(),
+    closing: { title: tx(), text: tx(), cta: tx() },
+    groups: [],
+    onRequest: tx(),
+    messages: { catalogue: tx(), product: tx(), sample: tx(), visit: tx(), brand: tx(), brandCatalogue: tx() },
     home: { title: tx(), stat: tx(), cta: tx(), itemCta: tx() },
   }
 }
@@ -418,30 +520,31 @@ export function blankProjectsPage(): ProjectsPage {
 /** Every competency key defined on the careers page. */
 export const competencyKeys = (p: CareersPage) => p.values.items.flatMap((v) => v.competencies.map((c) => c.key)).filter(Boolean)
 
+/** Makes keys that are not `taken` yet, from a text ("sales", "sales-2") or, when it slugifies to nothing, "<fallback>-1". */
+const keyMaker = (taken: string[], fallback: string) => {
+  const used = new Set(taken.filter(Boolean))
+  return (text: string) => {
+    const base = slugify(text)
+    let key = base
+    if (base) {
+      for (let n = 2; used.has(key); n++) key = `${base}-${n}`
+    } else {
+      let n = 1
+      while (used.has(`${fallback}-${n}`)) n++
+      key = `${fallback}-${n}`
+    }
+    used.add(key)
+    return key
+  }
+}
+
 /**
  * Keys for new departments and competencies (key ''), from their English (else Indonesian) label or name, unique
- * within their list ("sales", "sales-2"). A key, once given, never changes: roles point at it.
+ * within their list. A key, once given, never changes: roles point at it.
  */
 export function assignKeys(p: CareersPage): CareersPage {
-  const maker = (taken: string[], fallback: string) => {
-    const used = new Set(taken.filter(Boolean))
-    return (text: string) => {
-      // a label that slugifies to nothing ("???", empty) still gets a key: dept-1, dept-2, ...
-      const base = slugify(text)
-      let key = base
-      if (base) {
-        for (let n = 2; used.has(key); n++) key = `${base}-${n}`
-      } else {
-        let n = 1
-        while (used.has(`${fallback}-${n}`)) n++
-        key = `${fallback}-${n}`
-      }
-      used.add(key)
-      return key
-    }
-  }
-  const dept = maker(p.departments.map((d) => d.key), 'dept')
-  const comp = maker(competencyKeys(p), 'comp')
+  const dept = keyMaker(p.departments.map((d) => d.key), 'dept')
+  const comp = keyMaker(competencyKeys(p), 'comp')
   return {
     ...p,
     departments: p.departments.map((d) => (d.key ? d : { ...d, key: dept(d.label.en || d.label.id) })),
@@ -450,4 +553,10 @@ export function assignKeys(p: CareersPage): CareersPage {
       items: p.values.items.map((v) => ({ ...v, competencies: v.competencies.map((c) => (c.key ? c : { ...c, key: comp(c.name) })) })),
     },
   }
+}
+
+/** The same for new groups of materials: brands and materials point at the key. */
+export function assignGroupKeys(p: MaterialsPage): MaterialsPage {
+  const make = keyMaker(p.groups.map((g) => g.key), 'group')
+  return { ...p, groups: p.groups.map((g) => (g.key ? g : { ...g, key: make(g.label.en || g.label.id) })) }
 }

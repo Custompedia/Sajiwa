@@ -16,10 +16,12 @@ import { SaveToggle } from "./SaveToggle";
 
 type Props = {
   t: Dictionary["moodboard"];
-  /** Every piece in the catalogue, in PRODUCTS order. */
+  /** Every piece in the catalogue, in the order of the site. */
   products: ProductCardData[];
   /** Slugs offered when the moodboard is empty. */
   suggested: string[];
+  /** The list is what is live now, so a saved piece that is not in it is gone. */
+  complete: boolean;
   labels: { count: string; countOne: string; save: string; unsave: string };
   catalogue: string;
 };
@@ -52,10 +54,10 @@ function Cross() {
  * flashing the empty state. Removing a piece offers Undo; clearing everything
  * asks for a second tap.
  */
-export function MoodboardBoard({ t, products, suggested, labels, catalogue }: Props) {
+export function MoodboardBoard({ t, products, suggested, complete, labels, catalogue }: Props) {
   const scope = useRef<HTMLDivElement>(null);
   const ready = useSyncExternalStore(noop, () => true, () => false);
-  const { slugs, toggle, remove, clear } = useMoodboard();
+  const { slugs, toggle, remove, clear, keep } = useMoodboard();
   const [removed, setRemoved] = useState<ProductCardData | null>(null);
   const [confirm, setConfirm] = useState(false);
   // read during the first render: by the time the list is ready, hydration has finished and the flag is always true
@@ -65,6 +67,11 @@ export function MoodboardBoard({ t, products, suggested, labels, catalogue }: Pr
   const pieces = slugs.flatMap((s) => bySlug.get(s) ?? []);
   const count = pieces.length === 1 ? labels.countOne : labels.count.replace("{n}", String(pieces.length));
   const fill = (s: string, name: string) => s.replace("{product}", name);
+
+  // forget pieces that have left the catalogue, so the count on the header's button is right again
+  useEffect(() => {
+    if (complete) keep(products.map((p) => p.slug));
+  }, [complete, keep, products]);
 
   // the undo offer and the clear confirmation both expire on their own
   useEffect(() => {

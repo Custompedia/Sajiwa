@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router'
 import { Button, LayerCard } from '@cloudflare/kumo'
-import { Briefcase, Buildings, CalendarDots, CaretRight, ImagesSquare, Plus } from '@phosphor-icons/react'
+import { Briefcase, Buildings, CalendarDots, CaretRight, ImagesSquare, Plus, Swatches, Tag } from '@phosphor-icons/react'
 import { StateBadge } from '../components/StateBadge'
 import { Page } from '../layout/Page'
 import { bytes } from '../lib/format'
@@ -13,6 +13,7 @@ const breakdown = (c: Counts | undefined) =>
   c ? [c.draft && `${c.draft} draft`, c.changed && `${c.changed} ada perubahan`, c.taken_down && `${c.taken_down} diturunkan`].filter(Boolean).join(' · ') || 'tidak ada draft' : ''
 
 const PAGES = [
+  { key: 'materials', label: 'Halaman Brand & Material', where: 'Halaman Brand & Material, kelompok material, pesan WhatsApp, dan bagian brand di Beranda', to: '/materials/settings' },
   { key: 'events', label: 'Halaman Events', where: 'Events & Activity dan bagian acara di Beranda', to: '/events/settings' },
   { key: 'projects', label: 'Halaman Proyek', where: 'Halaman Proyek, kalimat per brand, dan bagian proyek di Beranda', to: '/projects/settings' },
   { key: 'careers', label: 'Halaman Careers', where: 'Visi & misi, nilai IDEAS, benefit, departemen, cara melamar', to: '/careers/settings' },
@@ -26,10 +27,12 @@ export function Overview() {
   const used = s ? s.buckets.reduce((n, b) => n + b.bytes, 0) : undefined
 
   const tiles = [
+    { label: 'Material tayang', value: s?.materials.published, sub: breakdown(s?.materials), icon: Swatches, to: '/materials' },
+    { label: 'Brand tayang', value: s?.brands.published, sub: breakdown(s?.brands), icon: Tag, to: '/brands' },
     { label: 'Acara tayang', value: s?.events.published, sub: breakdown(s?.events), icon: CalendarDots, to: '/events' },
     { label: 'Proyek tayang', value: s?.projects.published, sub: breakdown(s?.projects), icon: Buildings, to: '/projects' },
     { label: 'Lowongan tayang', value: s?.roles.published, sub: breakdown(s?.roles), icon: Briefcase, to: '/careers' },
-    { label: 'Foto di Media', value: s?.buckets[0]?.objects, sub: s && used !== undefined ? `${bytes(used)} dari ${bytes(s.quota)} gratis per bulan` : '', icon: ImagesSquare, to: '/media' },
+    { label: 'Foto di Media', value: s?.photos, sub: s && used !== undefined ? `${bytes(used)} dari ${bytes(s.quota)} gratis per bulan` : '', icon: ImagesSquare, to: '/media' },
   ]
 
   return (
@@ -38,6 +41,9 @@ export function Overview() {
       description="Ringkasan konten website SAJIWA."
       actions={
         <>
+          <Button icon={Plus} onClick={() => navigate('/materials/new')}>
+            Material baru
+          </Button>
           <Button icon={Plus} onClick={() => navigate('/events/new')}>
             Acara baru
           </Button>
@@ -50,12 +56,12 @@ export function Overview() {
         </>
       }
     >
-      <LayerCard className="mb-6 grid overflow-hidden p-0 sm:grid-cols-2 xl:grid-cols-4">
+      <LayerCard className="mb-6 grid gap-px overflow-hidden bg-kumo-hairline p-0 sm:grid-cols-2 lg:grid-cols-3">
         {tiles.map((t) => (
           <button
             key={t.label}
             onClick={() => navigate(t.to)}
-            className="group flex flex-col items-start justify-start border-kumo-hairline p-5 text-left transition hover:bg-kumo-tint max-xl:border-b xl:border-r xl:last:border-r-0 sm:max-xl:odd:border-r"
+            className="group flex flex-col items-start justify-start bg-kumo-base p-5 text-left transition hover:bg-kumo-tint"
           >
             <span className="flex items-center gap-2 text-sm text-kumo-subtle">
               <t.icon size={16} /> {t.label}
