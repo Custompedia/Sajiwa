@@ -1,7 +1,7 @@
 # SAJIWA CMS (admin.sajiwa.co.id)
 
 Dashboard untuk mengelola konten website SAJIWA. Kerangkanya diadaptasi dari admin Kadanglabo.
-Konten disimpan di Cloudflare **D1**, foto di **R2**. Rencana dan desain: `docs/superpowers/specs/2026-12-21-admin-cms-design.md`.
+Konten disimpan di Cloudflare **D1**, foto di **R2**.
 
 ## Arsitektur
 

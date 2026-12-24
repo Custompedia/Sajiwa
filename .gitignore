@@ -53,6 +53,9 @@ next-env.d.ts
 # personal working notes (contain private Drive links)
 /must_read.txt
 
+# design and plan notes, kept locally
+/docs/
+
 # OpenNext / Cloudflare build output and local secrets
 /.open-next/
 /.wrangler/
